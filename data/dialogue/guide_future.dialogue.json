@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "title": "门后的回声",
+  "catalog": {
+    "chapter": "第一章",
+    "scene": "北侧通道",
+    "era": "future",
+    "stage": "draft",
+    "tags": ["巡路人", "怀表"],
+    "summary": "未来的守望者与巡路人谈起封闭的北门。"
+  },
+  "speakers": {
+    "player": "未来的守望者",
+    "npc": "巡路人"
+  },
+  "palette": {
+    "text": "#F1EBE2",
+    "emphasis": "#FFC981",
+    "clue": "#9BE5E7",
+    "danger": "#FF9D92"
+  },
+  "defaults": {
+    "cps": 32,
+    "theme": "text",
+    "shake_px": 0,
+    "shake_hz": 10
+  },
+  "entry": "arrival",
+  "nodes": [
+    {
+      "id": "arrival",
+      "speaker": "npc",
+      "paragraphs": [
+        {
+          "runs": [
+            {
+              "text": "门关了很久。"
+            },
+            {
+              "text": "你也听见里面的响声了吗？",
+              "style": {
+                "theme": "danger",
+                "cps": 19,
+                "shake_px": 2.4,
+                "shake_hz": 14
+              }
+            }
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "label": "我想问北边的门。",
+          "target": "gate"
+        },
+        {
+          "label": "我想问过去的怀表。",
+          "target": "watch"
+        },
+        {
+          "label": "先到这里。",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "speaker": "player",
+      "paragraphs": [
+        {
+          "runs": [
+            {
+              "text": "要是有人能在过去"
+            },
+            {
+              "text": "加固通道",
+              "style": {
+                "theme": "emphasis",
+                "cps": 15
+              }
+            },
+            {
+              "text": "，这里会不一样吗？"
+            }
+          ]
+        }
+      ],
+      "next": "reply"
+    },
+    {
+      "id": "watch",
+      "speaker": "player",
+      "paragraphs": [
+        {
+          "runs": [
+            {
+              "text": "如果我知道"
+            },
+            {
+              "text": "怀表的来历",
+              "style": {
+                "theme": "clue",
+                "cps": 14
+              }
+            },
+            {
+              "text": "，过去的人也许能找到它。"
+            }
+          ]
+        }
+      ],
+      "next": "reply"
+    },
+    {
+      "id": "reply",
+      "speaker": "npc",
+      "paragraphs": [
+        {
+          "runs": [
+            {
+              "text": "把问题留给能改变它的人。"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "text": "我会在这里等。",
+              "style": {
+                "theme": "clue",
+                "shake_px": 1,
+                "shake_hz": 7
+              }
+            }
+          ],
+          "style": {
+            "cps": 20
+          }
+        }
+      ],
+      "next": null
+    }
+  ]
+}

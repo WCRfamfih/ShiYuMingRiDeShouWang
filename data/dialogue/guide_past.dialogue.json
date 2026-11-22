@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "title": "风停以前",
+  "catalog": {
+    "chapter": "第一章",
+    "scene": "北侧通道",
+    "era": "past",
+    "stage": "draft",
+    "tags": ["巡路人", "怀表"],
+    "summary": "过去的守望者向巡路人询问撑梁和怀表。"
+  },
+  "speakers": {
+    "player": "过去的守望者",
+    "npc": "巡路人"
+  },
+  "palette": {
+    "text": "#F1EBE2",
+    "emphasis": "#FFC981",
+    "clue": "#9BE5E7",
+    "danger": "#FF9D92"
+  },
+  "defaults": {
+    "cps": 32,
+    "theme": "text",
+    "shake_px": 0,
+    "shake_hz": 10
+  },
+  "entry": "arrival",
+  "nodes": [
+    {
+      "id": "arrival",
+      "speaker": "npc",
+      "paragraphs": [
+        {
+          "runs": [
+            {
+              "text": "北边的门还能抬起来，"
+            },
+            {
+              "text": "只是撑梁一直在响。",
+              "style": {
+                "theme": "danger",
+                "cps": 17,
+                "shake_px": 2.6,
+                "shake_hz": 12
+              }
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "text": "你想先问哪一件事？"
+            }
+          ],
+          "style": {
+            "cps": 23
+          }
+        }
+      ],
+      "choices": [
+        {
+          "label": "撑梁为什么会响？",
+          "target": "gate"
+        },
+        {
+          "label": "你见过那块怀表吗？",
+          "target": "watch"
+        },
+        {
+          "label": "我晚些再来。",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "speaker": "player",
+      "paragraphs": [
+        {
+          "runs": [
+            {
+              "text": "我听见了。"
+            },
+            {
+              "text": "再响一次",
+              "style": {
+                "theme": "emphasis",
+                "cps": 12
+              }
+            },
+            {
+              "text": "，整条通道都可能被堵住。"
+            }
+          ]
+        }
+      ],
+      "next": "reply"
+    },
+    {
+      "id": "watch",
+      "speaker": "player",
+      "paragraphs": [
+        {
+          "runs": [
+            {
+              "text": "如果有一块"
+            },
+            {
+              "text": "遗失的怀表",
+              "style": {
+                "theme": "clue",
+                "cps": 16
+              }
+            },
+            {
+              "text": "，你会从哪里开始找？"
+            }
+          ]
+        }
+      ],
+      "next": "reply"
+    },
+    {
+      "id": "reply",
+      "speaker": "npc",
+      "paragraphs": [
+        {
+          "runs": [
+            {
+              "text": "先记住你站着的地方。"
+            }
+          ]
+        },
+        {
+          "runs": [
+            {
+              "text": "有人终究会从另一边走回来。",
+              "style": {
+                "theme": "clue",
+                "shake_px": 1.3,
+                "shake_hz": 6
+              }
+            }
+          ],
+          "style": {
+            "cps": 19
+          }
+        }
+      ],
+      "next": null
+    }
+  ]
+}

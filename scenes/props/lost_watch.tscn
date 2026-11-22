@@ -1,0 +1,59 @@
+[gd_scene load_steps=7 format=3]
+
+[sub_resource type="StandardMaterial3D" id="CaseMaterial"]
+albedo_color = Color(0.86, 0.53, 0.22, 1)
+metallic = 0.37
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="DialMaterial"]
+albedo_color = Color(0.98, 0.9, 0.68, 1)
+roughness = 0.73
+
+[sub_resource type="StandardMaterial3D" id="HandMaterial"]
+albedo_color = Color(0.15, 0.18, 0.21, 1)
+
+[sub_resource type="CylinderMesh" id="CaseMesh"]
+material = SubResource("CaseMaterial")
+top_radius = 0.34
+bottom_radius = 0.36
+height = 0.15
+
+[sub_resource type="CylinderMesh" id="DialMesh"]
+material = SubResource("DialMaterial")
+top_radius = 0.27
+bottom_radius = 0.27
+height = 0.014
+
+[sub_resource type="BoxMesh" id="HandMesh"]
+material = SubResource("HandMaterial")
+size = Vector3(0.036, 0.018, 0.153)
+
+[node name="LostWatch" type="Node3D"]
+
+[node name="Case" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.08, 0)
+mesh = SubResource("CaseMesh")
+
+[node name="Dial" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.156, 0)
+mesh = SubResource("DialMesh")
+
+[node name="MinuteHand" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.168, -0.057)
+mesh = SubResource("HandMesh")
+
+[node name="HourHand" type="MeshInstance3D" parent="."]
+position = Vector3(0.045, 0.17, 0.029)
+rotation = Vector3(0, 0.99, 0)
+scale = Vector3(1, 1, 0.7)
+mesh = SubResource("HandMesh")
+
+[node name="Label" type="Label3D" parent="."]
+position = Vector3(0, 0.51, 0)
+billboard = 1
+pixel_size = 0.0058
+modulate = Color(1, 0.95, 0.82, 1)
+outline_modulate = Color(0.08, 0.09, 0.11, 1)
+text = "遗失的怀表"
+font_size = 32
+outline_size = 7

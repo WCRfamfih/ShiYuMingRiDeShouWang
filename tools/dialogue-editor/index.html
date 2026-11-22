@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>时间守望 · 对白编辑器</title>
+  <link rel="stylesheet" href="editor.css">
+  <script defer src="model.js"></script>
+  <script defer src="graph.js"></script>
+  <script defer src="workspace.js"></script>
+  <script defer src="editor.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">时</span>
+      <div><strong>对白编辑器</strong><span class="muted">时间守望</span></div>
+    </div>
+    <div class="file-actions" aria-label="文件">
+      <button id="projectLibrary" class="project-launch" type="button">项目库</button>
+      <button id="newFile" class="quiet" type="button">新建</button>
+      <button id="openFile" class="quiet" type="button">打开</button>
+      <button id="saveAs" class="quiet" type="button">另存为</button>
+      <button id="saveFile" type="button" class="primary">保存</button>
+      <input id="fileInput" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <div class="document-bar">
+    <div class="document-title">
+      <h1 id="documentTitle"></h1>
+      <span id="fileStatus" role="status"></span>
+    </div>
+    <div class="document-actions">
+      <button id="undo" class="quiet" type="button" title="Ctrl+Z">撤销</button>
+      <button id="redo" class="quiet" type="button" title="Ctrl+Shift+Z">重做</button>
+      <button id="settings" type="button">文件设置</button>
+    </div>
+  </div>
+
+  <main class="workspace">
+    <aside class="sidebar" aria-labelledby="linesHeading">
+      <div class="section-heading">
+        <h2 id="linesHeading">对白句</h2>
+        <button id="addLine" class="mini" type="button">＋ 添加句子</button>
+      </div>
+      <button id="branchMap" class="mini map-launch" type="button">打开分支画布</button>
+      <input id="lineSearch" type="search" placeholder="搜索正文、说话人或 ID" aria-label="搜索对白句">
+      <div id="lineList" class="line-list"></div>
+      <section class="validation" aria-labelledby="validationTitle">
+        <div class="section-heading"><h2 id="validationTitle">文件检查</h2><span id="validationState"></span></div>
+        <ul id="diagnostics"></ul>
+      </section>
+    </aside>
+
+    <section class="editor" aria-labelledby="lineHeading">
+      <div class="editor-header">
+        <div class="section-heading">
+          <h2 id="lineHeading">当前句</h2>
+          <div class="inline-actions">
+            <button id="makeEntry" class="quiet" type="button">设为入口</button>
+            <button id="deleteLine" class="quiet danger" type="button">删除句子</button>
+          </div>
+        </div>
+        <div class="identity-fields">
+          <label>说话人<select id="speaker"></select></label>
+          <label>句子 ID<input id="lineId" autocomplete="off" spellcheck="false"></label>
+        </div>
+      </div>
+      <div class="main-editor">
+        <div class="section-heading"><h2>正文</h2><button id="addParagraph" class="quiet" type="button">＋ 添加段落</button></div>
+        <div id="paragraphs"></div>
+        <form id="styleForm" class="formatting" aria-labelledby="styleHeading">
+          <div class="formatting-title">
+            <h3 id="styleHeading">文字效果</h3>
+            <select id="styleScope" aria-label="效果范围">
+              <option value="selection">选中文字</option>
+              <option value="paragraph">当前段落</option>
+              <option value="line">整句</option>
+            </select>
+          </div>
+          <div class="style-fields">
+            <label>主题色<select data-style="theme"></select></label>
+            <label>语速 · 字/秒<input data-style="cps" type="number" min="1" max="120" step="1" placeholder="继承"></label>
+            <label>抖动<select id="shakeMode"><option value="">继承</option><option value="off">关闭</option><option value="on">开启</option></select></label>
+            <label>幅度 · px<input data-style="shake_px" type="number" min="0" max="8" step="0.1" placeholder="继承"></label>
+            <label>频率 · Hz<input data-style="shake_hz" type="number" min="1" max="24" step="0.1" placeholder="继承"></label>
+          </div>
+          <div class="formatting-footer">
+            <span id="styleSelection"></span>
+            <button id="resetStyle" class="quiet mini" type="button">恢复继承</button>
+          </div>
+        </form>
+        <section class="flow" aria-labelledby="flowHeading">
+          <div class="section-heading">
+            <h2 id="flowHeading">下一步</h2>
+            <select id="flowMode" aria-label="对白推进方式"><option value="next">继续或结束</option><option value="choices">玩家选项</option></select>
+          </div>
+          <div id="flowFields"></div>
+          <div id="incomingLinks" class="incoming-links"></div>
+        </section>
+      </div>
+    </section>
+
+    <aside class="preview" aria-labelledby="previewHeading">
+      <div class="section-heading"><h2 id="previewHeading">演出预览</h2><span id="previewTime"></span></div>
+      <div class="preview-stage">
+        <div class="preview-bubble">
+          <div id="previewSpeaker"></div>
+          <div id="previewText"></div>
+        </div>
+        <div class="position-indicators" aria-hidden="true">
+          <span id="previewActorPlayer">玩家</span><span id="previewActorNpc">NPC</span>
+        </div>
+        <div id="previewChoices" class="preview-choices"></div>
+      </div>
+      <div class="playback">
+        <button id="previewCurrent" type="button">播放当前句</button>
+        <button id="previewFromStart" class="primary" type="button">从入口试玩</button>
+        <button id="previewNext" class="quiet" type="button">下一句</button>
+      </div>
+      <p id="previewStatus" class="muted" role="status"></p>
+    </aside>
+  </main>
+
+  <div id="notification" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="settingsDialog" aria-labelledby="settingsTitle">
+    <form id="settingsForm">
+      <div class="section-heading"><h2 id="settingsTitle">文件设置</h2><button id="cancelSettings" class="quiet" type="button">关闭</button></div>
+      <div class="settings-fields">
+        <label>对白标题<input name="title" required></label>
+        <label>玩家名称<input name="player" required></label>
+        <label>NPC 名称<input name="npc" required></label>
+        <label>默认语速 · 字/秒<input name="cps" type="number" min="1" max="120" step="1" required></label>
+        <label>默认主题色<select name="theme"></select></label>
+        <label>默认抖动 · px<input name="shake_px" type="number" min="0" max="8" step="0.1" required></label>
+        <label>默认抖动频率 · Hz<input name="shake_hz" type="number" min="1" max="24" step="0.1" required></label>
+      </div>
+      <div class="section-heading metadata-heading"><h3>项目归类</h3></div>
+      <div class="settings-fields">
+        <label>章节<input name="chapter" placeholder="例如 第一章"></label>
+        <label>场景<input name="scene" placeholder="例如 北侧通道"></label>
+        <label>时代<select name="era"></select></label>
+        <label>进度<select name="stage"></select></label>
+        <label class="wide-field">标签<input name="tags" placeholder="用逗号分隔"></label>
+        <label class="wide-field">梗概<textarea name="summary" rows="2"></textarea></label>
+      </div>
+      <div class="section-heading"><h3>主题色板</h3><button id="addColor" type="button">＋ 添加颜色</button></div>
+      <div id="paletteFields"></div>
+      <div class="settings-footer"><span id="settingsError" role="alert"></span><button class="primary" type="submit">应用设置</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="libraryDialog" class="work-dialog" aria-labelledby="libraryTitle">
+    <header class="work-heading">
+      <div><h2 id="libraryTitle">对白项目库</h2><p id="libraryCounts" class="muted"></p></div>
+      <div class="inline-actions library-actions">
+        <button id="libraryRefresh" type="button">刷新</button>
+        <button id="libraryTrash" type="button">回收站</button>
+        <button id="libraryNewChapter" type="button">＋ 新增章节</button>
+        <button id="libraryAdd" type="button" class="primary">加入项目</button>
+        <button id="libraryClose" type="button" class="quiet">关闭</button>
+      </div>
+    </header>
+    <div class="catalog-filters">
+      <input id="librarySearch" type="search" aria-label="搜索所有对白" placeholder="搜对白正文、选项、场景、说话人或标签">
+      <select id="libraryEra" aria-label="按时代筛选"></select>
+      <select id="libraryStage" aria-label="按进度筛选"></select>
+    </div>
+    <div id="libraryResults" class="work-results"></div>
+  </dialog>
+
+  <dialog id="manageDialog" aria-labelledby="manageTitle">
+    <form id="manageForm">
+      <header class="work-heading">
+        <div><h2 id="manageTitle"></h2><p id="managePath" class="catalog-path muted"></p></div>
+        <button id="manageClose" type="button" class="quiet">取消</button>
+      </header>
+      <div id="manageRename" class="library-fields" hidden>
+        <label>对白标题<input name="title" maxlength="160"></label>
+        <label>文件名<input name="filename" maxlength="180"></label>
+        <p id="manageLinkNote" class="muted">Godot 已引用此文件的路径，文件名已锁定。</p>
+      </div>
+      <div id="manageCategory" class="library-fields" hidden>
+        <label>章节<select name="chapter"></select></label>
+        <label>场景<input name="scene" list="manageScenes" maxlength="120" placeholder="留空则放入未归类场景"></label>
+        <datalist id="manageScenes"></datalist>
+      </div>
+      <p id="manageDelete" class="library-delete-message" hidden></p>
+      <div class="settings-footer"><span id="manageError" class="library-error" role="alert"></span><button id="manageSubmit" class="primary" type="submit">保存</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="chapterDialog" aria-labelledby="chapterTitle">
+    <form id="chapterForm">
+      <header class="work-heading"><h2 id="chapterTitle">新增章节</h2><button id="chapterClose" type="button" class="quiet">取消</button></header>
+      <label>章节名<input name="chapter" required maxlength="80" placeholder="例如 第二章"></label>
+      <div class="settings-footer"><span id="chapterError" class="library-error" role="alert"></span><button class="primary" type="submit">创建章节</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="trashDialog" aria-labelledby="trashTitle">
+    <header class="work-heading"><h2 id="trashTitle">对白回收站</h2><button id="trashClose" type="button" class="quiet">关闭</button></header>
+    <div id="trashResults" class="work-results"></div>
+    <p id="trashError" class="library-error" role="alert"></p>
+  </dialog>
+
+  <dialog id="storeDialog" aria-labelledby="storeTitle">
+    <form id="storeForm">
+      <header class="work-heading"><h2 id="storeTitle">保存到项目</h2><button id="storeClose" type="button" class="quiet">取消</button></header>
+      <label>对白文件名<input name="filename" required placeholder="chapter_01_gate"></label>
+      <div class="settings-footer"><span id="storeError" role="alert"></span><button class="primary" type="submit">加入项目</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="graphDialog" class="flow-dialog" aria-labelledby="graphTitle">
+    <header class="flow-header">
+      <div><h2 id="graphTitle">分支画布</h2><p id="graphCounts" class="muted"></p></div>
+      <div class="inline-actions">
+        <button id="graphAdd" type="button">＋ 新增句子</button>
+        <button id="graphUndo" type="button" class="quiet">撤销</button>
+        <button id="graphSave" type="button" class="primary">保存</button>
+        <button id="graphClose" type="button" class="quiet">返回正文</button>
+      </div>
+    </header>
+    <div class="flow-tools">
+      <div class="flow-search">
+        <input id="graphSearch" type="search" aria-label="搜索分支句子" placeholder="搜句子、选项或 ID">
+        <div id="graphMatches" class="flow-matches" hidden></div>
+      </div>
+      <select id="graphFilter" aria-label="按连接情况筛选">
+        <option value="all">全部节点</option><option value="choices">突出分支点</option><option value="unreachable">突出不可达</option><option value="dead">突出无出口</option>
+      </select>
+      <button id="graphFit" type="button">适应全部</button>
+      <button id="graphLayout" type="button">自动排布</button>
+    </div>
+    <div class="flow-workspace">
+      <div id="graphViewport" class="flow-viewport" tabindex="0" aria-label="对白分支画布">
+        <canvas id="graphEdges" aria-hidden="true"></canvas>
+        <div id="graphNodes" class="flow-nodes"></div>
+        <span id="graphHint" class="flow-hint">拖动空白处平移 · 滚轮缩放 · 从输出端口拉线</span>
+        <div class="flow-navigation">
+          <canvas id="graphOverview" width="180" height="104" aria-label="画布小地图"></canvas>
+          <div class="flow-zoom"><button id="graphZoomOut" type="button" aria-label="缩小">−</button><output id="graphZoomValue">100%</output><button id="graphZoomIn" type="button" aria-label="放大">＋</button></div>
+        </div>
+      </div>
+      <aside id="graphInspector" class="flow-inspector" aria-label="选中的对白节点"></aside>
+    </div>
+  </dialog>
+
+  <dialog id="targetDialog" aria-labelledby="targetTitle">
+    <header class="work-heading"><h2 id="targetTitle">选择去向</h2><button id="targetClose" type="button" class="quiet">关闭</button></header>
+    <input id="targetSearch" type="search" aria-label="搜索目标句" placeholder="输入正文或句子 ID">
+    <div id="targetResults" class="target-results"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,73 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="StyleBoxFlat" id="DebugPanel"]
+content_margin_left = 13.0
+content_margin_top = 8.0
+content_margin_right = 13.0
+content_margin_bottom = 8.0
+bg_color = Color(0.07, 0.1, 0.14, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.31, 0.39, 0.47, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="EraDebug" type="PanelContainer"]
+offset_left = 18.0
+offset_top = 14.0
+theme_override_styles/panel = SubResource("DebugPanel")
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="EraRow" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="EraLabel" type="Label" parent="Rows/EraRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "里世界 · 过去"
+
+[node name="SwitchEra" type="Button" parent="Rows/EraRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 34)
+layout_mode = 2
+text = "切换到未来"
+
+[node name="DebugLabel" type="Label" parent="Rows/EraRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.59, 0.66, 0.73, 1)
+theme_override_font_sizes/font_size = 13
+text = "调试"
+
+[node name="ActionRow" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="ChangeRoad" type="Button" parent="Rows/ActionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 34)
+layout_mode = 2
+text = "加固通道"
+tooltip_text = "在过去加固通道，让未来的闸门保持开启。"
+
+[node name="FindClue" type="Button" parent="Rows/ActionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 34)
+layout_mode = 2
+text = "获取线索"
+tooltip_text = "在未来获取线索，让过去的人找到遗失的怀表。"
+
+[node name="StateLabel" type="Label" parent="Rows/ActionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.83, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "未来通道  封闭    ·    怀表线索  未取得"

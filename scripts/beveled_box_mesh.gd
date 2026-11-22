@@ -1,0 +1,62 @@
+@tool
+extends PrimitiveMesh
+## A flat-shaded chamfer around every edge. Colliders use the original box dimensions.
+
+@export var size := Vector3.ONE:
+	set(value):
+		size = value
+		request_update()
+
+@export_range(0.001, 0.25, 0.001, "suffix:m") var bevel := 0.055:
+	set(value):
+		bevel = value
+		request_update()
+
+
+func _create_mesh_array() -> Array:
+	var half_size := size * 0.5
+	var inset := half_size - Vector3.ONE * minf(bevel, minf(half_size.x, minf(half_size.y, half_size.z)) * 0.49)
+	var points := PackedVector3Array()
+	for x in [-1, 1]:
+		for y in [-1, 1]:
+			for z in [-1, 1]:
+				var signs := Vector3(x, y, z)
+				for axis in 3:
+					var point := inset
+					point[axis] = half_size[axis]
+					points.append(point * signs)
+
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for x in [-1, 0, 1]:
+		for y in [-1, 0, 1]:
+			for z in [-1, 0, 1]:
+				var direction := Vector3(x, y, z)
+				if direction != Vector3.ZERO:
+					_add_face(surface, points, direction.normalized())
+	return surface.commit_to_arrays()
+
+
+func _add_face(surface: SurfaceTool, points: PackedVector3Array, normal: Vector3) -> void:
+	var farthest := -INF
+	for point in points:
+		farthest = maxf(farthest, point.dot(normal))
+
+	var face: Array[Vector3] = []
+	var center := Vector3.ZERO
+	for point in points:
+		if is_equal_approx(point.dot(normal), farthest):
+			face.append(point)
+			center += point
+	center /= face.size()
+
+	var tangent := (face[0] - center).normalized()
+	var bitangent := normal.cross(tangent)
+	face.sort_custom(func(a: Vector3, b: Vector3) -> bool:
+		return atan2((a - center).dot(bitangent), (a - center).dot(tangent)) < atan2((b - center).dot(bitangent), (b - center).dot(tangent))
+	)
+
+	for index in range(1, face.size() - 1):
+		for corner in [face[0], face[index + 1], face[index]]:
+			surface.set_normal(normal)
+			surface.add_vertex(corner)

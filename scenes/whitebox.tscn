@@ -1,0 +1,504 @@
+[gd_scene load_steps=59 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1"]
+[ext_resource type="Shader" path="res://scenes/floor_grid.gdshader" id="2"]
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/props/oak.tscn" id="4"]
+[ext_resource type="Script" path="res://scripts/era_world.gd" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/props/time_gate.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/props/lost_watch.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/era_debug.tscn" id="8"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_controller.gd" id="9"]
+
+[sub_resource type="StandardMaterial3D" id="WallMat"]
+albedo_color = Color(0.73, 0.72, 0.69, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="DeckMat"]
+albedo_color = Color(0.56, 0.60, 0.61, 1)
+roughness = 0.79
+
+[sub_resource type="StandardMaterial3D" id="EdgeMat"]
+albedo_color = Color(0.22, 0.28, 0.32, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="TealMat"]
+albedo_color = Color(0.22, 0.72, 0.75, 1)
+roughness = 0.85
+emission_enabled = true
+emission = Color(0.22, 0.72, 0.75, 1)
+emission_energy_multiplier = 0.24
+
+[sub_resource type="StandardMaterial3D" id="AmberMat"]
+albedo_color = Color(0.93, 0.6, 0.28, 1)
+roughness = 0.85
+emission_enabled = true
+emission = Color(0.93, 0.6, 0.28, 1)
+emission_energy_multiplier = 0.27
+
+[sub_resource type="StandardMaterial3D" id="PaintMat"]
+albedo_color = Color(0.63, 0.72, 0.74, 1)
+roughness = 0.85
+
+[sub_resource type="ShaderMaterial" id="FloorMat"]
+shader = ExtResource("2")
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.085, 0.11, 0.14, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.78, 0.87, 1, 1)
+ambient_light_energy = 0.59
+reflected_light_source = 1
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 0.55
+ssao_intensity = 1.35
+ssao_power = 1.4
+ssao_light_affect = 0.15
+
+[sub_resource type="BoxMesh" id="FoundationMesh"]
+material = SubResource("EdgeMat")
+size = Vector3(18.4, 0.5, 14.4)
+
+[sub_resource type="BoxMesh" id="GroundMesh"]
+material = SubResource("FloorMat")
+size = Vector3(18, 0.2, 14)
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(18, 0.2, 14)
+
+[sub_resource type="BoxShape3D" id="SouthLimitShape"]
+size = Vector3(18.4, 1.3, 0.2)
+
+[sub_resource type="BoxMesh" id="NorthWallMesh"]
+material = SubResource("WallMat")
+size = Vector3(17.8, 0.9, 0.43)
+
+[sub_resource type="BoxShape3D" id="NorthWallShape"]
+size = Vector3(17.8, 0.9, 0.43)
+
+[sub_resource type="BoxMesh" id="WestWallMesh"]
+material = SubResource("WallMat")
+size = Vector3(0.44, 0.6, 13)
+
+[sub_resource type="BoxShape3D" id="WestWallShape"]
+size = Vector3(0.44, 0.6, 13)
+
+[sub_resource type="BoxMesh" id="EastWallMesh"]
+material = SubResource("WallMat")
+size = Vector3(0.44, 0.6, 13)
+
+[sub_resource type="BoxShape3D" id="EastWallShape"]
+size = Vector3(0.44, 0.6, 13)
+
+[sub_resource type="BoxMesh" id="SouthLipMesh"]
+material = SubResource("WallMat")
+size = Vector3(17.1, 0.07, 0.12)
+
+[sub_resource type="PrimitiveMesh" id="GateLeftMesh"]
+material = SubResource("WallMat")
+script = ExtResource("3")
+size = Vector3(1.15, 1.66, 1.22)
+
+[sub_resource type="BoxShape3D" id="GateLeftShape"]
+size = Vector3(1.15, 1.66, 1.22)
+
+[sub_resource type="PrimitiveMesh" id="GateRightMesh"]
+material = SubResource("WallMat")
+script = ExtResource("3")
+size = Vector3(1.15, 1.66, 1.22)
+
+[sub_resource type="BoxShape3D" id="GateRightShape"]
+size = Vector3(1.15, 1.66, 1.22)
+
+[sub_resource type="BoxMesh" id="GateLeftCapMesh"]
+material = SubResource("TealMat")
+size = Vector3(0.84, 0.03, 0.9)
+
+[sub_resource type="BoxMesh" id="GateRightCapMesh"]
+material = SubResource("TealMat")
+size = Vector3(0.84, 0.03, 0.9)
+
+[sub_resource type="PrimitiveMesh" id="OcclusionWallMesh"]
+material = SubResource("WallMat")
+script = ExtResource("3")
+size = Vector3(2.78, 1.76, 0.62)
+
+[sub_resource type="BoxShape3D" id="OcclusionWallShape"]
+size = Vector3(2.78, 1.76, 0.62)
+
+[sub_resource type="PrimitiveMesh" id="LowBlockMesh"]
+material = SubResource("DeckMat")
+script = ExtResource("3")
+size = Vector3(1.23, 0.7, 1.28)
+
+[sub_resource type="BoxShape3D" id="LowBlockShape"]
+size = Vector3(1.23, 0.7, 1.28)
+
+[sub_resource type="PrimitiveMesh" id="MidBlockMesh"]
+material = SubResource("DeckMat")
+script = ExtResource("3")
+size = Vector3(1.48, 1.12, 1.42)
+
+[sub_resource type="BoxShape3D" id="MidBlockShape"]
+size = Vector3(1.48, 1.12, 1.42)
+
+[sub_resource type="BoxMesh" id="UpperDeckMesh"]
+material = SubResource("DeckMat")
+size = Vector3(2.65, 0.9, 3.85)
+
+[sub_resource type="BoxShape3D" id="UpperDeckShape"]
+size = Vector3(2.65, 0.9, 3.85)
+
+[sub_resource type="BoxMesh" id="DeckStripeAMesh"]
+material = SubResource("AmberMat")
+size = Vector3(0.075, 0.008, 3.55)
+
+[sub_resource type="BoxMesh" id="DeckStripeBMesh"]
+material = SubResource("AmberMat")
+size = Vector3(0.075, 0.008, 3.55)
+
+[sub_resource type="BoxMesh" id="CoolLampBaseMesh"]
+material = SubResource("EdgeMat")
+size = Vector3(0.8, 1.2, 0.8)
+
+[sub_resource type="BoxShape3D" id="CoolLampBaseShape"]
+size = Vector3(0.8, 1.2, 0.8)
+
+[sub_resource type="BoxMesh" id="CoolLampTopMesh"]
+material = SubResource("TealMat")
+size = Vector3(0.66, 0.14, 0.66)
+
+[sub_resource type="BoxMesh" id="WarmLampBaseMesh"]
+material = SubResource("EdgeMat")
+size = Vector3(0.8, 1.2, 0.8)
+
+[sub_resource type="BoxShape3D" id="WarmLampBaseShape"]
+size = Vector3(0.8, 1.2, 0.8)
+
+[sub_resource type="BoxMesh" id="WarmLampTopMesh"]
+material = SubResource("AmberMat")
+size = Vector3(0.66, 0.14, 0.66)
+
+[sub_resource type="BoxMesh" id="StartMarkX1Mesh"]
+material = SubResource("PaintMat")
+size = Vector3(0.4, 0.008, 0.045)
+
+[sub_resource type="BoxMesh" id="StartMarkZ1Mesh"]
+material = SubResource("PaintMat")
+size = Vector3(0.045, 0.008, 0.4)
+
+[sub_resource type="BoxMesh" id="StartMarkX2Mesh"]
+material = SubResource("PaintMat")
+size = Vector3(0.4, 0.008, 0.045)
+
+[sub_resource type="BoxMesh" id="StartMarkZ2Mesh"]
+material = SubResource("PaintMat")
+size = Vector3(0.045, 0.008, 0.4)
+
+[sub_resource type="BoxMesh" id="StartMarkX3Mesh"]
+material = SubResource("PaintMat")
+size = Vector3(0.4, 0.008, 0.045)
+
+[sub_resource type="BoxMesh" id="StartMarkZ3Mesh"]
+material = SubResource("PaintMat")
+size = Vector3(0.045, 0.008, 0.4)
+
+[sub_resource type="BoxMesh" id="StartMarkX4Mesh"]
+material = SubResource("PaintMat")
+size = Vector3(0.4, 0.008, 0.045)
+
+[sub_resource type="BoxMesh" id="StartMarkZ4Mesh"]
+material = SubResource("PaintMat")
+size = Vector3(0.045, 0.008, 0.4)
+
+[node name="Whitebox" type="Node3D"]
+script = ExtResource("5")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 14.65, 16)
+rotation = Vector3(-0.742, 0, 0)
+projection = 1
+size = 12.1
+near = 0.1
+far = 35.0
+current = true
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="Sun" type="DirectionalLight3D" parent="Lighting"]
+rotation = Vector3(-0.86, -0.68, 0)
+light_color = Color(1, 0.95, 0.87, 1)
+light_energy = 1.52
+light_angular_distance = 3.4
+shadow_enabled = true
+shadow_bias = 0.09
+shadow_normal_bias = 1.25
+shadow_blur = 0.8
+directional_shadow_split_1 = 0.50
+directional_shadow_split_2 = 0.63
+directional_shadow_split_3 = 0.78
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 35.0
+
+[node name="CoolFill" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-6.85, 1.65, -4.55)
+light_color = Color(0.65, 0.86, 1, 1)
+light_energy = 0.9
+omni_range = 4.5
+omni_attenuation = 1.4
+
+[node name="WarmFill" type="OmniLight3D" parent="Lighting"]
+position = Vector3(7.37, 1.67, -4.52)
+light_color = Color(1, 0.75, 0.52, 1)
+light_energy = 0.8
+omni_range = 4.5
+omni_attenuation = 1.4
+
+[node name="Level" type="Node3D" parent="."]
+
+[node name="Foundation" type="MeshInstance3D" parent="Level"]
+position = Vector3(0, -0.43, 0)
+cast_shadow = 0
+mesh = SubResource("FoundationMesh")
+
+[node name="Ground" type="StaticBody3D" parent="Level"]
+position = Vector3(0, -0.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/Ground"]
+cast_shadow = 0
+mesh = SubResource("GroundMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Level/Ground"]
+shape = SubResource("GroundShape")
+
+[node name="SouthLimit" type="StaticBody3D" parent="Level"]
+position = Vector3(0, 0.65, 7.07)
+
+[node name="Collision" type="CollisionShape3D" parent="Level/SouthLimit"]
+shape = SubResource("SouthLimitShape")
+
+[node name="NorthWall" type="StaticBody3D" parent="Level"]
+position = Vector3(0, 0.45, -6.73)
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/NorthWall"]
+mesh = SubResource("NorthWallMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Level/NorthWall"]
+shape = SubResource("NorthWallShape")
+
+[node name="WestWall" type="StaticBody3D" parent="Level"]
+position = Vector3(-8.78, 0.3, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/WestWall"]
+mesh = SubResource("WestWallMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Level/WestWall"]
+shape = SubResource("WestWallShape")
+
+[node name="EastWall" type="StaticBody3D" parent="Level"]
+position = Vector3(8.78, 0.3, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/EastWall"]
+mesh = SubResource("EastWallMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Level/EastWall"]
+shape = SubResource("EastWallShape")
+
+[node name="SouthLip" type="MeshInstance3D" parent="Level"]
+position = Vector3(0, 0.035, 6.78)
+mesh = SubResource("SouthLipMesh")
+
+[node name="GateLeft" type="StaticBody3D" parent="Level"]
+position = Vector3(-1.75, 0.83, -3.15)
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/GateLeft"]
+mesh = SubResource("GateLeftMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Level/GateLeft"]
+shape = SubResource("GateLeftShape")
+
+[node name="GateRight" type="StaticBody3D" parent="Level"]
+position = Vector3(1.75, 0.83, -3.15)
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/GateRight"]
+mesh = SubResource("GateRightMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Level/GateRight"]
+shape = SubResource("GateRightShape")
+
+[node name="GateLeftCap" type="MeshInstance3D" parent="Level"]
+position = Vector3(-1.75, 1.675, -3.15)
+mesh = SubResource("GateLeftCapMesh")
+
+[node name="GateRightCap" type="MeshInstance3D" parent="Level"]
+position = Vector3(1.75, 1.675, -3.15)
+mesh = SubResource("GateRightCapMesh")
+
+[node name="OcclusionWall" type="StaticBody3D" parent="Level"]
+position = Vector3(-4.72, 0.88, 0.95)
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/OcclusionWall"]
+mesh = SubResource("OcclusionWallMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Level/OcclusionWall"]
+shape = SubResource("OcclusionWallShape")
+
+[node name="LowBlock" type="StaticBody3D" parent="Level"]
+position = Vector3(-6.18, 0.35, 2.48)
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/LowBlock"]
+mesh = SubResource("LowBlockMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Level/LowBlock"]
+shape = SubResource("LowBlockShape")
+
+[node name="MidBlock" type="StaticBody3D" parent="Level"]
+position = Vector3(-5.43, 0.56, -2.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/MidBlock"]
+mesh = SubResource("MidBlockMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Level/MidBlock"]
+shape = SubResource("MidBlockShape")
+
+[node name="UpperDeck" type="StaticBody3D" parent="Level"]
+position = Vector3(5.3, 0.45, -3.11)
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/UpperDeck"]
+mesh = SubResource("UpperDeckMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Level/UpperDeck"]
+shape = SubResource("UpperDeckShape")
+
+[node name="Ramp" type="CSGPolygon3D" parent="Level"]
+position = Vector3(6.625, 0, 0.415)
+rotation = Vector3(0, 1.5707963, 0)
+use_collision = true
+polygon = PackedVector2Array(-1.6, 0, 1.6, 0, 1.6, 0.9)
+depth = 2.65
+material = SubResource("DeckMat")
+
+[node name="DeckStripeA" type="MeshInstance3D" parent="Level"]
+position = Vector3(4.1, 0.905, -3.11)
+mesh = SubResource("DeckStripeAMesh")
+
+[node name="DeckStripeB" type="MeshInstance3D" parent="Level"]
+position = Vector3(6.5, 0.905, -3.11)
+mesh = SubResource("DeckStripeBMesh")
+
+[node name="CoolLampBase" type="StaticBody3D" parent="Level"]
+position = Vector3(-7.05, 0.6, -4.85)
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/CoolLampBase"]
+mesh = SubResource("CoolLampBaseMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Level/CoolLampBase"]
+shape = SubResource("CoolLampBaseShape")
+
+[node name="CoolLampTop" type="MeshInstance3D" parent="Level"]
+position = Vector3(-7.05, 1.27, -4.85)
+mesh = SubResource("CoolLampTopMesh")
+
+[node name="WarmLampBase" type="StaticBody3D" parent="Level"]
+position = Vector3(7.58, 0.6, -4.85)
+
+[node name="Mesh" type="MeshInstance3D" parent="Level/WarmLampBase"]
+mesh = SubResource("WarmLampBaseMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Level/WarmLampBase"]
+shape = SubResource("WarmLampBaseShape")
+
+[node name="WarmLampTop" type="MeshInstance3D" parent="Level"]
+position = Vector3(7.58, 1.27, -4.85)
+mesh = SubResource("WarmLampTopMesh")
+
+[node name="StartMarkX1" type="MeshInstance3D" parent="Level"]
+position = Vector3(-0.66, 0.006, 3.33)
+mesh = SubResource("StartMarkX1Mesh")
+
+[node name="StartMarkZ1" type="MeshInstance3D" parent="Level"]
+position = Vector3(-0.84, 0.006, 3.15)
+mesh = SubResource("StartMarkZ1Mesh")
+
+[node name="StartMarkX2" type="MeshInstance3D" parent="Level"]
+position = Vector3(-0.66, 0.006, 1.67)
+mesh = SubResource("StartMarkX2Mesh")
+
+[node name="StartMarkZ2" type="MeshInstance3D" parent="Level"]
+position = Vector3(-0.84, 0.006, 1.85)
+mesh = SubResource("StartMarkZ2Mesh")
+
+[node name="StartMarkX3" type="MeshInstance3D" parent="Level"]
+position = Vector3(0.66, 0.006, 3.33)
+mesh = SubResource("StartMarkX3Mesh")
+
+[node name="StartMarkZ3" type="MeshInstance3D" parent="Level"]
+position = Vector3(0.84, 0.006, 3.15)
+mesh = SubResource("StartMarkZ3Mesh")
+
+[node name="StartMarkX4" type="MeshInstance3D" parent="Level"]
+position = Vector3(0.66, 0.006, 1.67)
+mesh = SubResource("StartMarkX4Mesh")
+
+[node name="StartMarkZ4" type="MeshInstance3D" parent="Level"]
+position = Vector3(0.84, 0.006, 1.85)
+mesh = SubResource("StartMarkZ4Mesh")
+
+[node name="Oak" parent="Level" instance=ExtResource("4")]
+position = Vector3(2.15, 0, 0.7)
+
+[node name="TimeGate" parent="Level" instance=ExtResource("6")]
+position = Vector3(0, 0, -3.15)
+
+[node name="LostWatch" parent="Level" instance=ExtResource("7")]
+visible = false
+position = Vector3(-2.95, 0, -1.25)
+
+[node name="PastPlayer" parent="." instance=ExtResource("1")]
+position = Vector3(0, 0.065, 2.5)
+billboard_tint = Color(1, 0.9, 0.73, 1)
+
+[node name="FuturePlayer" parent="." instance=ExtResource("1")]
+process_mode = 4
+visible = false
+position = Vector3(0, 0.065, 1.65)
+billboard_tint = Color(0.70, 0.89, 1, 1)
+
+[node name="DialogueNpc" parent="." instance=ExtResource("1")]
+position = Vector3(-1.7, 0.065, 2.33)
+billboard_tint = Color(0.76, 0.91, 0.79, 1)
+accepts_movement = false
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="EraDebug" parent="HUD" instance=ExtResource("8")]
+
+[node name="Controls" type="Label" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 17.0
+offset_right = -24.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_colors/font_shadow_color = Color(0.04, 0.06, 0.08, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 18
+text = "WASD / 方向键  移动"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="DialogueController" type="Node3D" parent="."]
+script = ExtResource("9")
+past_dialogue = "res://data/dialogue/guide_past.dialogue.json"
+future_dialogue = "res://data/dialogue/guide_future.dialogue.json"

@@ -1,0 +1,26 @@
+scout.png
+size: 640,640
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+pma: false
+shell_back
+  bounds: 8,8,157,150
+shell_front
+  bounds: 173,8,157,150
+shell_side
+  bounds: 338,8,126,150
+head_back
+  bounds: 8,166,171,141
+head_front
+  bounds: 187,166,171,141
+head_side
+  bounds: 366,166,146,141
+arm
+  bounds: 520,166,58,125
+thigh
+  bounds: 8,315,57,93
+boot_front
+  bounds: 73,315,64,90
+boot_side
+  bounds: 145,315,83,90
