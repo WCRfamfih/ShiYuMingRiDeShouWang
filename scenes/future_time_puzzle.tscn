@@ -1,0 +1,684 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/future_time_puzzle.gd" id="1"]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2"]
+
+[sub_resource type="Environment" id="StationEnvironment"]
+background_mode = 1
+background_color = Color(0.035, 0.062, 0.09, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.69, 0.83, 1, 1)
+ambient_light_energy = 0.55
+reflected_light_source = 2
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Foundation"]
+albedo_color = Color(0.105, 0.155, 0.2, 1)
+metallic = 0.15
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="Deck"]
+albedo_color = Color(0.26, 0.36, 0.42, 1)
+metallic = 0.15
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="Frame"]
+albedo_color = Color(0.12, 0.24, 0.3, 1)
+metallic = 0.36
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="BridgeSurface"]
+albedo_color = Color(0.235, 0.4, 0.44, 1)
+metallic = 0.4
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="BridgeMark"]
+albedo_color = Color(0.33, 0.84, 0.85, 1)
+metallic = 0.28
+roughness = 0.72
+emission_enabled = true
+emission = Color(0.33, 0.84, 0.85, 1)
+emission_energy_multiplier = 0.22
+
+[sub_resource type="StandardMaterial3D" id="Caution"]
+albedo_color = Color(0.94, 0.64, 0.27, 1)
+metallic = 0.05
+roughness = 0.72
+emission_enabled = true
+emission = Color(0.94, 0.64, 0.27, 1)
+emission_energy_multiplier = 0.14
+
+[sub_resource type="StandardMaterial3D" id="ExitLight"]
+albedo_color = Color(0.4, 0.93, 0.66, 1)
+metallic = 0.12
+roughness = 0.72
+emission_enabled = true
+emission = Color(0.4, 0.93, 0.66, 1)
+emission_energy_multiplier = 0.32
+
+[sub_resource type="StandardMaterial3D" id="Screen"]
+albedo_color = Color(0.2, 0.78, 0.91, 1)
+metallic = 0.2
+roughness = 0.72
+emission_enabled = true
+emission = Color(0.2, 0.78, 0.91, 1)
+emission_energy_multiplier = 0.37
+
+[sub_resource type="BoxMesh" id="PitMesh"]
+material = SubResource("Foundation")
+size = Vector3(21.3, 0.46, 11.45)
+
+[sub_resource type="BoxShape3D" id="PitShape"]
+size = Vector3(21.3, 0.46, 11.45)
+
+[sub_resource type="BoxMesh" id="DeckMesh"]
+material = SubResource("Deck")
+size = Vector3(8.12, 0.52, 6)
+
+[sub_resource type="BoxShape3D" id="DeckShape"]
+size = Vector3(8.12, 0.52, 6)
+
+[sub_resource type="BoxMesh" id="BridgeMesh"]
+material = SubResource("BridgeSurface")
+size = Vector3(4.28, 0.34, 3.2)
+
+[sub_resource type="BoxShape3D" id="BridgeShape"]
+size = Vector3(4.28, 0.34, 3.2)
+
+[sub_resource type="BoxMesh" id="SideBoundaryMesh"]
+material = SubResource("Frame")
+size = Vector3(0.32, 1.46, 11.45)
+
+[sub_resource type="BoxShape3D" id="SideBoundaryShape"]
+size = Vector3(0.32, 1.46, 11.45)
+
+[sub_resource type="BoxMesh" id="EndBoundaryMesh"]
+material = SubResource("Frame")
+size = Vector3(21.3, 1.46, 0.32)
+
+[sub_resource type="BoxShape3D" id="EndBoundaryShape"]
+size = Vector3(21.3, 1.46, 0.32)
+
+[sub_resource type="BoxMesh" id="FrontLipMesh"]
+material = SubResource("Frame")
+size = Vector3(21.3, 0.26, 0.32)
+
+[sub_resource type="BoxShape3D" id="FrontLipShape"]
+size = Vector3(21.3, 0.26, 0.32)
+
+[sub_resource type="BoxMesh" id="DeckRailMesh"]
+material = SubResource("Frame")
+size = Vector3(8.12, 0.58, 0.14)
+
+[sub_resource type="BoxShape3D" id="DeckRailShape"]
+size = Vector3(8.12, 0.58, 0.14)
+
+[sub_resource type="BoxMesh" id="TowerMesh"]
+material = SubResource("Frame")
+size = Vector3(0.29, 5.8, 0.45)
+
+[sub_resource type="BoxShape3D" id="TowerShape"]
+size = Vector3(0.29, 5.8, 0.45)
+
+[sub_resource type="BoxMesh" id="ConsoleMesh"]
+material = SubResource("Frame")
+size = Vector3(1.27, 1.3, 0.7)
+
+[sub_resource type="BoxShape3D" id="ConsoleShape"]
+size = Vector3(1.27, 1.3, 0.7)
+
+[sub_resource type="BoxMesh" id="ConsoleScreen"]
+material = SubResource("Screen")
+size = Vector3(1.08, 0.37, 0.058)
+
+[sub_resource type="BoxMesh" id="ConsolePad"]
+material = SubResource("Caution")
+size = Vector3(2.95, 0.014, 2.41)
+
+[sub_resource type="BoxMesh" id="ConsoleInset"]
+material = SubResource("Foundation")
+size = Vector3(2.78, 0.018, 2.24)
+
+[sub_resource type="BoxMesh" id="BridgeEdge"]
+material = SubResource("BridgeMark")
+size = Vector3(3.99, 0.022, 0.09)
+
+[sub_resource type="BoxMesh" id="BridgeBand"]
+material = SubResource("Frame")
+size = Vector3(0.046, 0.026, 3.12)
+
+[sub_resource type="BoxMesh" id="Threshold"]
+material = SubResource("Caution")
+size = Vector3(0.09, 0.02, 3.3)
+
+[sub_resource type="BoxMesh" id="DropMark"]
+material = SubResource("Caution")
+size = Vector3(1.96, 0.012, 0.13)
+
+[sub_resource type="BoxMesh" id="RouteMark"]
+material = SubResource("BridgeMark")
+size = Vector3(0.35, 0.012, 0.08)
+
+[sub_resource type="BoxMesh" id="TowerCrossbar"]
+material = SubResource("Frame")
+size = Vector3(4.86, 0.26, 0.4)
+
+[sub_resource type="BoxMesh" id="GuideRail"]
+material = SubResource("BridgeMark")
+size = Vector3(0.075, 4.95, 0.045)
+
+[sub_resource type="BoxMesh" id="ExitPost"]
+material = SubResource("Frame")
+size = Vector3(0.27, 2.34, 0.68)
+
+[sub_resource type="BoxMesh" id="ExitLintel"]
+material = SubResource("Frame")
+size = Vector3(2.46, 0.31, 0.68)
+
+[sub_resource type="BoxMesh" id="ExitStrip"]
+material = SubResource("ExitLight")
+size = Vector3(1.84, 0.15, 0.06)
+
+[sub_resource type="BoxMesh" id="ExitPad"]
+material = SubResource("ExitLight")
+size = Vector3(2.08, 0.014, 1.88)
+
+[sub_resource type="BoxMesh" id="ExitInset"]
+material = SubResource("Deck")
+size = Vector3(1.9, 0.025, 1.7)
+
+[sub_resource type="BoxShape3D" id="ExitTrigger"]
+size = Vector3(1.72, 1.65, 1.55)
+
+[sub_resource type="StyleBoxFlat" id="HudPanel"]
+content_margin_left = 12
+content_margin_top = 12
+content_margin_right = 12
+content_margin_bottom = 12
+bg_color = Color(0.041, 0.078, 0.107, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.23, 0.38, 0.44, 0.89)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="Animation" id="BridgeTimeline"]
+resource_name = "bridge"
+length = 4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bridge:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 3.7, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -0.17, -0.25), Vector3(0, -0.17, -0.25), Vector3(0, 2.65, -0.25), Vector3(0, 2.65, -0.25)]
+}
+
+[sub_resource type="AnimationLibrary" id="BridgeLibrary"]
+_data = {
+"bridge": SubResource("BridgeTimeline")
+}
+
+[node name="FutureTimePuzzle" type="Node3D"]
+process_physics_priority = 10
+script = ExtResource("1")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("StationEnvironment")
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 16.2, 17.8)
+rotation = Vector3(-0.807, 0, 0)
+projection = 1
+size = 14.55
+current = true
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.9, -0.53, 0)
+light_color = Color(0.92, 0.97, 1, 1)
+light_energy = 1.38
+light_angular_distance = 1.35
+shadow_enabled = true
+shadow_bias = 0.053
+shadow_normal_bias = 0.9
+directional_shadow_max_distance = 36
+
+[node name="ServiceLight" type="OmniLight3D" parent="."]
+position = Vector3(-7.45, -0.25, 5.88)
+light_color = Color(0.56, 0.81, 1, 1)
+light_energy = 1.25
+omni_range = 5.1
+
+[node name="UpperDeck" type="Node3D" parent="."]
+
+[node name="West" type="StaticBody3D" parent="UpperDeck"]
+position = Vector3(-6.06, -0.26, -0.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="UpperDeck/West"]
+mesh = SubResource("DeckMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="UpperDeck/West"]
+shape = SubResource("DeckShape")
+
+[node name="East" type="StaticBody3D" parent="UpperDeck"]
+position = Vector3(6.06, -0.26, -0.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="UpperDeck/East"]
+mesh = SubResource("DeckMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="UpperDeck/East"]
+shape = SubResource("DeckShape")
+
+[node name="WestRail" type="StaticBody3D" parent="UpperDeck"]
+position = Vector3(-6.06, 0.29, -3.18)
+
+[node name="Mesh" type="MeshInstance3D" parent="UpperDeck/WestRail"]
+mesh = SubResource("DeckRailMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="UpperDeck/WestRail"]
+shape = SubResource("DeckRailShape")
+
+[node name="EastRail" type="StaticBody3D" parent="UpperDeck"]
+position = Vector3(6.06, 0.29, -3.18)
+
+[node name="Mesh" type="MeshInstance3D" parent="UpperDeck/EastRail"]
+mesh = SubResource("DeckRailMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="UpperDeck/EastRail"]
+shape = SubResource("DeckRailShape")
+
+[node name="WestThreshold" type="MeshInstance3D" parent="UpperDeck"]
+position = Vector3(-2.12, 0.012, -0.25)
+mesh = SubResource("Threshold")
+
+[node name="EastThreshold" type="MeshInstance3D" parent="UpperDeck"]
+position = Vector3(2.12, 0.012, -0.25)
+mesh = SubResource("Threshold")
+
+[node name="DropEdge" type="MeshInstance3D" parent="UpperDeck"]
+position = Vector3(-6.2, 0.012, 2.53)
+mesh = SubResource("DropMark")
+
+[node name="BridgeApproach1" type="MeshInstance3D" parent="UpperDeck"]
+position = Vector3(-4.5, 0.014, -0.25)
+mesh = SubResource("RouteMark")
+
+[node name="BridgeApproach2" type="MeshInstance3D" parent="UpperDeck"]
+position = Vector3(-3.82, 0.014, -0.25)
+mesh = SubResource("RouteMark")
+
+[node name="BridgeApproach3" type="MeshInstance3D" parent="UpperDeck"]
+position = Vector3(-3.1399999999999997, 0.014, -0.25)
+mesh = SubResource("RouteMark")
+
+[node name="DropSign" type="Label3D" parent="UpperDeck"]
+position = Vector3(-6.2, 0.46, 2.38)
+billboard = 1
+pixel_size = 0.007
+modulate = Color(1, 0.84, 0.54, 1)
+font_size = 34
+outline_size = 7
+text = "↓  检修台"
+
+[node name="LowerDeck" type="Node3D" parent="."]
+
+[node name="Basin" type="StaticBody3D" parent="LowerDeck"]
+position = Vector3(0, -2.98, 1.55)
+
+[node name="Mesh" type="MeshInstance3D" parent="LowerDeck/Basin"]
+mesh = SubResource("PitMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="LowerDeck/Basin"]
+shape = SubResource("PitShape")
+
+[node name="WestWall" type="StaticBody3D" parent="LowerDeck"]
+position = Vector3(-10.49, -2.05, 1.55)
+
+[node name="Mesh" type="MeshInstance3D" parent="LowerDeck/WestWall"]
+mesh = SubResource("SideBoundaryMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="LowerDeck/WestWall"]
+shape = SubResource("SideBoundaryShape")
+
+[node name="EastWall" type="StaticBody3D" parent="LowerDeck"]
+position = Vector3(10.49, -2.05, 1.55)
+
+[node name="Mesh" type="MeshInstance3D" parent="LowerDeck/EastWall"]
+mesh = SubResource("SideBoundaryMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="LowerDeck/EastWall"]
+shape = SubResource("SideBoundaryShape")
+
+[node name="NorthWall" type="StaticBody3D" parent="LowerDeck"]
+position = Vector3(0, -2.05, -4.02)
+
+[node name="Mesh" type="MeshInstance3D" parent="LowerDeck/NorthWall"]
+mesh = SubResource("EndBoundaryMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="LowerDeck/NorthWall"]
+shape = SubResource("EndBoundaryShape")
+
+[node name="SouthWall" type="StaticBody3D" parent="LowerDeck"]
+position = Vector3(0, -2.62, 7.11)
+
+[node name="Mesh" type="MeshInstance3D" parent="LowerDeck/SouthWall"]
+mesh = SubResource("FrontLipMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="LowerDeck/SouthWall"]
+shape = SubResource("FrontLipShape")
+
+[node name="Console" type="Node3D" parent="LowerDeck"]
+position = Vector3(-7.45, -2.75, 5.88)
+
+[node name="Pad" type="MeshInstance3D" parent="LowerDeck/Console"]
+position = Vector3(0, 0.014, -0.26)
+mesh = SubResource("ConsolePad")
+
+[node name="PadInset" type="MeshInstance3D" parent="LowerDeck/Console"]
+position = Vector3(0, 0.023, -0.26)
+mesh = SubResource("ConsoleInset")
+
+[node name="Cabinet" type="StaticBody3D" parent="LowerDeck/Console"]
+position = Vector3(0, 0.65, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LowerDeck/Console/Cabinet"]
+mesh = SubResource("ConsoleMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="LowerDeck/Console/Cabinet"]
+shape = SubResource("ConsoleShape")
+
+[node name="Screen" type="MeshInstance3D" parent="LowerDeck/Console"]
+position = Vector3(0, 0.91, 0.36)
+mesh = SubResource("ConsoleScreen")
+
+[node name="Sign" type="Label3D" parent="LowerDeck/Console"]
+position = Vector3(0, 1.65, 0.02)
+billboard = 1
+pixel_size = 0.007
+modulate = Color(0.62, 0.94, 1, 1)
+font_size = 34
+outline_size = 7
+text = "升降桥检修台"
+
+[node name="Hoist" type="Node3D" parent="."]
+
+[node name="WestGuide" type="StaticBody3D" parent="Hoist"]
+position = Vector3(-2.12, 0.15, -2.68)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hoist/WestGuide"]
+mesh = SubResource("TowerMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Hoist/WestGuide"]
+shape = SubResource("TowerShape")
+
+[node name="EastGuide" type="StaticBody3D" parent="Hoist"]
+position = Vector3(2.12, 0.15, -2.68)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hoist/EastGuide"]
+mesh = SubResource("TowerMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Hoist/EastGuide"]
+shape = SubResource("TowerShape")
+
+[node name="Beam" type="MeshInstance3D" parent="Hoist"]
+position = Vector3(0, 3, -2.68)
+mesh = SubResource("TowerCrossbar")
+
+[node name="WestRail" type="MeshInstance3D" parent="Hoist"]
+position = Vector3(-2.12, 0.45, -2.44)
+mesh = SubResource("GuideRail")
+
+[node name="EastRail" type="MeshInstance3D" parent="Hoist"]
+position = Vector3(2.12, 0.45, -2.44)
+mesh = SubResource("GuideRail")
+
+[node name="Bridge" type="AnimatableBody3D" parent="."]
+position = Vector3(0, 2.65, -0.25)
+sync_to_physics = false
+
+[node name="Mesh" type="MeshInstance3D" parent="Bridge"]
+mesh = SubResource("BridgeMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Bridge"]
+shape = SubResource("BridgeShape")
+
+[node name="SouthLamp" type="MeshInstance3D" parent="Bridge"]
+position = Vector3(0, 0.184, 1.47)
+mesh = SubResource("BridgeEdge")
+
+[node name="NorthLamp" type="MeshInstance3D" parent="Bridge"]
+position = Vector3(0, 0.184, -1.47)
+mesh = SubResource("BridgeEdge")
+
+[node name="Segment1" type="MeshInstance3D" parent="Bridge"]
+position = Vector3(-1.34, 0.179, 0)
+mesh = SubResource("BridgeBand")
+
+[node name="Segment2" type="MeshInstance3D" parent="Bridge"]
+position = Vector3(-0.67, 0.179, 0)
+mesh = SubResource("BridgeBand")
+
+[node name="Segment3" type="MeshInstance3D" parent="Bridge"]
+position = Vector3(0, 0.179, 0)
+mesh = SubResource("BridgeBand")
+
+[node name="Segment4" type="MeshInstance3D" parent="Bridge"]
+position = Vector3(0.67, 0.179, 0)
+mesh = SubResource("BridgeBand")
+
+[node name="Segment5" type="MeshInstance3D" parent="Bridge"]
+position = Vector3(1.34, 0.179, 0)
+mesh = SubResource("BridgeBand")
+
+[node name="BridgeMotion" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("BridgeLibrary")
+}
+
+[node name="Exit" type="Area3D" parent="."]
+position = Vector3(7.68, 0, -0.25)
+collision_layer = 0
+
+[node name="Trigger" type="CollisionShape3D" parent="Exit"]
+position = Vector3(0, 0.825, 0)
+shape = SubResource("ExitTrigger")
+
+[node name="Pad" type="MeshInstance3D" parent="Exit"]
+position = Vector3(0, 0.019, 0)
+mesh = SubResource("ExitPad")
+
+[node name="PadInset" type="MeshInstance3D" parent="Exit"]
+position = Vector3(0, 0.025, 0)
+mesh = SubResource("ExitInset")
+
+[node name="LeftPost" type="MeshInstance3D" parent="Exit"]
+position = Vector3(-1.09, 1.17, -0.63)
+mesh = SubResource("ExitPost")
+
+[node name="RightPost" type="MeshInstance3D" parent="Exit"]
+position = Vector3(1.09, 1.17, -0.63)
+mesh = SubResource("ExitPost")
+
+[node name="Lintel" type="MeshInstance3D" parent="Exit"]
+position = Vector3(0, 2.36, -0.63)
+mesh = SubResource("ExitLintel")
+
+[node name="Light" type="MeshInstance3D" parent="Exit"]
+position = Vector3(0, 2.37, -0.27)
+mesh = SubResource("ExitStrip")
+
+[node name="Sign" type="Label3D" parent="Exit"]
+position = Vector3(0, 2.86, -0.56)
+billboard = 1
+pixel_size = 0.007
+modulate = Color(0.66, 1, 0.82, 1)
+font_size = 34
+outline_size = 7
+text = "出口"
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector3(-6.2, 0.015, -0.25)
+billboard_tint = Color(0.84, 0.94, 1, 1)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Header" type="PanelContainer" parent="HUD"]
+offset_left = 24
+offset_top = 20
+theme_override_styles/panel = SubResource("HudPanel")
+
+[node name="Rows" type="VBoxContainer" parent="HUD/Header"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Heading" type="Label" parent="HUD/Header/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.69, 0.91, 0.97, 1)
+theme_override_font_sizes/font_size = 23
+text = "未来 · 断桥检修站"
+
+[node name="Controls" type="Label" parent="HUD/Header/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.76, 0.83, 1)
+theme_override_font_sizes/font_size = 15
+text = "WASD / 方向键  移动      R  回溯位置"
+
+[node name="Hint" type="Label" parent="HUD/Header/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "通道断开，先到下层检修台"
+
+[node name="Menu" type="HBoxContainer" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1
+anchor_right = 1
+offset_left = -228
+offset_top = 22
+offset_right = -24
+offset_bottom = 56
+grow_horizontal = 0
+alignment = 2
+theme_override_constants/separation = 8
+
+[node name="Reset" type="Button" parent="HUD/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "重开关卡"
+
+[node name="Back" type="Button" parent="HUD/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "返回白盒"
+
+[node name="TimelinePanel" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -291
+offset_top = -169
+offset_right = 291
+offset_bottom = -22
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("HudPanel")
+
+[node name="Rows" type="VBoxContainer" parent="HUD/TimelinePanel"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="TimelineTitle" type="Label" parent="HUD/TimelinePanel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="TimelineHelp" type="Label" parent="HUD/TimelinePanel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.84, 0.89, 1)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="TimeSlider" type="HSlider" parent="HUD/TimelinePanel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 23)
+max_value = 4
+step = 0.01
+scrollable = false
+
+[node name="Footer" type="HBoxContainer" parent="HUD/TimelinePanel/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TimeReadout" type="Label" parent="HUD/TimelinePanel/Rows/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.65, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="Cancel" type="Button" parent="HUD/TimelinePanel/Rows/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "取消"
+
+[node name="Resume" type="Button" parent="HUD/TimelinePanel/Rows/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "从这里继续"
+
+[node name="Result" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -226
+offset_top = -117
+offset_right = 226
+offset_bottom = -26
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("HudPanel")
+
+[node name="Rows" type="VBoxContainer" parent="HUD/Result"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="HUD/Result/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 1, 0.83, 1)
+theme_override_font_sizes/font_size = 26
+text = "检修站通行"
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="HUD/Result/Rows"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Retry" type="Button" parent="HUD/Result/Rows/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "再玩一次"
+
+[node name="FinishBack" type="Button" parent="HUD/Result/Rows/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "返回白盒"

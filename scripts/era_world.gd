@@ -4,6 +4,8 @@ enum Era { PAST, FUTURE }
 
 const CLOSED_LEAF_X := 0.59
 const OPEN_LEAF_X := 1.75
+const FUTURE_PUZZLE := "res://scenes/future_time_puzzle.tscn"
+const PUZZLE_RETURN_STATE := &"whitebox_before_future_time_puzzle"
 
 @onready var past_player: CharacterBody3D = $PastPlayer
 @onready var future_player: CharacterBody3D = $FuturePlayer
@@ -21,6 +23,7 @@ const OPEN_LEAF_X := 1.75
 @onready var switch_button: Button = debug_panel.get_node("%SwitchEra")
 @onready var route_button: Button = debug_panel.get_node("%ChangeRoad")
 @onready var clue_button: Button = debug_panel.get_node("%FindClue")
+@onready var future_puzzle_button: Button = debug_panel.get_node("%FutureTimePuzzle")
 
 var era := Era.PAST
 var road_reinforced := false
@@ -32,6 +35,16 @@ func _ready() -> void:
 	switch_button.pressed.connect(_switch_era)
 	route_button.pressed.connect(_toggle_road_reinforcement)
 	clue_button.pressed.connect(_toggle_clue)
+	future_puzzle_button.pressed.connect(_enter_future_time_puzzle)
+	var tree := get_tree()
+	if tree.has_meta(PUZZLE_RETURN_STATE):
+		var state: Dictionary = tree.get_meta(PUZZLE_RETURN_STATE)
+		tree.remove_meta(PUZZLE_RETURN_STATE)
+		era = Era.FUTURE
+		road_reinforced = state.road_reinforced
+		clue_found = state.clue_found
+		past_player.position = state.past_position
+		future_player.position = state.future_position
 	_refresh_world()
 
 
@@ -52,6 +65,21 @@ func _toggle_clue() -> void:
 	if era == Era.FUTURE and not dialogue_active:
 		clue_found = not clue_found
 		_refresh_world()
+
+
+func _enter_future_time_puzzle() -> void:
+	if era != Era.FUTURE or dialogue_active:
+		return
+	var tree := get_tree()
+	tree.set_meta(PUZZLE_RETURN_STATE, {
+		"road_reinforced": road_reinforced,
+		"clue_found": clue_found,
+		"past_position": past_player.position,
+		"future_position": future_player.position
+	})
+	if tree.change_scene_to_file(FUTURE_PUZZLE) != OK:
+		tree.remove_meta(PUZZLE_RETURN_STATE)
+		push_error("无法打开断桥检修站")
 
 
 func is_in_past() -> bool:
@@ -92,6 +120,7 @@ func _refresh_world() -> void:
 	route_button.disabled = not in_past
 	route_button.text = "撤销加固" if road_reinforced else "加固通道"
 	clue_button.disabled = in_past
+	future_puzzle_button.visible = not in_past
 	clue_button.text = "清除线索" if clue_found else "获取线索"
 	var road_status := "已开启" if road_reinforced else "封闭"
 	var clue_status := "已取得" if clue_found else "未取得"

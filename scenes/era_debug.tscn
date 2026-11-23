@@ -47,6 +47,13 @@ theme_override_colors/font_color = Color(0.59, 0.66, 0.73, 1)
 theme_override_font_sizes/font_size = 13
 text = "调试"
 
+[node name="FutureTimePuzzle" type="Button" parent="Rows/EraRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(112, 34)
+layout_mode = 2
+text = "断桥检修站"
+
 [node name="ActionRow" type="HBoxContainer" parent="Rows"]
 layout_mode = 2
 theme_override_constants/separation = 9

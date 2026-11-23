@@ -33,6 +33,19 @@ func _physics_process(delta: float) -> void:
 		billboard.flip_h = direction.x < 0.0
 
 	var moving := Vector2(get_real_velocity().x, get_real_velocity().z).length() > 0.1
+	_play_movement_animation(moving)
+
+
+func restore_timeline_pose(at: Vector3, direction: String, flipped: bool) -> void:
+	global_position = at
+	velocity = Vector3.ZERO
+	facing = direction
+	billboard.flip_h = flipped
+	_play_movement_animation(false)
+	reset_physics_interpolation()
+
+
+func _play_movement_animation(moving: bool) -> void:
 	var next_animation := "walk_" + facing if moving else "idle_" + facing
 	if next_animation == "idle_down":
 		next_animation = "idle"
