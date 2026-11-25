@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "1a2fcc2f-d1d1-4258-9a1c-71d549ef2a1b",
+  "title": "1",
+  "notes": "",
+  "scenes": [
+    {
+      "id": "ce5c05ae-d6f2-4005-9677-657a57fca05f",
+      "title": "第一场",
+      "direction": "",
+      "location": "0634e825-d115-4a8b-ad0c-1b05316dea4c",
+      "music": "fc54d46e-c313-4701-8189-b06b17c62856",
+      "cast": [
+        "bf30b29b-89b3-4a2e-9d54-a960e630f2b5",
+        "0f3d5763-dabc-4800-8da6-dc93dabd98dc"
+      ],
+      "dialogues": [
+        {
+          "id": "b54e5583-9ec2-4816-884d-7adfe77719c7",
+          "path": "guide_past.dialogue.json",
+          "casting": {
+            "player": "bf30b29b-89b3-4a2e-9d54-a960e630f2b5",
+            "npc": "0f3d5763-dabc-4800-8da6-dc93dabd98dc"
+          }
+        }
+      ]
+    }
+  ]
+}
