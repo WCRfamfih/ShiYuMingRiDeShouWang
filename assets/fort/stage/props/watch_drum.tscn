@@ -3,6 +3,9 @@
 [ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="1_hktl8"]
 [ext_resource type="Material" path="res://assets/fort/materials/red.tres" id="2_fl7du"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="normal_brushed_metal"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/pebbled_hide_normal.png" id="normal_pebbled_hide"]
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_u81aq"]
 top_radius = 0.06
 bottom_radius = 0.06
@@ -36,6 +39,10 @@ radial_segments = 20
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oi2jn"]
 albedo_color = Color(0.85882354, 0.75686276, 0.6117647, 1)
 roughness = 0.84
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_pebbled_hide")
+uv1_triplanar = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_ulu8v"]
 top_radius = 0.457
@@ -46,6 +53,10 @@ radial_segments = 20
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ygsc"]
 albedo_color = Color(0.6784314, 0.46666667, 0.24705882, 1)
 roughness = 0.84
+normal_enabled = true
+normal_scale = 0.34
+normal_texture = ExtResource("normal_brushed_metal")
+uv1_triplanar = true
 
 [sub_resource type="SphereMesh" id="SphereMesh_ao67l"]
 radial_segments = 16

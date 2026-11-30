@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/24.tscn" id="background"]
 [ext_resource type="Script" path="res://scripts/fort/campaign_level.gd" id="level"]
 [ext_resource type="Material" path="res://assets/fort/materials/paving.tres" id="paving"]
 [ext_resource type="Material" path="res://assets/fort/materials/cut_stone.tres" id="cut_stone"]
@@ -347,3 +348,5 @@ mesh = SubResource("Resource25")
 
 [node name="碰撞" type="CollisionShape3D" parent="Present/待查验的路线门"]
 shape = SubResource("Resource26")
+
+[node name="Background" parent="." instance=ExtResource("background")]

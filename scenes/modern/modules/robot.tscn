@@ -5,6 +5,11 @@
 [ext_resource type="Shader" path="res://assets/modern/exhibit/architectural_surface.gdshader" id="3_dj6op"]
 [ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="4_6t6uo"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/cast_finish_normal.png" id="normal_cast_finish"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/pebbled_hide_normal.png" id="normal_pebbled_hide"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/normals/fired_clay_normal.png" id="normal_fired_clay"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2n8pw"]
 albedo_color = Color(0.29803923, 0.80784315, 0.74509805, 1)
 metallic = 0.11
@@ -33,6 +38,9 @@ metallic = 0.22
 roughness = 0.72
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_22yqa"]
 albedo_color = Color(0.44313726, 0.89411765, 0.7137255, 1)
@@ -51,6 +59,7 @@ shader_parameter/finish_color = Color(0.5254902, 0.5058824, 0.45882353, 1)
 shader_parameter/surface_roughness = 0.72
 shader_parameter/variation = 0.12
 shader_parameter/grain_scale = Vector3(34, 34, 34)
+shader_parameter/detail_normal = ExtResource("normal_fired_clay")
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_punpk"]
 resource_local_to_scene = false
@@ -74,6 +83,7 @@ shader_parameter/finish_color = Color(0.4117647, 0.42352942, 0.38431373, 1)
 shader_parameter/surface_roughness = 0.88
 shader_parameter/variation = 0.17
 shader_parameter/grain_scale = Vector3(34, 34, 34)
+shader_parameter/detail_normal = ExtResource("normal_cast_finish")
 
 [sub_resource type="BoxMesh" id="BoxMesh_35bne"]
 size = Vector3(0.012, 0.01, 9.97)
@@ -118,6 +128,7 @@ shader_parameter/finish_color = Color(0.80784315, 0.7607843, 0.654902, 1)
 shader_parameter/surface_roughness = 0.9
 shader_parameter/variation = 0.11
 shader_parameter/grain_scale = Vector3(34, 34, 34)
+shader_parameter/detail_normal = ExtResource("normal_cast_finish")
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_4j3bo"]
 resource_local_to_scene = false
@@ -138,6 +149,10 @@ size = Vector3(17.6, 2.4, 0.2)
 albedo_color = Color(0.13333334, 0.18431373, 0.21176471, 1)
 metallic = 0.42
 roughness = 0.55
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_egiw5"]
 resource_local_to_scene = false
@@ -173,6 +188,9 @@ metallic = 0.34
 roughness = 0.63
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
 
 [sub_resource type="BoxMesh" id="BoxMesh_4evtl"]
 size = Vector3(0.39, 0.08, 1.1799998)
@@ -273,6 +291,9 @@ albedo_texture = SubResource("NoiseTexture2D_lw3yy")
 roughness = 0.93
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.41
+normal_texture = ExtResource("normal_pebbled_hide")
 
 [sub_resource type="BoxMesh" id="BoxMesh_154fx"]
 size = Vector3(1.17, 0.023, 1.66)
@@ -335,6 +356,10 @@ bevel = 0.032
 albedo_color = Color(0.45490196, 0.5176471, 0.5294118, 1)
 metallic = 0.56
 roughness = 0.46
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_d1adb"]
 size = Vector3(0.078, 0.12, 2.94)
@@ -439,6 +464,9 @@ metallic = 0.28
 roughness = 0.73
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_itbss"]
 top_radius = 0.07
@@ -560,6 +588,9 @@ metallic = 0.13
 roughness = 0.68
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
 
 [sub_resource type="BoxMesh" id="BoxMesh_4m06u"]
 size = Vector3(1.12, 0.06, 1.47)

@@ -5,6 +5,12 @@
 [ext_resource type="Shader" path="res://assets/modern/exhibit/architectural_surface.gdshader" id="3_k3fy6"]
 [ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="4_np4pb"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/cast_finish_normal.png" id="normal_cast_finish"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/normals/fired_clay_normal.png" id="normal_fired_clay"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="normal_timber_fibre"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_utmss"]
 albedo_color = Color(0.29803923, 0.80784315, 0.74509805, 1)
 metallic = 0.11
@@ -33,6 +39,9 @@ metallic = 0.22
 roughness = 0.72
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3tbw8"]
 albedo_color = Color(0.44313726, 0.89411765, 0.7137255, 1)
@@ -51,6 +60,7 @@ shader_parameter/finish_color = Color(0.4117647, 0.42352942, 0.38431373, 1)
 shader_parameter/surface_roughness = 0.88
 shader_parameter/variation = 0.17
 shader_parameter/grain_scale = Vector3(34, 34, 34)
+shader_parameter/detail_normal = ExtResource("normal_cast_finish")
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_o301n"]
 resource_local_to_scene = false
@@ -74,6 +84,7 @@ shader_parameter/finish_color = Color(0.5254902, 0.5058824, 0.45882353, 1)
 shader_parameter/surface_roughness = 0.72
 shader_parameter/variation = 0.12
 shader_parameter/grain_scale = Vector3(34, 34, 34)
+shader_parameter/detail_normal = ExtResource("normal_fired_clay")
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_m3quy"]
 resource_local_to_scene = false
@@ -103,6 +114,10 @@ size = Vector3(6.5, 0.01, 0.012)
 albedo_color = Color(0.13333334, 0.18431373, 0.21176471, 1)
 metallic = 0.42
 roughness = 0.55
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_hqqif"]
 resource_local_to_scene = false
@@ -123,6 +138,10 @@ size = Vector3(0.25, 2.34, 0.28)
 albedo_color = Color(0.45490196, 0.5176471, 0.5294118, 1)
 metallic = 0.56
 roughness = 0.46
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_fn5xs"]
 size = Vector3(0.45, 0.1, 0.44)
@@ -185,6 +204,7 @@ shader_parameter/finish_color = Color(0.80784315, 0.7607843, 0.654902, 1)
 shader_parameter/surface_roughness = 0.9
 shader_parameter/variation = 0.11
 shader_parameter/grain_scale = Vector3(34, 34, 34)
+shader_parameter/detail_normal = ExtResource("normal_cast_finish")
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_qllis"]
 resource_local_to_scene = false
@@ -241,6 +261,9 @@ metallic = 0.28
 roughness = 0.73
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
 
 [sub_resource type="BoxMesh" id="BoxMesh_fumnn"]
 size = Vector3(0.055, 1.1, 0.06)
@@ -252,6 +275,8 @@ shader_parameter/finish_color = Color(0.5529412, 0.40784314, 0.28235295, 1)
 shader_parameter/surface_roughness = 0.72
 shader_parameter/variation = 0.19
 shader_parameter/grain_scale = Vector3(50, 55, 1)
+shader_parameter/detail_normal = ExtResource("normal_timber_fibre")
+shader_parameter/normal_strength = 0.44
 
 [sub_resource type="BoxMesh" id="BoxMesh_jo03r"]
 size = Vector3(5.1, 1.14, 0.1)
@@ -399,6 +424,9 @@ metallic = 0.34
 roughness = 0.63
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_x0pxs"]
 resource_local_to_scene = false
@@ -529,6 +557,9 @@ metallic = 0.58
 roughness = 0.63
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_l5nvp"]
 resource_local_to_scene = false

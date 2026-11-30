@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+[ext_resource type="Shader" path="res://scenes/fort/campaign/backgrounds/aged_timber.gdshader" id="finish"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/WoodPlanks_baseColor.jpeg" id="grain"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/weathered_planks_normal.png" id="detail_weathered_planks"]
+
+[resource]
+shader = ExtResource("finish")
+shader_parameter/detail_normal = ExtResource("detail_weathered_planks")
+shader_parameter/timber = ExtResource("grain")

@@ -3,6 +3,8 @@
 [ext_resource type="Material" path="res://assets/fort/materials/ridge.tres" id="1_ybao6"]
 [ext_resource type="Material" path="res://assets/fort/materials/cut_stone.tres" id="2_uqqe3"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="normal_brushed_metal"]
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_go5ji"]
 top_radius = 0.034
 bottom_radius = 0.034
@@ -128,6 +130,10 @@ radial_segments = 8
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ygsc"]
 albedo_color = Color(0.6784314, 0.46666667, 0.24705882, 1)
 roughness = 0.84
+normal_enabled = true
+normal_scale = 0.34
+normal_texture = ExtResource("normal_brushed_metal")
+uv1_triplanar = true
 
 [sub_resource type="SphereMesh" id="SphereMesh_j8ilp"]
 radial_segments = 16

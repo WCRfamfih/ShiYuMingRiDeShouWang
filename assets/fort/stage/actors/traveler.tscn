@@ -3,12 +3,19 @@
 [ext_resource type="Script" path="res://scripts/stage/stage_actor.gd" id="1_skk6u"]
 [ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="2_qyrpa"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/pebbled_hide_normal.png" id="normal_pebbled_hide"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/woven_linen_normal.png" id="normal_woven_linen"]
+
 [sub_resource type="BoxMesh" id="SatchelStrap"]
 size = Vector3(0.048, 0.71, 0.022)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6e3sw"]
 albedo_color = Color(0.57254905, 0.42745098, 0.3372549, 1)
 roughness = 0.84
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_woven_linen")
+uv1_triplanar = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_ss3bu"]
 top_radius = 0.24
@@ -25,6 +32,10 @@ radial_segments = 12
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_isefu"]
 albedo_color = Color(0.16470589, 0.14117648, 0.15686275, 1)
 roughness = 0.84
+normal_enabled = true
+normal_scale = 0.17
+normal_texture = ExtResource("normal_pebbled_hide")
+uv1_triplanar = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_1wnih"]
 top_radius = 0.219
@@ -35,6 +46,10 @@ radial_segments = 12
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oi2jn"]
 albedo_color = Color(0.85882354, 0.75686276, 0.6117647, 1)
 roughness = 0.84
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_woven_linen")
+uv1_triplanar = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_e7gfd"]
 top_radius = 0.111

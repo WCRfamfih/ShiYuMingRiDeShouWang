@@ -1,5 +1,7 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/fired_clay_normal.png" id="normal_fired_clay"]
+
 [sub_resource type="Gradient" id="Gradient_46rcs"]
 colors = PackedColorArray(0.20392157, 0.27058825, 0.2901961, 1, 0.29411766, 0.3764706, 0.38431373, 1)
 
@@ -23,3 +25,6 @@ roughness = 0.82
 uv1_scale = Vector3(2.7, 2.7, 2.7)
 uv1_triplanar = true
 uv1_world_triplanar = true
+normal_enabled = true
+normal_scale = 0.46
+normal_texture = ExtResource("normal_fired_clay")

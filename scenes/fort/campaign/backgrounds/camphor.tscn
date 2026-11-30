@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/courtyard_tree.glb" id="tree"]
+
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/foliage.tres" id="canopy"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/bark.tres" id="bark"]
+
+[node name="院中香樟" instance=ExtResource("tree")]
+
+[node name="Boughs" parent="." index="0"]
+material_override = ExtResource("bark")
+
+[node name="Evergreen_leaves" parent="." index="1"]
+material_override = ExtResource("canopy")

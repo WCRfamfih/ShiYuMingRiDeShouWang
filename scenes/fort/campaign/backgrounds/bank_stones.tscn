@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/bank_granite.glb" id="group"]
+[ext_resource type="Material" path="res://assets/fort/stage/surfaces/granite.tres" id="granite"]
+
+[node name="岸边卧石" instance=ExtResource("group")]
+
+[node name="Stones" parent="." index="0"]
+material_override = ExtResource("granite")

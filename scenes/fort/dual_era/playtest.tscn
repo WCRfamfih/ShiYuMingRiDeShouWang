@@ -20,6 +20,10 @@
 [ext_resource type="PackedScene" path="res://assets/fort/stage/props/lattice_window.tscn" id="window"]
 [ext_resource type="PackedScene" path="res://assets/fort/stage/props/past_house.tscn" id="home"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="normal_brushed_metal"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/cast_finish_normal.png" id="normal_cast_finish"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="normal_timber_fibre"]
+
 [sub_resource type="Environment" id="CourtyardSky"]
 resource_local_to_scene = true
 background_mode = 1
@@ -48,6 +52,10 @@ bevel = 0.0069700000000000005
 [sub_resource type="StandardMaterial3D" id="DarkWood"]
 albedo_color = Color(0.272, 0.177, 0.121, 1)
 roughness = 0.86
+normal_enabled = true
+normal_scale = 0.56
+normal_texture = ExtResource("normal_timber_fibre")
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="Facing"]
 albedo_color = Color(0.56, 0.46, 0.35, 1)
@@ -56,10 +64,18 @@ roughness = 0.86
 [sub_resource type="StandardMaterial3D" id="SurveyGreen"]
 albedo_color = Color(0.255, 0.468, 0.464, 1)
 roughness = 0.86
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="MarkerBrass"]
 albedo_color = Color(0.74, 0.48, 0.22, 1)
 roughness = 0.86
+normal_enabled = true
+normal_scale = 0.31
+normal_texture = ExtResource("normal_brushed_metal")
+uv1_triplanar = true
 
 [sub_resource type="PrimitiveMesh" id="Bevel_12700_3420_300"]
 script = ExtResource("bevel")

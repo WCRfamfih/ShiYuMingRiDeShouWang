@@ -4,6 +4,11 @@
 [ext_resource type="Shader" path="res://assets/fort/stage/surfaces/silk.gdshader" id="silk"]
 [ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="2_cffem"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/laid_cord_normal.png" id="normal_laid_cord"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="normal_timber_fibre"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/normals/woven_linen_normal.png" id="detail_woven_linen"]
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_l71fn"]
 top_radius = 0.013
 bottom_radius = 0.013
@@ -13,6 +18,10 @@ radial_segments = 8
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ygsc"]
 albedo_color = Color(0.6784314, 0.46666667, 0.24705882, 1)
 roughness = 0.84
+normal_enabled = true
+normal_scale = 0.3
+normal_texture = ExtResource("normal_timber_fibre")
+uv1_triplanar = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_fa4ll"]
 top_radius = 0.14
@@ -23,6 +32,7 @@ radial_segments = 20
 [sub_resource type="ShaderMaterial" id="StandardMaterial3D_xq40b"]
 resource_local_to_scene = true
 shader = ExtResource("silk")
+shader_parameter/detail_normal = ExtResource("detail_woven_linen")
 
 [sub_resource type="SphereMesh" id="SphereMesh_jb04o"]
 radial_segments = 64
@@ -541,6 +551,10 @@ radial_segments = 20
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ph8k"]
 albedo_color = Color(0.65882355, 0.13333334, 0.13725491, 1)
 roughness = 0.84
+normal_enabled = true
+normal_scale = 0.37
+normal_texture = ExtResource("normal_laid_cord")
+uv1_triplanar = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_1ymom"]
 top_radius = 0.009

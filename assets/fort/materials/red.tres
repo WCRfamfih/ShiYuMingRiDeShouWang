@@ -1,5 +1,7 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="normal_timber_fibre"]
+
 [sub_resource type="Gradient" id="Gradient_uluuo"]
 colors = PackedColorArray(0.44313726, 0.24313726, 0.2, 1, 0.6039216, 0.3372549, 0.27058825, 1)
 
@@ -22,3 +24,6 @@ roughness = 0.8
 uv1_scale = Vector3(1.4, 1.4, 1.4)
 uv1_triplanar = true
 uv1_world_triplanar = true
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_timber_fibre")

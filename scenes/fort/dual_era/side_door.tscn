@@ -7,9 +7,15 @@
 [ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="bevel"]
 [ext_resource type="Script" path="res://scripts/fort/era_side_door.gd" id="door"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="normal_timber_fibre"]
+
 [sub_resource type="StandardMaterial3D" id="DoorFinish"]
 albedo_color = Color(0.29, 0.17, 0.122, 1)
 roughness = 0.86
+normal_enabled = true
+normal_scale = 0.56
+normal_texture = ExtResource("normal_timber_fibre")
+uv1_triplanar = true
 
 [sub_resource type="PrimitiveMesh" id="Bevel_300_320_550"]
 script = ExtResource("bevel")

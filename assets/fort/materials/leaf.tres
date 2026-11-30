@@ -1,5 +1,7 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/leaf_ridges_normal.png" id="normal_leaf_ridges"]
+
 [sub_resource type="Gradient" id="Gradient_bn3mo"]
 colors = PackedColorArray(0.22745098, 0.35686275, 0.27450982, 1, 0.39607844, 0.5019608, 0.40784314, 1)
 
@@ -22,3 +24,6 @@ roughness = 0.89
 uv1_scale = Vector3(3, 3, 3)
 uv1_triplanar = true
 uv1_world_triplanar = true
+normal_enabled = true
+normal_scale = 0.48
+normal_texture = ExtResource("normal_leaf_ridges")

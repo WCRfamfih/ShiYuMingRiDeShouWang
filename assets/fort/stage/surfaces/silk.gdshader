@@ -1,4 +1,5 @@
 shader_type spatial;
+uniform sampler2D detail_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float illumination : hint_range(0.0, 1.0) = 0.0;
 
 float stroke(float distance_to_line, float width) {
@@ -17,5 +18,7 @@ void fragment() {
 	vec3 silk = mix(vec3(0.22, 0.011, 0.022), vec3(0.60, 0.036, 0.016), core) * (1.0 + 0.04 * weave);
 	ALBEDO = mix(silk, vec3(0.63, 0.32, 0.087), band * 0.85);
 	EMISSION = illumination * mix(vec3(0.08, 0.003, 0.006) + vec3(1.18, 0.22, 0.025) * pow(core, 1.7), vec3(0.42, 0.135, 0.021), band);
+	NORMAL_MAP = texture(detail_normal, UV * vec2(3.0, 2.0)).rgb;
+	NORMAL_MAP_DEPTH = 0.31;
 	ROUGHNESS = 0.85;
 }

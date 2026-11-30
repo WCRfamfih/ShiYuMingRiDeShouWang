@@ -4,6 +4,8 @@
 [ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="2"]
 [ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="3"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="normal_timber_fibre"]
+
 [sub_resource type="PrimitiveMesh" id="CrateMesh"]
 material = ExtResource("2")
 script = ExtResource("3")
@@ -16,6 +18,10 @@ size = Vector3(0.88, 0.65, 0.69)
 [sub_resource type="StandardMaterial3D" id="SlatWood"]
 albedo_color = Color(0.37, 0.24, 0.143, 1)
 roughness = 0.95
+normal_enabled = true
+normal_scale = 0.56
+normal_texture = ExtResource("normal_timber_fibre")
+uv1_triplanar = true
 
 [sub_resource type="PrimitiveMesh" id="TopBrace"]
 material = SubResource("SlatWood")

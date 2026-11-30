@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://assets/fort/stage/props/lattice_window.tscn" id="window"]
 [ext_resource type="Material" path="res://assets/fort/stage/surfaces/lacquer.tres" id="wood"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="normal_brushed_metal"]
+
 [sub_resource type="BoxMesh" id="tie"]
 size = Vector3(5.82, 0.095, 0.12)
 material = ExtResource("wood")
@@ -15,6 +17,10 @@ material = ExtResource("wood")
 albedo_color = Color(0.29, 0.19, 0.088, 1)
 metallic = 0.32
 roughness = 0.68
+normal_enabled = true
+normal_scale = 0.31
+normal_texture = ExtResource("normal_brushed_metal")
+uv1_triplanar = true
 
 [sub_resource type="CylinderMesh" id="tether"]
 height = 1.0

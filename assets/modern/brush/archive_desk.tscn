@@ -2,10 +2,20 @@
 
 [ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_3njgl"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="normal_brushed_metal"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/cast_finish_normal.png" id="normal_cast_finish"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/paper_fibre_normal.png" id="normal_paper_fibre"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/pebbled_hide_normal.png" id="normal_pebbled_hide"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="normal_timber_fibre"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ydyj3"]
 albedo_color = Color(0.30980393, 0.3882353, 0.3529412, 1)
 metallic = 0.23
 roughness = 0.48
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_hkjon"]
 resource_local_to_scene = false
@@ -26,6 +36,10 @@ size = Vector3(1.85, 0.86, 0.83)
 albedo_color = Color(0.16078432, 0.21960784, 0.19215687, 1)
 metallic = 0.32
 roughness = 0.51
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_d7v2o"]
 size = Vector3(2.01, 0.11, 0.96)
@@ -34,6 +48,10 @@ size = Vector3(2.01, 0.11, 0.96)
 albedo_color = Color(0.67058825, 0.5803922, 0.42352942, 1)
 metallic = 0.53
 roughness = 0.38
+normal_enabled = true
+normal_scale = 0.31
+normal_texture = ExtResource("normal_brushed_metal")
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_ox15f"]
 size = Vector3(1.16, 0.046, 0.69)
@@ -57,6 +75,9 @@ albedo_texture = SubResource("NoiseTexture2D_lw3yy")
 roughness = 0.85
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.41
+normal_texture = ExtResource("normal_pebbled_hide")
 
 [sub_resource type="BoxMesh" id="BoxMesh_d8ra1"]
 size = Vector3(1.08, 0.012, 0.61)
@@ -67,6 +88,9 @@ albedo_texture = SubResource("NoiseTexture2D_lw3yy")
 roughness = 0.8
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.31
+normal_texture = ExtResource("normal_paper_fibre")
 
 [sub_resource type="BoxMesh" id="BoxMesh_4uq1g"]
 size = Vector3(0.83, 0.023, 0.48)
@@ -77,6 +101,9 @@ albedo_texture = SubResource("NoiseTexture2D_lw3yy")
 roughness = 0.73
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.56
+normal_texture = ExtResource("normal_timber_fibre")
 
 [sub_resource type="BoxMesh" id="BoxMesh_0k5jg"]
 size = Vector3(0.7, 0.005, 0.012)

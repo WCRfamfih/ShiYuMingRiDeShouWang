@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/bank_granite.glb" id="rocks"]
+[ext_resource type="Material" path="res://assets/fort/stage/surfaces/wet_granite.tres" id="wet"]
+
+[node name="消力块石" instance=ExtResource("rocks")]
+
+[node name="Stones" parent="." index="0"]
+material_override = ExtResource("wet")

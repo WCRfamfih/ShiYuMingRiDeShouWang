@@ -1,7 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/fort/timeline_object.gd" id="1_rgoy8"]
-[ext_resource type="Shader" path="res://assets/fort/stream.gdshader" id="2_jo215"]
+[ext_resource type="Material" path="res://assets/fort/stage/surfaces/painted_current.tres" id="current"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="normal_brushed_metal"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/laid_cord_normal.png" id="normal_laid_cord"]
 
 [sub_resource type="Gradient" id="Gradient_wkyym"]
 colors = PackedColorArray(0.24313726, 0.6392157, 0.6039216, 1, 0.41568628, 0.83137256, 0.7529412, 1)
@@ -33,10 +36,6 @@ inner_radius = 0.235
 outer_radius = 0.282
 rings = 20
 ring_segments = 8
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_w8q5o"]
-render_priority = 0
-shader = ExtResource("2_jo215")
 
 [sub_resource type="BoxMesh" id="BoxMesh_bc88i"]
 size = Vector3(8.08, 0.15, 6.34)
@@ -131,6 +130,9 @@ roughness = 0.45
 uv1_scale = Vector3(1.7, 1.7, 1.7)
 uv1_triplanar = true
 uv1_world_triplanar = true
+normal_enabled = true
+normal_scale = 0.31
+normal_texture = ExtResource("normal_brushed_metal")
 
 [sub_resource type="BoxMesh" id="BoxMesh_yl2jd"]
 size = Vector3(2.6683822, 0.35, 0.36)
@@ -183,6 +185,9 @@ roughness = 0.94
 uv1_scale = Vector3(3.5, 3.5, 3.5)
 uv1_triplanar = true
 uv1_world_triplanar = true
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("normal_laid_cord")
 
 [sub_resource type="BoxMesh" id="BoxMesh_3832x"]
 size = Vector3(0.037, 2.4717648, 0.037)
@@ -346,7 +351,10 @@ process_mode = 4
 
 [node name="水面" type="MeshInstance3D" parent="连续历史" unique_id=1816076172]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, -2.315, 0.7)
-material_override = SubResource("ShaderMaterial_w8q5o")
+material_override = ExtResource("current")
+instance_shader_parameters/perimeter_wash = 0.0
+instance_shader_parameters/mesh_span = Vector2(8.08, 6.34)
+instance_shader_parameters/float_a = Vector4(-2.5375, -2.15, 1.44, 1.035)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_bc88i")
 

@@ -7,29 +7,58 @@
 [ext_resource type="Material" path="res://assets/fort/materials/paper.tres" id="paper"]
 [ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="bevel"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="normal_brushed_metal"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/cast_finish_normal.png" id="normal_cast_finish"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="normal_timber_fibre"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/woven_linen_normal.png" id="normal_woven_linen"]
+
 [sub_resource type="StandardMaterial3D" id="CabinetBrown"]
 albedo_color = Color(0.265, 0.156, 0.09, 1)
 roughness = 0.86
+normal_enabled = true
+normal_scale = 0.56
+normal_texture = ExtResource("normal_timber_fibre")
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="DrawerInterior"]
 albedo_color = Color(0.16, 0.099, 0.059, 1)
 roughness = 0.86
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="OldPine"]
 albedo_color = Color(0.53, 0.341, 0.166, 1)
 roughness = 0.86
+normal_enabled = true
+normal_scale = 0.56
+normal_texture = ExtResource("normal_timber_fibre")
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="LedgerGreen"]
 albedo_color = Color(0.194, 0.362, 0.319, 1)
 roughness = 0.86
+normal_enabled = true
+normal_scale = 0.45
+normal_texture = ExtResource("normal_woven_linen")
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="Handle"]
 albedo_color = Color(0.56, 0.382, 0.147, 1)
 roughness = 0.86
+normal_enabled = true
+normal_scale = 0.31
+normal_texture = ExtResource("normal_brushed_metal")
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="Survey"]
 albedo_color = Color(0.23, 0.38, 0.4, 1)
 roughness = 0.86
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="PrimitiveMesh" id="Box_1530_130_750"]
 script = ExtResource("bevel")

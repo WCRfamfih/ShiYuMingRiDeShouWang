@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/fort/campaign/backgrounds/quarried_stone.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/bq_Rock_Granite_Diffuse.jpg" id="granite"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/bq_Rock_Granite_Normal.jpg" id="relief"]
+
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/current_patterns.png" id="contact_grain"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/river_pigment.png" id="contact_pigment"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/granite = ExtResource("granite")
+shader_parameter/relief = ExtResource("relief")
+shader_parameter/shore_grain = ExtResource("contact_grain")
+shader_parameter/shore_pigment = ExtResource("contact_pigment")

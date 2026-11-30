@@ -2,10 +2,17 @@
 
 [ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="1_yddii"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="normal_brushed_metal"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/woven_linen_normal.png" id="normal_woven_linen"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c8go3"]
 cull_mode = 2
 albedo_color = Color(0.4745098, 0.14509805, 0.14901961, 1)
 roughness = 0.84
+normal_enabled = true
+normal_scale = 0.54
+normal_texture = ExtResource("normal_woven_linen")
+uv1_triplanar = true
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_atpye"]
 _surfaces = [{
@@ -27,6 +34,10 @@ radial_segments = 8
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ygsc"]
 albedo_color = Color(0.6784314, 0.46666667, 0.24705882, 1)
 roughness = 0.84
+normal_enabled = true
+normal_scale = 0.34
+normal_texture = ExtResource("normal_brushed_metal")
+uv1_triplanar = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_s7m57"]
 top_radius = 0.007

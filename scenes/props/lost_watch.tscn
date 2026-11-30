@@ -1,16 +1,32 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="normal_brushed_metal"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/cast_finish_normal.png" id="normal_cast_finish"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/paper_fibre_normal.png" id="normal_paper_fibre"]
 
 [sub_resource type="StandardMaterial3D" id="CaseMaterial"]
 albedo_color = Color(0.86, 0.53, 0.22, 1)
 metallic = 0.37
 roughness = 0.48
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="DialMaterial"]
 albedo_color = Color(0.98, 0.9, 0.68, 1)
 roughness = 0.73
+normal_enabled = true
+normal_scale = 0.31
+normal_texture = ExtResource("normal_paper_fibre")
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="HandMaterial"]
 albedo_color = Color(0.15, 0.18, 0.21, 1)
+normal_enabled = true
+normal_scale = 0.31
+normal_texture = ExtResource("normal_brushed_metal")
+uv1_triplanar = true
 
 [sub_resource type="CylinderMesh" id="CaseMesh"]
 material = SubResource("CaseMaterial")

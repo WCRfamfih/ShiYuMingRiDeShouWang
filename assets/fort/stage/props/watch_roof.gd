@@ -49,6 +49,10 @@ func _ready() -> void:
 	var finish := StandardMaterial3D.new()
 	finish.vertex_color_use_as_albedo = true
 	finish.roughness = 0.83
+	finish.normal_enabled = true
+	finish.normal_texture = preload("res://assets/materials/normals/fired_clay_normal.png")
+	finish.normal_scale = 0.42
+	finish.uv1_triplanar = true
 	surface.set_material(finish)
 	surface.index()
 	mesh = surface.commit()

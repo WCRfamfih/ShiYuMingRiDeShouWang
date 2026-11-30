@@ -1,5 +1,7 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/laid_cord_normal.png" id="normal_laid_cord"]
+
 [sub_resource type="Gradient" id="Gradient_aewro"]
 colors = PackedColorArray(0.5411765, 0.4627451, 0.28235295, 1, 0.7490196, 0.64705884, 0.44313726, 1)
 
@@ -22,3 +24,6 @@ roughness = 0.94
 uv1_scale = Vector3(3.5, 3.5, 3.5)
 uv1_triplanar = true
 uv1_world_triplanar = true
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("normal_laid_cord")

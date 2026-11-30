@@ -3,6 +3,8 @@
 [ext_resource type="Shader" path="res://assets/modern/exhibit/architectural_surface.gdshader" id="1_rfk03"]
 [ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="2_16alp"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/fired_clay_normal.png" id="normal_fired_clay"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0x334"]
 render_priority = 0
 shader = ExtResource("1_rfk03")
@@ -10,6 +12,7 @@ shader_parameter/finish_color = Color(0.5254902, 0.5058824, 0.45882353, 1)
 shader_parameter/surface_roughness = 0.72
 shader_parameter/variation = 0.12
 shader_parameter/grain_scale = Vector3(34, 34, 34)
+shader_parameter/detail_normal = ExtResource("normal_fired_clay")
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_mtmdr"]
 resource_local_to_scene = false

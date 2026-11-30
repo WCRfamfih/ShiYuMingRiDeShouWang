@@ -1,0 +1,173 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/masonry.tres" id="masonry"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/slate.tres" id="slate"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/timber.tres" id="woodgrain"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/lattice_window.tscn" id="lattice"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/past_house.tscn" id="house"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/limewash.tres" id="wash"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="normal_brushed_metal"]
+
+[sub_resource type="StandardMaterial3D" id="Bronze"]
+albedo_color = Color(0.37, 0.29, 0.16, 1)
+metallic = 0.64
+roughness = 0.46
+normal_enabled = true
+normal_scale = 0.31
+normal_texture = ExtResource("normal_brushed_metal")
+uv1_triplanar = true
+
+[sub_resource type="TorusMesh" id="Pull"]
+inner_radius = 0.030
+outer_radius = 0.044
+rings = 20
+ring_segments = 8
+material = SubResource("Bronze")
+
+[sub_resource type="BoxMesh" id="Beam"]
+material = ExtResource("woodgrain")
+
+[sub_resource type="BoxMesh" id="Granite"]
+material = ExtResource("masonry")
+
+[node name="远巷瓦屋" instance=ExtResource("house")]
+
+[node name="白灰墙" parent="." index="1"]
+material_override = ExtResource("wash")
+
+[node name="屋体碰撞" parent="." index="14"]
+collision_layer = 0
+collision_mask = 0
+
+[node name="碰撞形状" parent="屋体碰撞" index="0"]
+disabled = true
+
+[node name="石基" parent="." index="0"]
+material_override = ExtResource("masonry")
+
+[node name="门洞" parent="." index="2"]
+material_override = ExtResource("woodgrain")
+
+[node name="层瓦" parent="." index="11"]
+material_override = ExtResource("slate")
+
+[node name="层瓦2" parent="." index="12"]
+material_override = ExtResource("slate")
+
+[node name="屋脊" parent="." index="13"]
+material_override = ExtResource("slate")
+
+[node name="阶条石" type="MeshInstance3D" parent="."]
+position = Vector3(-0.64, 0.105, 1.76)
+scale = Vector3(1.34, 0.21, 0.51)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("Granite")
+
+[node name="门槛" type="MeshInstance3D" parent="."]
+position = Vector3(-0.64, 0.27, 1.6)
+scale = Vector3(0.96, 0.13, 0.2)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("Beam")
+
+[node name="门框1" type="MeshInstance3D" parent="."]
+position = Vector3(-1.13, 1.06, 1.6)
+scale = Vector3(0.085, 1.7, 0.09)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("Beam")
+
+[node name="门框2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.13, 1.06, 1.6)
+scale = Vector3(0.085, 1.7, 0.09)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("Beam")
+
+[node name="门楣" type="MeshInstance3D" parent="."]
+position = Vector3(-0.63, 1.95, 1.61)
+scale = Vector3(1.18, 0.13, 0.16)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("Beam")
+
+[node name="前檐桁" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.37, 1.61)
+scale = Vector3(4.1, 0.16, 0.15)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("Beam")
+
+[node name="墙梢柱1" type="MeshInstance3D" parent="."]
+position = Vector3(-1.82, 1.34, 1.541)
+scale = Vector3(0.1, 2.05, 0.1)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("Beam")
+
+[node name="墙梢柱2" type="MeshInstance3D" parent="."]
+position = Vector3(1.8, 1.34, 1.541)
+scale = Vector3(0.1, 2.05, 0.1)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("Beam")
+
+[node name="前槛窗1" parent="." instance=ExtResource("lattice")]
+position = Vector3(0.24, 1.68, 1.61)
+scale = Vector3(0.51, 0.78, 0.64)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="前槛窗2" parent="." instance=ExtResource("lattice")]
+position = Vector3(0.97, 1.68, 1.61)
+scale = Vector3(0.51, 0.78, 0.64)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="山墙窗1" parent="." instance=ExtResource("lattice")]
+position = Vector3(1.966, 1.54, -0.73)
+scale = Vector3(0.72, 0.88, 0.67)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="山墙窗2" parent="." instance=ExtResource("lattice")]
+position = Vector3(1.966, 1.54, 0.72)
+scale = Vector3(0.72, 0.88, 0.67)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="窗下石枕" type="MeshInstance3D" parent="."]
+position = Vector3(1.99, 1.1, 0)
+scale = Vector3(0.19, 0.1, 2.66)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("Granite")
+
+[node name="门环1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.84, 1.04, 1.603)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Pull")
+
+[node name="门环2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.42, 1.04, 1.603)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Pull")
+
+[node name="门扇边梃1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.63, 1.04, 1.581)
+scale = Vector3(0.04, 1.5, 0.029)
+mesh = SubResource("Beam")
+
+[node name="门扇边梃2" type="MeshInstance3D" parent="."]
+position = Vector3(-1.012, 1.04, 1.581)
+scale = Vector3(0.04, 1.5, 0.029)
+mesh = SubResource("Beam")
+
+[node name="门扇边梃3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.248, 1.04, 1.581)
+scale = Vector3(0.04, 1.5, 0.029)
+mesh = SubResource("Beam")
+
+[node name="门扇抹头1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.63, 0.45, 1.583)
+scale = Vector3(0.78, 0.06, 0.033)
+mesh = SubResource("Beam")
+
+[node name="门扇抹头2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.63, 1.23, 1.583)
+scale = Vector3(0.78, 0.06, 0.033)
+mesh = SubResource("Beam")
+
+[node name="门扇抹头3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.63, 1.78, 1.583)
+scale = Vector3(0.78, 0.06, 0.033)
+mesh = SubResource("Beam")

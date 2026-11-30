@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/masonry.tres" id="cut_stone"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/timber.tres" id="wood"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/timber.tres" id="timber"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/watch_roof.tscn" id="roof"]
+
+[sub_resource type="BoxMesh" id="cut_stoneBoxMesh"]
+material = ExtResource("cut_stone")
+
+[sub_resource type="BoxMesh" id="woodBoxMesh"]
+material = ExtResource("wood")
+
+[sub_resource type="BoxMesh" id="timberBoxMesh"]
+material = ExtResource("timber")
+
+[node name="临水小亭" type="Node3D"]
+
+[node name="台基" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.19, 0)
+scale = Vector3(3.5, 0.38, 2.48)
+mesh = SubResource("cut_stoneBoxMesh")
+
+[node name="木柱11" type="MeshInstance3D" parent="."]
+position = Vector3(-1.39, 1.27, -0.89)
+scale = Vector3(0.15, 1.8, 0.15)
+mesh = SubResource("woodBoxMesh")
+
+[node name="木柱12" type="MeshInstance3D" parent="."]
+position = Vector3(-1.39, 1.27, 0.89)
+scale = Vector3(0.15, 1.8, 0.15)
+mesh = SubResource("woodBoxMesh")
+
+[node name="靠栏1" type="MeshInstance3D" parent="."]
+position = Vector3(-1.39, 0.92, 0)
+scale = Vector3(0.13, 0.1, 1.88)
+mesh = SubResource("timberBoxMesh")
+
+[node name="木柱21" type="MeshInstance3D" parent="."]
+position = Vector3(1.39, 1.27, -0.89)
+scale = Vector3(0.15, 1.8, 0.15)
+mesh = SubResource("woodBoxMesh")
+
+[node name="木柱22" type="MeshInstance3D" parent="."]
+position = Vector3(1.39, 1.27, 0.89)
+scale = Vector3(0.15, 1.8, 0.15)
+mesh = SubResource("woodBoxMesh")
+
+[node name="靠栏2" type="MeshInstance3D" parent="."]
+position = Vector3(1.39, 0.92, 0)
+scale = Vector3(0.13, 0.1, 1.88)
+mesh = SubResource("timberBoxMesh")
+
+[node name="后檐横枋" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.07, -0.89)
+scale = Vector3(3, 0.2, 0.18)
+mesh = SubResource("woodBoxMesh")
+
+[node name="前檐横枋" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.07, 0.89)
+scale = Vector3(3, 0.2, 0.18)
+mesh = SubResource("woodBoxMesh")
+
+[node name="坐凳" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.71, -0.83)
+scale = Vector3(2.9, 0.15, 0.35)
+mesh = SubResource("timberBoxMesh")
+
+[node name="四坡筒瓦顶" parent="." instance=ExtResource("roof")]
+position = Vector3(0, 2.2, 0)
+scale = Vector3(0.82, 0.8, 0.84)
+
+[node name="覆盆柱础00" type="MeshInstance3D" parent="."]
+position = Vector3(-1.39, 0.49, -0.89)
+scale = Vector3(0.31, 0.22, 0.31)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("cut_stoneBoxMesh")
+
+[node name="柱顶斗00" type="MeshInstance3D" parent="."]
+position = Vector3(-1.39, 2.05, -0.89)
+scale = Vector3(0.37, 0.15, 0.32)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("woodBoxMesh")
+
+[node name="承檐斜撑00" type="MeshInstance3D" parent="."]
+position = Vector3(-1.1815, 1.89, -0.89)
+scale = Vector3(0.09, 0.56, 0.11)
+rotation_degrees = Vector3(0, 0, 42)
+mesh = SubResource("timberBoxMesh")
+
+[node name="覆盆柱础01" type="MeshInstance3D" parent="."]
+position = Vector3(-1.39, 0.49, 0.89)
+scale = Vector3(0.31, 0.22, 0.31)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("cut_stoneBoxMesh")
+
+[node name="柱顶斗01" type="MeshInstance3D" parent="."]
+position = Vector3(-1.39, 2.05, 0.89)
+scale = Vector3(0.37, 0.15, 0.32)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("woodBoxMesh")
+
+[node name="承檐斜撑01" type="MeshInstance3D" parent="."]
+position = Vector3(-1.1815, 1.89, 0.89)
+scale = Vector3(0.09, 0.56, 0.11)
+rotation_degrees = Vector3(0, 0, 42)
+mesh = SubResource("timberBoxMesh")
+
+[node name="覆盆柱础10" type="MeshInstance3D" parent="."]
+position = Vector3(1.39, 0.49, -0.89)
+scale = Vector3(0.31, 0.22, 0.31)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("cut_stoneBoxMesh")
+
+[node name="柱顶斗10" type="MeshInstance3D" parent="."]
+position = Vector3(1.39, 2.05, -0.89)
+scale = Vector3(0.37, 0.15, 0.32)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("woodBoxMesh")
+
+[node name="承檐斜撑10" type="MeshInstance3D" parent="."]
+position = Vector3(1.1815, 1.89, -0.89)
+scale = Vector3(0.09, 0.56, 0.11)
+rotation_degrees = Vector3(0, 0, -42)
+mesh = SubResource("timberBoxMesh")
+
+[node name="覆盆柱础11" type="MeshInstance3D" parent="."]
+position = Vector3(1.39, 0.49, 0.89)
+scale = Vector3(0.31, 0.22, 0.31)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("cut_stoneBoxMesh")
+
+[node name="柱顶斗11" type="MeshInstance3D" parent="."]
+position = Vector3(1.39, 2.05, 0.89)
+scale = Vector3(0.37, 0.15, 0.32)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("woodBoxMesh")
+
+[node name="承檐斜撑11" type="MeshInstance3D" parent="."]
+position = Vector3(1.1815, 1.89, 0.89)
+scale = Vector3(0.09, 0.56, 0.11)
+rotation_degrees = Vector3(0, 0, -42)
+mesh = SubResource("timberBoxMesh")

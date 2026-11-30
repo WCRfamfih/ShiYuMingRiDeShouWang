@@ -2,10 +2,16 @@
 
 [ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_m1wju"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/cast_finish_normal.png" id="normal_cast_finish"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u44cx"]
 albedo_color = Color(0.13333334, 0.18431373, 0.21176471, 1)
 metallic = 0.42
 roughness = 0.55
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_0xqou"]
 resource_local_to_scene = false
@@ -39,6 +45,9 @@ metallic = 0.34
 roughness = 0.63
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_x0pxs"]
 resource_local_to_scene = false
@@ -85,6 +94,9 @@ metallic = 0.28
 roughness = 0.73
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_ml0d2"]
 top_radius = 0.07
@@ -100,6 +112,9 @@ metallic = 0.22
 roughness = 0.72
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_igwtu"]
 top_radius = 0.039

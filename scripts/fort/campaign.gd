@@ -1,14 +1,23 @@
 extends "res://scripts/modern/modern_time_lab.gd"
 
 const Level := preload("res://scripts/fort/campaign_level.gd")
-const PAST_TINT := Color("#ffdbab")
 const PRESENT_TINT := Color("#fff3db")
 
 @export var levels: Array[PackedScene]
 
+@export_group("过去 · 黄昏日照")
+@export var past_sun_rotation_degrees := Vector3(-16.0, -65.0, 0.0)
+@export var past_sun_color := Color("#ffb47c")
+@export var past_sun_energy := 1.65
+
 @onready var present_player: CharacterBody3D = $Player
 @onready var past_player: CharacterBody3D = $PastPlayer
 @onready var sunlight: DirectionalLight3D = $KeyLight
+@onready var _present_sun_rotation := sunlight.rotation_degrees
+@onready var _present_sun_energy := sunlight.light_energy
+@onready var _world_environment: WorldEnvironment = $Environment
+@onready var _present_environment := _world_environment.environment
+@onready var _past_environment: Environment = _present_environment.duplicate()
 
 var in_past := false
 var _present_interactions: Array[Dictionary] = []
@@ -17,6 +26,8 @@ var _present_spawn := Vector3.ZERO
 
 
 func _ready() -> void:
+	_past_environment.ambient_light_color = Color("#ddcad0")
+	_past_environment.ambient_light_energy = 0.60
 	_set_actor(past_player, false)
 	hud.era_requested.connect(_switch_era)
 	super._ready()
@@ -108,7 +119,10 @@ func _switch_era() -> void:
 
 func _refresh_era() -> void:
 	(room as Level).set_era(in_past)
-	sunlight.light_color = PAST_TINT if in_past else PRESENT_TINT
+	sunlight.rotation_degrees = past_sun_rotation_degrees if in_past else _present_sun_rotation
+	sunlight.light_color = past_sun_color if in_past else PRESENT_TINT
+	sunlight.light_energy = past_sun_energy if in_past else _present_sun_energy
+	_world_environment.environment = _past_environment if in_past else _present_environment
 	hud.set_era(_dual(), in_past, _rewind_allowed())
 	_refresh_actions()
 

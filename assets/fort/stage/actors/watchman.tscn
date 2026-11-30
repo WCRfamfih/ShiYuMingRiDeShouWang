@@ -3,6 +3,9 @@
 [ext_resource type="Script" path="res://scripts/stage/stage_actor.gd" id="1_q0sg3"]
 [ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="2_j3a7o"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/pebbled_hide_normal.png" id="normal_pebbled_hide"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/woven_linen_normal.png" id="normal_woven_linen"]
+
 [sub_resource type="CylinderMesh" id="GuardMantle"]
 top_radius = 0.105
 bottom_radius = 0.335
@@ -18,6 +21,10 @@ radial_segments = 24
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vouer"]
 albedo_color = Color(0.21960784, 0.30588236, 0.38431373, 1)
 roughness = 0.84
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_woven_linen")
+uv1_triplanar = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_6riom"]
 top_radius = 0.24
@@ -34,6 +41,10 @@ radial_segments = 12
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_isefu"]
 albedo_color = Color(0.16470589, 0.14117648, 0.15686275, 1)
 roughness = 0.84
+normal_enabled = true
+normal_scale = 0.17
+normal_texture = ExtResource("normal_pebbled_hide")
+uv1_triplanar = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_lahou"]
 top_radius = 0.219
@@ -44,6 +55,10 @@ radial_segments = 12
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oi2jn"]
 albedo_color = Color(0.85882354, 0.75686276, 0.6117647, 1)
 roughness = 0.84
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_woven_linen")
+uv1_triplanar = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_yp63m"]
 top_radius = 0.111

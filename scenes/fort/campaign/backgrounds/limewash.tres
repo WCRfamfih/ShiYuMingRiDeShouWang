@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/fort/campaign/backgrounds/quarried_stone.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/bq_Rock_Granite_Diffuse.jpg" id="granite"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/bq_Rock_Granite_Normal.jpg" id="relief"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/granite = ExtResource("granite")
+shader_parameter/relief = ExtResource("relief")
+shader_parameter/plaster = 1.0
+shader_parameter/stone_light = Color(0.84, 0.815, 0.73, 1)
+shader_parameter/stone_dark = Color(0.53, 0.54, 0.44, 1)

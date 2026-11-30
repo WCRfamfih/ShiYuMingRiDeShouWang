@@ -1,0 +1,7 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/bank_sedges.glb" id="grass"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/foliage.tres" id="blades"]
+
+[node name="岸芦" instance=ExtResource("grass")]
+[node name="Blades" parent="." index="0"]
+material_override = ExtResource("blades")

@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://assets/materials/projected_normal.gdshaderinc"
 uniform sampler2D granite : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D relief : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
 varying vec3 pos;
@@ -18,7 +19,6 @@ void fragment() {
 	float mineral = dot(texture(granite, uv).rgb, vec3(0.23, 0.62, 0.15));
 	ALBEDO = mix(vec3(0.15, 0.16, 0.155), vec3(0.47, 0.45, 0.39), clamp(mineral * 1.6, 0.0, 1.0)) * mix(0.83, 1.13, tint);
 	ALBEDO *= block_tone;
-	NORMAL_MAP = texture(relief, uv).rgb;
-	NORMAL_MAP_DEPTH = 0.30;
+	NORMAL = projected_normal(VERTEX, NORMAL, uv, texture(relief, uv).rg, 0.30);
 	ROUGHNESS = 0.90;
 }

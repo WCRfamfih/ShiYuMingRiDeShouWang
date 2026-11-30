@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_s27xf"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/cast_finish_normal.png" id="normal_cast_finish"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/pebbled_hide_normal.png" id="normal_pebbled_hide"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_wlvfq"]
 size = Vector3(1.66, 0.96, 1.78)
 
@@ -9,6 +12,10 @@ size = Vector3(1.66, 0.96, 1.78)
 albedo_color = Color(0.13333334, 0.18431373, 0.21176471, 1)
 metallic = 0.42
 roughness = 0.55
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_fjgly"]
 resource_local_to_scene = false
@@ -42,6 +49,9 @@ metallic = 0.34
 roughness = 0.63
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_raicn"]
 resource_local_to_scene = false
@@ -62,6 +72,9 @@ metallic = 0.13
 roughness = 0.68
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
 
 [sub_resource type="BoxMesh" id="BoxMesh_4m06u"]
 size = Vector3(1.12, 0.06, 1.47)
@@ -72,6 +85,9 @@ albedo_texture = SubResource("NoiseTexture2D_lw3yy")
 roughness = 0.93
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.41
+normal_texture = ExtResource("normal_pebbled_hide")
 
 [sub_resource type="BoxMesh" id="BoxMesh_dxotb"]
 size = Vector3(1.52, 0.19, 0.056)
@@ -98,6 +114,10 @@ rings = 2
 albedo_color = Color(0.45490196, 0.5176471, 0.5294118, 1)
 metallic = 0.56
 roughness = 0.46
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_hbcmh"]
 top_radius = 0.11

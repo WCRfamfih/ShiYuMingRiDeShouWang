@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_4qase"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/cast_finish_normal.png" id="normal_cast_finish"]
+
 [sub_resource type="Gradient" id="Gradient_l5hry"]
 colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
 
@@ -22,6 +24,9 @@ metallic = 0.58
 roughness = 0.63
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_l5nvp"]
 resource_local_to_scene = false
@@ -42,6 +47,10 @@ size = Vector3(4.28, 0.4, 2.9)
 albedo_color = Color(0.45490196, 0.5176471, 0.5294118, 1)
 metallic = 0.56
 roughness = 0.46
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_fip66"]
 size = Vector3(0.027, 0.016, 2.61)
@@ -56,6 +65,9 @@ metallic = 0.22
 roughness = 0.72
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
 
 [sub_resource type="BoxMesh" id="BoxMesh_ejx1f"]
 size = Vector3(4.24, 0.019, 0.045)
@@ -64,6 +76,10 @@ size = Vector3(4.24, 0.019, 0.045)
 albedo_color = Color(0.13333334, 0.18431373, 0.21176471, 1)
 metallic = 0.42
 roughness = 0.55
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_hkx75"]
 resource_local_to_scene = false

@@ -2,10 +2,16 @@
 
 [ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_4sfob"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/cast_finish_normal.png" id="normal_cast_finish"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1c6jq"]
 albedo_color = Color(0.13333334, 0.18431373, 0.21176471, 1)
 metallic = 0.42
 roughness = 0.55
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_7mb41"]
 size = Vector3(0.42, 2.5, 0.14)
@@ -30,6 +36,9 @@ metallic = 0.22
 roughness = 0.72
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
 
 [sub_resource type="BoxMesh" id="BoxMesh_gfvq6"]
 size = Vector3(0.044, 1.55, 0.12)
@@ -50,6 +59,10 @@ bevel = 0.032
 albedo_color = Color(0.45490196, 0.5176471, 0.5294118, 1)
 metallic = 0.56
 roughness = 0.46
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_d1adb"]
 size = Vector3(0.078, 0.12, 2.94)
@@ -64,6 +77,9 @@ metallic = 0.34
 roughness = 0.63
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
 
 [sub_resource type="BoxMesh" id="BoxMesh_fqfg0"]
 size = Vector3(0.15, 0.143, 2.68)

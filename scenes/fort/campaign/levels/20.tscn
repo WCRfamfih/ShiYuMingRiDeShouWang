@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/20.tscn" id="background"]
 [ext_resource type="Script" path="res://scripts/fort/campaign_level.gd" id="level"]
 [ext_resource type="Material" path="res://assets/fort/materials/paving.tres" id="paving"]
 [ext_resource type="Material" path="res://assets/fort/materials/cut_stone.tres" id="cut_stone"]
@@ -366,3 +367,5 @@ font_size = 29
 outline_size = 6
 modulate = Color(1, 0.71, 0.28, 1)
 text = "终点"
+
+[node name="Background" parent="." instance=ExtResource("background")]

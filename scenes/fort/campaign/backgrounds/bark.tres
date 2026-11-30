@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/fort/campaign/backgrounds/bark.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/bq_Rock_Granite_Diffuse.jpg" id="granite"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/bq_Rock_Granite_Normal.jpg" id="relief"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/grain_map = ExtResource("granite")
+shader_parameter/relief = ExtResource("relief")

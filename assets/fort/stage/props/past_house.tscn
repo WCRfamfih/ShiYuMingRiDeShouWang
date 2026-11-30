@@ -4,20 +4,34 @@
 [ext_resource type="Material" path="res://assets/fort/materials/plaster.tres" id="2_nq7wq"]
 [ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="3_x0br7"]
 [ext_resource type="Material" path="res://assets/fort/materials/red.tres" id="4_mbuhj"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/fired_clay_normal.png" id="normal_fired_clay"]
+
 [sub_resource type="StandardMaterial3D" id="5_8xo00"]
 cull_mode = 2
 albedo_color = Color(0.24, 0.275, 0.286, 1)
 roughness = 0.91
+normal_enabled = true
+normal_scale = 0.52
+normal_texture = ExtResource("normal_fired_clay")
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="6_jwl7c"]
 cull_mode = 2
 albedo_color = Color(0.265, 0.29, 0.30, 1)
 roughness = 0.91
+normal_enabled = true
+normal_scale = 0.52
+normal_texture = ExtResource("normal_fired_clay")
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="7_61g8r"]
 cull_mode = 2
 albedo_color = Color(0.30, 0.325, 0.32, 1)
 roughness = 0.91
+normal_enabled = true
+normal_scale = 0.52
+normal_texture = ExtResource("normal_fired_clay")
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_f5vdo"]
 size = Vector3(3.96, 0.32, 3.11)

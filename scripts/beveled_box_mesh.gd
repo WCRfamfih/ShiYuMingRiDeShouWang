@@ -34,6 +34,7 @@ func _create_mesh_array() -> Array:
 				var direction := Vector3(x, y, z)
 				if direction != Vector3.ZERO:
 					_add_face(surface, points, direction.normalized())
+	surface.generate_tangents()
 	return surface.commit_to_arrays()
 
 
@@ -56,7 +57,12 @@ func _add_face(surface: SurfaceTool, points: PackedVector3Array, normal: Vector3
 		return atan2((a - center).dot(bitangent), (a - center).dot(tangent)) < atan2((b - center).dot(bitangent), (b - center).dot(tangent))
 	)
 
+	# Keep one UV frame per planar face, in local metres, including chamfers.
+	var reference := Vector3.FORWARD if absf(normal.y) > 0.9 else Vector3.UP
+	var uv_right := reference.cross(normal).normalized()
+	var uv_down := uv_right.cross(normal)
 	for index in range(1, face.size() - 1):
 		for corner in [face[0], face[index + 1], face[index]]:
+			surface.set_uv(Vector2(corner.dot(uv_right), corner.dot(uv_down)))
 			surface.set_normal(normal)
 			surface.add_vertex(corner)

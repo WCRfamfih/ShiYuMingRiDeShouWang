@@ -1,5 +1,9 @@
 [gd_scene format=4]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="normal_brushed_metal"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/fired_clay_normal.png" id="normal_fired_clay"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="normal_timber_fibre"]
+
 [sub_resource type="Gradient" id="Gradient_eq36p"]
 colors = PackedColorArray(0.7019608, 0.6784314, 0.5647059, 1, 0.9411765, 0.8901961, 0.7882353, 1)
 
@@ -225,6 +229,9 @@ roughness = 0.82
 uv1_scale = Vector3(2.7, 2.7, 2.7)
 uv1_triplanar = true
 uv1_world_triplanar = true
+normal_enabled = true
+normal_scale = 0.46
+normal_texture = ExtResource("normal_fired_clay")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_mbcmg"]
 _surfaces = [{
@@ -259,6 +266,9 @@ roughness = 0.84
 uv1_scale = Vector3(2.2, 2.2, 2.2)
 uv1_triplanar = true
 uv1_world_triplanar = true
+normal_enabled = true
+normal_scale = 0.46
+normal_texture = ExtResource("normal_fired_clay")
 
 [sub_resource type="BoxMesh" id="BoxMesh_giin8"]
 size = Vector3(4.55, 0.13, 0.19)
@@ -315,6 +325,9 @@ roughness = 0.8
 uv1_scale = Vector3(1.3, 1.3, 1.3)
 uv1_triplanar = true
 uv1_world_triplanar = true
+normal_enabled = true
+normal_scale = 0.56
+normal_texture = ExtResource("normal_timber_fibre")
 
 [sub_resource type="BoxMesh" id="BoxMesh_6ew1t"]
 size = Vector3(0.87, 1.76, 0.08)
@@ -345,6 +358,9 @@ roughness = 0.52
 uv1_scale = Vector3(1.9, 1.9, 1.9)
 uv1_triplanar = true
 uv1_world_triplanar = true
+normal_enabled = true
+normal_scale = 0.31
+normal_texture = ExtResource("normal_brushed_metal")
 
 [sub_resource type="BoxMesh" id="BoxMesh_562g0"]
 size = Vector3(0.21, 0.055, 0.045)
@@ -409,6 +425,9 @@ roughness = 0.45
 uv1_scale = Vector3(1.7, 1.7, 1.7)
 uv1_triplanar = true
 uv1_world_triplanar = true
+normal_enabled = true
+normal_scale = 0.31
+normal_texture = ExtResource("normal_brushed_metal")
 
 [sub_resource type="BoxMesh" id="BoxMesh_mm4jg"]
 size = Vector3(0.44, 0.018, 0.028)

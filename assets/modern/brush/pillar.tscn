@@ -2,10 +2,16 @@
 
 [ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_reupe"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/cast_finish_normal.png" id="normal_cast_finish"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u44cx"]
 albedo_color = Color(0.13333334, 0.18431373, 0.21176471, 1)
 metallic = 0.42
 roughness = 0.55
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_hqqif"]
 resource_local_to_scene = false
@@ -26,6 +32,10 @@ size = Vector3(0.25, 2.34, 0.28)
 albedo_color = Color(0.45490196, 0.5176471, 0.5294118, 1)
 metallic = 0.56
 roughness = 0.46
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("normal_cast_finish")
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_fn5xs"]
 size = Vector3(0.45, 0.1, 0.44)

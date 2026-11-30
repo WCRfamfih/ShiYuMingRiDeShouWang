@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="normal_brushed_metal"]
+
 [sub_resource type="Gradient" id="Gradient_kfv7u"]
 colors = PackedColorArray(0.2627451, 0.34117648, 0.3529412, 1, 0.34901962, 0.44313726, 0.45882353, 1)
 
@@ -23,6 +25,9 @@ roughness = 0.45
 uv1_scale = Vector3(1.7, 1.7, 1.7)
 uv1_triplanar = true
 uv1_world_triplanar = true
+normal_enabled = true
+normal_scale = 0.31
+normal_texture = ExtResource("normal_brushed_metal")
 
 [sub_resource type="BoxMesh" id="BoxMesh_0hru0"]
 size = Vector3(0.07, 0.78, 0.07)

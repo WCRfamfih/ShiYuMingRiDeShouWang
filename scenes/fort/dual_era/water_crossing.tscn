@@ -3,12 +3,18 @@
 [ext_resource type="Script" path="res://scripts/fort/era_water_crossing.gd" id="crossing"]
 [ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="wood"]
 [ext_resource type="Material" path="res://assets/fort/materials/metal.tres" id="metal"]
-[ext_resource type="Material" path="res://assets/fort/materials/river.tres" id="river"]
+[ext_resource type="Material" path="res://assets/fort/stage/surfaces/painted_current.tres" id="river"]
 [ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="bevel"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/normals/pebbled_hide_normal.png" id="normal_pebbled_hide"]
 
 [sub_resource type="StandardMaterial3D" id="BuoyLeather"]
 albedo_color = Color(0.476, 0.317, 0.153, 1)
 roughness = 0.86
+normal_enabled = true
+normal_scale = 0.41
+normal_texture = ExtResource("normal_pebbled_hide")
+uv1_triplanar = true
 
 [sub_resource type="PrimitiveMesh" id="Box_115_940_115"]
 script = ExtResource("bevel")
@@ -150,6 +156,10 @@ material_override = ExtResource("metal")
 position = Vector3(0, -1.21375, 0)
 mesh = SubResource("ChannelWater")
 material_override = ExtResource("river")
+instance_shader_parameters/perimeter_wash = 0.0
+instance_shader_parameters/mesh_span = Vector2(6.3, 7.68)
+instance_shader_parameters/float_a = Vector4(-2.09, 0.86, 1.095, 0.79)
+instance_shader_parameters/float_b = Vector4(2.09, -1.57, 1.095, 0.685)
 scale = Vector3(1, 1.8925, 1)
 cast_shadow = 0
 

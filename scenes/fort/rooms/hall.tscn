@@ -10,6 +10,9 @@
 [ext_resource type="PackedScene" path="res://scenes/fort/mechanisms/inspection_map.tscn" id="8_73hpd"]
 [ext_resource type="Script" path="res://scripts/fort/inspection_map.gd" id="9_7fmge"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="normal_brushed_metal"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/fired_clay_normal.png" id="normal_fired_clay"]
+
 [sub_resource type="Gradient" id="Gradient_wkyym"]
 colors = PackedColorArray(0.24313726, 0.6392157, 0.6039216, 1, 0.41568628, 0.83137256, 0.7529412, 1)
 
@@ -177,6 +180,9 @@ roughness = 0.45
 uv1_scale = Vector3(1.7, 1.7, 1.7)
 uv1_triplanar = true
 uv1_world_triplanar = true
+normal_enabled = true
+normal_scale = 0.31
+normal_texture = ExtResource("normal_brushed_metal")
 
 [sub_resource type="BoxMesh" id="BoxMesh_sfw6i"]
 size = Vector3(0.07, 0.77, 0.07)
@@ -263,6 +269,9 @@ roughness = 0.84
 uv1_scale = Vector3(2.2, 2.2, 2.2)
 uv1_triplanar = true
 uv1_world_triplanar = true
+normal_enabled = true
+normal_scale = 0.46
+normal_texture = ExtResource("normal_fired_clay")
 
 [sub_resource type="BoxMesh" id="BoxMesh_8jo76"]
 size = Vector3(1.72, 0.31, 0.11)
