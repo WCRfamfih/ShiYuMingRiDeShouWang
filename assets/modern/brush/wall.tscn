@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/modern/exhibit/architectural_surface.gdshader" id="1_a2t38"]
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="2_8dv5i"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0imcb"]
+render_priority = 0
+shader = ExtResource("1_a2t38")
+shader_parameter/finish_color = Color(0.80784315, 0.7607843, 0.654902, 1)
+shader_parameter/surface_roughness = 0.9
+shader_parameter/variation = 0.11
+shader_parameter/grain_scale = Vector3(34, 34, 34)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_1yo7n"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("2_8dv5i")
+size = Vector3(2, 1.8, 0.24)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jerrt"]
+size = Vector3(2, 1.8, 0.24)
+
+[sub_resource type="Gradient" id="Gradient_l5hry"]
+colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_odonp"]
+frequency = 0.16
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lw3yy"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_odonp")
+color_ramp = SubResource("Gradient_l5hry")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8p41b"]
+albedo_color = Color(0.91764706, 0.8745098, 0.7647059, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.13
+roughness = 0.68
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_qhktj"]
+size = Vector3(2, 0.075, 0.28)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u44cx"]
+albedo_color = Color(0.13333334, 0.18431373, 0.21176471, 1)
+metallic = 0.42
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="BoxMesh_chbrd"]
+size = Vector3(2, 0.15, 0.036)
+
+[node name="展馆墙 2米" type="Node3D" unique_id=152647915]
+
+[node name="Wall" type="StaticBody3D" parent="." unique_id=1975156978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Wall" unique_id=581838047]
+material_override = SubResource("ShaderMaterial_0imcb")
+mesh = SubResource("PrimitiveMesh_1yo7n")
+
+[node name="Collision" type="CollisionShape3D" parent="Wall" unique_id=1065237729]
+shape = SubResource("BoxShape3D_jerrt")
+
+[node name="Coping" type="Node3D" parent="." unique_id=2064926955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Coping" unique_id=759056368]
+material_override = SubResource("StandardMaterial3D_8p41b")
+mesh = SubResource("BoxMesh_qhktj")
+
+[node name="Skirting" type="Node3D" parent="." unique_id=338288067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0.122)
+
+[node name="Mesh" type="MeshInstance3D" parent="Skirting" unique_id=346176999]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_chbrd")

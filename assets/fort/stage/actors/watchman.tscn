@@ -1,0 +1,287 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/stage_actor.gd" id="1_q0sg3"]
+[ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="2_j3a7o"]
+
+[sub_resource type="CylinderMesh" id="GuardMantle"]
+top_radius = 0.105
+bottom_radius = 0.335
+height = 0.24
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="GuardBrim"]
+top_radius = 0.114
+bottom_radius = 0.26
+height = 0.106
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vouer"]
+albedo_color = Color(0.21960784, 0.30588236, 0.38431373, 1)
+roughness = 0.84
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6riom"]
+top_radius = 0.24
+bottom_radius = 0.21
+height = 0.62
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_luwow"]
+top_radius = 0.203
+bottom_radius = 0.25
+height = 0.23
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_isefu"]
+albedo_color = Color(0.16470589, 0.14117648, 0.15686275, 1)
+roughness = 0.84
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lahou"]
+top_radius = 0.219
+bottom_radius = 0.216
+height = 0.061
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oi2jn"]
+albedo_color = Color(0.85882354, 0.75686276, 0.6117647, 1)
+roughness = 0.84
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yp63m"]
+top_radius = 0.111
+bottom_radius = 0.124
+height = 0.066
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="BoxMesh_e6f62"]
+size = Vector3(0.055, 0.37, 0.015)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7g83t"]
+albedo_color = Color(0.7882353, 0.5568628, 0.4117647, 1)
+roughness = 0.84
+
+[sub_resource type="SphereMesh" id="SphereMesh_kprhi"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_0eqqy"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_ls6l4"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_5c4e7"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_qeh7d"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_yksr3"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_iqnxy"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6e3sw"]
+albedo_color = Color(0.57254905, 0.42745098, 0.3372549, 1)
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="BoxMesh_48giw"]
+size = Vector3(0.061, 0.012, 0.014)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kn6fl"]
+top_radius = 0.164
+bottom_radius = 0.176
+height = 0.074
+radial_segments = 12
+
+[sub_resource type="SphereMesh" id="SphereMesh_d4djy"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8a2g2"]
+top_radius = 0.101
+bottom_radius = 0.064
+height = 0.5762
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="BoxMesh_k2vmg"]
+size = Vector3(0.156, 0.126, 0.257)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nuwat"]
+top_radius = 0.092
+bottom_radius = 0.067
+height = 0.4386
+radial_segments = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_be678"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kidgi"]
+top_radius = 0.101
+bottom_radius = 0.064
+height = 0.5762
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_05rr3"]
+top_radius = 0.092
+bottom_radius = 0.067
+height = 0.4386
+radial_segments = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_t1omb"]
+radial_segments = 16
+rings = 8
+
+[node name="守城人" type="Node3D" unique_id=642109176 node_paths=PackedStringArray("left_leg", "right_leg", "left_arm", "right_arm")]
+script = ExtResource("1_q0sg3")
+left_leg = NodePath("步伐")
+right_leg = NodePath("步伐2")
+left_arm = NodePath("摆臂")
+right_arm = NodePath("摆臂2")
+
+[node name="衣身" type="MeshInstance3D" parent="." unique_id=1122742786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.71, 0, 0.99, 0)
+material_override = SubResource("StandardMaterial3D_vouer")
+mesh = SubResource("CylinderMesh_6riom")
+
+[node name="外衣下摆" type="MeshInstance3D" parent="." unique_id=1455633163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.7, 0, 0.66, 0.013)
+material_override = SubResource("StandardMaterial3D_vouer")
+mesh = SubResource("CylinderMesh_luwow")
+
+[node name="束腰" type="MeshInstance3D" parent="." unique_id=1673676551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.75, 0, 0.83, 0)
+material_override = SubResource("StandardMaterial3D_isefu")
+mesh = SubResource("CylinderMesh_lahou")
+
+[node name="领口" type="MeshInstance3D" parent="." unique_id=2072412624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.29, 0)
+material_override = SubResource("StandardMaterial3D_oi2jn")
+mesh = SubResource("CylinderMesh_yp63m")
+
+[node name="衣襟" type="MeshInstance3D" parent="." unique_id=12828796]
+transform = Transform3D(0.9358968, -0.35227424, 0, 0.35227424, 0.9358968, 0, 0, 0, 1, 0.037, 1.091, 0.18)
+material_override = SubResource("StandardMaterial3D_oi2jn")
+mesh = SubResource("BoxMesh_e6f62")
+
+[node name="头部" type="Node3D" parent="." unique_id=275801092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.39, 0)
+
+[node name="脸" type="MeshInstance3D" parent="头部" unique_id=1188282512]
+transform = Transform3D(0.326, 0, 0, 0, 0.371, 0, 0, 0, 0.305, 0, 0.122, 0.02)
+material_override = SubResource("StandardMaterial3D_7g83t")
+mesh = SubResource("SphereMesh_kprhi")
+
+[node name="发冠" type="MeshInstance3D" parent="头部" unique_id=515817447]
+transform = Transform3D(0.351, 0, 0, 0, 0.264, 0, 0, 0, 0.323, 0, 0.205, -0.037)
+material_override = SubResource("StandardMaterial3D_isefu")
+mesh = SubResource("SphereMesh_0eqqy")
+
+[node name="鼻尖" type="MeshInstance3D" parent="头部" unique_id=66938452]
+transform = Transform3D(0.058, 0, 0, 0, 0.06, 0, 0, 0, 0.08, 0, 0.114, 0.174)
+material_override = SubResource("StandardMaterial3D_7g83t")
+mesh = SubResource("SphereMesh_ls6l4")
+
+[node name="眼" type="MeshInstance3D" parent="头部" unique_id=1075951815]
+transform = Transform3D(0.041, 0, 0, 0, 0.019, 0, 0, 0, 0.021, -0.067, 0.15, 0.153)
+material_override = SubResource("StandardMaterial3D_isefu")
+mesh = SubResource("SphereMesh_5c4e7")
+
+[node name="耳" type="MeshInstance3D" parent="头部" unique_id=1593418504]
+transform = Transform3D(0.051, 0, 0, 0, 0.093, 0, 0, 0, 0.064, -0.156, 0.108, 0.02)
+material_override = SubResource("StandardMaterial3D_7g83t")
+mesh = SubResource("SphereMesh_qeh7d")
+
+[node name="眼2" type="MeshInstance3D" parent="头部" unique_id=2131699720]
+transform = Transform3D(0.041, 0, 0, 0, 0.019, 0, 0, 0, 0.021, 0.067, 0.15, 0.153)
+material_override = SubResource("StandardMaterial3D_isefu")
+mesh = SubResource("SphereMesh_yksr3")
+
+[node name="耳2" type="MeshInstance3D" parent="头部" unique_id=2063344923]
+transform = Transform3D(0.051, 0, 0, 0, 0.093, 0, 0, 0, 0.064, 0.156, 0.108, 0.02)
+material_override = SubResource("StandardMaterial3D_7g83t")
+mesh = SubResource("SphereMesh_iqnxy")
+
+[node name="嘴" type="MeshInstance3D" parent="头部" unique_id=505831631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.062, 0.16)
+material_override = SubResource("StandardMaterial3D_6e3sw")
+mesh = SubResource("BoxMesh_48giw")
+
+[node name="束发巾" type="MeshInstance3D" parent="头部" unique_id=890643365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.92, 0, 0.226, -0.02)
+material_override = SubResource("StandardMaterial3D_vouer")
+mesh = SubResource("CylinderMesh_kn6fl")
+
+[node name="束发" type="MeshInstance3D" parent="头部" unique_id=76211090]
+transform = Transform3D(0.13, 0, 0, 0, 0.125, 0, 0, 0, 0.14, 0, 0.313, -0.091)
+material_override = SubResource("StandardMaterial3D_isefu")
+mesh = SubResource("SphereMesh_d4djy")
+
+[node name="巡夜笠" type="MeshInstance3D" parent="头部"]
+position = Vector3(0, 0.254, -0.018)
+mesh = SubResource("GuardBrim")
+material_override = SubResource("StandardMaterial3D_isefu")
+
+[node name="短披肩" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.225, 0)
+scale = Vector3(1, 1, 0.73)
+mesh = SubResource("GuardMantle")
+material_override = SubResource("StandardMaterial3D_vouer")
+
+[node name="步伐" type="Node3D" parent="." unique_id=1785033084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.103, 0.67, 0)
+
+[node name="衣料" type="MeshInstance3D" parent="步伐" unique_id=826972620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2814, 0)
+material_override = SubResource("StandardMaterial3D_isefu")
+mesh = SubResource("CylinderMesh_8a2g2")
+
+[node name="布靴" type="MeshInstance3D" parent="步伐" unique_id=1104170035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.606, 0.061)
+material_override = ExtResource("2_j3a7o")
+mesh = SubResource("BoxMesh_k2vmg")
+
+[node name="摆臂" type="Node3D" parent="." unique_id=749338993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.224, 1.18, 0)
+
+[node name="衣料" type="MeshInstance3D" parent="摆臂" unique_id=1338856323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2142, 0)
+material_override = SubResource("StandardMaterial3D_vouer")
+mesh = SubResource("CylinderMesh_nuwat")
+
+[node name="手" type="MeshInstance3D" parent="摆臂" unique_id=195309027]
+transform = Transform3D(0.131, 0, 0, 0, 0.159, 0, 0, 0, 0.122, 0, -0.457, 0.012)
+material_override = SubResource("StandardMaterial3D_7g83t")
+mesh = SubResource("SphereMesh_be678")
+
+[node name="步伐2" type="Node3D" parent="." unique_id=678502086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.103, 0.67, 0)
+
+[node name="衣料" type="MeshInstance3D" parent="步伐2" unique_id=1501281451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2814, 0)
+material_override = SubResource("StandardMaterial3D_isefu")
+mesh = SubResource("CylinderMesh_kidgi")
+
+[node name="布靴" type="MeshInstance3D" parent="步伐2" unique_id=1349741948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.606, 0.061)
+material_override = ExtResource("2_j3a7o")
+mesh = SubResource("BoxMesh_k2vmg")
+
+[node name="摆臂2" type="Node3D" parent="." unique_id=1761107078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.224, 1.18, 0)
+
+[node name="衣料" type="MeshInstance3D" parent="摆臂2" unique_id=2136866144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2142, 0)
+material_override = SubResource("StandardMaterial3D_vouer")
+mesh = SubResource("CylinderMesh_05rr3")
+
+[node name="手" type="MeshInstance3D" parent="摆臂2" unique_id=1251777048]
+transform = Transform3D(0.131, 0, 0, 0, 0.159, 0, 0, 0, 0.122, 0, -0.457, 0.012)
+material_override = SubResource("StandardMaterial3D_7g83t")
+mesh = SubResource("SphereMesh_t1omb")

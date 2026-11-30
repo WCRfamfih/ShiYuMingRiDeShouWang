@@ -289,7 +289,7 @@
     return document;
   }
 
-  const api = { defaults, stages, eras, metadataOf, graph, validate, styleOf, effects, textOf, clone, keyPattern, clip, patchStyle, applyRange, replaceText, fresh };
+  const api = { defaults, palette, stages, eras, metadataOf, graph, validate, styleError, styleOf, effects, textOf, clone, keyPattern, clip, patchStyle, applyRange, replaceText, fresh };
   if (typeof module === "object") module.exports = api;
   else window.DialogueModel = api;
 })();

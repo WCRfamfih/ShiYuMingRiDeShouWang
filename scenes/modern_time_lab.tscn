@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c12s8ikqmv5oh"]
+
+[ext_resource type="PackedScene" path="res://scenes/modern/level_base.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/modern/modules/lift.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/modern/modules/robot.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/modern/modules/card.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/modern/modules/shelves.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/modern/modules/flood.tscn" id="8"]
+
+[node name="ModernTimeLab" unique_id=545940543 instance=ExtResource("1")]
+
+[node name="Camera" parent="." index="1"]
+transform = Transform3D(0.7071069, -0.40824836, 0.5773501, 0, 0.81649643, 0.5773505, -0.70710665, -0.4082485, 0.57735026, 15, 14.4, 15.25)
+
+[node name="KeyLight" parent="." index="2"]
+transform = Transform3D(0.8480481, 0.42321235, -0.3189134, 0, 0.60181504, 0.79863554, 0.52991927, -0.6772813, 0.5103681, 0, 0, 0)
+
+[node name="展馆货梯" parent="Rooms" index="0" unique_id=1993194730 instance=ExtResource("4")]
+
+[node name="巡检机器人" parent="Rooms" index="1" unique_id=1687972786 instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 0)
+
+[node name="档案借阅卡" parent="Rooms" index="2" unique_id=518443329 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 0)
+
+[node name="密集档案架" parent="Rooms" index="3" unique_id=30803569 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 0, 0)
+
+[node name="防洪水闸" parent="Rooms" index="4" unique_id=98013071 instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 0, 0)
+
+[editable path="Rooms/展馆货梯"]
+[editable path="Rooms/巡检机器人"]
+[editable path="Rooms/档案借阅卡"]
+[editable path="Rooms/密集档案架"]
+[editable path="Rooms/防洪水闸"]

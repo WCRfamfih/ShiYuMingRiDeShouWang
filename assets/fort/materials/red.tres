@@ -1,0 +1,24 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[sub_resource type="Gradient" id="Gradient_uluuo"]
+colors = PackedColorArray(0.44313726, 0.24313726, 0.2, 1, 0.6039216, 0.3372549, 0.27058825, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_retx5"]
+seed = 193504576
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qlds0"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_retx5")
+color_ramp = SubResource("Gradient_uluuo")
+seamless = true
+
+[resource]
+resource_name = "red"
+albedo_texture = SubResource("NoiseTexture2D_qlds0")
+roughness = 0.8
+uv1_scale = Vector3(1.4, 1.4, 1.4)
+uv1_triplanar = true
+uv1_world_triplanar = true

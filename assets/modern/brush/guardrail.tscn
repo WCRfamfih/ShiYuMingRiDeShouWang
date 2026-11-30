@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u44cx"]
+albedo_color = Color(0.13333334, 0.18431373, 0.21176471, 1)
+metallic = 0.42
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="BoxMesh_w1gh1"]
+size = Vector3(2, 0.052, 0.046)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6kan1"]
+size = Vector3(0.06, 0.86, 0.068)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a3f78"]
+albedo_color = Color(0.45490196, 0.5176471, 0.5294118, 1)
+metallic = 0.56
+roughness = 0.46
+
+[sub_resource type="BoxMesh" id="BoxMesh_010kd"]
+size = Vector3(0.143, 0.056, 0.125)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hp60c"]
+size = Vector3(2, 0.94, 0.087)
+
+[node name="护栏 2米" type="Node3D" unique_id=456264280]
+
+[node name="Rail" type="Node3D" parent="." unique_id=1845566943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Rail" unique_id=1083655662]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_w1gh1")
+
+[node name="Rail2" type="Node3D" parent="." unique_id=573213221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Rail2" unique_id=913850725]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_w1gh1")
+
+[node name="Post" type="Node3D" parent="." unique_id=1491658248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.94, 0.43, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Post" unique_id=1438232319]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="Foot" type="Node3D" parent="." unique_id=1725233935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.94, 0.028, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Foot" unique_id=421342204]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_010kd")
+
+[node name="Post2" type="Node3D" parent="." unique_id=1911431443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Post2" unique_id=578793854]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="Foot2" type="Node3D" parent="." unique_id=154261074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Foot2" unique_id=715546145]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_010kd")
+
+[node name="Post3" type="Node3D" parent="." unique_id=1100429967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94, 0.43, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Post3" unique_id=2065054111]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="Foot3" type="Node3D" parent="." unique_id=2111868467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94, 0.028, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Foot3" unique_id=1143438384]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_010kd")
+
+[node name="Barrier" type="StaticBody3D" parent="." unique_id=769373212]
+
+[node name="@CollisionShape3D@54" type="CollisionShape3D" parent="Barrier" unique_id=1084897280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+shape = SubResource("BoxShape3D_hp60c")

@@ -1,0 +1,3355 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/modern/modules/lift.gd" id="1_ype00"]
+[ext_resource type="Script" path="res://scripts/modern/modern_control_point.gd" id="2_o3ftt"]
+[ext_resource type="Shader" path="res://assets/modern/exhibit/architectural_surface.gdshader" id="3_k3fy6"]
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="4_np4pb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_utmss"]
+albedo_color = Color(0.29803923, 0.80784315, 0.74509805, 1)
+metallic = 0.11
+roughness = 0.43
+emission_enabled = true
+emission = Color(0.29803923, 0.80784315, 0.74509805, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="Gradient" id="Gradient_l5hry"]
+colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_odonp"]
+frequency = 0.16
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lw3yy"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_odonp")
+color_ramp = SubResource("Gradient_l5hry")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_616kr"]
+albedo_color = Color(0.8117647, 0.6156863, 0.2627451, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.22
+roughness = 0.72
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3tbw8"]
+albedo_color = Color(0.44313726, 0.89411765, 0.7137255, 1)
+roughness = 0.38
+emission_enabled = true
+emission = Color(0.44313726, 0.89411765, 0.7137255, 1)
+emission_energy_multiplier = 0.32
+
+[sub_resource type="BoxMesh" id="BoxMesh_pquy7"]
+size = Vector3(0.09, 0.05, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xrqm7"]
+render_priority = 0
+shader = ExtResource("3_k3fy6")
+shader_parameter/finish_color = Color(0.4117647, 0.42352942, 0.38431373, 1)
+shader_parameter/surface_roughness = 0.88
+shader_parameter/variation = 0.17
+shader_parameter/grain_scale = Vector3(34, 34, 34)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_o301n"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_np4pb")
+size = Vector3(17.7, 0.76, 9.4)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_libed"]
+size = Vector3(17.7, 0.76, 9.4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0x334"]
+render_priority = 0
+shader = ExtResource("3_k3fy6")
+shader_parameter/finish_color = Color(0.5254902, 0.5058824, 0.45882353, 1)
+shader_parameter/surface_roughness = 0.72
+shader_parameter/variation = 0.12
+shader_parameter/grain_scale = Vector3(34, 34, 34)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_m3quy"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_np4pb")
+size = Vector3(6.66, 0.48, 5.3)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wnhdi"]
+size = Vector3(6.66, 0.48, 5.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_arjqj"]
+size = Vector3(6.66, 0.48, 5.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3apku"]
+size = Vector3(0.012, 0.01, 5.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7wmr6"]
+size = Vector3(6.5, 0.01, 0.012)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u44cx"]
+albedo_color = Color(0.13333334, 0.18431373, 0.21176471, 1)
+metallic = 0.42
+roughness = 0.55
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_hqqif"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_np4pb")
+size = Vector3(0.25, 2.34, 0.28)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4vwk1"]
+size = Vector3(0.25, 2.34, 0.28)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a3f78"]
+albedo_color = Color(0.45490196, 0.5176471, 0.5294118, 1)
+metallic = 0.56
+roughness = 0.46
+
+[sub_resource type="BoxMesh" id="BoxMesh_fn5xs"]
+size = Vector3(0.45, 0.1, 0.44)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i588l"]
+size = Vector3(0.25, 2.34, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c5q6m"]
+size = Vector3(0.25, 2.34, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_krbjj"]
+size = Vector3(0.25, 2.34, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vp0pr"]
+size = Vector3(0.25, 2.34, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lntsl"]
+size = Vector3(0.25, 2.34, 0.28)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_lf321"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_np4pb")
+size = Vector3(0.25, 2.58, 9.38)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vbip2"]
+size = Vector3(0.25, 2.58, 9.38)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_siqpu"]
+size = Vector3(0.25, 2.34, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4rtys"]
+size = Vector3(0.25, 2.34, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bsuoe"]
+size = Vector3(0.25, 2.34, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dvxwn"]
+size = Vector3(0.25, 2.34, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chhmy"]
+size = Vector3(0.25, 2.34, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rexlj"]
+size = Vector3(0.25, 2.34, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m88in"]
+size = Vector3(0.25, 2.58, 9.38)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0imcb"]
+render_priority = 0
+shader = ExtResource("3_k3fy6")
+shader_parameter/finish_color = Color(0.80784315, 0.7607843, 0.654902, 1)
+shader_parameter/surface_roughness = 0.9
+shader_parameter/variation = 0.11
+shader_parameter/grain_scale = Vector3(34, 34, 34)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_qllis"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_np4pb")
+size = Vector3(17.6, 4.3, 0.25)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_avovk"]
+size = Vector3(17.6, 4.3, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3v1ms"]
+size = Vector3(0.012, 0.01, 9.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sr21v"]
+size = Vector3(17.5, 0.01, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4m81y"]
+size = Vector3(0.025, 2.38, 0.016)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l2mr0"]
+size = Vector3(6.66, 0.32, 0.085)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wvb82"]
+size = Vector3(17.65, 0.15, 0.12)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_quk51"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_np4pb")
+size = Vector3(0.42, 0.24, 0.33)
+bevel = 0.032
+
+[sub_resource type="BoxMesh" id="BoxMesh_1vlwl"]
+size = Vector3(0.28, 0.14, 0.29)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h8el2"]
+size = Vector3(4.9, 1.34, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_31dgv"]
+albedo_color = Color(0.5647059, 0.24705882, 0.1882353, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.28
+roughness = 0.73
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_fumnn"]
+size = Vector3(0.055, 1.1, 0.06)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mpbn2"]
+render_priority = 0
+shader = ExtResource("3_k3fy6")
+shader_parameter/finish_color = Color(0.5529412, 0.40784314, 0.28235295, 1)
+shader_parameter/surface_roughness = 0.72
+shader_parameter/variation = 0.19
+shader_parameter/grain_scale = Vector3(50, 55, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jo03r"]
+size = Vector3(5.1, 1.14, 0.1)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_yrgs1"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_np4pb")
+size = Vector3(4.76, 0.52, 0.34)
+bevel = 0.032
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_14c2x"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_np4pb")
+size = Vector3(0.29, 3.62, 0.36)
+bevel = 0.032
+
+[sub_resource type="BoxMesh" id="BoxMesh_kng1k"]
+size = Vector3(0.07, 0.06, 1.12)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_yx6s4"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_np4pb")
+size = Vector3(2.62, 0.76, 0.74)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qk67r"]
+size = Vector3(2.62, 0.76, 0.74)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wgvrt"]
+size = Vector3(2.7, 0.08, 0.79)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5nd0e"]
+top_radius = 0.135
+bottom_radius = 0.135
+height = 0.54
+radial_segments = 18
+rings = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_ruslm"]
+size = Vector3(0.21, 0.019, 0.028)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_b5vrd"]
+top_radius = 0.135
+bottom_radius = 0.135
+height = 0.54
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vpx5v"]
+top_radius = 0.135
+bottom_radius = 0.135
+height = 0.54
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cs04d"]
+top_radius = 0.135
+bottom_radius = 0.135
+height = 0.54
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_n5do7"]
+top_radius = 0.135
+bottom_radius = 0.135
+height = 0.54
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1xgli"]
+top_radius = 0.135
+bottom_radius = 0.135
+height = 0.54
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yvhks"]
+top_radius = 0.135
+bottom_radius = 0.135
+height = 0.54
+radial_segments = 18
+rings = 2
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_wfygu"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_np4pb")
+size = Vector3(1.41, 0.78, 0.77)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nu1nq"]
+size = Vector3(1.41, 0.78, 0.77)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0e002"]
+size = Vector3(1.44, 0.09, 0.81)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cycs3"]
+size = Vector3(0.083, 0.73, 0.043)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vjkdp"]
+size = Vector3(1.41, 0.78, 0.77)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ci4u3"]
+size = Vector3(0.054, 0.007, 0.3)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_0xqou"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_np4pb")
+size = Vector3(1.26, 0.17, 0.72)
+bevel = 0.032
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t8wkk"]
+albedo_color = Color(0.19607843, 0.4627451, 0.45490196, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.34
+roughness = 0.63
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_x0pxs"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_np4pb")
+size = Vector3(1.09, 0.89, 0.63)
+bevel = 0.032
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_yviro"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_np4pb")
+size = Vector3(1.19, 0.32, 0.55)
+bevel = 0.032
+
+[sub_resource type="BoxMesh" id="BoxMesh_e6u1q"]
+size = Vector3(0.99, 0.185, 0.033)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n5bjg"]
+size = Vector3(0.63, 0.095, 0.035)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ml0d2"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.06
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_igwtu"]
+top_radius = 0.039
+bottom_radius = 0.039
+height = 0.037
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_21lk0"]
+top_radius = 0.039
+bottom_radius = 0.039
+height = 0.037
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kam62"]
+top_radius = 0.039
+bottom_radius = 0.039
+height = 0.037
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p7tse"]
+top_radius = 0.039
+bottom_radius = 0.039
+height = 0.037
+radial_segments = 18
+rings = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_eled7"]
+size = Vector3(6.58, 0.052, 0.046)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6kan1"]
+size = Vector3(0.06, 0.86, 0.068)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4iw3r"]
+size = Vector3(0.143, 0.056, 0.143)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kmuu6"]
+size = Vector3(6.58, 0.98, 0.087)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tpndv"]
+size = Vector3(6.58, 0.98, 0.087)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2xgee"]
+size = Vector3(5.2, 0.052, 0.046)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aqd05"]
+size = Vector3(5.2, 0.98, 0.087)
+
+[sub_resource type="BoxMesh" id="BoxMesh_iko1w"]
+size = Vector3(0.11, 0.13, 2.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hmpjt"]
+size = Vector3(0.2, 0.025, 0.11)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6qjpa"]
+size = Vector3(6.58, 0.98, 0.087)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gnkeg"]
+size = Vector3(6.58, 0.98, 0.087)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w2eri"]
+size = Vector3(5.2, 0.98, 0.087)
+
+[sub_resource type="BoxMesh" id="BoxMesh_baf4f"]
+size = Vector3(17.4, 0.052, 0.046)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7e3du"]
+size = Vector3(17.4, 0.98, 0.087)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wx7rn"]
+size = Vector3(0.13, 3.06, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_78bbf"]
+size = Vector3(0.092, 2.28, 0.09)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qpdf7"]
+size = Vector3(0.035, 1.72, 0.022)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11rw7"]
+size = Vector3(1.94, 0.23, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yfnfw"]
+size = Vector3(1.78, 0.025, 0.105)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2rkqc"]
+albedo_color = Color(0.27450982, 0.34509805, 0.3529412, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.58
+roughness = 0.63
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_l5nvp"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_np4pb")
+size = Vector3(4.28, 0.4, 2.9)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rvgmg"]
+size = Vector3(4.28, 0.4, 2.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fip66"]
+size = Vector3(0.027, 0.016, 2.61)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fvnoc"]
+size = Vector3(4.3, 0.24, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ejx1f"]
+size = Vector3(4.24, 0.019, 0.045)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_hkx75"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_np4pb")
+size = Vector3(0.41, 0.45, 0.33)
+bevel = 0.032
+
+[sub_resource type="BoxMesh" id="BoxMesh_axqam"]
+size = Vector3(0.135, 1, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3ltyu"]
+size = Vector3(0.42, 0.14, 0.12)
+
+[node name="展馆货梯" type="Node3D" unique_id=851994618 node_paths=PackedStringArray("lift", "braces", "beacon", "spawn_point", "camera_focus", "exit_point")]
+script = ExtResource("1_ype00")
+lift = NodePath("机关部件/CargoLift")
+braces = [NodePath("机关部件/HydraulicScissorBrace"), NodePath("机关部件/HydraulicScissorBrace2"), NodePath("机关部件/HydraulicScissorBrace3"), NodePath("机关部件/HydraulicScissorBrace4")]
+beacon = NodePath("机关部件/LiftIndicator/Mesh")
+aligned_material = SubResource("StandardMaterial3D_utmss")
+lower_material = SubResource("StandardMaterial3D_616kr")
+title = "展馆货梯"
+description = "展馆货梯停在检修层。从黄色标记处下去，把货梯升回展廊，再回到下落前。"
+camera_size = 13.150000429438974
+spawn_point = NodePath("路线标记/起点")
+camera_focus = NodePath("路线标记/镜头焦点")
+exit_point = NodePath("路线标记/出口")
+
+[node name="操作点" type="Node3D" parent="." unique_id=1459130461]
+
+[node name="展馆货梯" type="Marker3D" parent="操作点" unique_id=123651567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, -2.86, 3.2)
+gizmo_extents = 0.65
+script = ExtResource("2_o3ftt")
+title = "展馆货梯"
+reach = 1.28
+hint = "时间线左端是货梯与展廊齐平的时刻。"
+initial_time = 1.0
+apply_method = &"_set_lift"
+readout_method = &"_lift_readout"
+
+[node name="路线标记" type="Node3D" parent="." unique_id=142830722]
+
+[node name="起点" type="Marker3D" parent="路线标记" unique_id=434869100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, 0.3)
+gizmo_extents = 0.65
+
+[node name="镜头焦点" type="Marker3D" parent="路线标记" unique_id=93892806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6000004, 0.25)
+gizmo_extents = 0.65
+
+[node name="出口" type="Marker3D" parent="路线标记" unique_id=633811905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.68, 0, 0.3)
+gizmo_extents = 0.65
+
+[node name="ExitIndicator" type="Node3D" parent="路线标记/出口" unique_id=528187768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5700002, 0.028, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="路线标记/出口/ExitIndicator" unique_id=926391471]
+material_override = SubResource("StandardMaterial3D_3tbw8")
+mesh = SubResource("BoxMesh_pquy7")
+
+[node name="ExitIndicator2" type="Node3D" parent="路线标记/出口" unique_id=116745631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5700002, 0.028, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="路线标记/出口/ExitIndicator2" unique_id=217389913]
+material_override = SubResource("StandardMaterial3D_3tbw8")
+mesh = SubResource("BoxMesh_pquy7")
+
+[node name="墙体与地面" type="Node3D" parent="." unique_id=1922727908]
+
+[node name="Foundation" type="StaticBody3D" parent="墙体与地面" unique_id=1487106818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.24, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/Foundation" unique_id=2022845894]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("PrimitiveMesh_o301n")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/Foundation" unique_id=1965258808]
+shape = SubResource("BoxShape3D_libed")
+
+[node name="RaisedGallery" type="StaticBody3D" parent="墙体与地面" unique_id=752449783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.49, -0.24, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/RaisedGallery" unique_id=140968001]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("PrimitiveMesh_m3quy")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/RaisedGallery" unique_id=1178745568]
+shape = SubResource("BoxShape3D_wnhdi")
+
+[node name="EastLanding" type="StaticBody3D" parent="墙体与地面" unique_id=1166370787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49, -0.24, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/EastLanding" unique_id=625742635]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("PrimitiveMesh_m3quy")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/EastLanding" unique_id=2131999378]
+shape = SubResource("BoxShape3D_arjqj")
+
+[node name="FloorJointX" type="Node3D" parent="墙体与地面" unique_id=1579706648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7699995, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX" unique_id=575601948]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3apku")
+
+[node name="FloorJointX2" type="Node3D" parent="墙体与地面" unique_id=1178447287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7999997, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX2" unique_id=1366579074]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3apku")
+
+[node name="FloorJointX3" type="Node3D" parent="墙体与地面" unique_id=1059129101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.83, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX3" unique_id=1745323201]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3apku")
+
+[node name="FloorJointX4" type="Node3D" parent="墙体与地面" unique_id=1259747358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8599997, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX4" unique_id=685273397]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3apku")
+
+[node name="FloorJointX5" type="Node3D" parent="墙体与地面" unique_id=1429117057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8899999, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX5" unique_id=829973080]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3apku")
+
+[node name="FloorJointX6" type="Node3D" parent="墙体与地面" unique_id=846514849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9199998, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX6" unique_id=1525171928]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3apku")
+
+[node name="FloorJointZ" type="Node3D" parent="墙体与地面" unique_id=1264855484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.49, 0.007, -1.655)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointZ" unique_id=413172147]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_7wmr6")
+
+[node name="FloorJointZ2" type="Node3D" parent="墙体与地面" unique_id=996995349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.49, 0.007, -0.685)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointZ2" unique_id=1356836631]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_7wmr6")
+
+[node name="FloorJointZ3" type="Node3D" parent="墙体与地面" unique_id=1760265521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.49, 0.007, 0.285)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointZ3" unique_id=972044735]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_7wmr6")
+
+[node name="FloorJointZ4" type="Node3D" parent="墙体与地面" unique_id=741147709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.49, 0.007, 1.255)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointZ4" unique_id=842822783]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_7wmr6")
+
+[node name="FloorJointZ5" type="Node3D" parent="墙体与地面" unique_id=1265982762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.49, 0.007, 2.225)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointZ5" unique_id=603592261]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_7wmr6")
+
+[node name="GalleryPillar" type="StaticBody3D" parent="墙体与地面" unique_id=1799633752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -1.69, -2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/GalleryPillar" unique_id=1344910242]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hqqif")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/GalleryPillar" unique_id=538259690]
+shape = SubResource("BoxShape3D_4vwk1")
+
+[node name="PillarFoot" type="Node3D" parent="墙体与地面" unique_id=1195005831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -2.81, -2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/PillarFoot" unique_id=326870411]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fn5xs")
+
+[node name="GalleryPillar2" type="StaticBody3D" parent="墙体与地面" unique_id=1776952793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -1.69, 2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/GalleryPillar2" unique_id=1480048967]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hqqif")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/GalleryPillar2" unique_id=1474898830]
+shape = SubResource("BoxShape3D_i588l")
+
+[node name="PillarFoot2" type="Node3D" parent="墙体与地面" unique_id=1747671536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -2.81, 2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/PillarFoot2" unique_id=1173693457]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fn5xs")
+
+[node name="GalleryPillar3" type="StaticBody3D" parent="墙体与地面" unique_id=1757734222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, -1.69, -2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/GalleryPillar3" unique_id=1826143779]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hqqif")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/GalleryPillar3" unique_id=513470552]
+shape = SubResource("BoxShape3D_c5q6m")
+
+[node name="PillarFoot3" type="Node3D" parent="墙体与地面" unique_id=722035248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, -2.81, -2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/PillarFoot3" unique_id=1525063823]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fn5xs")
+
+[node name="GalleryPillar4" type="StaticBody3D" parent="墙体与地面" unique_id=1995926821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, -1.69, 2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/GalleryPillar4" unique_id=446221416]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hqqif")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/GalleryPillar4" unique_id=1840981366]
+shape = SubResource("BoxShape3D_krbjj")
+
+[node name="PillarFoot4" type="Node3D" parent="墙体与地面" unique_id=1166339211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, -2.81, 2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/PillarFoot4" unique_id=641654915]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fn5xs")
+
+[node name="GalleryPillar5" type="StaticBody3D" parent="墙体与地面" unique_id=447075282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, -1.69, -2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/GalleryPillar5" unique_id=194617909]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hqqif")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/GalleryPillar5" unique_id=606018746]
+shape = SubResource("BoxShape3D_vp0pr")
+
+[node name="PillarFoot5" type="Node3D" parent="墙体与地面" unique_id=551909549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, -2.81, -2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/PillarFoot5" unique_id=2099400850]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fn5xs")
+
+[node name="GalleryPillar6" type="StaticBody3D" parent="墙体与地面" unique_id=1398046371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, -1.69, 2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/GalleryPillar6" unique_id=708024062]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hqqif")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/GalleryPillar6" unique_id=420500852]
+shape = SubResource("BoxShape3D_lntsl")
+
+[node name="PillarFoot6" type="Node3D" parent="墙体与地面" unique_id=669216570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, -2.81, 2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/PillarFoot6" unique_id=496615731]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fn5xs")
+
+[node name="ServiceApron" type="StaticBody3D" parent="墙体与地面" unique_id=1855996219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.68, -1.58, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/ServiceApron" unique_id=88351631]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("PrimitiveMesh_lf321")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/ServiceApron" unique_id=678954088]
+shape = SubResource("BoxShape3D_vbip2")
+
+[node name="FloorJointX7" type="Node3D" parent="墙体与地面" unique_id=1454077326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2099998, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX7" unique_id=206827838]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3apku")
+
+[node name="FloorJointX8" type="Node3D" parent="墙体与地面" unique_id=450709034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.18, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX8" unique_id=726375669]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3apku")
+
+[node name="FloorJointX9" type="Node3D" parent="墙体与地面" unique_id=1148791368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1499996, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX9" unique_id=148814421]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3apku")
+
+[node name="FloorJointX10" type="Node3D" parent="墙体与地面" unique_id=982010224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.12, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX10" unique_id=868144401]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3apku")
+
+[node name="FloorJointX11" type="Node3D" parent="墙体与地面" unique_id=1459595629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0899997, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX11" unique_id=1286551871]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3apku")
+
+[node name="FloorJointX12" type="Node3D" parent="墙体与地面" unique_id=1757207002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.059999, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX12" unique_id=1396918136]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3apku")
+
+[node name="FloorJointZ6" type="Node3D" parent="墙体与地面" unique_id=776509126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49, 0.007, -1.655)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointZ6" unique_id=263544996]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_7wmr6")
+
+[node name="FloorJointZ7" type="Node3D" parent="墙体与地面" unique_id=2108208799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49, 0.007, -0.685)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointZ7" unique_id=378064106]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_7wmr6")
+
+[node name="FloorJointZ8" type="Node3D" parent="墙体与地面" unique_id=1934377513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49, 0.007, 0.285)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointZ8" unique_id=640685243]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_7wmr6")
+
+[node name="FloorJointZ9" type="Node3D" parent="墙体与地面" unique_id=1435057628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49, 0.007, 1.255)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointZ9" unique_id=1705766145]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_7wmr6")
+
+[node name="FloorJointZ10" type="Node3D" parent="墙体与地面" unique_id=1553097915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49, 0.007, 2.225)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointZ10" unique_id=1447736230]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_7wmr6")
+
+[node name="GalleryPillar7" type="StaticBody3D" parent="墙体与地面" unique_id=197971972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -1.69, -2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/GalleryPillar7" unique_id=1390031795]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hqqif")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/GalleryPillar7" unique_id=1970452069]
+shape = SubResource("BoxShape3D_siqpu")
+
+[node name="PillarFoot7" type="Node3D" parent="墙体与地面" unique_id=561197247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -2.81, -2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/PillarFoot7" unique_id=1315730152]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fn5xs")
+
+[node name="GalleryPillar8" type="StaticBody3D" parent="墙体与地面" unique_id=447541483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -1.69, 2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/GalleryPillar8" unique_id=342379283]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hqqif")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/GalleryPillar8" unique_id=1334206291]
+shape = SubResource("BoxShape3D_4rtys")
+
+[node name="PillarFoot8" type="Node3D" parent="墙体与地面" unique_id=528870448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -2.81, 2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/PillarFoot8" unique_id=1500832325]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fn5xs")
+
+[node name="GalleryPillar9" type="StaticBody3D" parent="墙体与地面" unique_id=314998670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, -1.69, -2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/GalleryPillar9" unique_id=1179844293]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hqqif")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/GalleryPillar9" unique_id=1611413721]
+shape = SubResource("BoxShape3D_bsuoe")
+
+[node name="PillarFoot9" type="Node3D" parent="墙体与地面" unique_id=1399987474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, -2.81, -2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/PillarFoot9" unique_id=1891819372]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fn5xs")
+
+[node name="GalleryPillar10" type="StaticBody3D" parent="墙体与地面" unique_id=25910918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, -1.69, 2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/GalleryPillar10" unique_id=1196257056]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hqqif")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/GalleryPillar10" unique_id=557191325]
+shape = SubResource("BoxShape3D_dvxwn")
+
+[node name="PillarFoot10" type="Node3D" parent="墙体与地面" unique_id=1562524828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, -2.81, 2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/PillarFoot10" unique_id=1046577747]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fn5xs")
+
+[node name="GalleryPillar11" type="StaticBody3D" parent="墙体与地面" unique_id=2039933992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, -1.69, -2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/GalleryPillar11" unique_id=1715135871]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hqqif")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/GalleryPillar11" unique_id=974610425]
+shape = SubResource("BoxShape3D_chhmy")
+
+[node name="PillarFoot11" type="Node3D" parent="墙体与地面" unique_id=1299719270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, -2.81, -2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/PillarFoot11" unique_id=179748046]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fn5xs")
+
+[node name="GalleryPillar12" type="StaticBody3D" parent="墙体与地面" unique_id=366812925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, -1.69, 2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/GalleryPillar12" unique_id=1360249073]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hqqif")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/GalleryPillar12" unique_id=1261754200]
+shape = SubResource("BoxShape3D_rexlj")
+
+[node name="PillarFoot12" type="Node3D" parent="墙体与地面" unique_id=1423503364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, -2.81, 2.32)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/PillarFoot12" unique_id=1627984911]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fn5xs")
+
+[node name="ServiceApron2" type="StaticBody3D" parent="墙体与地面" unique_id=512812151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.68, -1.58, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/ServiceApron2" unique_id=1275494854]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("PrimitiveMesh_lf321")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/ServiceApron2" unique_id=2098085141]
+shape = SubResource("BoxShape3D_m88in")
+
+[node name="RearFoundationWall" type="StaticBody3D" parent="墙体与地面" unique_id=1036473626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, -4.63)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/RearFoundationWall" unique_id=1908885890]
+material_override = SubResource("ShaderMaterial_0imcb")
+mesh = SubResource("PrimitiveMesh_qllis")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/RearFoundationWall" unique_id=1144873813]
+shape = SubResource("BoxShape3D_avovk")
+
+[node name="FloorJointX13" type="Node3D" parent="墙体与地面" unique_id=213064497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.62, -2.852, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX13" unique_id=1336712044]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3v1ms")
+
+[node name="FloorJointX14" type="Node3D" parent="墙体与地面" unique_id=703812158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.49, -2.852, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX14" unique_id=1237539305]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3v1ms")
+
+[node name="FloorJointX15" type="Node3D" parent="墙体与地面" unique_id=668751336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.36, -2.852, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX15" unique_id=1053080705]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3v1ms")
+
+[node name="FloorJointX16" type="Node3D" parent="墙体与地面" unique_id=501418117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.23, -2.852, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX16" unique_id=24001000]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3v1ms")
+
+[node name="FloorJointX17" type="Node3D" parent="墙体与地面" unique_id=439753476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, -2.852, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX17" unique_id=2075249122]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3v1ms")
+
+[node name="FloorJointX18" type="Node3D" parent="墙体与地面" unique_id=2072005900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.97, -2.852, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX18" unique_id=1338187050]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3v1ms")
+
+[node name="FloorJointX19" type="Node3D" parent="墙体与地面" unique_id=304525404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, -2.852, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX19" unique_id=667068918]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3v1ms")
+
+[node name="FloorJointX20" type="Node3D" parent="墙体与地面" unique_id=1298104370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29, -2.852, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX20" unique_id=1679388819]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3v1ms")
+
+[node name="FloorJointX21" type="Node3D" parent="墙体与地面" unique_id=392478389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, -2.852, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX21" unique_id=577140343]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3v1ms")
+
+[node name="FloorJointX22" type="Node3D" parent="墙体与地面" unique_id=509940105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, -2.852, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX22" unique_id=562528927]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3v1ms")
+
+[node name="FloorJointX23" type="Node3D" parent="墙体与地面" unique_id=286447495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.68, -2.852, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX23" unique_id=145876795]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3v1ms")
+
+[node name="FloorJointX24" type="Node3D" parent="墙体与地面" unique_id=2075456101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.81, -2.852, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX24" unique_id=2036032687]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3v1ms")
+
+[node name="FloorJointX25" type="Node3D" parent="墙体与地面" unique_id=573787641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.94, -2.852, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX25" unique_id=805191107]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3v1ms")
+
+[node name="FloorJointX26" type="Node3D" parent="墙体与地面" unique_id=1457807395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.07, -2.852, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX26" unique_id=434330914]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3v1ms")
+
+[node name="FloorJointX27" type="Node3D" parent="墙体与地面" unique_id=2006197260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2, -2.852, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointX27" unique_id=2065485987]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_3v1ms")
+
+[node name="FloorJointZ11" type="Node3D" parent="墙体与地面" unique_id=1701845886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.852, -3.42)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointZ11" unique_id=1548479782]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_sr21v")
+
+[node name="FloorJointZ12" type="Node3D" parent="墙体与地面" unique_id=1025270598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.852, -2.2900002)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointZ12" unique_id=1668553329]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_sr21v")
+
+[node name="FloorJointZ13" type="Node3D" parent="墙体与地面" unique_id=1802120214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.852, -1.1600002)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointZ13" unique_id=1695644553]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_sr21v")
+
+[node name="FloorJointZ14" type="Node3D" parent="墙体与地面" unique_id=2069959295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.852, -0.030000191)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointZ14" unique_id=1244765346]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_sr21v")
+
+[node name="FloorJointZ15" type="Node3D" parent="墙体与地面" unique_id=1917652906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.852, 1.0999998)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointZ15" unique_id=2083540998]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_sr21v")
+
+[node name="FloorJointZ16" type="Node3D" parent="墙体与地面" unique_id=1330466774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.852, 2.2299998)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointZ16" unique_id=562521678]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_sr21v")
+
+[node name="FloorJointZ17" type="Node3D" parent="墙体与地面" unique_id=925034197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.852, 3.36)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointZ17" unique_id=1104541062]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_sr21v")
+
+[node name="FloorJointZ18" type="Node3D" parent="墙体与地面" unique_id=1327073047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.852, 4.49)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/FloorJointZ18" unique_id=1164315553]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_sr21v")
+
+[node name="WallRecessJoint" type="Node3D" parent="墙体与地面" unique_id=67909885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.57, 0.45, -4.47)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/WallRecessJoint" unique_id=222103282]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_4m81y")
+
+[node name="WallRecessJoint2" type="Node3D" parent="墙体与地面" unique_id=2048958493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.35, 0.45, -4.47)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/WallRecessJoint2" unique_id=600371192]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_4m81y")
+
+[node name="WallRecessJoint3" type="Node3D" parent="墙体与地面" unique_id=27878397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.18, 0.45, -4.47)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/WallRecessJoint3" unique_id=537059561]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_4m81y")
+
+[node name="WallRecessJoint4" type="Node3D" parent="墙体与地面" unique_id=1422197622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -4.47)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/WallRecessJoint4" unique_id=1463632931]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_4m81y")
+
+[node name="WallRecessJoint5" type="Node3D" parent="墙体与地面" unique_id=2142117302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.18, 0.45, -4.47)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/WallRecessJoint5" unique_id=465661932]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_4m81y")
+
+[node name="WallRecessJoint6" type="Node3D" parent="墙体与地面" unique_id=1590110534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.35, 0.45, -4.47)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/WallRecessJoint6" unique_id=686079684]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_4m81y")
+
+[node name="WallRecessJoint7" type="Node3D" parent="墙体与地面" unique_id=986619596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.57, 0.45, -4.47)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/WallRecessJoint7" unique_id=218579123]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_4m81y")
+
+[node name="展陈与设备" type="Node3D" parent="." unique_id=1604501214]
+
+[node name="ConcreteFascia" type="Node3D" parent="展陈与设备" unique_id=278367483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.49, -0.31, 2.64)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/ConcreteFascia" unique_id=1493508134]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_l2mr0")
+
+[node name="ConcreteFascia2" type="Node3D" parent="展陈与设备" unique_id=872625881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49, -0.31, 2.64)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/ConcreteFascia2" unique_id=1822598981]
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("BoxMesh_l2mr0")
+
+[node name="PitTrim" type="Node3D" parent="展陈与设备" unique_id=1098189574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.91, 4.64)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/PitTrim" unique_id=1623230343]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_wvb82")
+
+[node name="GuideMount" type="Node3D" parent="展陈与设备" unique_id=2076342618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, -2.74, -1.65)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/GuideMount" unique_id=967541688]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_quk51")
+
+[node name="GuideAnchor" type="Node3D" parent="展陈与设备" unique_id=2088574311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, -2.46, -1.77)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/GuideAnchor" unique_id=514427522]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_1vlwl")
+
+[node name="GuideAnchor2" type="Node3D" parent="展陈与设备" unique_id=889289859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, -1.36, -1.77)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/GuideAnchor2" unique_id=1676634399]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_1vlwl")
+
+[node name="GuideAnchor3" type="Node3D" parent="展陈与设备" unique_id=1216500919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, -0.26, -1.77)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/GuideAnchor3" unique_id=1274826578]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_1vlwl")
+
+[node name="GuideMount2" type="Node3D" parent="展陈与设备" unique_id=349569720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, -2.74, -1.65)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/GuideMount2" unique_id=1640528174]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_quk51")
+
+[node name="GuideAnchor4" type="Node3D" parent="展陈与设备" unique_id=2033444154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, -2.46, -1.77)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/GuideAnchor4" unique_id=1979991915]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_1vlwl")
+
+[node name="GuideAnchor5" type="Node3D" parent="展陈与设备" unique_id=818634399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, -1.36, -1.77)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/GuideAnchor5" unique_id=1419959735]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_1vlwl")
+
+[node name="GuideAnchor6" type="Node3D" parent="展陈与设备" unique_id=969649693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, -0.26, -1.77)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/GuideAnchor6" unique_id=1554881401]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_1vlwl")
+
+[node name="InformationPanel" type="Node3D" parent="展陈与设备" unique_id=1362809824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.56, 0.84, -4.44)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/InformationPanel" unique_id=1950550527]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_h8el2")
+
+[node name="InformationAccent" type="Node3D" parent="展陈与设备" unique_id=568235855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.89, 0.84, -4.37)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/InformationAccent" unique_id=767848573]
+material_override = SubResource("StandardMaterial3D_31dgv")
+mesh = SubResource("BoxMesh_fumnn")
+
+[node name="Sign" type="Label3D" parent="展陈与设备" unique_id=746721857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.56, 1.06, -4.36)
+pixel_size = 0.007916667
+modulate = Color(0.95686275, 0.9019608, 0.78431374, 1)
+text = "永昌堡遗址展馆"
+font_size = 48
+outline_size = 0
+
+[node name="Sign2" type="Label3D" parent="展陈与设备" unique_id=308929589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.56, 0.63, -4.36)
+pixel_size = 0.003125
+modulate = Color(0.5529412, 0.9098039, 0.8117647, 1)
+text = "YONGCHANG FORT  /  SERVICE GALLERY"
+font_size = 48
+outline_size = 0
+
+[node name="CargoGraphic" type="Node3D" parent="展陈与设备" unique_id=1330868232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.78, -4.43)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/CargoGraphic" unique_id=2146973157]
+material_override = SubResource("ShaderMaterial_mpbn2")
+mesh = SubResource("BoxMesh_jo03r")
+
+[node name="Sign3" type="Label3D" parent="展陈与设备" unique_id=684666337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.95, -4.34)
+pixel_size = 0.0060416665
+modulate = Color(0.95686275, 0.9019608, 0.78431374, 1)
+text = "展品交接区   01"
+font_size = 48
+outline_size = 0
+
+[node name="Sign4" type="Label3D" parent="展陈与设备" unique_id=1030130197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.62, -4.34)
+pixel_size = 0.0039583333
+modulate = Color(0.95686275, 0.9019608, 0.78431374, 1)
+text = "处理台  /  专用货梯"
+font_size = 48
+outline_size = 0
+
+[node name="LiftRearGantry" type="Node3D" parent="展陈与设备" unique_id=1307058627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, -2.92)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/LiftRearGantry" unique_id=1855391979]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_yrgs1")
+
+[node name="Sign5" type="Label3D" parent="展陈与设备" unique_id=122297281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, -2.71)
+pixel_size = 0.005625
+modulate = Color(0.95686275, 0.9019608, 0.78431374, 1)
+text = "LIFT 01"
+font_size = 48
+outline_size = 0
+
+[node name="GantryLeg" type="Node3D" parent="展陈与设备" unique_id=1910978662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.31, -1.17, -2.92)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/GantryLeg" unique_id=1351321462]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_14c2x")
+
+[node name="LowerConduit" type="Node3D" parent="展陈与设备" unique_id=465244131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.31, -0.7, 3.83)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/LowerConduit" unique_id=643445247]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_kng1k")
+
+[node name="GantryLeg2" type="Node3D" parent="展陈与设备" unique_id=849018998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.31, -1.17, -2.92)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/GantryLeg2" unique_id=767846789]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_14c2x")
+
+[node name="LowerConduit2" type="Node3D" parent="展陈与设备" unique_id=1557476706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.31, -0.7, 3.83)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/LowerConduit2" unique_id=164490104]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_kng1k")
+
+[node name="ExhibitPlinth" type="StaticBody3D" parent="展陈与设备" unique_id=2077900278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.32, 0.38, -1.69)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/ExhibitPlinth" unique_id=300365099]
+material_override = SubResource("ShaderMaterial_mpbn2")
+mesh = SubResource("PrimitiveMesh_yx6s4")
+
+[node name="Collision" type="CollisionShape3D" parent="展陈与设备/ExhibitPlinth" unique_id=1534764209]
+shape = SubResource("BoxShape3D_qk67r")
+
+[node name="ExhibitCap" type="Node3D" parent="展陈与设备" unique_id=105349051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.32, 0.78, -1.69)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/ExhibitCap" unique_id=1094945215]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_wgvrt")
+
+[node name="RoofTileSample" type="MeshInstance3D" parent="展陈与设备" unique_id=99051343]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -7.2400002, 0.92, -1.71)
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("CylinderMesh_5nd0e")
+
+[node name="TileRidge" type="Node3D" parent="展陈与设备" unique_id=603371258]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -7.2400002, 1.047, -1.8900001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge" unique_id=820522899]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge2" type="Node3D" parent="展陈与设备" unique_id=800723535]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -7.2400002, 1.047, -1.7700001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge2" unique_id=1252759834]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge3" type="Node3D" parent="展陈与设备" unique_id=645701501]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -7.2400002, 1.047, -1.6500001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge3" unique_id=1469057107]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge4" type="Node3D" parent="展陈与设备" unique_id=2123864249]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -7.2400002, 1.047, -1.5300001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge4" unique_id=554272861]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="RoofTileSample2" type="MeshInstance3D" parent="展陈与设备" unique_id=606582198]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -6.96, 0.92, -1.71)
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("CylinderMesh_b5vrd")
+
+[node name="TileRidge5" type="Node3D" parent="展陈与设备" unique_id=2087740076]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -6.96, 1.047, -1.8900001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge5" unique_id=579181545]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge6" type="Node3D" parent="展陈与设备" unique_id=1241738891]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -6.96, 1.047, -1.7700001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge6" unique_id=933767280]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge7" type="Node3D" parent="展陈与设备" unique_id=1686524265]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -6.96, 1.047, -1.6500001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge7" unique_id=728837532]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge8" type="Node3D" parent="展陈与设备" unique_id=77302546]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -6.96, 1.047, -1.5300001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge8" unique_id=837591525]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="RoofTileSample3" type="MeshInstance3D" parent="展陈与设备" unique_id=111476649]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -6.6800003, 0.92, -1.71)
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("CylinderMesh_vpx5v")
+
+[node name="TileRidge9" type="Node3D" parent="展陈与设备" unique_id=488397483]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -6.6800003, 1.047, -1.8900001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge9" unique_id=1572994645]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge10" type="Node3D" parent="展陈与设备" unique_id=1805504063]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -6.6800003, 1.047, -1.7700001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge10" unique_id=1364343327]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge11" type="Node3D" parent="展陈与设备" unique_id=278331231]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -6.6800003, 1.047, -1.6500001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge11" unique_id=769918836]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge12" type="Node3D" parent="展陈与设备" unique_id=368000797]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -6.6800003, 1.047, -1.5300001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge12" unique_id=1974957948]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="RoofTileSample4" type="MeshInstance3D" parent="展陈与设备" unique_id=1942053090]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -6.4, 0.92, -1.71)
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("CylinderMesh_cs04d")
+
+[node name="TileRidge13" type="Node3D" parent="展陈与设备" unique_id=40745111]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -6.4, 1.047, -1.8900001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge13" unique_id=1450213723]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge14" type="Node3D" parent="展陈与设备" unique_id=1642768151]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -6.4, 1.047, -1.7700001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge14" unique_id=1617612789]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge15" type="Node3D" parent="展陈与设备" unique_id=1207648993]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -6.4, 1.047, -1.6500001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge15" unique_id=1310287269]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge16" type="Node3D" parent="展陈与设备" unique_id=555776828]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -6.4, 1.047, -1.5300001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge16" unique_id=477983563]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="RoofTileSample5" type="MeshInstance3D" parent="展陈与设备" unique_id=1266588367]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -6.1200004, 0.92, -1.71)
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("CylinderMesh_n5do7")
+
+[node name="TileRidge17" type="Node3D" parent="展陈与设备" unique_id=1234761742]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -6.1200004, 1.047, -1.8900001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge17" unique_id=1125938132]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge18" type="Node3D" parent="展陈与设备" unique_id=1093512879]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -6.1200004, 1.047, -1.7700001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge18" unique_id=2076989741]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge19" type="Node3D" parent="展陈与设备" unique_id=308416908]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -6.1200004, 1.047, -1.6500001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge19" unique_id=777352873]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge20" type="Node3D" parent="展陈与设备" unique_id=1368807524]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -6.1200004, 1.047, -1.5300001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge20" unique_id=1573164125]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="RoofTileSample6" type="MeshInstance3D" parent="展陈与设备" unique_id=1034945137]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -5.84, 0.92, -1.71)
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("CylinderMesh_1xgli")
+
+[node name="TileRidge21" type="Node3D" parent="展陈与设备" unique_id=116490788]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -5.84, 1.047, -1.8900001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge21" unique_id=1015380302]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge22" type="Node3D" parent="展陈与设备" unique_id=513935976]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -5.84, 1.047, -1.7700001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge22" unique_id=587930158]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge23" type="Node3D" parent="展陈与设备" unique_id=541245703]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -5.84, 1.047, -1.6500001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge23" unique_id=364880108]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge24" type="Node3D" parent="展陈与设备" unique_id=1174114105]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -5.84, 1.047, -1.5300001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge24" unique_id=681335974]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="RoofTileSample7" type="MeshInstance3D" parent="展陈与设备" unique_id=1986936076]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -5.5600004, 0.92, -1.71)
+material_override = SubResource("ShaderMaterial_xrqm7")
+mesh = SubResource("CylinderMesh_yvhks")
+
+[node name="TileRidge25" type="Node3D" parent="展陈与设备" unique_id=107419140]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -5.5600004, 1.047, -1.8900001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge25" unique_id=466327749]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge26" type="Node3D" parent="展陈与设备" unique_id=1807321706]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -5.5600004, 1.047, -1.7700001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge26" unique_id=912872082]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge27" type="Node3D" parent="展陈与设备" unique_id=2134284574]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -5.5600004, 1.047, -1.6500001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge27" unique_id=1648833143]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="TileRidge28" type="Node3D" parent="展陈与设备" unique_id=615274461]
+transform = Transform3D(0.99820054, 0, 0.059964005, 0, 1, 0, -0.059964005, 0, 0.99820054, -5.5600004, 1.047, -1.5300001)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TileRidge28" unique_id=1527628022]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("BoxMesh_ruslm")
+
+[node name="Sign6" type="Label3D" parent="展陈与设备" unique_id=455201907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.32, 0.61, -1.3000001)
+pixel_size = 0.003125
+modulate = Color(0.95686275, 0.9019608, 0.78431374, 1)
+text = "城楼瓦件  ·  展陈复制件"
+font_size = 48
+outline_size = 0
+
+[node name="MuseumShippingCrate" type="StaticBody3D" parent="展陈与设备" unique_id=1083894261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.42, 0.39, -1.68)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/MuseumShippingCrate" unique_id=1503845230]
+material_override = SubResource("ShaderMaterial_mpbn2")
+mesh = SubResource("PrimitiveMesh_wfygu")
+
+[node name="Collision" type="CollisionShape3D" parent="展陈与设备/MuseumShippingCrate" unique_id=422156794]
+shape = SubResource("BoxShape3D_nu1nq")
+
+[node name="CrateCap" type="Node3D" parent="展陈与设备" unique_id=1421269926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.42, 0.81, -1.68)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/CrateCap" unique_id=1755783603]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_0e002")
+
+[node name="CrateSplice" type="Node3D" parent="展陈与设备" unique_id=1825971240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9399996, 0.39, -1.28)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/CrateSplice" unique_id=1491634547]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_cycs3")
+
+[node name="CrateSplice2" type="Node3D" parent="展陈与设备" unique_id=1834674694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8999996, 0.39, -1.28)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/CrateSplice2" unique_id=2025049649]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_cycs3")
+
+[node name="Sign7" type="Label3D" parent="展陈与设备" unique_id=1295473593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.42, 0.47, -1.253)
+pixel_size = 0.0027083333
+modulate = Color(0.95686275, 0.9019608, 0.78431374, 1)
+text = "FRAGILE"
+font_size = 48
+outline_size = 0
+
+[node name="MuseumShippingCrate2" type="StaticBody3D" parent="展陈与设备" unique_id=790701473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9399996, 0.39, -1.68)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/MuseumShippingCrate2" unique_id=1620436171]
+material_override = SubResource("ShaderMaterial_mpbn2")
+mesh = SubResource("PrimitiveMesh_wfygu")
+
+[node name="Collision" type="CollisionShape3D" parent="展陈与设备/MuseumShippingCrate2" unique_id=1790263282]
+shape = SubResource("BoxShape3D_vjkdp")
+
+[node name="CrateCap2" type="Node3D" parent="展陈与设备" unique_id=803022402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9399996, 0.81, -1.68)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/CrateCap2" unique_id=1313357311]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_0e002")
+
+[node name="CrateSplice3" type="Node3D" parent="展陈与设备" unique_id=1588595873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.46, 0.39, -1.28)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/CrateSplice3" unique_id=1942620267]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_cycs3")
+
+[node name="CrateSplice4" type="Node3D" parent="展陈与设备" unique_id=1662897185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.42, 0.39, -1.28)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/CrateSplice4" unique_id=16047044]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_cycs3")
+
+[node name="Sign8" type="Label3D" parent="展陈与设备" unique_id=1442719268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9399996, 0.47, -1.253)
+pixel_size = 0.0027083333
+modulate = Color(0.95686275, 0.9019608, 0.78431374, 1)
+text = "FRAGILE"
+font_size = 48
+outline_size = 0
+
+[node name="WayfindingChevron" type="Node3D" parent="展陈与设备" unique_id=1489235558]
+transform = Transform3D(0.8253356, 0, -0.5646425, 0, 1, 0, 0.5646425, 0, 0.8253356, -4.36, 0.018, 1.665)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WayfindingChevron" unique_id=509140004]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ci4u3")
+
+[node name="WayfindingChevron2" type="Node3D" parent="展陈与设备" unique_id=1258042907]
+transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, -4.36, 0.018, 1.895)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WayfindingChevron2" unique_id=1569809726]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ci4u3")
+
+[node name="WayfindingChevron3" type="Node3D" parent="展陈与设备" unique_id=1239692438]
+transform = Transform3D(0.8253356, 0, -0.5646425, 0, 1, 0, 0.5646425, 0, 0.8253356, -3.8400002, 0.018, 1.665)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WayfindingChevron3" unique_id=857404840]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ci4u3")
+
+[node name="WayfindingChevron4" type="Node3D" parent="展陈与设备" unique_id=1508676477]
+transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, -3.8400002, 0.018, 1.895)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WayfindingChevron4" unique_id=88959492]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ci4u3")
+
+[node name="WayfindingChevron5" type="Node3D" parent="展陈与设备" unique_id=1244828642]
+transform = Transform3D(0.8253356, 0, -0.5646425, 0, 1, 0, 0.5646425, 0, 0.8253356, -3.3200002, 0.018, 1.665)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WayfindingChevron5" unique_id=1618180566]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ci4u3")
+
+[node name="WayfindingChevron6" type="Node3D" parent="展陈与设备" unique_id=637925769]
+transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, -3.3200002, 0.018, 1.895)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WayfindingChevron6" unique_id=2074771349]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ci4u3")
+
+[node name="WayfindingChevron7" type="Node3D" parent="展陈与设备" unique_id=2001135873]
+transform = Transform3D(0.8253356, 0, -0.5646425, 0, 1, 0, 0.5646425, 0, 0.8253356, -2.8000002, 0.018, 1.665)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WayfindingChevron7" unique_id=1525685968]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ci4u3")
+
+[node name="WayfindingChevron8" type="Node3D" parent="展陈与设备" unique_id=981580277]
+transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, -2.8000002, 0.018, 1.895)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WayfindingChevron8" unique_id=680364163]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ci4u3")
+
+[node name="WayfindingChevron9" type="Node3D" parent="展陈与设备" unique_id=1785555803]
+transform = Transform3D(0.8253356, 0, -0.5646425, 0, 1, 0, 0.5646425, 0, 0.8253356, 4.87, 0.018, 0.20499998)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WayfindingChevron9" unique_id=886390929]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ci4u3")
+
+[node name="WayfindingChevron10" type="Node3D" parent="展陈与设备" unique_id=831986096]
+transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, 4.87, 0.018, 0.435)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WayfindingChevron10" unique_id=778957272]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ci4u3")
+
+[node name="WayfindingChevron11" type="Node3D" parent="展陈与设备" unique_id=562077359]
+transform = Transform3D(0.8253356, 0, -0.5646425, 0, 1, 0, 0.5646425, 0, 0.8253356, 5.39, 0.018, 0.20499998)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WayfindingChevron11" unique_id=2103444006]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ci4u3")
+
+[node name="WayfindingChevron12" type="Node3D" parent="展陈与设备" unique_id=298550879]
+transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, 5.39, 0.018, 0.435)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WayfindingChevron12" unique_id=949927145]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ci4u3")
+
+[node name="WayfindingChevron13" type="Node3D" parent="展陈与设备" unique_id=500712695]
+transform = Transform3D(0.8253356, 0, -0.5646425, 0, 1, 0, 0.5646425, 0, 0.8253356, 5.91, 0.018, 0.20499998)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WayfindingChevron13" unique_id=638682966]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ci4u3")
+
+[node name="WayfindingChevron14" type="Node3D" parent="展陈与设备" unique_id=1194700510]
+transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, 5.91, 0.018, 0.435)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WayfindingChevron14" unique_id=1535224474]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ci4u3")
+
+[node name="WayfindingChevron15" type="Node3D" parent="展陈与设备" unique_id=366543504]
+transform = Transform3D(0.8253356, 0, -0.5646425, 0, 1, 0, 0.5646425, 0, 0.8253356, 6.43, 0.018, 0.20499998)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WayfindingChevron15" unique_id=1161539279]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ci4u3")
+
+[node name="WayfindingChevron16" type="Node3D" parent="展陈与设备" unique_id=258579127]
+transform = Transform3D(0.8253356, 0, 0.5646425, 0, 1, 0, -0.5646425, 0, 0.8253356, 6.43, 0.018, 0.435)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WayfindingChevron16" unique_id=1013575532]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ci4u3")
+
+[node name="Sign9" type="Label3D" parent="展陈与设备" unique_id=136220952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.22, 1.89)
+pixel_size = 0.004583333
+modulate = Color(0.95686275, 0.9019608, 0.78431374, 1)
+text = "检修层"
+font_size = 48
+outline_size = 0
+
+[node name="Sign10" type="Label3D" parent="展陈与设备" unique_id=1752285419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.62, 1.42, -2.36)
+pixel_size = 0.00625
+modulate = Color(0.95686275, 0.9019608, 0.78431374, 1)
+text = "物料通道  →"
+font_size = 48
+outline_size = 0
+
+[node name="TimeControlConsole" type="Node3D" parent="展陈与设备" unique_id=1869281715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, -2.86, 3.2)
+
+[node name="ConsoleFoot" type="Node3D" parent="展陈与设备/TimeControlConsole" unique_id=2008792679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TimeControlConsole/ConsoleFoot" unique_id=873892051]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_0xqou")
+
+[node name="ConsoleHousing" type="Node3D" parent="展陈与设备/TimeControlConsole" unique_id=1157039318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TimeControlConsole/ConsoleHousing" unique_id=1552634147]
+material_override = SubResource("StandardMaterial3D_t8wkk")
+mesh = SubResource("PrimitiveMesh_x0pxs")
+
+[node name="ConsoleBackFrame" type="Node3D" parent="展陈与设备/TimeControlConsole" unique_id=2017561493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.055)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TimeControlConsole/ConsoleBackFrame" unique_id=115215996]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_yviro")
+
+[node name="Readout" type="Node3D" parent="展陈与设备/TimeControlConsole" unique_id=369738907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0.239)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TimeControlConsole/Readout" unique_id=107504679]
+material_override = SubResource("StandardMaterial3D_utmss")
+mesh = SubResource("BoxMesh_e6u1q")
+
+[node name="Sign" type="Label3D" parent="展陈与设备/TimeControlConsole" unique_id=589399361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0.263)
+pixel_size = 0.0027708334
+modulate = Color(0.12156863, 0.20392157, 0.23529412, 1)
+text = "货梯位姿"
+font_size = 48
+outline_size = 0
+
+[node name="ConsoleBadge" type="Node3D" parent="展陈与设备/TimeControlConsole" unique_id=170382252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.58, 0.327)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/TimeControlConsole/ConsoleBadge" unique_id=369039358]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_n5bjg")
+
+[node name="Sign2" type="Label3D" parent="展陈与设备/TimeControlConsole" unique_id=2077113483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.58, 0.35)
+pixel_size = 0.0015208333
+modulate = Color(0.95686275, 0.9019608, 0.78431374, 1)
+text = "TIMELINE"
+font_size = 48
+outline_size = 0
+
+[node name="EmergencyStop" type="MeshInstance3D" parent="展陈与设备/TimeControlConsole" unique_id=743511918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41, 0.95, 0.18)
+material_override = SubResource("StandardMaterial3D_31dgv")
+mesh = SubResource("CylinderMesh_ml0d2")
+
+[node name="ConsoleButton" type="MeshInstance3D" parent="展陈与设备/TimeControlConsole" unique_id=1432704569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.949, 0.22)
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("CylinderMesh_igwtu")
+
+[node name="ConsoleButton2" type="MeshInstance3D" parent="展陈与设备/TimeControlConsole" unique_id=324988564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.949, 0.22)
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("CylinderMesh_21lk0")
+
+[node name="ConsoleButton3" type="MeshInstance3D" parent="展陈与设备/TimeControlConsole" unique_id=868088139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.949, 0.22)
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("CylinderMesh_kam62")
+
+[node name="ConsoleButton4" type="MeshInstance3D" parent="展陈与设备/TimeControlConsole" unique_id=1086637635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.949, 0.22)
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("CylinderMesh_p7tse")
+
+[node name="栏杆与标线" type="Node3D" parent="." unique_id=1129195417]
+
+[node name="GuardrailBar" type="Node3D" parent="栏杆与标线" unique_id=833316093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.49, 0.42, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailBar" unique_id=2045612827]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_eled7")
+
+[node name="GuardrailBar2" type="Node3D" parent="栏杆与标线" unique_id=502218311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.49, 0.88, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailBar2" unique_id=427333812]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_eled7")
+
+[node name="GuardrailPost" type="Node3D" parent="栏杆与标线" unique_id=821960713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.78, 0.43, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost" unique_id=1485408037]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate" type="Node3D" parent="栏杆与标线" unique_id=1842221962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.78, 0.028, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate" unique_id=1880227333]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost2" type="Node3D" parent="栏杆与标线" unique_id=1160846781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.683333, 0.43, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost2" unique_id=529077143]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate2" type="Node3D" parent="栏杆与标线" unique_id=414634053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.683333, 0.028, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate2" unique_id=1246808633]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost3" type="Node3D" parent="栏杆与标线" unique_id=1829468267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.586666, 0.43, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost3" unique_id=211116756]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate3" type="Node3D" parent="栏杆与标线" unique_id=791303167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.586666, 0.028, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate3" unique_id=1830215314]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost4" type="Node3D" parent="栏杆与标线" unique_id=599520794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.49, 0.43, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost4" unique_id=1322424558]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate4" type="Node3D" parent="栏杆与标线" unique_id=437768483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.49, 0.028, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate4" unique_id=1270120238]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost5" type="Node3D" parent="栏杆与标线" unique_id=30174451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.393333, 0.43, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost5" unique_id=1060720591]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate5" type="Node3D" parent="栏杆与标线" unique_id=427075450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.393333, 0.028, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate5" unique_id=1843692153]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost6" type="Node3D" parent="栏杆与标线" unique_id=743718372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2966666, 0.43, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost6" unique_id=208625246]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate6" type="Node3D" parent="栏杆与标线" unique_id=976557497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2966666, 0.028, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate6" unique_id=2045768582]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost7" type="Node3D" parent="栏杆与标线" unique_id=258112561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1999998, 0.43, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost7" unique_id=1377548821]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate7" type="Node3D" parent="栏杆与标线" unique_id=1851110546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1999998, 0.028, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate7" unique_id=1626881665]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailCollider" type="StaticBody3D" parent="栏杆与标线" unique_id=1583903916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.49, 0.49, 2.59)
+
+[node name="@CollisionShape3D@47" type="CollisionShape3D" parent="栏杆与标线/GuardrailCollider" unique_id=561205389]
+shape = SubResource("BoxShape3D_kmuu6")
+
+[node name="GuardrailBar3" type="Node3D" parent="栏杆与标线" unique_id=557740754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.49, 0.42, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailBar3" unique_id=2083721836]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_eled7")
+
+[node name="GuardrailBar4" type="Node3D" parent="栏杆与标线" unique_id=1819493618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.49, 0.88, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailBar4" unique_id=566710942]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_eled7")
+
+[node name="GuardrailPost8" type="Node3D" parent="栏杆与标线" unique_id=385435276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.78, 0.43, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost8" unique_id=984995339]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate8" type="Node3D" parent="栏杆与标线" unique_id=858940848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.78, 0.028, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate8" unique_id=830843581]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost9" type="Node3D" parent="栏杆与标线" unique_id=943737586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.683333, 0.43, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost9" unique_id=1789860966]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate9" type="Node3D" parent="栏杆与标线" unique_id=1754307577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.683333, 0.028, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate9" unique_id=2073458640]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost10" type="Node3D" parent="栏杆与标线" unique_id=1980045415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.586666, 0.43, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost10" unique_id=1024986622]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate10" type="Node3D" parent="栏杆与标线" unique_id=1025158614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.586666, 0.028, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate10" unique_id=2033122263]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost11" type="Node3D" parent="栏杆与标线" unique_id=1859113677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.49, 0.43, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost11" unique_id=557559877]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate11" type="Node3D" parent="栏杆与标线" unique_id=1029428863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.49, 0.028, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate11" unique_id=1721742839]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost12" type="Node3D" parent="栏杆与标线" unique_id=620518842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.393333, 0.43, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost12" unique_id=1823966387]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate12" type="Node3D" parent="栏杆与标线" unique_id=1932415145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.393333, 0.028, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate12" unique_id=288807810]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost13" type="Node3D" parent="栏杆与标线" unique_id=185331948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2966666, 0.43, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost13" unique_id=1330276547]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate13" type="Node3D" parent="栏杆与标线" unique_id=1752331022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2966666, 0.028, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate13" unique_id=1876751752]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost14" type="Node3D" parent="栏杆与标线" unique_id=577646738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1999998, 0.43, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost14" unique_id=303571048]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate14" type="Node3D" parent="栏杆与标线" unique_id=2049354712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1999998, 0.028, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate14" unique_id=2051197800]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailCollider2" type="StaticBody3D" parent="栏杆与标线" unique_id=25624986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.49, 0.49, -2.59)
+
+[node name="@CollisionShape3D@48" type="CollisionShape3D" parent="栏杆与标线/GuardrailCollider2" unique_id=1804914655]
+shape = SubResource("BoxShape3D_tpndv")
+
+[node name="GuardrailBar5" type="Node3D" parent="栏杆与标线" unique_id=1671890377]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.7, 0.42, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailBar5" unique_id=1147382409]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_2xgee")
+
+[node name="GuardrailBar6" type="Node3D" parent="栏杆与标线" unique_id=1029743606]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.7, 0.88, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailBar6" unique_id=151971989]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_2xgee")
+
+[node name="GuardrailPost15" type="Node3D" parent="栏杆与标线" unique_id=1933337286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 0.43, -2.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost15" unique_id=1764733479]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate15" type="Node3D" parent="栏杆与标线" unique_id=749134371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 0.028, -2.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate15" unique_id=491809692]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost16" type="Node3D" parent="栏杆与标线" unique_id=1763949524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 0.43, -1.56)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost16" unique_id=1421418789]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate16" type="Node3D" parent="栏杆与标线" unique_id=1691363074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 0.028, -1.56)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate16" unique_id=1709518256]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost17" type="Node3D" parent="栏杆与标线" unique_id=1957914333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 0.43, -0.52)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost17" unique_id=1380378545]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate17" type="Node3D" parent="栏杆与标线" unique_id=482688912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 0.028, -0.52)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate17" unique_id=1887436231]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost18" type="Node3D" parent="栏杆与标线" unique_id=528661920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 0.43, 0.5200002)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost18" unique_id=805509931]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate18" type="Node3D" parent="栏杆与标线" unique_id=1020164518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 0.028, 0.5200002)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate18" unique_id=232721448]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost19" type="Node3D" parent="栏杆与标线" unique_id=123361297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 0.43, 1.56)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost19" unique_id=1399721229]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate19" type="Node3D" parent="栏杆与标线" unique_id=1510928374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 0.028, 1.56)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate19" unique_id=560904688]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost20" type="Node3D" parent="栏杆与标线" unique_id=1442806752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 0.43, 2.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost20" unique_id=377364486]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate20" type="Node3D" parent="栏杆与标线" unique_id=799076273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, 0.028, 2.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate20" unique_id=760883239]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailCollider3" type="StaticBody3D" parent="栏杆与标线" unique_id=1528202245]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.7, 0.49, 0)
+
+[node name="@CollisionShape3D@49" type="CollisionShape3D" parent="栏杆与标线/GuardrailCollider3" unique_id=2049921528]
+shape = SubResource("BoxShape3D_aqd05")
+
+[node name="RailSill" type="Node3D" parent="栏杆与标线" unique_id=1181513177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.22, -0.07, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/RailSill" unique_id=1434495087]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_iko1w")
+
+[node name="ThresholdMarker" type="Node3D" parent="栏杆与标线" unique_id=1323804261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 0.013, -1.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker" unique_id=1607138523]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker2" type="Node3D" parent="栏杆与标线" unique_id=765890996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 0.013, -1.174)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker2" unique_id=1779906465]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker3" type="Node3D" parent="栏杆与标线" unique_id=1528731011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 0.013, -0.948)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker3" unique_id=1029157189]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker4" type="Node3D" parent="栏杆与标线" unique_id=942579469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 0.013, -0.722)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker4" unique_id=2083672409]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker5" type="Node3D" parent="栏杆与标线" unique_id=2004430706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 0.013, -0.496)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker5" unique_id=242999036]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker6" type="Node3D" parent="栏杆与标线" unique_id=134094874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 0.013, -0.27)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker6" unique_id=1605850677]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker7" type="Node3D" parent="栏杆与标线" unique_id=783935432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 0.013, -0.044)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker7" unique_id=1933015221]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker8" type="Node3D" parent="栏杆与标线" unique_id=1372151668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 0.013, 0.182)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker8" unique_id=171268917]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker9" type="Node3D" parent="栏杆与标线" unique_id=261954180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 0.013, 0.408)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker9" unique_id=2136259776]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker10" type="Node3D" parent="栏杆与标线" unique_id=1417732118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 0.013, 0.634)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker10" unique_id=1720502404]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker11" type="Node3D" parent="栏杆与标线" unique_id=1735938056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 0.013, 0.86)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker11" unique_id=1969590763]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker12" type="Node3D" parent="栏杆与标线" unique_id=1084817901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 0.013, 1.086)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker12" unique_id=434337535]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker13" type="Node3D" parent="栏杆与标线" unique_id=2082879111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 0.013, 1.312)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker13" unique_id=288927560]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="GuardrailBar7" type="Node3D" parent="栏杆与标线" unique_id=1362040613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49, 0.42, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailBar7" unique_id=1954489725]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_eled7")
+
+[node name="GuardrailBar8" type="Node3D" parent="栏杆与标线" unique_id=687856610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49, 0.88, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailBar8" unique_id=798664060]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_eled7")
+
+[node name="GuardrailPost21" type="Node3D" parent="栏杆与标线" unique_id=496699068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.43, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost21" unique_id=1048825383]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate21" type="Node3D" parent="栏杆与标线" unique_id=1249341678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.028, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate21" unique_id=1719163782]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost22" type="Node3D" parent="栏杆与标线" unique_id=847417571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2966666, 0.43, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost22" unique_id=1452670557]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate22" type="Node3D" parent="栏杆与标线" unique_id=740246580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2966666, 0.028, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate22" unique_id=2039263566]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost23" type="Node3D" parent="栏杆与标线" unique_id=2008734359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3933334, 0.43, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost23" unique_id=1357505136]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate23" type="Node3D" parent="栏杆与标线" unique_id=402801782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3933334, 0.028, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate23" unique_id=240854690]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost24" type="Node3D" parent="栏杆与标线" unique_id=168180875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49, 0.43, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost24" unique_id=736532906]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate24" type="Node3D" parent="栏杆与标线" unique_id=921817808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49, 0.028, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate24" unique_id=1426904674]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost25" type="Node3D" parent="栏杆与标线" unique_id=1308873875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.586667, 0.43, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost25" unique_id=1449517617]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate25" type="Node3D" parent="栏杆与标线" unique_id=2082582338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.586667, 0.028, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate25" unique_id=681385996]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost26" type="Node3D" parent="栏杆与标线" unique_id=1000978315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6833334, 0.43, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost26" unique_id=11225031]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate26" type="Node3D" parent="栏杆与标线" unique_id=720053468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6833334, 0.028, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate26" unique_id=1375041674]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost27" type="Node3D" parent="栏杆与标线" unique_id=218103969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.78, 0.43, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost27" unique_id=1212459693]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate27" type="Node3D" parent="栏杆与标线" unique_id=1884945830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.78, 0.028, 2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate27" unique_id=2087956120]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailCollider4" type="StaticBody3D" parent="栏杆与标线" unique_id=541993936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49, 0.49, 2.59)
+
+[node name="@CollisionShape3D@50" type="CollisionShape3D" parent="栏杆与标线/GuardrailCollider4" unique_id=646156395]
+shape = SubResource("BoxShape3D_6qjpa")
+
+[node name="GuardrailBar9" type="Node3D" parent="栏杆与标线" unique_id=670438564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49, 0.42, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailBar9" unique_id=145882758]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_eled7")
+
+[node name="GuardrailBar10" type="Node3D" parent="栏杆与标线" unique_id=1949484649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49, 0.88, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailBar10" unique_id=1011101647]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_eled7")
+
+[node name="GuardrailPost28" type="Node3D" parent="栏杆与标线" unique_id=616391553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.43, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost28" unique_id=1196612364]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate28" type="Node3D" parent="栏杆与标线" unique_id=1488389597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.028, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate28" unique_id=1879855463]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost29" type="Node3D" parent="栏杆与标线" unique_id=1051090240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2966666, 0.43, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost29" unique_id=796687855]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate29" type="Node3D" parent="栏杆与标线" unique_id=1384840041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2966666, 0.028, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate29" unique_id=584500286]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost30" type="Node3D" parent="栏杆与标线" unique_id=408968663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3933334, 0.43, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost30" unique_id=1139818167]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate30" type="Node3D" parent="栏杆与标线" unique_id=1933951892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3933334, 0.028, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate30" unique_id=1396645576]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost31" type="Node3D" parent="栏杆与标线" unique_id=1218940525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49, 0.43, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost31" unique_id=396653545]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate31" type="Node3D" parent="栏杆与标线" unique_id=1292869904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49, 0.028, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate31" unique_id=1033225422]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost32" type="Node3D" parent="栏杆与标线" unique_id=934240780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.586667, 0.43, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost32" unique_id=818528248]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate32" type="Node3D" parent="栏杆与标线" unique_id=2061940292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.586667, 0.028, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate32" unique_id=699664740]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost33" type="Node3D" parent="栏杆与标线" unique_id=1525046445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6833334, 0.43, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost33" unique_id=39828085]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate33" type="Node3D" parent="栏杆与标线" unique_id=968873249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6833334, 0.028, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate33" unique_id=1469384385]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost34" type="Node3D" parent="栏杆与标线" unique_id=1476959357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.78, 0.43, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost34" unique_id=1998384888]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate34" type="Node3D" parent="栏杆与标线" unique_id=527705652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.78, 0.028, -2.59)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate34" unique_id=894059500]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailCollider5" type="StaticBody3D" parent="栏杆与标线" unique_id=301505956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.49, 0.49, -2.59)
+
+[node name="@CollisionShape3D@51" type="CollisionShape3D" parent="栏杆与标线/GuardrailCollider5" unique_id=1647081054]
+shape = SubResource("BoxShape3D_gnkeg")
+
+[node name="GuardrailBar11" type="Node3D" parent="栏杆与标线" unique_id=1873204252]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.7, 0.42, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailBar11" unique_id=1036651609]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_2xgee")
+
+[node name="GuardrailBar12" type="Node3D" parent="栏杆与标线" unique_id=2043026504]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.7, 0.88, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailBar12" unique_id=35523460]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_2xgee")
+
+[node name="GuardrailPost35" type="Node3D" parent="栏杆与标线" unique_id=666292160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0.43, -2.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost35" unique_id=1626615818]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate35" type="Node3D" parent="栏杆与标线" unique_id=825254109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0.028, -2.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate35" unique_id=158119210]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost36" type="Node3D" parent="栏杆与标线" unique_id=282047437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0.43, -1.56)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost36" unique_id=272530856]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate36" type="Node3D" parent="栏杆与标线" unique_id=644189918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0.028, -1.56)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate36" unique_id=464951274]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost37" type="Node3D" parent="栏杆与标线" unique_id=1322614537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0.43, -0.52)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost37" unique_id=716958291]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate37" type="Node3D" parent="栏杆与标线" unique_id=1658610223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0.028, -0.52)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate37" unique_id=1080215088]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost38" type="Node3D" parent="栏杆与标线" unique_id=609172441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0.43, 0.5200002)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost38" unique_id=1828441741]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate38" type="Node3D" parent="栏杆与标线" unique_id=1823089372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0.028, 0.5200002)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate38" unique_id=742942005]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost39" type="Node3D" parent="栏杆与标线" unique_id=184114388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0.43, 1.56)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost39" unique_id=369278295]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate39" type="Node3D" parent="栏杆与标线" unique_id=2022583821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0.028, 1.56)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate39" unique_id=644929900]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost40" type="Node3D" parent="栏杆与标线" unique_id=1134685762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0.43, 2.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost40" unique_id=1718495798]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate40" type="Node3D" parent="栏杆与标线" unique_id=2131165817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0.028, 2.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate40" unique_id=1373148006]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailCollider6" type="StaticBody3D" parent="栏杆与标线" unique_id=1623867366]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.7, 0.49, 0)
+
+[node name="@CollisionShape3D@52" type="CollisionShape3D" parent="栏杆与标线/GuardrailCollider6" unique_id=1144970524]
+shape = SubResource("BoxShape3D_w2eri")
+
+[node name="RailSill2" type="Node3D" parent="栏杆与标线" unique_id=1238557141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.22, -0.07, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/RailSill2" unique_id=1053415785]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_iko1w")
+
+[node name="ThresholdMarker14" type="Node3D" parent="栏杆与标线" unique_id=1109256507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32, 0.013, -1.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker14" unique_id=296684825]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker15" type="Node3D" parent="栏杆与标线" unique_id=92726882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32, 0.013, -1.174)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker15" unique_id=915792955]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker16" type="Node3D" parent="栏杆与标线" unique_id=1638428743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32, 0.013, -0.948)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker16" unique_id=1097173797]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker17" type="Node3D" parent="栏杆与标线" unique_id=1499402728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32, 0.013, -0.722)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker17" unique_id=1765840411]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker18" type="Node3D" parent="栏杆与标线" unique_id=1250766320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32, 0.013, -0.496)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker18" unique_id=2008246327]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker19" type="Node3D" parent="栏杆与标线" unique_id=989215206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32, 0.013, -0.27)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker19" unique_id=1793701630]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker20" type="Node3D" parent="栏杆与标线" unique_id=1127474546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32, 0.013, -0.044)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker20" unique_id=201618927]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker21" type="Node3D" parent="栏杆与标线" unique_id=1466476514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32, 0.013, 0.182)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker21" unique_id=75154982]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker22" type="Node3D" parent="栏杆与标线" unique_id=1514026895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32, 0.013, 0.408)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker22" unique_id=1932743388]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker23" type="Node3D" parent="栏杆与标线" unique_id=1877530365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32, 0.013, 0.634)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker23" unique_id=55897064]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker24" type="Node3D" parent="栏杆与标线" unique_id=1775224067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32, 0.013, 0.86)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker24" unique_id=208766677]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker25" type="Node3D" parent="栏杆与标线" unique_id=1870810399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32, 0.013, 1.086)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker25" unique_id=1296800005]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="ThresholdMarker26" type="Node3D" parent="栏杆与标线" unique_id=473079029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32, 0.013, 1.312)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ThresholdMarker26" unique_id=219787972]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_hmpjt")
+
+[node name="GuardrailBar13" type="Node3D" parent="栏杆与标线" unique_id=1055193270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.44, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailBar13" unique_id=267764410]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_baf4f")
+
+[node name="GuardrailBar14" type="Node3D" parent="栏杆与标线" unique_id=830350769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.98, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailBar14" unique_id=1601689600]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_baf4f")
+
+[node name="GuardrailPost41" type="Node3D" parent="栏杆与标线" unique_id=1564400170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, -2.43, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost41" unique_id=2015153889]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate41" type="Node3D" parent="栏杆与标线" unique_id=1475590746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, -2.832, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate41" unique_id=2060111095]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost42" type="Node3D" parent="栏杆与标线" unique_id=1271847492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.457143, -2.43, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost42" unique_id=219943924]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate42" type="Node3D" parent="栏杆与标线" unique_id=671609365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.457143, -2.832, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate42" unique_id=1443220746]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost43" type="Node3D" parent="栏杆与标线" unique_id=2117906361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2142854, -2.43, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost43" unique_id=891695030]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate43" type="Node3D" parent="栏杆与标线" unique_id=1360370192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2142854, -2.832, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate43" unique_id=722657682]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost44" type="Node3D" parent="栏杆与标线" unique_id=1736668968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9714284, -2.43, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost44" unique_id=1903994884]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate44" type="Node3D" parent="栏杆与标线" unique_id=209279028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9714284, -2.832, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate44" unique_id=572532493]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost45" type="Node3D" parent="栏杆与标线" unique_id=576741100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.728571, -2.43, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost45" unique_id=1132699357]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate45" type="Node3D" parent="栏杆与标线" unique_id=1427854932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.728571, -2.832, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate45" unique_id=2139651057]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost46" type="Node3D" parent="栏杆与标线" unique_id=1288375679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.485714, -2.43, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost46" unique_id=1335608703]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate46" type="Node3D" parent="栏杆与标线" unique_id=2051755136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.485714, -2.832, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate46" unique_id=1677669632]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost47" type="Node3D" parent="栏杆与标线" unique_id=1719284833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.242857, -2.43, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost47" unique_id=352023368]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate47" type="Node3D" parent="栏杆与标线" unique_id=2127820917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.242857, -2.832, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate47" unique_id=652282564]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost48" type="Node3D" parent="栏杆与标线" unique_id=1613736645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.43, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost48" unique_id=411227250]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate48" type="Node3D" parent="栏杆与标线" unique_id=2087759187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.832, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate48" unique_id=698282750]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost49" type="Node3D" parent="栏杆与标线" unique_id=148807209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2428579, -2.43, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost49" unique_id=1891406889]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate49" type="Node3D" parent="栏杆与标线" unique_id=1884640559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2428579, -2.832, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate49" unique_id=1217907893]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost50" type="Node3D" parent="栏杆与标线" unique_id=1383196744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.485714, -2.43, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost50" unique_id=1489258037]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate50" type="Node3D" parent="栏杆与标线" unique_id=531111020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.485714, -2.832, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate50" unique_id=2070553939]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost51" type="Node3D" parent="栏杆与标线" unique_id=359459672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.728572, -2.43, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost51" unique_id=1954149555]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate51" type="Node3D" parent="栏杆与标线" unique_id=995240590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.728572, -2.832, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate51" unique_id=1526186912]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost52" type="Node3D" parent="栏杆与标线" unique_id=1764154605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.971428, -2.43, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost52" unique_id=1676527897]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate52" type="Node3D" parent="栏杆与标线" unique_id=872470028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.971428, -2.832, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate52" unique_id=867749656]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost53" type="Node3D" parent="栏杆与标线" unique_id=1028594052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.214286, -2.43, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost53" unique_id=1975057420]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate53" type="Node3D" parent="栏杆与标线" unique_id=1506276976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.214286, -2.832, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate53" unique_id=368638003]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost54" type="Node3D" parent="栏杆与标线" unique_id=1851258526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.457143, -2.43, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost54" unique_id=674028974]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate54" type="Node3D" parent="栏杆与标线" unique_id=2080126187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.457143, -2.832, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate54" unique_id=1901965719]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailPost55" type="Node3D" parent="栏杆与标线" unique_id=2079478799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, -2.43, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPost55" unique_id=853461390]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_6kan1")
+
+[node name="GuardrailPlate55" type="Node3D" parent="栏杆与标线" unique_id=1403481873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, -2.832, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/GuardrailPlate55" unique_id=1302109633]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_4iw3r")
+
+[node name="GuardrailCollider7" type="StaticBody3D" parent="栏杆与标线" unique_id=1250418108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.37, 4.57)
+
+[node name="@CollisionShape3D@53" type="CollisionShape3D" parent="栏杆与标线/GuardrailCollider7" unique_id=1997676890]
+shape = SubResource("BoxShape3D_7e3du")
+
+[node name="LiftGuideRail" type="Node3D" parent="栏杆与标线" unique_id=1727582726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, -1.37, -1.65)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/LiftGuideRail" unique_id=1048219457]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_wx7rn")
+
+[node name="LiftGuideRail2" type="Node3D" parent="栏杆与标线" unique_id=1069537487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, -1.37, -1.65)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/LiftGuideRail2" unique_id=1891507244]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_wx7rn")
+
+[node name="ExitMarker" type="Node3D" parent="栏杆与标线" unique_id=87677986]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.68, 0, 0.3)
+
+[node name="ExitJamb" type="Node3D" parent="栏杆与标线/ExitMarker" unique_id=735859156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 1.14, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ExitMarker/ExitJamb" unique_id=1910688661]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_78bbf")
+
+[node name="ExitSafetyStrip" type="Node3D" parent="栏杆与标线/ExitMarker" unique_id=488051289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 1.23, 0.057)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ExitMarker/ExitSafetyStrip" unique_id=1541699405]
+material_override = SubResource("StandardMaterial3D_utmss")
+mesh = SubResource("BoxMesh_qpdf7")
+
+[node name="ExitJamb2" type="Node3D" parent="栏杆与标线/ExitMarker" unique_id=568936935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.14, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ExitMarker/ExitJamb2" unique_id=229590616]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_78bbf")
+
+[node name="ExitSafetyStrip2" type="Node3D" parent="栏杆与标线/ExitMarker" unique_id=1757532402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.23, 0.057)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ExitMarker/ExitSafetyStrip2" unique_id=174642774]
+material_override = SubResource("StandardMaterial3D_utmss")
+mesh = SubResource("BoxMesh_qpdf7")
+
+[node name="ExitHeader" type="Node3D" parent="栏杆与标线/ExitMarker" unique_id=1047115034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.22, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ExitMarker/ExitHeader" unique_id=1439937887]
+material_override = SubResource("StandardMaterial3D_t8wkk")
+mesh = SubResource("BoxMesh_11rw7")
+
+[node name="Sign" type="Label3D" parent="栏杆与标线/ExitMarker" unique_id=1899109236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.22, 0.095)
+pixel_size = 0.0029166667
+modulate = Color(0.95686275, 0.9019608, 0.78431374, 1)
+text = "出口   EXIT"
+font_size = 48
+outline_size = 0
+
+[node name="ExitFloorMark" type="Node3D" parent="栏杆与标线/ExitMarker" unique_id=982711793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.013, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ExitMarker/ExitFloorMark" unique_id=1601815075]
+material_override = SubResource("StandardMaterial3D_utmss")
+mesh = SubResource("BoxMesh_yfnfw")
+
+[node name="机关部件" type="Node3D" parent="." unique_id=1867462862]
+
+[node name="CargoLift" type="Node3D" parent="机关部件" unique_id=716966153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.86, 0)
+
+[node name="ElevatorFloor" type="StaticBody3D" parent="机关部件/CargoLift" unique_id=486944792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/ElevatorFloor" unique_id=1622174850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+material_override = SubResource("StandardMaterial3D_2rkqc")
+mesh = SubResource("PrimitiveMesh_l5nvp")
+
+[node name="Collision" type="CollisionShape3D" parent="机关部件/CargoLift/ElevatorFloor" unique_id=872238557]
+shape = SubResource("BoxShape3D_rvgmg")
+
+[node name="AntiSlipStrips" type="Node3D" parent="机关部件/CargoLift" unique_id=1293752761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.93, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/AntiSlipStrips" unique_id=2117619648]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips2" type="Node3D" parent="机关部件/CargoLift" unique_id=1207217023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.544, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/AntiSlipStrips2" unique_id=891634972]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips3" type="Node3D" parent="机关部件/CargoLift" unique_id=1165418318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.158, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/AntiSlipStrips3" unique_id=698259820]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips4" type="Node3D" parent="机关部件/CargoLift" unique_id=555488344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.772, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/AntiSlipStrips4" unique_id=421677150]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips5" type="Node3D" parent="机关部件/CargoLift" unique_id=1905520095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.386, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/AntiSlipStrips5" unique_id=992485818]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips6" type="Node3D" parent="机关部件/CargoLift" unique_id=1942687475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.220446e-16, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/AntiSlipStrips6" unique_id=1464492401]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips7" type="Node3D" parent="机关部件/CargoLift" unique_id=685527816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.386, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/AntiSlipStrips7" unique_id=1445302652]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips8" type="Node3D" parent="机关部件/CargoLift" unique_id=1853192662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.772, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/AntiSlipStrips8" unique_id=715056179]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips9" type="Node3D" parent="机关部件/CargoLift" unique_id=152319432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.158, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/AntiSlipStrips9" unique_id=1537538266]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips10" type="Node3D" parent="机关部件/CargoLift" unique_id=299450216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.544, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/AntiSlipStrips10" unique_id=1064448548]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips11" type="Node3D" parent="机关部件/CargoLift" unique_id=1436642511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.93, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/AntiSlipStrips11" unique_id=746221535]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="LiftEndBeam" type="Node3D" parent="机关部件/CargoLift" unique_id=925947935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -1.43)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/LiftEndBeam" unique_id=511389191]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fvnoc")
+
+[node name="FluorescentEdge" type="Node3D" parent="机关部件/CargoLift" unique_id=336598098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.042, -1.38)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/FluorescentEdge" unique_id=1658985559]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ejx1f")
+
+[node name="LiftingShoe" type="Node3D" parent="机关部件/CargoLift" unique_id=1953596176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, -0.4, -1.42)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/LiftingShoe" unique_id=1302505726]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hkx75")
+
+[node name="LiftingShoe2" type="Node3D" parent="机关部件/CargoLift" unique_id=139721948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -0.4, -1.42)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/LiftingShoe2" unique_id=1625950212]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hkx75")
+
+[node name="LiftEndBeam2" type="Node3D" parent="机关部件/CargoLift" unique_id=698460736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 1.43)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/LiftEndBeam2" unique_id=2023032723]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fvnoc")
+
+[node name="FluorescentEdge2" type="Node3D" parent="机关部件/CargoLift" unique_id=1468426300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.042, 1.38)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/FluorescentEdge2" unique_id=504236397]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ejx1f")
+
+[node name="LiftingShoe3" type="Node3D" parent="机关部件/CargoLift" unique_id=1569006366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, -0.4, 1.42)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/LiftingShoe3" unique_id=91576728]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hkx75")
+
+[node name="LiftingShoe4" type="Node3D" parent="机关部件/CargoLift" unique_id=164298053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -0.4, 1.42)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/CargoLift/LiftingShoe4" unique_id=572625978]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hkx75")
+
+[node name="HydraulicScissorBrace" type="Node3D" parent="机关部件" unique_id=1006954363]
+transform = Transform3D(1, 0, 0, 0, 0.08000027, -0.99927515, 0, 2.1, 0.038067754, -1.383, -3.2399998, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/HydraulicScissorBrace" unique_id=528304831]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_axqam")
+
+[node name="HydraulicScissorBrace2" type="Node3D" parent="机关部件" unique_id=1154790929]
+transform = Transform3D(1, 0, 0, 0, 0.08000027, 0.99927515, 0, -2.1, 0.038067754, -1.217, -3.2399998, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/HydraulicScissorBrace2" unique_id=19621180]
+material_override = SubResource("StandardMaterial3D_t8wkk")
+mesh = SubResource("BoxMesh_axqam")
+
+[node name="HydraulicScissorBrace3" type="Node3D" parent="机关部件" unique_id=2109596068]
+transform = Transform3D(1, 0, 0, 0, 0.08000027, -0.99927515, 0, 2.1, 0.038067754, 1.217, -3.2399998, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/HydraulicScissorBrace3" unique_id=624867602]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_axqam")
+
+[node name="HydraulicScissorBrace4" type="Node3D" parent="机关部件" unique_id=801113226]
+transform = Transform3D(1, 0, 0, 0, 0.08000027, 0.99927515, 0, -2.1, 0.038067754, 1.383, -3.2399998, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/HydraulicScissorBrace4" unique_id=1313596119]
+material_override = SubResource("StandardMaterial3D_t8wkk")
+mesh = SubResource("BoxMesh_axqam")
+
+[node name="LiftIndicator" type="Node3D" parent="机关部件" unique_id=249009636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.07, -2.88)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/LiftIndicator" unique_id=537430844]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_3ltyu")
+
+[node name="照明" type="Node3D" parent="." unique_id=1609047085]
+
+[node name="SpotLight" type="SpotLight3D" parent="照明" unique_id=143192737]
+transform = Transform3D(-1, 8.147844e-08, -3.1686056e-08, 0, 0.36244625, 0.9320047, 8.742278e-08, 0.9320047, -0.36244625, -5.7, 5.4, -1.3)
+light_color = Color(1, 0.8784314, 0.6862745, 1)
+light_energy = 2.15
+spot_range = 10.5
+spot_angle = 42.0
+
+[node name="SpotLight2" type="SpotLight3D" parent="照明" unique_id=1275448212]
+transform = Transform3D(1, 0, 0, 0, 0.19241442, 0.98131377, 0, -0.98131377, 0.19241442, 5.8, 5.1, 1)
+light_color = Color(0.9372549, 0.9372549, 0.81960785, 1)
+light_energy = 1.72
+spot_range = 9.5
+spot_angle = 42.0
+
+[node name="FillLight" type="OmniLight3D" parent="照明" unique_id=104797441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.45, 2.6)
+light_color = Color(0.5764706, 0.8627451, 0.7921569, 1)
+light_energy = 1.1
+omni_range = 5.9

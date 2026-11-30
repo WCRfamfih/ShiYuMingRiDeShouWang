@@ -1,0 +1,35 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[sub_resource type="Gradient" id="Gradient_eq36p"]
+colors = PackedColorArray(0.7019608, 0.6784314, 0.5647059, 1, 0.9411765, 0.8901961, 0.7882353, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_553kj"]
+seed = -1270634208
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lf0kw"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_553kj")
+color_ramp = SubResource("Gradient_eq36p")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_f32a7"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_553kj")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[resource]
+resource_name = "plaster"
+albedo_texture = SubResource("NoiseTexture2D_lf0kw")
+roughness = 0.93
+normal_enabled = true
+normal_scale = 0.65
+normal_texture = SubResource("NoiseTexture2D_f32a7")
+uv1_scale = Vector3(1.1, 1.1, 1.1)
+uv1_triplanar = true
+uv1_world_triplanar = true

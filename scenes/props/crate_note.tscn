@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/readable_note.tscn" id="1"]
+[ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="3"]
+
+[sub_resource type="PrimitiveMesh" id="CrateMesh"]
+material = ExtResource("2")
+script = ExtResource("3")
+size = Vector3(0.86, 0.65, 0.65)
+bevel = 0.019
+
+[sub_resource type="BoxShape3D" id="CrateShape"]
+size = Vector3(0.88, 0.65, 0.69)
+
+[sub_resource type="StandardMaterial3D" id="SlatWood"]
+albedo_color = Color(0.37, 0.24, 0.143, 1)
+roughness = 0.95
+
+[sub_resource type="PrimitiveMesh" id="TopBrace"]
+material = SubResource("SlatWood")
+script = ExtResource("3")
+size = Vector3(0.093, 0.038, 0.68)
+bevel = 0.008
+
+[sub_resource type="PrimitiveMesh" id="FaceBrace"]
+material = SubResource("SlatWood")
+script = ExtResource("3")
+size = Vector3(0.075, 0.63, 0.035)
+bevel = 0.008
+
+[node name="箱上纸条" instance=ExtResource("1")]
+
+[node name="Paper" parent="." index="0"]
+position = Vector3(0.025, 0.65, 0.015)
+rotation = Vector3(0, -0.17, 0)
+
+[node name="Crate" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.325, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crate"]
+shape = SubResource("CrateShape")
+
+[node name="Box" type="MeshInstance3D" parent="Crate"]
+mesh = SubResource("CrateMesh")
+
+[node name="LeftTopBrace" type="MeshInstance3D" parent="Crate"]
+position = Vector3(-0.32, 0.325, 0)
+mesh = SubResource("TopBrace")
+
+[node name="RightTopBrace" type="MeshInstance3D" parent="Crate"]
+position = Vector3(0.32, 0.325, 0)
+mesh = SubResource("TopBrace")
+
+[node name="LeftFrontBrace" type="MeshInstance3D" parent="Crate"]
+position = Vector3(-0.32, 0, 0.325)
+mesh = SubResource("FaceBrace")
+
+[node name="RightFrontBrace" type="MeshInstance3D" parent="Crate"]
+position = Vector3(0.32, 0, 0.325)
+mesh = SubResource("FaceBrace")

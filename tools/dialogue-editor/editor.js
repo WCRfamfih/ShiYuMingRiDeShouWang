@@ -479,9 +479,8 @@
       for (const glyph of preview.glyphs.slice(0, preview.revealed)) {
         if (glyph.style.shake_px <= 0) continue;
         const tick = Math.floor(time * glyph.style.shake_hz);
-        const x = fract(Math.sin((glyph.index + 1) * 12.9898 + tick * 78.233) * 43758.5453) * 2 - 1;
         const y = fract(Math.sin((glyph.index + 1) * 93.9898 + tick * 27.719) * 24634.6345) * 2 - 1;
-        glyph.span.style.transform = "translate(" + (x * glyph.style.shake_px) + "px," + (y * glyph.style.shake_px) + "px)";
+        glyph.span.style.transform = "translateY(" + (y * glyph.style.shake_px) + "px)";
         shaking = true;
       }
     }
@@ -877,4 +876,6 @@
   });
 
   renderAll();
+  const dialogue = new URLSearchParams(location.search).get("dialogue");
+  if (dialogue) workspace.openByPath(dialogue);
 })();

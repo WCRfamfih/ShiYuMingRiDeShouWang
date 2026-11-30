@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>时间守望 · 剧本工作区</title>
+  <link rel="stylesheet" href="editor.css">
+  <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="blueprint-canvas.css">
+  <script defer src="model.js"></script>
+  <script defer src="blueprint-model.js"></script>
+  <script defer src="story-model.js"></script>
+  <script defer src="blueprint-canvas.js"></script>
+  <script defer src="blueprint-properties.js"></script>
+  <script defer src="blueprint-legacy.js"></script>
+  <script defer src="story-preview.js"></script>
+  <script defer src="story.js"></script>
+</head>
+<body class="story-app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">时</span><div><strong>剧本工作区</strong><span class="muted">时间守望</span></div></div>
+    <nav class="file-actions" aria-label="工作区">
+      <button id="dialogueLibraryOpen" type="button">项目对白</button>
+      <button id="assetsOpen" type="button">资产库</button>
+      <button id="gitOpen" type="button">Git 协作</button>
+    </nav>
+  </header>
+  <div class="story-toolbar">
+    <div class="story-picker">
+      <label for="scriptPicker">剧本</label>
+      <select id="scriptPicker"></select>
+      <button id="scriptNew" type="button">＋ 新建剧本</button>
+    </div>
+    <div class="story-actions">
+      <span id="storyFileStatus" role="status"></span>
+      <button id="scriptSave" class="mini" type="button" hidden>重试保存</button>
+      <button id="sceneRehearse" type="button">从本场排演</button>
+      <button id="rehearsalOpen" type="button">排演</button>
+    </div>
+  </div>
+  <p id="storyNotice" class="story-notice" role="status" hidden></p>
+  <main id="storyEmpty" class="story-empty" hidden>
+    <h1>编排你的第一份剧本</h1>
+    <p class="muted">按场次编排故事，在蓝图中连接发起事件和对白。</p>
+    <button id="emptyNew" type="button" class="primary">新建剧本</button>
+  </main>
+  <main id="storyWork" class="story-work" hidden>
+    <aside class="story-sequence" aria-labelledby="sceneHeading">
+      <div class="story-section-title"><h2 id="sceneHeading">故事顺序</h2><button id="sceneAdd" class="mini" type="button">＋ 加场次</button></div>
+      <input id="sceneSearch" type="search" placeholder="搜索场次" aria-label="搜索场次">
+      <ol id="sceneList" class="story-scenes"></ol>
+    </aside>
+    <section id="blueprintCanvas" aria-label="剧情蓝图"></section>
+    <aside class="story-properties" aria-labelledby="propertyHeading">
+      <h2 id="propertyHeading">属性</h2>
+      <nav class="property-tabs" aria-label="属性类别">
+        <button id="scriptProperties" type="button">剧本</button>
+        <button id="sceneProperties" type="button">场次</button>
+        <button id="nodeProperties" type="button">节点</button>
+      </nav>
+      <section id="scriptPropertiesPanel" class="property-panel" aria-label="剧本属性">
+        <label>剧本标题<input id="scriptTitle" maxlength="120"></label>
+        <label>全剧梗概<textarea id="scriptNotes" rows="6" maxlength="12000"></textarea></label>
+        <div id="legacyProperties" class="property-panel" hidden></div>
+      </section>
+      <section id="scenePropertiesPanel" class="property-panel" aria-label="场次属性" hidden>
+        <label>场次标题<input id="sceneTitle" maxlength="120"></label>
+        <label>演出说明<textarea id="sceneDirection" rows="4" maxlength="12000" placeholder="动作、入场、镜头或过场"></textarea></label>
+        <div class="property-assets">
+          <h3>场次资产</h3>
+          <div id="sceneAssets"></div>
+        </div>
+        <button id="sceneRemove" type="button" class="mini quiet danger">删除场次</button>
+      </section>
+      <section id="nodePropertiesPanel" class="property-panel" aria-label="节点属性" hidden></section>
+    </aside>
+  </main>
+
+  <dialog id="newScriptDialog" aria-labelledby="newScriptHeading">
+    <form id="newScriptForm">
+      <div class="work-heading"><h2 id="newScriptHeading">新建剧本</h2><button id="newScriptClose" type="button" class="quiet">取消</button></div>
+      <label>剧本名称<input name="title" maxlength="120" required autofocus></label>
+      <div class="settings-footer"><span id="newScriptError" class="library-error" role="alert"></span><button type="submit" class="primary">创建剧本</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dialogueLibraryDialog" class="story-asset-dialog" aria-labelledby="dialogueLibraryHeading">
+    <header class="work-heading">
+      <h2 id="dialogueLibraryHeading">项目对白</h2>
+      <div class="inline-actions">
+        <button id="dialogueChapterNew" type="button" class="mini">新增章节</button>
+        <button id="dialogueTrashOpen" type="button" class="mini">回收站</button>
+        <button id="dialogueLibraryClose" type="button" class="quiet">关闭</button>
+      </div>
+    </header>
+    <div class="project-dialogue-filters">
+      <input id="dialogueLibrarySearch" type="search" placeholder="搜索正文、选项、人物或标签" aria-label="搜索项目对白">
+      <select id="dialogueLibraryEra" aria-label="按时代筛选"><option value="*">全部时代</option></select>
+      <select id="dialogueLibraryStage" aria-label="按进度筛选"><option value="*">全部进度</option></select>
+    </div>
+    <p id="dialogueLibraryStatus" class="library-error" role="status"></p>
+    <div id="dialogueLibraryList" class="story-project-dialogues"></div>
+  </dialog>
+
+  <dialog id="dialogueManageDialog" aria-labelledby="dialogueManageTitle">
+    <form id="dialogueManageForm">
+      <header class="work-heading">
+        <h2 id="dialogueManageTitle"></h2>
+        <button id="dialogueManageClose" type="button" class="quiet">关闭</button>
+      </header>
+      <div id="dialogueManageFields" class="property-panel"></div>
+      <div class="settings-footer">
+        <span id="dialogueManageError" class="library-error" role="alert"></span>
+        <button id="dialogueManageSubmit" class="primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dialogueTrashDialog" class="story-asset-dialog" aria-labelledby="dialogueTrashTitle">
+    <header class="work-heading">
+      <h2 id="dialogueTrashTitle">对白回收站</h2>
+      <button id="dialogueTrashClose" type="button" class="quiet">关闭</button>
+    </header>
+    <p id="dialogueTrashStatus" class="library-error" role="status"></p>
+    <div id="dialogueTrashList" class="story-project-dialogues"></div>
+  </dialog>
+
+  <dialog id="assetDialog" class="story-asset-dialog" aria-labelledby="assetHeading">
+    <div class="work-heading"><h2 id="assetHeading">资产库</h2><button id="assetsClose" class="quiet" type="button">关闭</button></div>
+    <div class="story-assets-work">
+      <div class="story-asset-browser">
+        <div class="story-section-title">
+          <select id="assetKind" aria-label="资产类型"></select>
+          <button id="assetNew" type="button">＋ 拟定</button>
+        </div>
+        <input id="assetSearch" type="search" placeholder="搜索资产" aria-label="搜索资产">
+        <div id="assetList" class="story-asset-list"></div>
+      </div>
+      <div>
+        <p id="assetEmpty" class="muted">选择资产查看详情，或新建拟定资产。</p>
+        <form id="assetForm" class="story-asset-form" hidden>
+          <p id="assetState" class="story-asset-state"></p>
+          <label>名称<input name="name" maxlength="120" required></label>
+          <label>描述<textarea name="description" rows="4" maxlength="12000"></textarea></label>
+          <label id="assetResourceLabel">项目资源<select name="resource"></select></label>
+          <label id="assetPreviewLabel">排演预览图<select name="preview"></select></label>
+          <p id="assetResourceStatus" class="muted" role="status"></p>
+          <div class="story-section-title">
+            <button id="assetDelete" type="button" class="danger quiet">删除条目</button>
+            <button id="assetSave" type="submit" class="primary">保存资产</button>
+          </div>
+        </form>
+        <p id="assetError" class="library-error" role="alert"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="gitDialog" aria-labelledby="gitHeading">
+    <header class="work-heading"><h2 id="gitHeading">Git 协作</h2><button id="gitClose" type="button" class="quiet">关闭</button></header>
+    <p id="gitSummary" class="story-git-summary"></p>
+    <ul id="gitChanges" class="story-git-changes"></ul>
+    <form id="gitCommitForm">
+      <label>提交说明<input name="message" maxlength="160" required placeholder="例如 调整第一幕的场次和资产"></label>
+      <p class="muted story-git-help">本地提交包含剧本、资产登记和对白。正式资源及依赖随游戏项目提交。</p>
+      <div class="settings-footer"><span></span><button id="gitCommit" class="primary" type="submit">提交本地</button></div>
+    </form>
+    <div class="story-git-remote inline-actions">
+      <button id="gitPull" type="button">拉取远端</button>
+      <button id="gitMerge" type="button">合并远端</button>
+      <button id="gitPush" type="button">推送当前分支</button>
+    </div>
+    <p id="gitNotice" class="story-git-notice" role="status"></p>
+  </dialog>
+
+  <dialog id="storyStageDialog" class="story-stage-dialog" aria-labelledby="rehearsalHeading">
+    <header class="work-heading">
+      <div><h2 id="rehearsalHeading">剧本排演</h2><p id="rehearsalPosition" class="muted"></p></div>
+      <div class="inline-actions">
+        <button id="rehearsalPrevious" type="button" class="quiet">上一场</button>
+        <button id="rehearsalNextScene" type="button" class="quiet">下一场</button>
+        <button id="rehearsalClose" type="button">退出排演</button>
+      </div>
+    </header>
+    <div class="story-stage">
+      <img id="rehearsalBackground" alt="" hidden>
+      <div class="story-stage-info">
+        <h3 id="rehearsalScene"></h3><p id="rehearsalLocation"></p>
+        <p id="rehearsalDirection"></p>
+      </div>
+      <div id="rehearsalCast" class="story-stage-cast"></div>
+      <div id="rehearsalSpeech" class="story-stage-speech" hidden>
+        <strong id="rehearsalSpeaker"></strong><div id="rehearsalText"></div>
+        <div id="rehearsalChoices" class="story-stage-choices"></div>
+      </div>
+    </div>
+    <footer class="story-stage-footer">
+      <div class="story-stage-sound">
+        <span id="rehearsalMusic"></span>
+        <audio id="rehearsalAudio" controls hidden preload="metadata"></audio>
+      </div>
+      <p id="rehearsalStatus" class="muted" role="status"></p>
+      <button id="rehearsalAdvance" type="button" class="primary">继续</button>
+    </footer>
+  </dialog>
+</body>
+</html>

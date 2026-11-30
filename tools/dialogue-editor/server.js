@@ -4,19 +4,31 @@ const { readFile } = require("node:fs/promises");
 const { createServer, get } = require("node:http");
 const { join } = require("node:path");
 const { projectApi } = require("./project-api.js");
+const { storyApi, storyReferences } = require("./story-api.js");
 
 const host = "127.0.0.1";
 const port = Number(process.env.DIALOGUE_EDITOR_PORT ?? 4280);
 const openRequested = process.argv.includes("--open");
 const instance = createHash("sha256").update(__dirname).digest("hex").slice(0, 16);
 const assets = new Map([
-  ["/", ["index.html", "text/html"]],
-  ["/index.html", ["index.html", "text/html"]],
+  ["/", ["story.html", "text/html"]],
+  ["/index.html", ["story.html", "text/html"]],
+  ["/dialogue-files.html", ["index.html", "text/html"]],
   ["/editor.css", ["editor.css", "text/css"]],
   ["/model.js", ["model.js", "text/javascript"]],
   ["/graph.js", ["graph.js", "text/javascript"]],
   ["/workspace.js", ["workspace.js", "text/javascript"]],
-  ["/editor.js", ["editor.js", "text/javascript"]]
+  ["/editor.js", ["editor.js", "text/javascript"]],
+  ["/story.html", ["story.html", "text/html"]],
+  ["/story.css", ["story.css", "text/css"]],
+  ["/story.js", ["story.js", "text/javascript"]],
+  ["/story-model.js", ["story-model.js", "text/javascript"]],
+  ["/blueprint-model.js", ["blueprint-model.js", "text/javascript"]],
+  ["/blueprint-canvas.js", ["blueprint-canvas.js", "text/javascript"]],
+  ["/blueprint-canvas.css", ["blueprint-canvas.css", "text/css"]],
+  ["/blueprint-properties.js", ["blueprint-properties.js", "text/javascript"]],
+  ["/blueprint-legacy.js", ["blueprint-legacy.js", "text/javascript"]],
+  ["/story-preview.js", ["story-preview.js", "text/javascript"]]
 ]);
 
 if (!Number.isInteger(port) || port < 1024 || port > 65535) {
@@ -26,7 +38,10 @@ if (!Number.isInteger(port) || port < 1024 || port > 65535) {
 
 const origin = "http://" + host + ":" + port;
 const hosts = new Set([host + ":" + port, "localhost:" + port]);
-const handleProject = projectApi(join(__dirname, "../../data/dialogue"), join(__dirname, "../.."));
+const projectRoot = join(__dirname, "../..");
+const dialogueRoot = join(projectRoot, "data/dialogue");
+const handleProject = projectApi(dialogueRoot, projectRoot, () => storyReferences(projectRoot));
+const handleStory = storyApi(projectRoot, dialogueRoot);
 
 function reply(request, response, status, type, data) {
   response.writeHead(status, {
@@ -47,7 +62,9 @@ const server = createServer(async (request, response) => {
   if (path.startsWith("/api/")) {
     const json = (status, value) => reply(request, response, status, "application/json", JSON.stringify(value));
     try {
-      await handleProject(request, new URL(request.url, origin), json);
+      const url = new URL(request.url, origin);
+      if (path === "/api/story" || path.startsWith("/api/story/")) await handleStory(request, url, json, response);
+      else await handleProject(request, url, json);
     } catch (error) {
       if (!error.status) console.error(error);
       json(error.status ?? 500, { error: error.status ? error.message : "项目目录暂时无法访问。" });

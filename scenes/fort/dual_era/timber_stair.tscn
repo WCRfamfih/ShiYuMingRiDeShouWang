@@ -1,0 +1,1065 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="wood"]
+[ext_resource type="Material" path="res://assets/fort/materials/cut_stone.tres" id="cut_stone"]
+[ext_resource type="Material" path="res://assets/fort/materials/metal.tres" id="metal"]
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="bevel"]
+[ext_resource type="Script" path="res://scripts/fort/era_timber_stair.gd" id="stair"]
+
+[sub_resource type="StandardMaterial3D" id="Oak"]
+albedo_color = Color(0.43, 0.265, 0.139, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="NewTimber"]
+albedo_color = Color(0.58, 0.371, 0.176, 1)
+roughness = 0.86
+
+[sub_resource type="PrimitiveMesh" id="Bevel_1710_110_355"]
+script = ExtResource("bevel")
+size = Vector3(1.71, 0.11, 0.355)
+bevel = 0.0187
+
+[sub_resource type="PrimitiveMesh" id="Bevel_440_160_520"]
+script = ExtResource("bevel")
+size = Vector3(0.44, 0.16, 0.52)
+bevel = 0.025
+
+[sub_resource type="PrimitiveMesh" id="Bevel_210_40_250"]
+script = ExtResource("bevel")
+size = Vector3(0.21, 0.04, 0.25)
+bevel = 0.0068000000000000005
+
+[sub_resource type="PrimitiveMesh" id="Bevel_170_220_4520"]
+script = ExtResource("bevel")
+size = Vector3(0.17, 0.22, 4.52)
+bevel = 0.025
+
+[sub_resource type="PrimitiveMesh" id="Bevel_95_105_4300"]
+script = ExtResource("bevel")
+size = Vector3(0.095, 0.105, 4.3)
+bevel = 0.01615
+
+[sub_resource type="PrimitiveMesh" id="Bevel_80_700_83"]
+script = ExtResource("bevel")
+size = Vector3(0.08, 0.7, 0.083)
+bevel = 0.013600000000000001
+
+[sub_resource type="PrimitiveMesh" id="Bevel_480_180_580"]
+script = ExtResource("bevel")
+size = Vector3(0.48, 0.18, 0.58)
+bevel = 0.025
+
+[sub_resource type="PrimitiveMesh" id="Bevel_200_650_210"]
+script = ExtResource("bevel")
+size = Vector3(0.2, 0.65, 0.21)
+bevel = 0.025
+
+[sub_resource type="PrimitiveMesh" id="Bevel_225_140_250"]
+script = ExtResource("bevel")
+size = Vector3(0.225, 0.14, 0.25)
+bevel = 0.023800000000000005
+
+[sub_resource type="ConvexPolygonShape3D" id="StairRamp"]
+points = PackedVector3Array(-0.835, -0.25, 2.55, -0.835, -0.11, 2.55, -0.835, 2.1, -2.08, -0.835, 2.1, -2.27, -0.835, 1.94, -2.27, 0.835, -0.25, 2.55, 0.835, -0.11, 2.55, 0.835, 2.1, -2.08, 0.835, 2.1, -2.27, 0.835, 1.94, -2.27)
+
+[sub_resource type="Animation" id="left"]
+resource_name = "left_failure"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Parts/Tread01:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.12, 2.07), Vector3(-0.025, 0.12, 2.07), Vector3(-0.09, 0.146, 2.112), Vector3(-0.29, 0.24, 2.35), Vector3(-0.39, 0.066, 2.6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Parts/Tread01:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 2), Vector3(1, -2, 5), Vector3(-6, -4, 11), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Parts/Tread02:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.295, 1.71), Vector3(-0.025, 0.295, 1.71), Vector3(-0.09, 0.26184, 1.752), Vector3(-0.33, 0.24, 1.99), Vector3(-0.59, 0.092, 2.16)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Parts/Tread02:rotation_degrees")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 2), Vector3(1, -2, 5), Vector3(-6, -5, 11), Vector3(0, -4, -2)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Parts/Tread03:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.47, 1.35), Vector3(-0.025, 0.47, 1.35), Vector3(-0.09, 0.43868, 1.392), Vector3(-0.37, 0.24, 1.63), Vector3(-0.39, 0.066, 1.72)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Parts/Tread03:rotation_degrees")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 2), Vector3(1, -2, 5), Vector3(-6, -6, 11), Vector3(0, 0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Parts/Tread04:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.645, 0.99), Vector3(-0.025, 0.645, 0.99), Vector3(-0.09, 0.61553, 1.032), Vector3(-0.29, 0.2967, 1.27), Vector3(-0.59, 0.092, 1.28)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Parts/Tread04:rotation_degrees")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 2), Vector3(1, -2, 5), Vector3(-6, -7, 11), Vector3(0, -4, -2)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Parts/Tread05:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.82, 0.63), Vector3(-0.025, 0.82, 0.63), Vector3(-0.09, 0.79237, 0.672), Vector3(-0.33, 0.3772, 0.91), Vector3(-0.39, 0.066, 0.84)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Parts/Tread05:rotation_degrees")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 2), Vector3(1, -2, 5), Vector3(-6, -8, 11), Vector3(0, 0, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Parts/Tread06:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.995, 0.27), Vector3(-0.025, 0.995, 0.27), Vector3(-0.09, 0.96921, 0.312), Vector3(-0.37, 0.4577, 0.55), Vector3(-0.59, 0.092, 0.4)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Parts/Tread06:rotation_degrees")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 2), Vector3(1, -2, 5), Vector3(-6, -9, 11), Vector3(0, -4, -2)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Parts/Tread07:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.17, -0.09), Vector3(-0.025, 1.17, -0.09), Vector3(-0.09, 1.14605, -0.048), Vector3(-0.29, 0.5382, 0.19), Vector3(-0.39, 0.066, -0.04)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Parts/Tread07:rotation_degrees")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 2), Vector3(1, -2, 5), Vector3(-6, -10, 11), Vector3(0, 0, 0)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Parts/Tread08:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.345, -0.45), Vector3(-0.025, 1.345, -0.45), Vector3(-0.09, 1.32289, -0.408), Vector3(-0.33, 0.6187, -0.17), Vector3(-0.59, 0.092, -0.48)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Parts/Tread08:rotation_degrees")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 2), Vector3(1, -2, 5), Vector3(-6, -11, 11), Vector3(0, -4, -2)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Parts/Tread09:position")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.52, -0.81), Vector3(-0.025, 1.52, -0.81), Vector3(-0.09, 1.49974, -0.768), Vector3(-0.37, 0.6992, -0.53), Vector3(-0.39, 0.066, -0.92)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Parts/Tread09:rotation_degrees")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 2), Vector3(1, -2, 5), Vector3(-6, -12, 11), Vector3(0, 0, 0)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Parts/Tread10:position")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.695, -1.17), Vector3(-0.025, 1.695, -1.17), Vector3(-0.09, 1.67658, -1.128), Vector3(-0.29, 0.7797, -0.89), Vector3(-0.59, 0.092, -1.36)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Parts/Tread10:rotation_degrees")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 2), Vector3(1, -2, 5), Vector3(-6, -13, 11), Vector3(0, -4, -2)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Parts/Tread11:position")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.87, -1.53), Vector3(-0.025, 1.87, -1.53), Vector3(-0.09, 1.85342, -1.488), Vector3(-0.33, 0.8602, -1.25), Vector3(-0.39, 0.066, -1.8)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Parts/Tread11:rotation_degrees")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 2), Vector3(1, -2, 5), Vector3(-6, -14, 11), Vector3(0, 0, 0)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Parts/Tread12:position")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 2.045, -1.89), Vector3(-0.025, 2.045, -1.89), Vector3(-0.09, 2.03026, -1.848), Vector3(-0.37, 0.9407, -1.61), Vector3(-0.59, 0.092, -2.24)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Parts/Tread12:rotation_degrees")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 2), Vector3(1, -2, 5), Vector3(-6, -15, 11), Vector3(0, -4, -2)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Parts/LeftStringer:position")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.675, 1.105, 0.04), Vector3(-0.743, 1.079, 0.085), Vector3(-0.875, 1.03, 0.16), Vector3(-1.065, 0.58, 0.48), Vector3(-1.245, 0.18, 0.92)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Parts/LeftStringer:rotation_degrees")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(26, 0, 0), Vector3(24, -4, 6), Vector3(22, -8, 12), Vector3(9, -12, 17), Vector3(1, -15, 3)]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Parts/LeftRail:position")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.923, 1.89, 0.055), Vector3(-0.963, 1.865, 0.095), Vector3(-1.063, 1.815, 0.13), Vector3(-1.293, 1.15, 0.575), Vector3(-1.443, 0.22, 1.135)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Parts/LeftRail:rotation_degrees")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 3), Vector3(0, 0, 8), Vector3(-2, -7, -45), Vector3(0, -8, -84)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Parts/RightStringer:position")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.675, 1.105, 0.04), Vector3(0.675, 1.105, 0.04), Vector3(0.675, 1.105, 0.04), Vector3(0.575, 0.58, 0.48), Vector3(0.445, 0.18, 0.92)]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Parts/RightStringer:rotation_degrees")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(26, 0, 0), Vector3(26, 0, 0), Vector3(26, 0, 0), Vector3(9, -12, 17), Vector3(1, -15, 3)]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Parts/RightRail:position")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.923, 1.89, 0.055), Vector3(0.923, 1.89, 0.055), Vector3(0.923, 1.89, 0.055), Vector3(1.293, 1.15, 0.575), Vector3(1.443, 0.22, 1.135)]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Parts/RightRail:rotation_degrees")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(-2, -7, 45), Vector3(0, -8, 84)]
+}
+
+[sub_resource type="Animation" id="right"]
+resource_name = "right_failure"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Parts/Tread01:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.12, 2.07), Vector3(0.025, 0.12, 2.07), Vector3(0.09, 0.146, 2.112), Vector3(0.29, 0.24, 2.35), Vector3(0.39, 0.066, 2.6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Parts/Tread01:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -2), Vector3(1, 2, -5), Vector3(-6, 4, -11), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Parts/Tread02:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.295, 1.71), Vector3(0.025, 0.295, 1.71), Vector3(0.09, 0.26184, 1.752), Vector3(0.33, 0.24, 1.99), Vector3(0.59, 0.092, 2.16)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Parts/Tread02:rotation_degrees")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -2), Vector3(1, 2, -5), Vector3(-6, 5, -11), Vector3(0, 4, 2)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Parts/Tread03:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.47, 1.35), Vector3(0.025, 0.47, 1.35), Vector3(0.09, 0.43868, 1.392), Vector3(0.37, 0.24, 1.63), Vector3(0.39, 0.066, 1.72)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Parts/Tread03:rotation_degrees")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -2), Vector3(1, 2, -5), Vector3(-6, 6, -11), Vector3(0, 0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Parts/Tread04:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.645, 0.99), Vector3(0.025, 0.645, 0.99), Vector3(0.09, 0.61553, 1.032), Vector3(0.29, 0.2967, 1.27), Vector3(0.59, 0.092, 1.28)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Parts/Tread04:rotation_degrees")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -2), Vector3(1, 2, -5), Vector3(-6, 7, -11), Vector3(0, 4, 2)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Parts/Tread05:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.82, 0.63), Vector3(0.025, 0.82, 0.63), Vector3(0.09, 0.79237, 0.672), Vector3(0.33, 0.3772, 0.91), Vector3(0.39, 0.066, 0.84)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Parts/Tread05:rotation_degrees")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -2), Vector3(1, 2, -5), Vector3(-6, 8, -11), Vector3(0, 0, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Parts/Tread06:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.995, 0.27), Vector3(0.025, 0.995, 0.27), Vector3(0.09, 0.96921, 0.312), Vector3(0.37, 0.4577, 0.55), Vector3(0.59, 0.092, 0.4)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Parts/Tread06:rotation_degrees")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -2), Vector3(1, 2, -5), Vector3(-6, 9, -11), Vector3(0, 4, 2)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Parts/Tread07:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.17, -0.09), Vector3(0.025, 1.17, -0.09), Vector3(0.09, 1.14605, -0.048), Vector3(0.29, 0.5382, 0.19), Vector3(0.39, 0.066, -0.04)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Parts/Tread07:rotation_degrees")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -2), Vector3(1, 2, -5), Vector3(-6, 10, -11), Vector3(0, 0, 0)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Parts/Tread08:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.345, -0.45), Vector3(0.025, 1.345, -0.45), Vector3(0.09, 1.32289, -0.408), Vector3(0.33, 0.6187, -0.17), Vector3(0.59, 0.092, -0.48)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Parts/Tread08:rotation_degrees")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -2), Vector3(1, 2, -5), Vector3(-6, 11, -11), Vector3(0, 4, 2)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Parts/Tread09:position")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.52, -0.81), Vector3(0.025, 1.52, -0.81), Vector3(0.09, 1.49974, -0.768), Vector3(0.37, 0.6992, -0.53), Vector3(0.39, 0.066, -0.92)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Parts/Tread09:rotation_degrees")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -2), Vector3(1, 2, -5), Vector3(-6, 12, -11), Vector3(0, 0, 0)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Parts/Tread10:position")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.695, -1.17), Vector3(0.025, 1.695, -1.17), Vector3(0.09, 1.67658, -1.128), Vector3(0.29, 0.7797, -0.89), Vector3(0.59, 0.092, -1.36)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Parts/Tread10:rotation_degrees")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -2), Vector3(1, 2, -5), Vector3(-6, 13, -11), Vector3(0, 4, 2)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Parts/Tread11:position")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.87, -1.53), Vector3(0.025, 1.87, -1.53), Vector3(0.09, 1.85342, -1.488), Vector3(0.33, 0.8602, -1.25), Vector3(0.39, 0.066, -1.8)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Parts/Tread11:rotation_degrees")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -2), Vector3(1, 2, -5), Vector3(-6, 14, -11), Vector3(0, 0, 0)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Parts/Tread12:position")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 2.045, -1.89), Vector3(0.025, 2.045, -1.89), Vector3(0.09, 2.03026, -1.848), Vector3(0.37, 0.9407, -1.61), Vector3(0.59, 0.092, -2.24)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Parts/Tread12:rotation_degrees")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -2), Vector3(1, 2, -5), Vector3(-6, 15, -11), Vector3(0, 4, 2)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Parts/LeftStringer:position")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.675, 1.105, 0.04), Vector3(-0.675, 1.105, 0.04), Vector3(-0.675, 1.105, 0.04), Vector3(-0.575, 0.58, 0.48), Vector3(-0.445, 0.18, 0.92)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Parts/LeftStringer:rotation_degrees")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(26, 0, 0), Vector3(26, 0, 0), Vector3(26, 0, 0), Vector3(9, 12, -17), Vector3(1, 15, -3)]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Parts/LeftRail:position")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.923, 1.89, 0.055), Vector3(-0.923, 1.89, 0.055), Vector3(-0.923, 1.89, 0.055), Vector3(-1.293, 1.15, 0.575), Vector3(-1.443, 0.22, 1.135)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Parts/LeftRail:rotation_degrees")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(-2, 7, -45), Vector3(0, 8, -84)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Parts/RightStringer:position")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.675, 1.105, 0.04), Vector3(0.743, 1.079, 0.085), Vector3(0.875, 1.03, 0.16), Vector3(1.065, 0.58, 0.48), Vector3(1.245, 0.18, 0.92)]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Parts/RightStringer:rotation_degrees")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(26, 0, 0), Vector3(24, 4, -6), Vector3(22, 8, -12), Vector3(9, 12, -17), Vector3(1, 15, -3)]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Parts/RightRail:position")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.923, 1.89, 0.055), Vector3(0.963, 1.865, 0.095), Vector3(1.063, 1.815, 0.13), Vector3(1.293, 1.15, 0.575), Vector3(1.443, 0.22, 1.135)]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Parts/RightRail:rotation_degrees")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 0.65, 2.2, 3.25, 4.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -3), Vector3(0, 0, -8), Vector3(-2, 7, 45), Vector3(0, 8, 84)]
+}
+
+[sub_resource type="AnimationLibrary" id="HistoryLibrary"]
+_data = { &"left_failure": SubResource("left"), &"right_failure": SubResource("right") }
+
+[node name="历史木楼梯" type="Node3D" node_paths=PackedStringArray("sockets", "observation", "focus", "braces", "walk_surface", "history_animation")]
+script = ExtResource("stair")
+sockets = [NodePath("LeftSocket"), NodePath("RightSocket")]
+observation = NodePath("Observation")
+focus = NodePath("Focus")
+braces = [NodePath("LeftBrace"), NodePath("RightBrace")]
+walk_surface = NodePath("Ramp/Collision")
+history_animation = NodePath("History")
+
+[node name="Observation" type="Marker3D" parent="."]
+position = Vector3(0, 0, 2.69)
+
+[node name="Focus" type="Marker3D" parent="."]
+position = Vector3(0, 0.74, 0.05)
+
+[node name="Parts" type="Node3D" parent="."]
+
+[node name="Tread01" type="MeshInstance3D" parent="Parts"]
+position = Vector3(0, 0.12, 2.07)
+mesh = SubResource("Bevel_1710_110_355")
+material_override = SubResource("Oak")
+
+[node name="Tread02" type="MeshInstance3D" parent="Parts"]
+position = Vector3(0, 0.295, 1.71)
+mesh = SubResource("Bevel_1710_110_355")
+material_override = ExtResource("wood")
+
+[node name="Tread03" type="MeshInstance3D" parent="Parts"]
+position = Vector3(0, 0.47, 1.35)
+mesh = SubResource("Bevel_1710_110_355")
+material_override = ExtResource("wood")
+
+[node name="Tread04" type="MeshInstance3D" parent="Parts"]
+position = Vector3(0, 0.645, 0.99)
+mesh = SubResource("Bevel_1710_110_355")
+material_override = SubResource("Oak")
+
+[node name="Tread05" type="MeshInstance3D" parent="Parts"]
+position = Vector3(0, 0.82, 0.63)
+mesh = SubResource("Bevel_1710_110_355")
+material_override = ExtResource("wood")
+
+[node name="Tread06" type="MeshInstance3D" parent="Parts"]
+position = Vector3(0, 0.995, 0.27)
+mesh = SubResource("Bevel_1710_110_355")
+material_override = ExtResource("wood")
+
+[node name="Tread07" type="MeshInstance3D" parent="Parts"]
+position = Vector3(0, 1.17, -0.09)
+mesh = SubResource("Bevel_1710_110_355")
+material_override = SubResource("Oak")
+
+[node name="Tread08" type="MeshInstance3D" parent="Parts"]
+position = Vector3(0, 1.345, -0.45)
+mesh = SubResource("Bevel_1710_110_355")
+material_override = ExtResource("wood")
+
+[node name="Tread09" type="MeshInstance3D" parent="Parts"]
+position = Vector3(0, 1.52, -0.81)
+mesh = SubResource("Bevel_1710_110_355")
+material_override = ExtResource("wood")
+
+[node name="Tread10" type="MeshInstance3D" parent="Parts"]
+position = Vector3(0, 1.695, -1.17)
+mesh = SubResource("Bevel_1710_110_355")
+material_override = SubResource("Oak")
+
+[node name="Tread11" type="MeshInstance3D" parent="Parts"]
+position = Vector3(0, 1.87, -1.53)
+mesh = SubResource("Bevel_1710_110_355")
+material_override = ExtResource("wood")
+
+[node name="Tread12" type="MeshInstance3D" parent="Parts"]
+position = Vector3(0, 2.045, -1.89)
+mesh = SubResource("Bevel_1710_110_355")
+material_override = ExtResource("wood")
+
+[node name="LeftSocket" type="Marker3D" parent="."]
+position = Vector3(-1.47, 0, 0.75)
+
+[node name="LeftStone" type="MeshInstance3D" parent="."]
+position = Vector3(-0.675, 0.08, 1.84)
+mesh = SubResource("Bevel_440_160_520")
+material_override = ExtResource("cut_stone")
+
+[node name="LeftIronShoe" type="MeshInstance3D" parent="."]
+position = Vector3(-0.676, 0.171, 1.84)
+mesh = SubResource("Bevel_210_40_250")
+material_override = ExtResource("metal")
+
+[node name="LeftStringer" type="MeshInstance3D" parent="Parts"]
+position = Vector3(-0.675, 1.105, 0.04)
+rotation_degrees = Vector3(26, 0, 0)
+mesh = SubResource("Bevel_170_220_4520")
+material_override = ExtResource("wood")
+
+[node name="LeftRail" type="Node3D" parent="Parts"]
+position = Vector3(-0.923, 1.89, 0.055)
+
+[node name="HandRail" type="MeshInstance3D" parent="Parts/LeftRail"]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(26, 0, 0)
+mesh = SubResource("Bevel_95_105_4300")
+material_override = ExtResource("wood")
+
+[node name="Post0" type="MeshInstance3D" parent="Parts/LeftRail"]
+position = Vector3(0, -1.124, 1.6)
+mesh = SubResource("Bevel_80_700_83")
+material_override = ExtResource("wood")
+
+[node name="Post1" type="MeshInstance3D" parent="Parts/LeftRail"]
+position = Vector3(0, -0.5115, 0.35)
+mesh = SubResource("Bevel_80_700_83")
+material_override = ExtResource("wood")
+
+[node name="Post2" type="MeshInstance3D" parent="Parts/LeftRail"]
+position = Vector3(0, 0.1108, -0.92)
+mesh = SubResource("Bevel_80_700_83")
+material_override = ExtResource("wood")
+
+[node name="Post3" type="MeshInstance3D" parent="Parts/LeftRail"]
+position = Vector3(0, 0.493, -1.7)
+mesh = SubResource("Bevel_80_700_83")
+material_override = ExtResource("wood")
+
+[node name="LeftBrace" type="Node3D" parent="."]
+position = Vector3(-0.69, 0, 1.38)
+visible = false
+
+[node name="Foot" type="MeshInstance3D" parent="LeftBrace"]
+position = Vector3(0, 0.09, 0.11)
+mesh = SubResource("Bevel_480_180_580")
+material_override = ExtResource("cut_stone")
+
+[node name="Prop" type="MeshInstance3D" parent="LeftBrace"]
+position = Vector3(0, 0.38, -0.035)
+rotation_degrees = Vector3(17, 0, 0)
+mesh = SubResource("Bevel_200_650_210")
+material_override = SubResource("NewTimber")
+
+[node name="Shoe" type="MeshInstance3D" parent="LeftBrace"]
+position = Vector3(0, 0.64, -0.12)
+rotation_degrees = Vector3(17, 0, 0)
+mesh = SubResource("Bevel_225_140_250")
+material_override = ExtResource("metal")
+
+[node name="RightSocket" type="Marker3D" parent="."]
+position = Vector3(1.47, 0, 0.75)
+
+[node name="RightStone" type="MeshInstance3D" parent="."]
+position = Vector3(0.675, 0.08, 1.84)
+mesh = SubResource("Bevel_440_160_520")
+material_override = ExtResource("cut_stone")
+
+[node name="RightIronShoe" type="MeshInstance3D" parent="."]
+position = Vector3(0.676, 0.171, 1.84)
+mesh = SubResource("Bevel_210_40_250")
+material_override = ExtResource("metal")
+
+[node name="RightStringer" type="MeshInstance3D" parent="Parts"]
+position = Vector3(0.675, 1.105, 0.04)
+rotation_degrees = Vector3(26, 0, 0)
+mesh = SubResource("Bevel_170_220_4520")
+material_override = ExtResource("wood")
+
+[node name="RightRail" type="Node3D" parent="Parts"]
+position = Vector3(0.923, 1.89, 0.055)
+
+[node name="HandRail" type="MeshInstance3D" parent="Parts/RightRail"]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(26, 0, 0)
+mesh = SubResource("Bevel_95_105_4300")
+material_override = ExtResource("wood")
+
+[node name="Post0" type="MeshInstance3D" parent="Parts/RightRail"]
+position = Vector3(0, -1.124, 1.6)
+mesh = SubResource("Bevel_80_700_83")
+material_override = ExtResource("wood")
+
+[node name="Post1" type="MeshInstance3D" parent="Parts/RightRail"]
+position = Vector3(0, -0.5115, 0.35)
+mesh = SubResource("Bevel_80_700_83")
+material_override = ExtResource("wood")
+
+[node name="Post2" type="MeshInstance3D" parent="Parts/RightRail"]
+position = Vector3(0, 0.1108, -0.92)
+mesh = SubResource("Bevel_80_700_83")
+material_override = ExtResource("wood")
+
+[node name="Post3" type="MeshInstance3D" parent="Parts/RightRail"]
+position = Vector3(0, 0.493, -1.7)
+mesh = SubResource("Bevel_80_700_83")
+material_override = ExtResource("wood")
+
+[node name="RightBrace" type="Node3D" parent="."]
+position = Vector3(0.69, 0, 1.38)
+visible = false
+
+[node name="Foot" type="MeshInstance3D" parent="RightBrace"]
+position = Vector3(0, 0.09, 0.11)
+mesh = SubResource("Bevel_480_180_580")
+material_override = ExtResource("cut_stone")
+
+[node name="Prop" type="MeshInstance3D" parent="RightBrace"]
+position = Vector3(0, 0.38, -0.035)
+rotation_degrees = Vector3(17, 0, 0)
+mesh = SubResource("Bevel_200_650_210")
+material_override = SubResource("NewTimber")
+
+[node name="Shoe" type="MeshInstance3D" parent="RightBrace"]
+position = Vector3(0, 0.64, -0.12)
+rotation_degrees = Vector3(17, 0, 0)
+mesh = SubResource("Bevel_225_140_250")
+material_override = ExtResource("metal")
+
+[node name="Ramp" type="StaticBody3D" parent="."]
+
+[node name="Collision" type="CollisionShape3D" parent="Ramp"]
+shape = SubResource("StairRamp")
+
+[node name="History" type="AnimationPlayer" parent="."]
+libraries = { &"": SubResource("HistoryLibrary") }

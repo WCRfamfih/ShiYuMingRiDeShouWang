@@ -1,0 +1,305 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/fort/materials/ridge.tres" id="1_ybao6"]
+[ext_resource type="Material" path="res://assets/fort/materials/cut_stone.tres" id="2_uqqe3"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_go5ji"]
+top_radius = 0.034
+bottom_radius = 0.034
+height = 0.21618053
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_wdqbe"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_epp0x"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.24088377
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_qpq3q"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8nmga"]
+top_radius = 0.046
+bottom_radius = 0.046
+height = 0.19142623
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_qwtkw"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_adt6b"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.08377352
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_l0yda"]
+top_radius = 0.052
+bottom_radius = 0.052
+height = 0.22055385
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_qm21f"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7an2s"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.083773494
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2w45i"]
+top_radius = 0.058
+bottom_radius = 0.058
+height = 0.16124515
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_h0li0"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ye1ma"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.08377351
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lv54q"]
+top_radius = 0.064
+bottom_radius = 0.064
+height = 0.23622024
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_mxfx7"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r1wcc"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.0837735
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ntx81"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.19824228
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_bis8b"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_okrf7"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.08377352
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wda7v"]
+top_radius = 0.076
+bottom_radius = 0.076
+height = 0.10630144
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_7tdpj"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dlv0w"]
+top_radius = 0.019
+bottom_radius = 0.019
+height = 0.14574294
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3sjki"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.1979621
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ygsc"]
+albedo_color = Color(0.6784314, 0.46666667, 0.24705882, 1)
+roughness = 0.84
+
+[sub_resource type="SphereMesh" id="SphereMesh_j8ilp"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_s86sj"]
+top_radius = 0.019
+bottom_radius = 0.019
+height = 0.14574294
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_k4sw7"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.1979621
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_kehba"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_bnkej"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_wj681"]
+radial_segments = 16
+rings = 8
+
+[node name="屋脊腾龙" type="Node3D" unique_id=13321021]
+
+[node name="龙身" type="MeshInstance3D" parent="." unique_id=153222132]
+transform = Transform3D(0.476816, 0.8788953, -0.013767998, -0.8788953, 0.47645366, -0.023128819, -0.013767998, 0.023128819, 0.99963766, -0.625, 0.0685, 0.0025)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("CylinderMesh_go5ji")
+
+[node name="鳞节" type="MeshInstance3D" parent="." unique_id=137520057]
+transform = Transform3D(0.076, 0, 0, 0, 0.076, 0, 0, 0, 0.076, -0.53, 0.12, 0.005)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("SphereMesh_wdqbe")
+
+[node name="龙身2" type="MeshInstance3D" parent="." unique_id=1981947432]
+transform = Transform3D(0.6644796, 0.74724835, 0.009320012, -0.74724835, 0.6642207, 0.020756898, 0.009320012, -0.020756898, 0.99974114, -0.44, 0.2, 0.0025)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("CylinderMesh_epp0x")
+
+[node name="鳞节2" type="MeshInstance3D" parent="." unique_id=573634856]
+transform = Transform3D(0.088, 0, 0, 0, 0.088, 0, 0, 0, 0.088, -0.35, 0.28, 0)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("SphereMesh_qpq3q")
+
+[node name="龙身3" type="MeshInstance3D" parent="." unique_id=1631392305]
+transform = Transform3D(-0.10009086, 0.9925495, -0.06947942, -0.9925495, -0.104479074, -0.06268734, -0.06947942, 0.06268734, 0.99561185, -0.255, 0.26999998, 0.006)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("CylinderMesh_8nmga")
+
+[node name="鳞节3" type="MeshInstance3D" parent="." unique_id=394989529]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.16, 0.26, 0.012)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("SphereMesh_qwtkw")
+
+[node name="背鳍" type="MeshInstance3D" parent="." unique_id=1379801695]
+transform = Transform3D(0.9191451, -0.39391914, 0, 0.39391914, 0.9191451, 0, 0, 0, 1, -0.3665, 0.3635, 0)
+material_override = ExtResource("2_uqqe3")
+mesh = SubResource("CylinderMesh_adt6b")
+
+[node name="龙身4" type="MeshInstance3D" parent="." unique_id=654163268]
+transform = Transform3D(-0.6266606, 0.7707868, 0.114823096, -0.7707868, -0.63476574, 0.054408483, 0.114823096, -0.054408483, 0.99189484, -0.074999996, 0.19, 0.006)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("CylinderMesh_l0yda")
+
+[node name="鳞节4" type="MeshInstance3D" parent="." unique_id=145025310]
+transform = Transform3D(0.112, 0, 0, 0, 0.112, 0, 0, 0, 0.112, 0.01, 0.12, 0)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("SphereMesh_qm21f")
+
+[node name="背鳍2" type="MeshInstance3D" parent="." unique_id=1634642959]
+transform = Transform3D(0.91914505, -0.39391926, 0, 0.39391926, 0.91914505, 0, 0, 0, 1, -0.1765, 0.34350002, 0.012)
+material_override = ExtResource("2_uqqe3")
+mesh = SubResource("CylinderMesh_7an2s")
+
+[node name="龙身5" type="MeshInstance3D" parent="." unique_id=1872362595]
+transform = Transform3D(-0.12403476, 0.9922779, 0, -0.9922779, -0.12403476, 0, 0, 0, 1, 0.09, 0.11, 0)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("CylinderMesh_2w45i")
+
+[node name="鳞节5" type="MeshInstance3D" parent="." unique_id=1957972424]
+transform = Transform3D(0.124, 0, 0, 0, 0.124, 0, 0, 0, 0.124, 0.17, 0.1, 0)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("SphereMesh_h0li0")
+
+[node name="背鳍3" type="MeshInstance3D" parent="." unique_id=783750207]
+transform = Transform3D(0.91914505, -0.3939193, 0, 0.3939193, 0.91914505, 0, 0, 0, 1, -0.0065, 0.2035, 0)
+material_override = ExtResource("2_uqqe3")
+mesh = SubResource("CylinderMesh_ye1ma")
+
+[node name="龙身6" type="MeshInstance3D" parent="." unique_id=83441481]
+transform = Transform3D(0.80532736, 0.5926673, -0.01390519, -0.5926673, 0.80433416, -0.04233338, -0.01390519, 0.04233338, 0.99900675, 0.24000001, 0.195, 0.005)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("CylinderMesh_lv54q")
+
+[node name="鳞节6" type="MeshInstance3D" parent="." unique_id=759466334]
+transform = Transform3D(0.136, 0, 0, 0, 0.136, 0, 0, 0, 0.136, 0.31, 0.29, 0.01)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("SphereMesh_mxfx7")
+
+[node name="背鳍4" type="MeshInstance3D" parent="." unique_id=155210022]
+transform = Transform3D(0.919145, -0.3939194, 0, 0.3939194, 0.919145, 0, 0, 0, 1, 0.15349999, 0.1835, 0)
+material_override = ExtResource("2_uqqe3")
+mesh = SubResource("CylinderMesh_r1wcc")
+
+[node name="龙身7" type="MeshInstance3D" parent="." unique_id=1873676418]
+transform = Transform3D(0.70769805, 0.7062065, 0.020878714, -0.7062065, 0.7062067, 0.050443325, 0.020878714, -0.050443325, 0.9985087, 0.38, 0.36, 0.005)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("CylinderMesh_ntx81")
+
+[node name="鳞节7" type="MeshInstance3D" parent="." unique_id=869202916]
+transform = Transform3D(0.148, 0, 0, 0, 0.148, 0, 0, 0, 0.148, 0.45, 0.43, 0)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("SphereMesh_bis8b")
+
+[node name="背鳍5" type="MeshInstance3D" parent="." unique_id=704231725]
+transform = Transform3D(0.9191451, -0.39391914, 0, 0.39391914, 0.9191451, 0, 0, 0, 1, 0.2935, 0.3735, 0.01)
+material_override = ExtResource("2_uqqe3")
+mesh = SubResource("CylinderMesh_okrf7")
+
+[node name="龙身8" type="MeshInstance3D" parent="." unique_id=1236021739]
+transform = Transform3D(0.6585047, 0.75257653, 0, -0.75257653, 0.6585047, 0, 0, 0, 1, 0.48999998, 0.465, 0)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("CylinderMesh_wda7v")
+
+[node name="鳞节8" type="MeshInstance3D" parent="." unique_id=1997558618]
+transform = Transform3D(0.16, 0, 0, 0, 0.16, 0, 0, 0, 0.16, 0.53, 0.5, 0)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("SphereMesh_7tdpj")
+
+[node name="龙角" type="MeshInstance3D" parent="." unique_id=1567018311]
+transform = Transform3D(0.834754, -0.5489118, -0.043377057, 0.5489118, 0.82336754, 0.14408931, -0.043377057, -0.14408931, 0.98861355, 0.45, 0.59, -0.061499998)
+material_override = ExtResource("2_uqqe3")
+mesh = SubResource("CylinderMesh_dlv0w")
+
+[node name="龙爪" type="MeshInstance3D" parent="." unique_id=147399113]
+transform = Transform3D(-0.26406503, -0.50514704, -0.8216424, 0.50514704, -0.79813266, 0.32834563, -0.8216424, -0.32834563, 0.46593237, 0.23, 0.181, -0.0575)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("CylinderMesh_3sjki")
+
+[node name="龙目" type="MeshInstance3D" parent="." unique_id=229339874]
+transform = Transform3D(0.036, 0, 0, 0, 0.036, 0, 0, 0, 0.036, 0.56, 0.526, -0.073)
+material_override = SubResource("StandardMaterial3D_1ygsc")
+mesh = SubResource("SphereMesh_j8ilp")
+
+[node name="龙角2" type="MeshInstance3D" parent="." unique_id=242847586]
+transform = Transform3D(0.834754, -0.5489118, 0.043377057, 0.5489118, 0.82336754, -0.14408931, 0.043377057, 0.14408931, 0.98861355, 0.45, 0.59, 0.061499998)
+material_override = ExtResource("2_uqqe3")
+mesh = SubResource("CylinderMesh_s86sj")
+
+[node name="龙爪2" type="MeshInstance3D" parent="." unique_id=2145552824]
+transform = Transform3D(-0.26406503, -0.50514704, 0.8216424, 0.50514704, -0.79813266, -0.32834563, 0.8216424, 0.32834563, 0.46593237, 0.23, 0.181, 0.0575)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("CylinderMesh_k4sw7")
+
+[node name="龙目2" type="MeshInstance3D" parent="." unique_id=892616852]
+transform = Transform3D(0.036, 0, 0, 0, 0.036, 0, 0, 0, 0.036, 0.56, 0.526, 0.073)
+material_override = SubResource("StandardMaterial3D_1ygsc")
+mesh = SubResource("SphereMesh_kehba")
+
+[node name="龙首" type="MeshInstance3D" parent="." unique_id=1609027335]
+transform = Transform3D(0.225, 0, 0, 0, 0.152, 0, 0, 0, 0.161, 0.55, 0.5, 0)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("SphereMesh_bnkej")
+
+[node name="龙吻" type="MeshInstance3D" parent="." unique_id=650202915]
+transform = Transform3D(0.163, 0, 0, 0, 0.075, 0, 0, 0, 0.118, 0.661, 0.483, 0)
+material_override = ExtResource("1_ybao6")
+mesh = SubResource("SphereMesh_wj681")

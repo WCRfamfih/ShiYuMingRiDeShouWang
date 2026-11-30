@@ -1,0 +1,226 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_4qase"]
+
+[sub_resource type="Gradient" id="Gradient_l5hry"]
+colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_odonp"]
+frequency = 0.16
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lw3yy"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_odonp")
+color_ramp = SubResource("Gradient_l5hry")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2rkqc"]
+albedo_color = Color(0.27450982, 0.34509805, 0.3529412, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.58
+roughness = 0.63
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_l5nvp"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_4qase")
+size = Vector3(4.28, 0.4, 2.9)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rvgmg"]
+size = Vector3(4.28, 0.4, 2.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a3f78"]
+albedo_color = Color(0.45490196, 0.5176471, 0.5294118, 1)
+metallic = 0.56
+roughness = 0.46
+
+[sub_resource type="BoxMesh" id="BoxMesh_fip66"]
+size = Vector3(0.027, 0.016, 2.61)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fvnoc"]
+size = Vector3(4.3, 0.24, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_616kr"]
+albedo_color = Color(0.8117647, 0.6156863, 0.2627451, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.22
+roughness = 0.72
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ejx1f"]
+size = Vector3(4.24, 0.019, 0.045)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u44cx"]
+albedo_color = Color(0.13333334, 0.18431373, 0.21176471, 1)
+metallic = 0.42
+roughness = 0.55
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_hkx75"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_4qase")
+size = Vector3(0.41, 0.45, 0.33)
+bevel = 0.032
+
+[node name="货梯踏板" type="Node3D" unique_id=1002940339]
+
+[node name="CargoLift" type="Node3D" parent="." unique_id=808721593]
+
+[node name="ElevatorFloor" type="StaticBody3D" parent="CargoLift" unique_id=2074214185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/ElevatorFloor" unique_id=845201944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+material_override = SubResource("StandardMaterial3D_2rkqc")
+mesh = SubResource("PrimitiveMesh_l5nvp")
+
+[node name="Collision" type="CollisionShape3D" parent="CargoLift/ElevatorFloor" unique_id=832434721]
+shape = SubResource("BoxShape3D_rvgmg")
+
+[node name="AntiSlipStrips" type="Node3D" parent="CargoLift" unique_id=79215835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.93, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/AntiSlipStrips" unique_id=925149983]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips2" type="Node3D" parent="CargoLift" unique_id=655129230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.544, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/AntiSlipStrips2" unique_id=763042754]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips3" type="Node3D" parent="CargoLift" unique_id=1353596032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.158, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/AntiSlipStrips3" unique_id=2014101876]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips4" type="Node3D" parent="CargoLift" unique_id=1026191491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.772, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/AntiSlipStrips4" unique_id=360241270]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips5" type="Node3D" parent="CargoLift" unique_id=1887519733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.386, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/AntiSlipStrips5" unique_id=1661977757]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips6" type="Node3D" parent="CargoLift" unique_id=1131508205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.220446e-16, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/AntiSlipStrips6" unique_id=2145079535]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips7" type="Node3D" parent="CargoLift" unique_id=1806949438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.386, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/AntiSlipStrips7" unique_id=2069348710]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips8" type="Node3D" parent="CargoLift" unique_id=295510187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.772, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/AntiSlipStrips8" unique_id=424214550]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips9" type="Node3D" parent="CargoLift" unique_id=683449375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.158, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/AntiSlipStrips9" unique_id=762111822]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips10" type="Node3D" parent="CargoLift" unique_id=347127956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.544, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/AntiSlipStrips10" unique_id=1227890336]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="AntiSlipStrips11" type="Node3D" parent="CargoLift" unique_id=2054032701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.93, 0.038, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/AntiSlipStrips11" unique_id=1909332515]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fip66")
+
+[node name="LiftEndBeam" type="Node3D" parent="CargoLift" unique_id=1129808431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -1.43)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/LiftEndBeam" unique_id=1801280726]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fvnoc")
+
+[node name="FluorescentEdge" type="Node3D" parent="CargoLift" unique_id=1972614928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.042, -1.38)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/FluorescentEdge" unique_id=203030238]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ejx1f")
+
+[node name="LiftingShoe" type="Node3D" parent="CargoLift" unique_id=582927215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, -0.4, -1.42)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/LiftingShoe" unique_id=1632377010]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hkx75")
+
+[node name="LiftingShoe2" type="Node3D" parent="CargoLift" unique_id=1309964024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -0.4, -1.42)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/LiftingShoe2" unique_id=186018923]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hkx75")
+
+[node name="LiftEndBeam2" type="Node3D" parent="CargoLift" unique_id=959912217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 1.43)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/LiftEndBeam2" unique_id=1748960831]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fvnoc")
+
+[node name="FluorescentEdge2" type="Node3D" parent="CargoLift" unique_id=198152926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.042, 1.38)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/FluorescentEdge2" unique_id=692098405]
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("BoxMesh_ejx1f")
+
+[node name="LiftingShoe3" type="Node3D" parent="CargoLift" unique_id=494899965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, -0.4, 1.42)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/LiftingShoe3" unique_id=709673205]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hkx75")
+
+[node name="LiftingShoe4" type="Node3D" parent="CargoLift" unique_id=1497424606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -0.4, 1.42)
+
+[node name="Mesh" type="MeshInstance3D" parent="CargoLift/LiftingShoe4" unique_id=1684750371]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hkx75")

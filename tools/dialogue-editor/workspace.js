@@ -109,7 +109,7 @@
         const check = model.validate(payload.document);
         if (check.errors.length) throw new Error(check.errors[0].message);
         editor.open(payload.document, item.path, payload.revision, lineId);
-        $("libraryDialog").close();
+        if ($("libraryDialog").open) $("libraryDialog").close();
       } catch (error) {
         editor.notify("无法打开对白。 " + error.message);
       }
@@ -243,10 +243,12 @@
       $("manageRename").hidden = !renaming;
       $("manageCategory").hidden = !categorizing;
       $("manageDelete").hidden = !deleting;
+      const linkLabel = file.linkSource === "story" ? "剧本" : "Godot";
       $("manageDelete").textContent = file.linked
-        ? "Godot 已引用此文件。请先调整游戏中的对白引用。"
+        ? linkLabel + "已引用此文件。请先调整引用。"
         : "将「" + file.title + "」移入回收站？之后可以恢复到原路径。";
       $("manageLinkNote").hidden = !file.linked;
+      $("manageLinkNote").textContent = linkLabel + "已引用此文件的路径，文件名已锁定。";
       fields.title.value = file.title;
       fields.title.required = renaming;
       fields.filename.value = file.path.split("/").at(-1);
@@ -493,7 +495,7 @@
       targetLimit = 80;
       renderTargets();
     });
-    return { saveProject, pickTarget, openGraph: graph.open, refreshGraph: graph.refresh };
+    return { saveProject, pickTarget, openByPath: path => openProject({ path }), openGraph: graph.open, refreshGraph: graph.refresh };
   }
 
   window.DialogueWorkspace = { connect };

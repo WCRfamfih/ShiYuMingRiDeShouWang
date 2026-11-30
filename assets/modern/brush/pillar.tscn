@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_reupe"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u44cx"]
+albedo_color = Color(0.13333334, 0.18431373, 0.21176471, 1)
+metallic = 0.42
+roughness = 0.55
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_hqqif"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_reupe")
+size = Vector3(0.25, 2.34, 0.28)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yubj7"]
+size = Vector3(0.25, 2.34, 0.28)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a3f78"]
+albedo_color = Color(0.45490196, 0.5176471, 0.5294118, 1)
+metallic = 0.56
+roughness = 0.46
+
+[sub_resource type="BoxMesh" id="BoxMesh_fn5xs"]
+size = Vector3(0.45, 0.1, 0.44)
+
+[node name="工字支柱" type="Node3D" unique_id=1781907040]
+
+[node name="Column" type="StaticBody3D" parent="." unique_id=1061220169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.17, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Column" unique_id=315583535]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_hqqif")
+
+[node name="Collision" type="CollisionShape3D" parent="Column" unique_id=2143845582]
+shape = SubResource("BoxShape3D_yubj7")
+
+[node name="Foot" type="Node3D" parent="." unique_id=654296819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Foot" unique_id=991236036]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_fn5xs")

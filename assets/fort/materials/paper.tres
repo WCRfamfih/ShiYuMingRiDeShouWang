@@ -1,0 +1,24 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[sub_resource type="Gradient" id="Gradient_wbvhv"]
+colors = PackedColorArray(0.7882353, 0.6862745, 0.5019608, 1, 0.92941177, 0.8745098, 0.7254902, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_n8esy"]
+seed = 270586685
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bk2aq"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_n8esy")
+color_ramp = SubResource("Gradient_wbvhv")
+seamless = true
+
+[resource]
+resource_name = "paper"
+albedo_texture = SubResource("NoiseTexture2D_bk2aq")
+roughness = 0.9
+uv1_scale = Vector3(1.2, 1.2, 1.2)
+uv1_triplanar = true
+uv1_world_triplanar = true

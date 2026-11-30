@@ -1,0 +1,322 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_s27xf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wlvfq"]
+size = Vector3(1.66, 0.96, 1.78)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1c6jq"]
+albedo_color = Color(0.13333334, 0.18431373, 0.21176471, 1)
+metallic = 0.42
+roughness = 0.55
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_fjgly"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_s27xf")
+size = Vector3(1.66, 0.29, 1.69)
+bevel = 0.032
+
+[sub_resource type="Gradient" id="Gradient_l5hry"]
+colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_odonp"]
+frequency = 0.16
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lw3yy"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_odonp")
+color_ramp = SubResource("Gradient_l5hry")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2qvn1"]
+albedo_color = Color(0.19607843, 0.4627451, 0.45490196, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.34
+roughness = 0.63
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_raicn"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_s27xf")
+size = Vector3(1.47, 0.34, 1.62)
+bevel = 0.032
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5hisu"]
+albedo_color = Color(0.91764706, 0.8745098, 0.7647059, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.13
+roughness = 0.68
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_4m06u"]
+size = Vector3(1.12, 0.06, 1.47)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0njlb"]
+albedo_color = Color(0.101960786, 0.14117648, 0.15294118, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.93
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_dxotb"]
+size = Vector3(1.52, 0.19, 0.056)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2n8pw"]
+albedo_color = Color(0.29803923, 0.80784315, 0.74509805, 1)
+metallic = 0.11
+roughness = 0.43
+emission_enabled = true
+emission = Color(0.29803923, 0.80784315, 0.74509805, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_7lnem"]
+size = Vector3(0.35, 0.064, 0.028)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hy4fl"]
+top_radius = 0.22
+bottom_radius = 0.22
+height = 0.24
+radial_segments = 18
+rings = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n8sqt"]
+albedo_color = Color(0.45490196, 0.5176471, 0.5294118, 1)
+metallic = 0.56
+roughness = 0.46
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hbcmh"]
+top_radius = 0.11
+bottom_radius = 0.11
+height = 0.045
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_w76kf"]
+top_radius = 0.22
+bottom_radius = 0.22
+height = 0.24
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xoai6"]
+top_radius = 0.11
+bottom_radius = 0.11
+height = 0.045
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1ub84"]
+top_radius = 0.22
+bottom_radius = 0.22
+height = 0.24
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_n7gar"]
+top_radius = 0.11
+bottom_radius = 0.11
+height = 0.045
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p3yuu"]
+top_radius = 0.22
+bottom_radius = 0.22
+height = 0.24
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_eqceu"]
+top_radius = 0.11
+bottom_radius = 0.11
+height = 0.045
+radial_segments = 18
+rings = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_aepo7"]
+size = Vector3(0.46, 0.14, 0.46)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_21j3d"]
+top_radius = 0.155
+bottom_radius = 0.155
+height = 0.12
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8gi74"]
+top_radius = 0.129
+bottom_radius = 0.129
+height = 0.026
+radial_segments = 18
+rings = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_y68mg"]
+size = Vector3(0.084, 0.12, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4dhxx"]
+size = Vector3(0.025, 0.049, 0.12)
+
+[node name="巡检机器人" type="Node3D" unique_id=4326003]
+
+[node name="InspectionRobot" type="StaticBody3D" parent="." unique_id=422847678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+
+[node name="_CollisionShape3D_57" type="CollisionShape3D" parent="InspectionRobot" unique_id=1579498357]
+shape = SubResource("BoxShape3D_wlvfq")
+
+[node name="ReinforcedBase" type="Node3D" parent="InspectionRobot" unique_id=1643651967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="InspectionRobot/ReinforcedBase" unique_id=1602261138]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("PrimitiveMesh_fjgly")
+
+[node name="CompositeShell" type="Node3D" parent="InspectionRobot" unique_id=1092312043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.036, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="InspectionRobot/CompositeShell" unique_id=2097897687]
+material_override = SubResource("StandardMaterial3D_2qvn1")
+mesh = SubResource("PrimitiveMesh_raicn")
+
+[node name="IdentificationBand" type="Node3D" parent="InspectionRobot" unique_id=1512178163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.207, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="InspectionRobot/IdentificationBand" unique_id=1240895218]
+material_override = SubResource("StandardMaterial3D_5hisu")
+mesh = SubResource("BoxMesh_4m06u")
+
+[node name="SideBumper" type="Node3D" parent="InspectionRobot" unique_id=1442461581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.105, -0.864)
+
+[node name="Mesh" type="MeshInstance3D" parent="InspectionRobot/SideBumper" unique_id=1912318763]
+material_override = SubResource("StandardMaterial3D_0njlb")
+mesh = SubResource("BoxMesh_dxotb")
+
+[node name="SideIndicator" type="Node3D" parent="InspectionRobot" unique_id=1289266305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.098, -0.823)
+
+[node name="Mesh" type="MeshInstance3D" parent="InspectionRobot/SideIndicator" unique_id=1909162269]
+material_override = SubResource("StandardMaterial3D_2n8pw")
+mesh = SubResource("BoxMesh_7lnem")
+
+[node name="DriveWheel" type="MeshInstance3D" parent="InspectionRobot" unique_id=646131363]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.51, -0.24, -0.7)
+material_override = SubResource("StandardMaterial3D_0njlb")
+mesh = SubResource("CylinderMesh_hy4fl")
+
+[node name="WheelHub" type="MeshInstance3D" parent="InspectionRobot" unique_id=1775792790]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.51, -0.24, -0.84)
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("CylinderMesh_hbcmh")
+
+[node name="DriveWheel2" type="MeshInstance3D" parent="InspectionRobot" unique_id=1001896890]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.53, -0.24, -0.7)
+material_override = SubResource("StandardMaterial3D_0njlb")
+mesh = SubResource("CylinderMesh_w76kf")
+
+[node name="WheelHub2" type="MeshInstance3D" parent="InspectionRobot" unique_id=860670967]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.53, -0.24, -0.84)
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("CylinderMesh_xoai6")
+
+[node name="SideBumper2" type="Node3D" parent="InspectionRobot" unique_id=1469751146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.105, 0.864)
+
+[node name="Mesh" type="MeshInstance3D" parent="InspectionRobot/SideBumper2" unique_id=1975890162]
+material_override = SubResource("StandardMaterial3D_0njlb")
+mesh = SubResource("BoxMesh_dxotb")
+
+[node name="SideIndicator2" type="Node3D" parent="InspectionRobot" unique_id=329107457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.098, 0.823)
+
+[node name="Mesh" type="MeshInstance3D" parent="InspectionRobot/SideIndicator2" unique_id=2018404568]
+material_override = SubResource("StandardMaterial3D_2n8pw")
+mesh = SubResource("BoxMesh_7lnem")
+
+[node name="DriveWheel3" type="MeshInstance3D" parent="InspectionRobot" unique_id=387664353]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.51, -0.24, 0.7)
+material_override = SubResource("StandardMaterial3D_0njlb")
+mesh = SubResource("CylinderMesh_1ub84")
+
+[node name="WheelHub3" type="MeshInstance3D" parent="InspectionRobot" unique_id=1641023591]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.51, -0.24, 0.84)
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("CylinderMesh_n7gar")
+
+[node name="DriveWheel4" type="MeshInstance3D" parent="InspectionRobot" unique_id=968989105]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.53, -0.24, 0.7)
+material_override = SubResource("StandardMaterial3D_0njlb")
+mesh = SubResource("CylinderMesh_p3yuu")
+
+[node name="WheelHub4" type="MeshInstance3D" parent="InspectionRobot" unique_id=1824260868]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.53, -0.24, 0.84)
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("CylinderMesh_eqceu")
+
+[node name="LidarTower" type="Node3D" parent="InspectionRobot" unique_id=1066202720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.3, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="InspectionRobot/LidarTower" unique_id=1237047179]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_aepo7")
+
+[node name="LidarBand" type="MeshInstance3D" parent="InspectionRobot" unique_id=357712972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.41, 0)
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("CylinderMesh_21j3d")
+
+[node name="LidarWindow" type="MeshInstance3D" parent="InspectionRobot" unique_id=19234058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.475, 0)
+material_override = SubResource("StandardMaterial3D_2n8pw")
+mesh = SubResource("CylinderMesh_8gi74")
+
+[node name="ObstacleSensor" type="Node3D" parent="InspectionRobot" unique_id=1955396548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 0.01, -0.46)
+
+[node name="Mesh" type="MeshInstance3D" parent="InspectionRobot/ObstacleSensor" unique_id=158143631]
+material_override = SubResource("StandardMaterial3D_0njlb")
+mesh = SubResource("BoxMesh_y68mg")
+
+[node name="ObstacleLens" type="Node3D" parent="InspectionRobot" unique_id=624772831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.817, 0.01, -0.46)
+
+[node name="Mesh" type="MeshInstance3D" parent="InspectionRobot/ObstacleLens" unique_id=253542744]
+material_override = SubResource("StandardMaterial3D_2n8pw")
+mesh = SubResource("BoxMesh_4dhxx")
+
+[node name="ObstacleSensor2" type="Node3D" parent="InspectionRobot" unique_id=1781035742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 0.01, 0.46)
+
+[node name="Mesh" type="MeshInstance3D" parent="InspectionRobot/ObstacleSensor2" unique_id=1113207846]
+material_override = SubResource("StandardMaterial3D_0njlb")
+mesh = SubResource("BoxMesh_y68mg")
+
+[node name="ObstacleLens2" type="Node3D" parent="InspectionRobot" unique_id=508274438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.817, 0.01, 0.46)
+
+[node name="Mesh" type="MeshInstance3D" parent="InspectionRobot/ObstacleLens2" unique_id=1910413250]
+material_override = SubResource("StandardMaterial3D_2n8pw")
+mesh = SubResource("BoxMesh_4dhxx")
+
+[node name="Sign" type="Label3D" parent="InspectionRobot" unique_id=134517992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31, 0.065, 0.82)
+pixel_size = 0.0033333334
+modulate = Color(0.95686275, 0.9019608, 0.78431374, 1)
+text = "R–02"
+font_size = 48
+outline_size = 0

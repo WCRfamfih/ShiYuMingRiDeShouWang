@@ -5,6 +5,10 @@ enum Era { PAST, FUTURE }
 const CLOSED_LEAF_X := 0.59
 const OPEN_LEAF_X := 1.75
 const FUTURE_PUZZLE := "res://scenes/future_time_puzzle.tscn"
+const MODERN_TIME_LAB := "res://scenes/fort/playtest.tscn"
+const FORT_PROLOGUE := "res://scenes/fort/stage/prologue.tscn"
+const DUAL_ERA_COURTYARD := "res://scenes/fort/dual_era/playtest.tscn"
+const FORT_CAMPAIGN := "res://scenes/fort/campaign/playtest.tscn"
 const PUZZLE_RETURN_STATE := &"whitebox_before_future_time_puzzle"
 
 @onready var past_player: CharacterBody3D = $PastPlayer
@@ -24,6 +28,10 @@ const PUZZLE_RETURN_STATE := &"whitebox_before_future_time_puzzle"
 @onready var route_button: Button = debug_panel.get_node("%ChangeRoad")
 @onready var clue_button: Button = debug_panel.get_node("%FindClue")
 @onready var future_puzzle_button: Button = debug_panel.get_node("%FutureTimePuzzle")
+@onready var modern_lab_button: Button = debug_panel.get_node("%ModernTimeLab")
+@onready var prologue_button: Button = debug_panel.get_node("%FortPrologue")
+@onready var courtyard_button: Button = debug_panel.get_node("%DualEraCourtyard")
+@onready var campaign_button: Button = debug_panel.get_node_or_null("%FortCampaign")
 
 var era := Era.PAST
 var road_reinforced := false
@@ -36,11 +44,16 @@ func _ready() -> void:
 	route_button.pressed.connect(_toggle_road_reinforcement)
 	clue_button.pressed.connect(_toggle_clue)
 	future_puzzle_button.pressed.connect(_enter_future_time_puzzle)
+	modern_lab_button.pressed.connect(_enter_future_scene.bind(MODERN_TIME_LAB))
+	prologue_button.pressed.connect(_enter_scene.bind(FORT_PROLOGUE))
+	courtyard_button.pressed.connect(_enter_scene.bind(DUAL_ERA_COURTYARD))
+	if campaign_button:
+		campaign_button.pressed.connect(_enter_scene.bind(FORT_CAMPAIGN))
 	var tree := get_tree()
 	if tree.has_meta(PUZZLE_RETURN_STATE):
 		var state: Dictionary = tree.get_meta(PUZZLE_RETURN_STATE)
 		tree.remove_meta(PUZZLE_RETURN_STATE)
-		era = Era.FUTURE
+		era = state.get("era", Era.FUTURE)
 		road_reinforced = state.road_reinforced
 		clue_found = state.clue_found
 		past_player.position = state.past_position
@@ -68,18 +81,28 @@ func _toggle_clue() -> void:
 
 
 func _enter_future_time_puzzle() -> void:
-	if era != Era.FUTURE or dialogue_active:
+	_enter_future_scene(FUTURE_PUZZLE)
+
+
+func _enter_future_scene(path: String) -> void:
+	if era == Era.FUTURE:
+		_enter_scene(path)
+
+
+func _enter_scene(path: String) -> void:
+	if dialogue_active:
 		return
 	var tree := get_tree()
 	tree.set_meta(PUZZLE_RETURN_STATE, {
+		"era": era,
 		"road_reinforced": road_reinforced,
 		"clue_found": clue_found,
 		"past_position": past_player.position,
 		"future_position": future_player.position
 	})
-	if tree.change_scene_to_file(FUTURE_PUZZLE) != OK:
+	if tree.change_scene_to_file(path) != OK:
 		tree.remove_meta(PUZZLE_RETURN_STATE)
-		push_error("无法打开断桥检修站")
+		push_error("无法打开场景 " + path)
 
 
 func is_in_past() -> bool:
@@ -121,6 +144,7 @@ func _refresh_world() -> void:
 	route_button.text = "撤销加固" if road_reinforced else "加固通道"
 	clue_button.disabled = in_past
 	future_puzzle_button.visible = not in_past
+	modern_lab_button.visible = not in_past
 	clue_button.text = "清除线索" if clue_found else "获取线索"
 	var road_status := "已开启" if road_reinforced else "封闭"
 	var clue_status := "已取得" if clue_found else "未取得"

@@ -1,0 +1,933 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fort/timeline_object.gd" id="1_rvl03"]
+
+[sub_resource type="Gradient" id="Gradient_wkyym"]
+colors = PackedColorArray(0.24313726, 0.6392157, 0.6039216, 1, 0.41568628, 0.83137256, 0.7529412, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gueel"]
+seed = 2090166448
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2bfyf"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_gueel")
+color_ramp = SubResource("Gradient_wkyym")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uypfx"]
+resource_name = "cyan"
+albedo_texture = SubResource("NoiseTexture2D_2bfyf")
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.41568628, 0.83137256, 0.7529412, 1)
+emission_energy_multiplier = 0.25
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="TorusMesh" id="TorusMesh_a32m7"]
+inner_radius = 0.235
+outer_radius = 0.282
+rings = 20
+ring_segments = 8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rvl03"]
+size = Vector3(1.33, 0.2, 2.19)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uypfx"]
+size = Vector3(3.77, 0.24, 2.46)
+
+[sub_resource type="Gradient" id="Gradient_wydyy"]
+colors = PackedColorArray(0.5411765, 0.3529412, 0.21176471, 1, 0.77254903, 0.5882353, 0.38039216, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kolor"]
+seed = 505343560
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_r464g"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_kolor")
+color_ramp = SubResource("Gradient_wydyy")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dxshd"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_kolor")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xcjrc"]
+resource_name = "timber"
+albedo_texture = SubResource("NoiseTexture2D_r464g")
+roughness = 0.81
+normal_enabled = true
+normal_scale = 0.65
+normal_texture = SubResource("NoiseTexture2D_dxshd")
+uv1_scale = Vector3(1.8, 1.8, 1.8)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_a32m7"]
+size = Vector3(0.25671428, 0.164, 2.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sjtau"]
+size = Vector3(0.25671428, 0.164, 2.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kml16"]
+size = Vector3(0.25671428, 0.164, 2.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8326y"]
+size = Vector3(0.25671428, 0.164, 2.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ofpe7"]
+size = Vector3(0.25671428, 0.164, 2.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3tw0n"]
+size = Vector3(0.25671428, 0.164, 2.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0jr5y"]
+size = Vector3(0.25671428, 0.164, 2.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m5b50"]
+size = Vector3(0.25671428, 0.164, 2.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ym538"]
+size = Vector3(0.25671428, 0.164, 2.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_aav6m"]
+size = Vector3(0.25671428, 0.164, 2.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7w2e3"]
+size = Vector3(0.25671428, 0.164, 2.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_63dyx"]
+size = Vector3(0.25671428, 0.164, 2.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ehh7n"]
+size = Vector3(0.25671428, 0.164, 2.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_norta"]
+size = Vector3(0.25671428, 0.164, 2.46)
+
+[sub_resource type="Gradient" id="Gradient_5w0dh"]
+colors = PackedColorArray(0.33333334, 0.20784314, 0.17254902, 1, 0.5254902, 0.34901962, 0.28627452, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cxtvk"]
+seed = 2090874750
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ddsyg"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_cxtvk")
+color_ramp = SubResource("Gradient_5w0dh")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rikxx"]
+resource_name = "wood"
+albedo_texture = SubResource("NoiseTexture2D_ddsyg")
+roughness = 0.8
+uv1_scale = Vector3(1.3, 1.3, 1.3)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_iob0m"]
+size = Vector3(0.15, 1.81, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eu53r"]
+size = Vector3(0.15, 1.81, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lkxdp"]
+size = Vector3(0.15, 1.81, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n7q1r"]
+size = Vector3(0.15, 1.81, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dpxh0"]
+size = Vector3(0.094, 0.57, 0.094)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y6aai"]
+size = Vector3(0.094, 0.57, 0.094)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nrcp7"]
+size = Vector3(0.094, 0.57, 0.094)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d3cig"]
+size = Vector3(0.094, 0.57, 0.094)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r3hx3"]
+size = Vector3(0.18, 3.66, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sjvyi"]
+size = Vector3(0.18, 3.66, 0.14)
+
+[sub_resource type="Animation" id="Animation_rvl03"]
+resource_name = "history"
+length = 154.0
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("连续历史/已铺木板:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 154),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.7296429, -0.082, 0), Vector3(-1.7296429, -0.082, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("连续历史/已铺木板:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("连续历史/已铺木板2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 117.6868, 124.6168, 130.6228, 136.0128, 154),
+"transitions": PackedFloat32Array(1, 1.9, 1, -1.45, 1, 1),
+"update": 0,
+"values": [Vector3(-1.4639286, -0.082, 0), Vector3(-1.4639286, -0.082, 0), Vector3(-1.4639286, -0.902, 0.046999615), Vector3(-1.4639286, -1.7599999, 0.046999615), Vector3(-1.4639286, -2.1, 0.046999615), Vector3(-1.4639286, -2.1, 0.046999615)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("连续历史/已铺木板2:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 117.6868, 124.3088, 130.6228, 135.5508, 154),
+"transitions": PackedFloat32Array(1, -1.4, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0.23, 0, 0), Vector3(0.0506, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("连续历史/已铺木板3:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 116.7012, 123.6312, 129.6372, 135.0272, 154),
+"transitions": PackedFloat32Array(1, 1.9, 1, -1.45, 1, 1),
+"update": 0,
+"values": [Vector3(-1.1982143, -0.082, 0), Vector3(-1.1982143, -0.082, 0), Vector3(-1.1982143, -0.902, 0.058430858), Vector3(-1.1982143, -1.7599999, 0.058430858), Vector3(-1.1982143, -2.1, 0.058430858), Vector3(-1.1982143, -2.1, 0.058430858)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("连续历史/已铺木板3:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 116.7012, 123.3232, 129.6372, 134.5652, 154),
+"transitions": PackedFloat32Array(1, -1.4, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(-0.29, 0, 0), Vector3(-0.0638, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("连续历史/已铺木板4:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 115.7156, 122.6456, 128.6516, 134.0416, 154),
+"transitions": PackedFloat32Array(1, 1.9, 1, -1.45, 1, 1),
+"update": 0,
+"values": [Vector3(-0.9325, -0.082, 0), Vector3(-0.9325, -0.082, 0), Vector3(-0.9325, -0.902, 0.025642794), Vector3(-0.9325, -1.7599999, 0.025642794), Vector3(-0.9325, -2.1, 0.025642794), Vector3(-0.9325, -2.1, 0.025642794)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("连续历史/已铺木板4:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 115.7156, 122.3376, 128.6516, 133.5796, 154),
+"transitions": PackedFloat32Array(1, -1.4, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0.23, 0, 0), Vector3(0.0506, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("连续历史/已铺木板5:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 114.73, 121.66, 127.666, 133.056, 154),
+"transitions": PackedFloat32Array(1, 1.9, 1, -1.45, 1, 1),
+"update": 0,
+"values": [Vector3(-0.6667857, -0.082, 0), Vector3(-0.6667857, -0.082, 0), Vector3(-0.6667857, -0.902, -0.026551226), Vector3(-0.6667857, -1.7599999, -0.026551226), Vector3(-0.6667857, -2.1, -0.026551226), Vector3(-0.6667857, -2.1, -0.026551226)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("连续历史/已铺木板5:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 114.73, 121.352, 127.666, 132.594, 154),
+"transitions": PackedFloat32Array(1, -1.4, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(-0.29, 0, 0), Vector3(-0.0638, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("连续历史/已铺木板6:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 5.544, 6.53576, 7.35504, 8.86424, 9.856, 113.7444, 120.6744, 126.6804, 132.0704, 154),
+"transitions": PackedFloat32Array(1, -1.5, 1, 1, 1, 1, 1.9, 1, -1.45, 1, 1),
+"update": 0,
+"values": [Vector3(-2.39, 1.4038401, 0), Vector3(-2.39, 1.4038401, 0), Vector3(-2.39, 1.69384, 0), Vector3(-2.39, 1.69384, 0), Vector3(-0.40107143, 1.69384, 0), Vector3(-0.40107143, -0.082, 0), Vector3(-0.40107143, -0.082, 0), Vector3(-0.40107143, -0.902, -0.05865181), Vector3(-0.40107143, -1.7599999, -0.05865181), Vector3(-0.40107143, -2.1, -0.05865181), Vector3(-0.40107143, -2.1, -0.05865181)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("连续历史/已铺木板6:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 113.7444, 120.3664, 126.6804, 131.6084, 154),
+"transitions": PackedFloat32Array(1, -1.4, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0.23, 0, 0), Vector3(0.0506, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("连续历史/已铺木板7:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 10.318, 11.30976, 12.12904, 13.63824, 14.63, 112.7588, 119.6888, 125.6948, 131.0848, 154),
+"transitions": PackedFloat32Array(1, -1.5, 1, 1, 1, 1, 1.9, 1, -1.45, 1, 1),
+"update": 0,
+"values": [Vector3(-2.39, 1.23984, 0), Vector3(-2.39, 1.23984, 0), Vector3(-2.39, 1.52984, 0), Vector3(-2.39, 1.52984, 0), Vector3(-0.13535714, 1.52984, 0), Vector3(-0.13535714, -0.082, 0), Vector3(-0.13535714, -0.082, 0), Vector3(-0.13535714, -0.902, -0.04636587), Vector3(-0.13535714, -1.7599999, -0.04636587), Vector3(-0.13535714, -2.1, -0.04636587), Vector3(-0.13535714, -2.1, -0.04636587)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("连续历史/已铺木板7:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 112.7588, 119.3808, 125.6948, 130.6228, 154),
+"transitions": PackedFloat32Array(1, -1.4, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(-0.29, 0, 0), Vector3(-0.0638, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("连续历史/已铺木板8:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 15.092, 16.08376, 16.90304, 18.41224, 19.404, 112.7588, 119.6888, 125.6948, 131.0848, 154),
+"transitions": PackedFloat32Array(1, -1.5, 1, 1, 1, 1, 1.9, 1, -1.45, 1, 1),
+"update": 0,
+"values": [Vector3(-2.39, 1.07584, 0), Vector3(-2.39, 1.07584, 0), Vector3(-2.39, 1.36584, 0), Vector3(-2.39, 1.36584, 0), Vector3(0.13035715, 1.36584, 0), Vector3(0.13035715, -0.082, 0), Vector3(0.13035715, -0.082, 0), Vector3(0.13035715, -0.902, 0.001008834), Vector3(0.13035715, -1.7599999, 0.001008834), Vector3(0.13035715, -2.1, 0.001008834), Vector3(0.13035715, -2.1, 0.001008834)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("连续历史/已铺木板8:rotation")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 112.7588, 119.3808, 125.6948, 130.6228, 154),
+"transitions": PackedFloat32Array(1, -1.4, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0.23, 0, 0), Vector3(0.0506, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("连续历史/已铺木板9:position")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 19.866, 20.85776, 21.67704, 23.18624, 24.178, 113.7444, 120.6744, 126.6804, 132.0704, 154),
+"transitions": PackedFloat32Array(1, -1.5, 1, 1, 1, 1, 1.9, 1, -1.45, 1, 1),
+"update": 0,
+"values": [Vector3(-2.39, 0.91184, 0), Vector3(-2.39, 0.91184, 0), Vector3(-2.39, 1.20184, 0), Vector3(-2.39, 1.20184, 0), Vector3(0.39607143, 1.20184, 0), Vector3(0.39607143, -0.082, 0), Vector3(0.39607143, -0.082, 0), Vector3(0.39607143, -0.902, 0.047620073), Vector3(0.39607143, -1.7599999, 0.047620073), Vector3(0.39607143, -2.1, 0.047620073), Vector3(0.39607143, -2.1, 0.047620073)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("连续历史/已铺木板9:rotation")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 113.7444, 120.3664, 126.6804, 131.6084, 154),
+"transitions": PackedFloat32Array(1, -1.4, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(-0.29, 0, 0), Vector3(-0.0638, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("连续历史/已铺木板10:position")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 24.64, 25.63176, 26.45104, 27.96024, 28.952, 114.73, 121.66, 127.666, 133.056, 154),
+"transitions": PackedFloat32Array(1, -1.5, 1, 1, 1, 1, 1.9, 1, -1.45, 1, 1),
+"update": 0,
+"values": [Vector3(-2.39, 0.74784005, 0), Vector3(-2.39, 0.74784005, 0), Vector3(-2.39, 1.03784, 0), Vector3(-2.39, 1.03784, 0), Vector3(0.6617857, 1.03784, 0), Vector3(0.6617857, -0.082, 0), Vector3(0.6617857, -0.082, 0), Vector3(0.6617857, -0.902, 0.05819339), Vector3(0.6617857, -1.7599999, 0.05819339), Vector3(0.6617857, -2.1, 0.05819339), Vector3(0.6617857, -2.1, 0.05819339)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("连续历史/已铺木板10:rotation")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 114.73, 121.352, 127.666, 132.594, 154),
+"transitions": PackedFloat32Array(1, -1.4, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0.23, 0, 0), Vector3(0.0506, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("连续历史/已铺木板11:position")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 29.414, 30.40576, 31.22504, 32.73424, 33.726, 115.7156, 122.6456, 128.6516, 134.0416, 154),
+"transitions": PackedFloat32Array(1, -1.5, 1, 1, 1, 1, 1.9, 1, -1.45, 1, 1),
+"update": 0,
+"values": [Vector3(-2.39, 0.58384, 0), Vector3(-2.39, 0.58384, 0), Vector3(-2.39, 0.87384003, 0), Vector3(-2.39, 0.87384003, 0), Vector3(0.9275, 0.87384003, 0), Vector3(0.9275, -0.082, 0), Vector3(0.9275, -0.082, 0), Vector3(0.9275, -0.902, 0.02472711), Vector3(0.9275, -1.7599999, 0.02472711), Vector3(0.9275, -2.1, 0.02472711), Vector3(0.9275, -2.1, 0.02472711)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("连续历史/已铺木板11:rotation")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 115.7156, 122.3376, 128.6516, 133.5796, 154),
+"transitions": PackedFloat32Array(1, -1.4, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(-0.29, 0, 0), Vector3(-0.0638, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("连续历史/已铺木板12:position")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 34.188, 35.17976, 35.99904, 37.50824, 38.5, 116.7012, 123.6312, 129.6372, 135.0272, 154),
+"transitions": PackedFloat32Array(1, -1.5, 1, 1, 1, 1, 1.9, 1, -1.45, 1, 1),
+"update": 0,
+"values": [Vector3(-2.39, 0.41984, 0), Vector3(-2.39, 0.41984, 0), Vector3(-2.39, 0.70984, 0), Vector3(-2.39, 0.70984, 0), Vector3(1.1932143, 0.70984, 0), Vector3(1.1932143, -0.082, 0), Vector3(1.1932143, -0.082, 0), Vector3(1.1932143, -0.902, -0.027452154), Vector3(1.1932143, -1.7599999, -0.027452154), Vector3(1.1932143, -2.1, -0.027452154), Vector3(1.1932143, -2.1, -0.027452154)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("连续历史/已铺木板12:rotation")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 116.7012, 123.3232, 129.6372, 134.5652, 154),
+"transitions": PackedFloat32Array(1, -1.4, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0.23, 0, 0), Vector3(0.0506, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("连续历史/已铺木板13:position")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 38.962, 39.95376, 40.77304, 42.28224, 43.274, 117.6868, 124.6168, 130.6228, 136.0128, 154),
+"transitions": PackedFloat32Array(1, -1.5, 1, 1, 1, 1, 1.9, 1, -1.45, 1, 1),
+"update": 0,
+"values": [Vector3(-2.39, 0.25584, 0), Vector3(-2.39, 0.25584, 0), Vector3(-2.39, 0.54584, 0), Vector3(-2.39, 0.54584, 0), Vector3(1.4589286, 0.54584, 0), Vector3(1.4589286, -0.082, 0), Vector3(1.4589286, -0.082, 0), Vector3(1.4589286, -0.902, -0.058856174), Vector3(1.4589286, -1.7599999, -0.058856174), Vector3(1.4589286, -2.1, -0.058856174), Vector3(1.4589286, -2.1, -0.058856174)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("连续历史/已铺木板13:rotation")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 117.6868, 124.3088, 130.6228, 135.5508, 154),
+"transitions": PackedFloat32Array(1, -1.4, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(-0.29, 0, 0), Vector3(-0.0638, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("连续历史/已铺木板14:position")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 43.736, 44.72776, 45.54704, 47.05624, 48.048, 154),
+"transitions": PackedFloat32Array(1, -1.5, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-2.39, 0.09184, 0), Vector3(-2.39, 0.09184, 0), Vector3(-2.39, 0.47, 0), Vector3(-2.39, 0.47, 0), Vector3(1.7246429, 0.47, 0), Vector3(1.7246429, -0.082, 0), Vector3(1.7246429, -0.082, 0)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("连续历史/已铺木板14:rotation")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("连续历史/嵌合支脚:position")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 2.8875, 5.775, 8.6625, 11.55, 14.4375, 17.325, 20.2125, 23.1, 25.6025, 28.105, 30.6075, 33.11, 35.6125, 38.115, 40.6175, 43.12, 49.2415, 55.363, 61.4845, 67.606, 73.7275, 79.849, 85.9705, 92.092, 94.248, 96.404, 98.56, 100.716, 102.872, 105.028, 107.184, 109.34, 111.59225, 113.8445, 116.09675, 118.349, 120.60125, 122.8535, 125.10575, 127.358, 130.68825, 134.0185, 137.34875, 140.679, 144.00925, 147.3395, 150.66975, 154),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.8163978, -2.0780895, -1.1647528), Vector3(-0.8163978, -2.0780895, -1.1647528), Vector3(-0.8163978, -2.0780895, -1.1647528), Vector3(-0.8163978, -2.0780895, -1.1647528), Vector3(-0.8163978, -2.0780895, -1.1647528), Vector3(-0.8163978, -2.0780895, -1.1647528), Vector3(-0.8163978, -2.0780895, -1.1647528), Vector3(-0.8163978, -2.0780895, -1.1647528), Vector3(-0.8163978, -2.0780895, -1.1647528), Vector3(-0.82031286, -2.018765, -1.1627932), Vector3(-0.8472097, -1.865021, -1.1493297), Vector3(-0.924673, -1.6614822, -1.1105547), Vector3(-1.0645466, -1.4621489, -1.0405397), Vector3(-1.2483523, -1.3139905, -0.94853425), Vector3(-1.4333701, -1.2357378, -0.855922), Vector3(-1.5718348, -1.2119551, -0.78661233), Vector3(-1.625, -1.21, -0.76), Vector3(-1.625, -1.21, -0.76), Vector3(-1.625, -1.21, -0.76), Vector3(-1.625, -1.21, -0.76), Vector3(-1.625, -1.21, -0.76), Vector3(-1.625, -1.21, -0.76), Vector3(-1.625, -1.21, -0.76), Vector3(-1.625, -1.21, -0.76), Vector3(-1.625, -1.21, -0.76), Vector3(-1.6208272, -1.2100121, -0.7620887), Vector3(-1.6098269, -1.2101591, -0.767595), Vector3(-1.5942802, -1.2106524, -0.77537704), Vector3(-1.5764726, -1.2116286, -0.7842908), Vector3(-1.5586885, -1.2130432, -0.79319274), Vector3(-1.5432007, -1.2146349, -0.8009453), Vector3(-1.5322639, -1.2159616, -0.80641985), Vector3(-1.5281198, -1.2165082, -0.8084942), Vector3(-1.4796492, -1.2247167, -0.8327566), Vector3(-1.3548787, -1.2619014, -0.8952116), Vector3(-1.190927, -1.3511968, -0.977279), Vector3(-1.0305483, -1.500906, -1.057558), Vector3(-0.9097833, -1.6915377, -1.1180079), Vector3(-0.8431554, -1.8813725, -1.1513591), Vector3(-0.81987983, -2.0234063, -1.1630099), Vector3(-0.8163978, -2.0780895, -1.1647528), Vector3(-0.8163978, -2.0780895, -1.1647528), Vector3(-0.8163978, -2.0780895, -1.1647528), Vector3(-0.8163978, -2.0780895, -1.1647528), Vector3(-0.8163978, -2.0780895, -1.1647528), Vector3(-0.8163978, -2.0780895, -1.1647528), Vector3(-0.8163978, -2.0780895, -1.1647528), Vector3(-0.8163978, -2.0780895, -1.1647528), Vector3(-0.8163978, -2.0780895, -1.1647528)]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("连续历史/嵌合支脚:rotation")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 2.8875, 5.775, 8.6625, 11.55, 14.4375, 17.325, 20.2125, 23.1, 25.6025, 28.105, 30.6075, 33.11, 35.6125, 38.115, 40.6175, 43.12, 49.2415, 55.363, 61.4845, 67.606, 73.7275, 79.849, 85.9705, 92.092, 94.248, 96.404, 98.56, 100.716, 102.872, 105.028, 107.184, 109.34, 111.59225, 113.8445, 116.09675, 118.349, 120.60125, 122.8535, 125.10575, 127.358, 130.68825, 134.0185, 137.34875, 140.679, 144.00925, 147.3395, 150.66975, 154),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.463678, 0.44368196, -1.5251808), Vector3(-0.463678, 0.44368196, -1.5251808), Vector3(-0.463678, 0.44368196, -1.5251808), Vector3(-0.463678, 0.44368196, -1.5251808), Vector3(-0.463678, 0.44368196, -1.5251808), Vector3(-0.463678, 0.44368196, -1.5251808), Vector3(-0.463678, 0.44368196, -1.5251808), Vector3(-0.463678, 0.44368196, -1.5251808), Vector3(-0.463678, 0.44368196, -1.5251808), Vector3(-0.46125838, 0.4109167, -1.4517685), Vector3(-0.4447128, 0.3267013, -1.2598271), Vector3(-0.3977591, 0.21832322, -0.9961242), Vector3(-0.31518117, 0.11757055, -0.7093911), Vector3(-0.20986225, 0.04704251, -0.439538), Vector3(-0.106190644, 0.011448197, -0.21458837), Vector3(-0.029410118, 0.0008650487, -0.058805417), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(-0.0023079973, 5.320946e-06, -0.004610867), Vector3(-0.0083923545, 7.036002e-05, -0.016767157), Vector3(-0.01699205, 0.0002885253, -0.033955958), Vector3(-0.026843904, 0.0007205257, -0.053666525), Vector3(-0.036685333, 0.0013468781, -0.07338752), Vector3(-0.045258895, 0.0020520366, -0.09060245), Vector3(-0.05131518, 0.0026401635, -0.10278679), Vector3(-0.053610437, 0.0028826173, -0.10741034), Vector3(-0.080480896, 0.0065300926, -0.16183567), Vector3(-0.1499666, 0.023217864, -0.3066481), Vector3(-0.24245581, 0.06437526, -0.51678807), Vector3(-0.33502558, 0.1366629, -0.76914656), Vector3(-0.40670893, 0.23402318, -1.0362239), Vector3(-0.44719842, 0.33558643, -1.2804266), Vector3(-0.4615259, 0.4134769, -1.4575193), Vector3(-0.463678, 0.44368196, -1.5251808), Vector3(-0.463678, 0.44368196, -1.5251808), Vector3(-0.463678, 0.44368196, -1.5251808), Vector3(-0.463678, 0.44368196, -1.5251808), Vector3(-0.463678, 0.44368196, -1.5251808), Vector3(-0.463678, 0.44368196, -1.5251808), Vector3(-0.463678, 0.44368196, -1.5251808), Vector3(-0.463678, 0.44368196, -1.5251808), Vector3(-0.463678, 0.44368196, -1.5251808)]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("连续历史/嵌合支脚2:position")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 3.06075, 6.1215, 9.18225, 12.243, 15.30375, 18.3645, 21.42525, 24.486, 26.9115, 29.337, 31.7625, 34.188, 36.6135, 39.039, 41.4645, 43.89, 50.127, 56.364, 62.601, 68.838, 75.075, 81.312, 87.549, 93.786, 95.865, 97.944, 100.023, 102.102, 104.181, 106.26, 108.339, 110.418, 112.74725, 115.0765, 117.40575, 119.735, 122.06425, 124.3935, 126.72275, 129.052, 132.1705, 135.289, 138.4075, 141.526, 144.6445, 147.763, 150.8815, 154),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.8163978, -2.0780895, 1.1647528), Vector3(-0.8163978, -2.0780895, 1.1647528), Vector3(-0.8163978, -2.0780895, 1.1647528), Vector3(-0.8163978, -2.0780895, 1.1647528), Vector3(-0.8163978, -2.0780895, 1.1647528), Vector3(-0.8163978, -2.0780895, 1.1647528), Vector3(-0.8163978, -2.0780895, 1.1647528), Vector3(-0.8163978, -2.0780895, 1.1647528), Vector3(-0.8163978, -2.0780895, 1.1647528), Vector3(-0.82031286, -2.018765, 1.1627932), Vector3(-0.8472097, -1.865021, 1.1493297), Vector3(-0.924673, -1.6614822, 1.1105547), Vector3(-1.0645466, -1.4621489, 1.0405397), Vector3(-1.2483523, -1.3139905, 0.94853425), Vector3(-1.4333701, -1.2357378, 0.855922), Vector3(-1.5718348, -1.2119551, 0.78661233), Vector3(-1.625, -1.21, 0.76), Vector3(-1.625, -1.21, 0.76), Vector3(-1.625, -1.21, 0.76), Vector3(-1.625, -1.21, 0.76), Vector3(-1.625, -1.21, 0.76), Vector3(-1.625, -1.21, 0.76), Vector3(-1.625, -1.21, 0.76), Vector3(-1.625, -1.21, 0.76), Vector3(-1.625, -1.21, 0.76), Vector3(-1.6208272, -1.2100121, 0.7620887), Vector3(-1.6098269, -1.2101591, 0.767595), Vector3(-1.5942802, -1.2106524, 0.77537704), Vector3(-1.5764726, -1.2116286, 0.7842908), Vector3(-1.5586885, -1.2130432, 0.79319274), Vector3(-1.5432007, -1.2146349, 0.8009453), Vector3(-1.5322639, -1.2159616, 0.80641985), Vector3(-1.5281198, -1.2165082, 0.8084942), Vector3(-1.4796492, -1.2247167, 0.8327566), Vector3(-1.3548787, -1.2619014, 0.8952116), Vector3(-1.190927, -1.3511968, 0.977279), Vector3(-1.0305483, -1.500906, 1.057558), Vector3(-0.9097833, -1.6915377, 1.1180079), Vector3(-0.8431554, -1.8813725, 1.1513591), Vector3(-0.81987983, -2.0234063, 1.1630099), Vector3(-0.8163978, -2.0780895, 1.1647528), Vector3(-0.8163978, -2.0780895, 1.1647528), Vector3(-0.8163978, -2.0780895, 1.1647528), Vector3(-0.8163978, -2.0780895, 1.1647528), Vector3(-0.8163978, -2.0780895, 1.1647528), Vector3(-0.8163978, -2.0780895, 1.1647528), Vector3(-0.8163978, -2.0780895, 1.1647528), Vector3(-0.8163978, -2.0780895, 1.1647528), Vector3(-0.8163978, -2.0780895, 1.1647528)]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("连续历史/嵌合支脚2:rotation")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 3.06075, 6.1215, 9.18225, 12.243, 15.30375, 18.3645, 21.42525, 24.486, 26.9115, 29.337, 31.7625, 34.188, 36.6135, 39.039, 41.4645, 43.89, 50.127, 56.364, 62.601, 68.838, 75.075, 81.312, 87.549, 93.786, 95.865, 97.944, 100.023, 102.102, 104.181, 106.26, 108.339, 110.418, 112.74725, 115.0765, 117.40575, 119.735, 122.06425, 124.3935, 126.72275, 129.052, 132.1705, 135.289, 138.4075, 141.526, 144.6445, 147.763, 150.8815, 154),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.463678, -0.44368196, -1.5251808), Vector3(0.463678, -0.44368196, -1.5251808), Vector3(0.463678, -0.44368196, -1.5251808), Vector3(0.463678, -0.44368196, -1.5251808), Vector3(0.463678, -0.44368196, -1.5251808), Vector3(0.463678, -0.44368196, -1.5251808), Vector3(0.463678, -0.44368196, -1.5251808), Vector3(0.463678, -0.44368196, -1.5251808), Vector3(0.463678, -0.44368196, -1.5251808), Vector3(0.46125838, -0.4109167, -1.4517685), Vector3(0.4447128, -0.3267013, -1.2598271), Vector3(0.3977591, -0.21832322, -0.9961242), Vector3(0.31518117, -0.11757055, -0.7093911), Vector3(0.20986225, -0.04704251, -0.439538), Vector3(0.106190644, -0.011448197, -0.21458837), Vector3(0.029410118, -0.0008650487, -0.058805417), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0.0023079973, -5.320946e-06, -0.004610867), Vector3(0.0083923545, -7.036002e-05, -0.016767157), Vector3(0.01699205, -0.0002885253, -0.033955958), Vector3(0.026843904, -0.0007205257, -0.053666525), Vector3(0.036685333, -0.0013468781, -0.07338752), Vector3(0.045258895, -0.0020520366, -0.09060245), Vector3(0.05131518, -0.0026401635, -0.10278679), Vector3(0.053610437, -0.0028826173, -0.10741034), Vector3(0.080480896, -0.0065300926, -0.16183567), Vector3(0.1499666, -0.023217864, -0.3066481), Vector3(0.24245581, -0.06437526, -0.51678807), Vector3(0.33502558, -0.1366629, -0.76914656), Vector3(0.40670893, -0.23402318, -1.0362239), Vector3(0.44719842, -0.33558643, -1.2804266), Vector3(0.4615259, -0.4134769, -1.4575193), Vector3(0.463678, -0.44368196, -1.5251808), Vector3(0.463678, -0.44368196, -1.5251808), Vector3(0.463678, -0.44368196, -1.5251808), Vector3(0.463678, -0.44368196, -1.5251808), Vector3(0.463678, -0.44368196, -1.5251808), Vector3(0.463678, -0.44368196, -1.5251808), Vector3(0.463678, -0.44368196, -1.5251808), Vector3(0.463678, -0.44368196, -1.5251808), Vector3(0.463678, -0.44368196, -1.5251808)]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("连续历史/嵌合支脚3:position")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 3.234, 6.468, 9.702, 12.936, 16.17, 19.404, 22.638, 25.872, 28.2205, 30.569, 32.9175, 35.266, 37.6145, 39.963, 42.3115, 44.66, 51.0125, 57.365, 63.7175, 70.07, 76.4225, 82.775, 89.1275, 95.48, 97.482, 99.484, 101.486, 103.488, 105.49, 107.492, 109.494, 111.496, 113.90225, 116.3085, 118.71475, 121.121, 123.52725, 125.9335, 128.33975, 130.746, 133.65276, 136.5595, 139.46625, 142.373, 145.27975, 148.1865, 151.09325, 154),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.8163978, -2.0780895, -1.1647528), Vector3(0.8163978, -2.0780895, -1.1647528), Vector3(0.8163978, -2.0780895, -1.1647528), Vector3(0.8163978, -2.0780895, -1.1647528), Vector3(0.8163978, -2.0780895, -1.1647528), Vector3(0.8163978, -2.0780895, -1.1647528), Vector3(0.8163978, -2.0780895, -1.1647528), Vector3(0.8163978, -2.0780895, -1.1647528), Vector3(0.8163978, -2.0780895, -1.1647528), Vector3(0.82031286, -2.018765, -1.1627932), Vector3(0.8472097, -1.865021, -1.1493297), Vector3(0.924673, -1.6614822, -1.1105547), Vector3(1.0645466, -1.4621489, -1.0405397), Vector3(1.2483523, -1.3139905, -0.94853425), Vector3(1.4333701, -1.2357378, -0.855922), Vector3(1.5718348, -1.2119551, -0.78661233), Vector3(1.625, -1.21, -0.76), Vector3(1.625, -1.21, -0.76), Vector3(1.625, -1.21, -0.76), Vector3(1.625, -1.21, -0.76), Vector3(1.625, -1.21, -0.76), Vector3(1.625, -1.21, -0.76), Vector3(1.625, -1.21, -0.76), Vector3(1.625, -1.21, -0.76), Vector3(1.625, -1.21, -0.76), Vector3(1.6208272, -1.2100121, -0.7620887), Vector3(1.6098269, -1.2101591, -0.767595), Vector3(1.5942802, -1.2106524, -0.77537704), Vector3(1.5764726, -1.2116286, -0.7842908), Vector3(1.5586885, -1.2130432, -0.79319274), Vector3(1.5432007, -1.2146349, -0.8009453), Vector3(1.5322639, -1.2159616, -0.80641985), Vector3(1.5281198, -1.2165082, -0.8084942), Vector3(1.4796492, -1.2247167, -0.8327566), Vector3(1.3548787, -1.2619014, -0.8952116), Vector3(1.190927, -1.3511968, -0.977279), Vector3(1.0305483, -1.500906, -1.057558), Vector3(0.9097833, -1.6915377, -1.1180079), Vector3(0.8431554, -1.8813725, -1.1513591), Vector3(0.81987983, -2.0234063, -1.1630099), Vector3(0.8163978, -2.0780895, -1.1647528), Vector3(0.8163978, -2.0780895, -1.1647528), Vector3(0.8163978, -2.0780895, -1.1647528), Vector3(0.8163978, -2.0780895, -1.1647528), Vector3(0.8163978, -2.0780895, -1.1647528), Vector3(0.8163978, -2.0780895, -1.1647528), Vector3(0.8163978, -2.0780895, -1.1647528), Vector3(0.8163978, -2.0780895, -1.1647528), Vector3(0.8163978, -2.0780895, -1.1647528)]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("连续历史/嵌合支脚3:rotation")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0, 3.234, 6.468, 9.702, 12.936, 16.17, 19.404, 22.638, 25.872, 28.2205, 30.569, 32.9175, 35.266, 37.6145, 39.963, 42.3115, 44.66, 51.0125, 57.365, 63.7175, 70.07, 76.4225, 82.775, 89.1275, 95.48, 97.482, 99.484, 101.486, 103.488, 105.49, 107.492, 109.494, 111.496, 113.90225, 116.3085, 118.71475, 121.121, 123.52725, 125.9335, 128.33975, 130.746, 133.65276, 136.5595, 139.46625, 142.373, 145.27975, 148.1865, 151.09325, 154),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.463678, -0.44368196, 1.5251808), Vector3(-0.463678, -0.44368196, 1.5251808), Vector3(-0.463678, -0.44368196, 1.5251808), Vector3(-0.463678, -0.44368196, 1.5251808), Vector3(-0.463678, -0.44368196, 1.5251808), Vector3(-0.463678, -0.44368196, 1.5251808), Vector3(-0.463678, -0.44368196, 1.5251808), Vector3(-0.463678, -0.44368196, 1.5251808), Vector3(-0.463678, -0.44368196, 1.5251808), Vector3(-0.46125838, -0.4109167, 1.4517685), Vector3(-0.4447128, -0.3267013, 1.2598271), Vector3(-0.3977591, -0.21832322, 0.9961242), Vector3(-0.31518117, -0.11757055, 0.7093911), Vector3(-0.20986225, -0.04704251, 0.439538), Vector3(-0.106190644, -0.011448197, 0.21458837), Vector3(-0.029410118, -0.0008650487, 0.058805417), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(-0.0023079973, -5.320946e-06, 0.004610867), Vector3(-0.0083923545, -7.036002e-05, 0.016767157), Vector3(-0.01699205, -0.0002885253, 0.033955958), Vector3(-0.026843904, -0.0007205257, 0.053666525), Vector3(-0.036685333, -0.0013468781, 0.07338752), Vector3(-0.045258895, -0.0020520366, 0.09060245), Vector3(-0.05131518, -0.0026401635, 0.10278679), Vector3(-0.053610437, -0.0028826173, 0.10741034), Vector3(-0.080480896, -0.0065300926, 0.16183567), Vector3(-0.1499666, -0.023217864, 0.3066481), Vector3(-0.24245581, -0.06437526, 0.51678807), Vector3(-0.33502558, -0.1366629, 0.76914656), Vector3(-0.40670893, -0.23402318, 1.0362239), Vector3(-0.44719842, -0.33558643, 1.2804266), Vector3(-0.4615259, -0.4134769, 1.4575193), Vector3(-0.463678, -0.44368196, 1.5251808), Vector3(-0.463678, -0.44368196, 1.5251808), Vector3(-0.463678, -0.44368196, 1.5251808), Vector3(-0.463678, -0.44368196, 1.5251808), Vector3(-0.463678, -0.44368196, 1.5251808), Vector3(-0.463678, -0.44368196, 1.5251808), Vector3(-0.463678, -0.44368196, 1.5251808), Vector3(-0.463678, -0.44368196, 1.5251808), Vector3(-0.463678, -0.44368196, 1.5251808)]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("连续历史/嵌合支脚4:position")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0, 3.40725, 6.8145, 10.22175, 13.629, 17.03625, 20.4435, 23.85075, 27.258, 29.5295, 31.801, 34.0725, 36.344, 38.6155, 40.887, 43.1585, 45.43, 51.898, 58.366, 64.834, 71.302, 77.77, 84.238, 90.706, 97.174, 99.099, 101.024, 102.949, 104.874, 106.799, 108.724, 110.649, 112.574, 115.05725, 117.5405, 120.02375, 122.507, 124.99025, 127.4735, 129.95676, 132.44, 135.135, 137.83, 140.525, 143.22, 145.915, 148.61, 151.305, 154),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.8163978, -2.0780895, 1.1647528), Vector3(0.8163978, -2.0780895, 1.1647528), Vector3(0.8163978, -2.0780895, 1.1647528), Vector3(0.8163978, -2.0780895, 1.1647528), Vector3(0.8163978, -2.0780895, 1.1647528), Vector3(0.8163978, -2.0780895, 1.1647528), Vector3(0.8163978, -2.0780895, 1.1647528), Vector3(0.8163978, -2.0780895, 1.1647528), Vector3(0.8163978, -2.0780895, 1.1647528), Vector3(0.82031286, -2.018765, 1.1627932), Vector3(0.8472097, -1.865021, 1.1493297), Vector3(0.924673, -1.6614822, 1.1105547), Vector3(1.0645466, -1.4621489, 1.0405397), Vector3(1.2483523, -1.3139905, 0.94853425), Vector3(1.4333701, -1.2357378, 0.855922), Vector3(1.5718348, -1.2119551, 0.78661233), Vector3(1.625, -1.21, 0.76), Vector3(1.625, -1.21, 0.76), Vector3(1.625, -1.21, 0.76), Vector3(1.625, -1.21, 0.76), Vector3(1.625, -1.21, 0.76), Vector3(1.625, -1.21, 0.76), Vector3(1.625, -1.21, 0.76), Vector3(1.625, -1.21, 0.76), Vector3(1.625, -1.21, 0.76), Vector3(1.6208272, -1.2100121, 0.7620887), Vector3(1.6098269, -1.2101591, 0.767595), Vector3(1.5942802, -1.2106524, 0.77537704), Vector3(1.5764726, -1.2116286, 0.7842908), Vector3(1.5586885, -1.2130432, 0.79319274), Vector3(1.5432007, -1.2146349, 0.8009453), Vector3(1.5322639, -1.2159616, 0.80641985), Vector3(1.5281198, -1.2165082, 0.8084942), Vector3(1.4796492, -1.2247167, 0.8327566), Vector3(1.3548787, -1.2619014, 0.8952116), Vector3(1.190927, -1.3511968, 0.977279), Vector3(1.0305483, -1.500906, 1.057558), Vector3(0.9097833, -1.6915377, 1.1180079), Vector3(0.8431554, -1.8813725, 1.1513591), Vector3(0.81987983, -2.0234063, 1.1630099), Vector3(0.8163978, -2.0780895, 1.1647528), Vector3(0.8163978, -2.0780895, 1.1647528), Vector3(0.8163978, -2.0780895, 1.1647528), Vector3(0.8163978, -2.0780895, 1.1647528), Vector3(0.8163978, -2.0780895, 1.1647528), Vector3(0.8163978, -2.0780895, 1.1647528), Vector3(0.8163978, -2.0780895, 1.1647528), Vector3(0.8163978, -2.0780895, 1.1647528), Vector3(0.8163978, -2.0780895, 1.1647528)]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("连续历史/嵌合支脚4:rotation")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(0, 3.40725, 6.8145, 10.22175, 13.629, 17.03625, 20.4435, 23.85075, 27.258, 29.5295, 31.801, 34.0725, 36.344, 38.6155, 40.887, 43.1585, 45.43, 51.898, 58.366, 64.834, 71.302, 77.77, 84.238, 90.706, 97.174, 99.099, 101.024, 102.949, 104.874, 106.799, 108.724, 110.649, 112.574, 115.05725, 117.5405, 120.02375, 122.507, 124.99025, 127.4735, 129.95676, 132.44, 135.135, 137.83, 140.525, 143.22, 145.915, 148.61, 151.305, 154),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.463678, 0.44368196, 1.5251808), Vector3(0.463678, 0.44368196, 1.5251808), Vector3(0.463678, 0.44368196, 1.5251808), Vector3(0.463678, 0.44368196, 1.5251808), Vector3(0.463678, 0.44368196, 1.5251808), Vector3(0.463678, 0.44368196, 1.5251808), Vector3(0.463678, 0.44368196, 1.5251808), Vector3(0.463678, 0.44368196, 1.5251808), Vector3(0.463678, 0.44368196, 1.5251808), Vector3(0.46125838, 0.4109167, 1.4517685), Vector3(0.4447128, 0.3267013, 1.2598271), Vector3(0.3977591, 0.21832322, 0.9961242), Vector3(0.31518117, 0.11757055, 0.7093911), Vector3(0.20986225, 0.04704251, 0.439538), Vector3(0.106190644, 0.011448197, 0.21458837), Vector3(0.029410118, 0.0008650487, 0.058805417), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0.0023079973, 5.320946e-06, 0.004610867), Vector3(0.0083923545, 7.036002e-05, 0.016767157), Vector3(0.01699205, 0.0002885253, 0.033955958), Vector3(0.026843904, 0.0007205257, 0.053666525), Vector3(0.036685333, 0.0013468781, 0.07338752), Vector3(0.045258895, 0.0020520366, 0.09060245), Vector3(0.05131518, 0.0026401635, 0.10278679), Vector3(0.053610437, 0.0028826173, 0.10741034), Vector3(0.080480896, 0.0065300926, 0.16183567), Vector3(0.1499666, 0.023217864, 0.3066481), Vector3(0.24245581, 0.06437526, 0.51678807), Vector3(0.33502558, 0.1366629, 0.76914656), Vector3(0.40670893, 0.23402318, 1.0362239), Vector3(0.44719842, 0.33558643, 1.2804266), Vector3(0.4615259, 0.4134769, 1.4575193), Vector3(0.463678, 0.44368196, 1.5251808), Vector3(0.463678, 0.44368196, 1.5251808), Vector3(0.463678, 0.44368196, 1.5251808), Vector3(0.463678, 0.44368196, 1.5251808), Vector3(0.463678, 0.44368196, 1.5251808), Vector3(0.463678, 0.44368196, 1.5251808), Vector3(0.463678, 0.44368196, 1.5251808), Vector3(0.463678, 0.44368196, 1.5251808), Vector3(0.463678, 0.44368196, 1.5251808)]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("连续历史/斜撑:position")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0, 2.8875, 5.775, 8.6625, 11.55, 14.4375, 17.325, 20.2125, 23.1, 25.6025, 28.105, 30.6075, 33.11, 35.6125, 38.115, 40.6175, 43.12, 49.2415, 55.363, 61.4845, 67.606, 73.7275, 79.849, 85.9705, 92.092, 94.248, 96.404, 98.56, 100.716, 102.872, 105.028, 107.184, 109.34, 111.59225, 113.8445, 116.09675, 118.349, 120.60125, 122.8535, 125.10575, 127.358, 130.68825, 134.0185, 137.34875, 140.679, 144.00925, 147.3395, 150.66975, 154),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.46768892, -1.9568919, -1.0943022), Vector3(-0.46768892, -1.9568919, -1.0943022), Vector3(-0.46768892, -1.9568919, -1.0943022), Vector3(-0.46768892, -1.9568919, -1.0943022), Vector3(-0.46768892, -1.9568919, -1.0943022), Vector3(-0.46768892, -1.9568919, -1.0943022), Vector3(-0.46768892, -1.9568919, -1.0943022), Vector3(-0.46768892, -1.9568919, -1.0943022), Vector3(-0.46768892, -1.9568919, -1.0943022), Vector3(-0.47926533, -1.8794154, -1.0885074), Vector3(-0.5312922, -1.6808996, -1.062465), Vector3(-0.65520537, -1.4237602, -1.0004392), Vector3(-0.8607274, -1.1806078, -0.8975632), Vector3(-1.118471, -1.010699, -0.7685474), Vector3(-1.3702335, -0.9328753, -0.64252555), Vector3(-1.5548803, -0.9203663, -0.550099), Vector3(-1.625, -0.92499995, -0.515), Vector3(-1.625, -0.92499995, -0.515), Vector3(-1.625, -0.92499995, -0.515), Vector3(-1.625, -0.92499995, -0.515), Vector3(-1.625, -0.92499995, -0.515), Vector3(-1.625, -0.92499995, -0.515), Vector3(-1.625, -0.92499995, -0.515), Vector3(-1.625, -0.92499995, -0.515), Vector3(-1.625, -0.92499995, -0.515), Vector3(-1.6195118, -0.9244504, -0.51774716), Vector3(-1.6050315, -0.92315304, -0.5249954), Vector3(-1.5845354, -0.92169476, -0.53525496), Vector3(-1.561014, -0.92056537, -0.5470287), Vector3(-1.5374762, -0.9200157, -0.55881083), Vector3(-1.5169386, -0.92000973, -0.5690911), Vector3(-1.5024137, -0.92027223, -0.5763616), Vector3(-1.4969053, -0.92042935, -0.57911885), Vector3(-1.432281, -0.9246545, -0.6114671), Vector3(-1.2641886, -0.9566417, -0.6956072), Vector3(-1.0389299, -1.0518405, -0.8083625), Vector3(-0.81182283, -1.2269628, -0.92204297), Vector3(-0.63237, -1.4612627, -1.0118697), Vector3(-0.524189, -1.7018514, -1.0660205), Vector3(-0.47819293, -1.8854597, -1.0890442), Vector3(-0.46768892, -1.9568919, -1.0943022), Vector3(-0.46768892, -1.9568919, -1.0943022), Vector3(-0.46768892, -1.9568919, -1.0943022), Vector3(-0.46768892, -1.9568919, -1.0943022), Vector3(-0.46768892, -1.9568919, -1.0943022), Vector3(-0.46768892, -1.9568919, -1.0943022), Vector3(-0.46768892, -1.9568919, -1.0943022), Vector3(-0.46768892, -1.9568919, -1.0943022), Vector3(-0.46768892, -1.9568919, -1.0943022)]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("连续历史/斜撑:rotation")
+tracks/37/interp = 1
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(0, 2.8875, 5.775, 8.6625, 11.55, 14.4375, 17.325, 20.2125, 23.1, 25.6025, 28.105, 30.6075, 33.11, 35.6125, 38.115, 40.6175, 43.12, 49.2415, 55.363, 61.4845, 67.606, 73.7275, 79.849, 85.9705, 92.092, 94.248, 96.404, 98.56, 100.716, 102.872, 105.028, 107.184, 109.34, 111.59225, 113.8445, 116.09675, 118.349, 120.60125, 122.8535, 125.10575, 127.358, 130.68825, 134.0185, 137.34875, 140.679, 144.00925, 147.3395, 150.66975, 154),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.44775033, 0.84473854, -1.7036225), Vector3(-0.44775033, 0.84473854, -1.7036225), Vector3(-0.44775033, 0.84473854, -1.7036225), Vector3(-0.44775033, 0.84473854, -1.7036225), Vector3(-0.44775033, 0.84473854, -1.7036225), Vector3(-0.44775033, 0.84473854, -1.7036225), Vector3(-0.44775033, 0.84473854, -1.7036225), Vector3(-0.44775033, 0.84473854, -1.7036225), Vector3(-0.44775033, 0.84473854, -1.7036225), Vector3(-0.4712545, 0.8143435, -1.6351146), Vector3(-0.52351415, 0.7243402, -1.4469731), Vector3(-0.569316, 0.5770279, -1.1649227), Vector3(-0.5754852, 0.39461857, -0.8303779), Vector3(-0.5314298, 0.22181222, -0.5038115), Vector3(-0.45721683, 0.09514828, -0.23823212), Vector3(-0.38875228, 0.023240034, -0.063525766), Vector3(-0.36, 0, 0), Vector3(-0.36, 0, 0), Vector3(-0.36, 0, 0), Vector3(-0.36, 0, 0), Vector3(-0.36, 0, 0), Vector3(-0.36, 0, 0), Vector3(-0.36, 0, 0), Vector3(-0.36, 0, 0), Vector3(-0.36, 0, 0), Vector3(-0.362304, 0.0017423703, -0.004930962), Vector3(-0.36833927, 0.0064014047, -0.017972136), Vector3(-0.37677372, 0.013150554, -0.036513243), Vector3(-0.38629654, 0.021121426, -0.057919476), Vector3(-0.39565822, 0.029342435, -0.079490766), Vector3(-0.4036888, 0.036718212, -0.09844526), Vector3(-0.40929025, 0.042050056, -0.11193015), Vector3(-0.4113976, 0.044097334, -0.11706214), Vector3(-0.43541452, 0.06917423, -0.17807592), Vector3(-0.4914437, 0.14412573, -0.34536734), Vector3(-0.5492057, 0.269884, -0.5972083), Vector3(-0.57848346, 0.43363598, -0.9018825), Vector3(-0.56458414, 0.6010166, -1.2095839), Vector3(-0.51859516, 0.73472553, -1.4678352), Vector3(-0.46947923, 0.8168049, -1.6405455), Vector3(-0.44775033, 0.84473854, -1.7036225), Vector3(-0.44775033, 0.84473854, -1.7036225), Vector3(-0.44775033, 0.84473854, -1.7036225), Vector3(-0.44775033, 0.84473854, -1.7036225), Vector3(-0.44775033, 0.84473854, -1.7036225), Vector3(-0.44775033, 0.84473854, -1.7036225), Vector3(-0.44775033, 0.84473854, -1.7036225), Vector3(-0.44775033, 0.84473854, -1.7036225), Vector3(-0.44775033, 0.84473854, -1.7036225)]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("连续历史/斜撑2:position")
+tracks/38/interp = 1
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(0, 3.06075, 6.1215, 9.18225, 12.243, 15.30375, 18.3645, 21.42525, 24.486, 26.9115, 29.337, 31.7625, 34.188, 36.6135, 39.039, 41.4645, 43.89, 50.127, 56.364, 62.601, 68.838, 75.075, 81.312, 87.549, 93.786, 95.865, 97.944, 100.023, 102.102, 104.181, 106.26, 108.339, 110.418, 112.74725, 115.0765, 117.40575, 119.735, 122.06425, 124.3935, 126.72275, 129.052, 132.1705, 135.289, 138.4075, 141.526, 144.6445, 147.763, 150.8815, 154),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.46768892, -1.9568919, 1.0943022), Vector3(-0.46768892, -1.9568919, 1.0943022), Vector3(-0.46768892, -1.9568919, 1.0943022), Vector3(-0.46768892, -1.9568919, 1.0943022), Vector3(-0.46768892, -1.9568919, 1.0943022), Vector3(-0.46768892, -1.9568919, 1.0943022), Vector3(-0.46768892, -1.9568919, 1.0943022), Vector3(-0.46768892, -1.9568919, 1.0943022), Vector3(-0.46768892, -1.9568919, 1.0943022), Vector3(-0.47926533, -1.8794154, 1.0885074), Vector3(-0.5312922, -1.6808996, 1.062465), Vector3(-0.65520537, -1.4237602, 1.0004392), Vector3(-0.8607274, -1.1806078, 0.8975632), Vector3(-1.118471, -1.010699, 0.7685474), Vector3(-1.3702335, -0.9328753, 0.64252555), Vector3(-1.5548803, -0.9203663, 0.550099), Vector3(-1.625, -0.92499995, 0.515), Vector3(-1.625, -0.92499995, 0.515), Vector3(-1.625, -0.92499995, 0.515), Vector3(-1.625, -0.92499995, 0.515), Vector3(-1.625, -0.92499995, 0.515), Vector3(-1.625, -0.92499995, 0.515), Vector3(-1.625, -0.92499995, 0.515), Vector3(-1.625, -0.92499995, 0.515), Vector3(-1.625, -0.92499995, 0.515), Vector3(-1.6195118, -0.9244504, 0.51774716), Vector3(-1.6050315, -0.92315304, 0.5249954), Vector3(-1.5845354, -0.92169476, 0.53525496), Vector3(-1.561014, -0.92056537, 0.5470287), Vector3(-1.5374762, -0.9200157, 0.55881083), Vector3(-1.5169386, -0.92000973, 0.5690911), Vector3(-1.5024137, -0.92027223, 0.5763616), Vector3(-1.4969053, -0.92042935, 0.57911885), Vector3(-1.432281, -0.9246545, 0.6114671), Vector3(-1.2641886, -0.9566417, 0.6956072), Vector3(-1.0389299, -1.0518405, 0.8083625), Vector3(-0.81182283, -1.2269628, 0.92204297), Vector3(-0.63237, -1.4612627, 1.0118697), Vector3(-0.524189, -1.7018514, 1.0660205), Vector3(-0.47819293, -1.8854597, 1.0890442), Vector3(-0.46768892, -1.9568919, 1.0943022), Vector3(-0.46768892, -1.9568919, 1.0943022), Vector3(-0.46768892, -1.9568919, 1.0943022), Vector3(-0.46768892, -1.9568919, 1.0943022), Vector3(-0.46768892, -1.9568919, 1.0943022), Vector3(-0.46768892, -1.9568919, 1.0943022), Vector3(-0.46768892, -1.9568919, 1.0943022), Vector3(-0.46768892, -1.9568919, 1.0943022), Vector3(-0.46768892, -1.9568919, 1.0943022)]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("连续历史/斜撑2:rotation")
+tracks/39/interp = 1
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(0, 3.06075, 6.1215, 9.18225, 12.243, 15.30375, 18.3645, 21.42525, 24.486, 26.9115, 29.337, 31.7625, 34.188, 36.6135, 39.039, 41.4645, 43.89, 50.127, 56.364, 62.601, 68.838, 75.075, 81.312, 87.549, 93.786, 95.865, 97.944, 100.023, 102.102, 104.181, 106.26, 108.339, 110.418, 112.74725, 115.0765, 117.40575, 119.735, 122.06425, 124.3935, 126.72275, 129.052, 132.1705, 135.289, 138.4075, 141.526, 144.6445, 147.763, 150.8815, 154),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.44775033, -0.84473854, -1.7036225), Vector3(0.44775033, -0.84473854, -1.7036225), Vector3(0.44775033, -0.84473854, -1.7036225), Vector3(0.44775033, -0.84473854, -1.7036225), Vector3(0.44775033, -0.84473854, -1.7036225), Vector3(0.44775033, -0.84473854, -1.7036225), Vector3(0.44775033, -0.84473854, -1.7036225), Vector3(0.44775033, -0.84473854, -1.7036225), Vector3(0.44775033, -0.84473854, -1.7036225), Vector3(0.4712545, -0.8143435, -1.6351146), Vector3(0.52351415, -0.7243402, -1.4469731), Vector3(0.569316, -0.5770279, -1.1649227), Vector3(0.5754852, -0.39461857, -0.8303779), Vector3(0.5314298, -0.22181222, -0.5038115), Vector3(0.45721683, -0.09514828, -0.23823212), Vector3(0.38875228, -0.023240034, -0.063525766), Vector3(0.36, 0, 0), Vector3(0.36, 0, 0), Vector3(0.36, 0, 0), Vector3(0.36, 0, 0), Vector3(0.36, 0, 0), Vector3(0.36, 0, 0), Vector3(0.36, 0, 0), Vector3(0.36, 0, 0), Vector3(0.36, 0, 0), Vector3(0.362304, -0.0017423703, -0.004930962), Vector3(0.36833927, -0.0064014047, -0.017972136), Vector3(0.37677372, -0.013150554, -0.036513243), Vector3(0.38629654, -0.021121426, -0.057919476), Vector3(0.39565822, -0.029342435, -0.079490766), Vector3(0.4036888, -0.036718212, -0.09844526), Vector3(0.40929025, -0.042050056, -0.11193015), Vector3(0.4113976, -0.044097334, -0.11706214), Vector3(0.43541452, -0.06917423, -0.17807592), Vector3(0.4914437, -0.14412573, -0.34536734), Vector3(0.5492057, -0.269884, -0.5972083), Vector3(0.57848346, -0.43363598, -0.9018825), Vector3(0.56458414, -0.6010166, -1.2095839), Vector3(0.51859516, -0.73472553, -1.4678352), Vector3(0.46947923, -0.8168049, -1.6405455), Vector3(0.44775033, -0.84473854, -1.7036225), Vector3(0.44775033, -0.84473854, -1.7036225), Vector3(0.44775033, -0.84473854, -1.7036225), Vector3(0.44775033, -0.84473854, -1.7036225), Vector3(0.44775033, -0.84473854, -1.7036225), Vector3(0.44775033, -0.84473854, -1.7036225), Vector3(0.44775033, -0.84473854, -1.7036225), Vector3(0.44775033, -0.84473854, -1.7036225), Vector3(0.44775033, -0.84473854, -1.7036225)]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("连续历史/斜撑3:position")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0, 3.234, 6.468, 9.702, 12.936, 16.17, 19.404, 22.638, 25.872, 28.2205, 30.569, 32.9175, 35.266, 37.6145, 39.963, 42.3115, 44.66, 51.0125, 57.365, 63.7175, 70.07, 76.4225, 82.775, 89.1275, 95.48, 97.482, 99.484, 101.486, 103.488, 105.49, 107.492, 109.494, 111.496, 113.90225, 116.3085, 118.71475, 121.121, 123.52725, 125.9335, 128.33975, 130.746, 133.65276, 136.5595, 139.46625, 142.373, 145.27975, 148.1865, 151.09325, 154),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.46768892, -1.9568919, -1.0943022), Vector3(0.46768892, -1.9568919, -1.0943022), Vector3(0.46768892, -1.9568919, -1.0943022), Vector3(0.46768892, -1.9568919, -1.0943022), Vector3(0.46768892, -1.9568919, -1.0943022), Vector3(0.46768892, -1.9568919, -1.0943022), Vector3(0.46768892, -1.9568919, -1.0943022), Vector3(0.46768892, -1.9568919, -1.0943022), Vector3(0.46768892, -1.9568919, -1.0943022), Vector3(0.47926533, -1.8794154, -1.0885074), Vector3(0.5312922, -1.6808996, -1.062465), Vector3(0.65520537, -1.4237602, -1.0004392), Vector3(0.8607274, -1.1806078, -0.8975632), Vector3(1.118471, -1.010699, -0.7685474), Vector3(1.3702335, -0.9328753, -0.64252555), Vector3(1.5548803, -0.9203663, -0.550099), Vector3(1.625, -0.92499995, -0.515), Vector3(1.625, -0.92499995, -0.515), Vector3(1.625, -0.92499995, -0.515), Vector3(1.625, -0.92499995, -0.515), Vector3(1.625, -0.92499995, -0.515), Vector3(1.625, -0.92499995, -0.515), Vector3(1.625, -0.92499995, -0.515), Vector3(1.625, -0.92499995, -0.515), Vector3(1.625, -0.92499995, -0.515), Vector3(1.6195118, -0.9244504, -0.51774716), Vector3(1.6050315, -0.92315304, -0.5249954), Vector3(1.5845354, -0.92169476, -0.53525496), Vector3(1.561014, -0.92056537, -0.5470287), Vector3(1.5374762, -0.9200157, -0.55881083), Vector3(1.5169386, -0.92000973, -0.5690911), Vector3(1.5024137, -0.92027223, -0.5763616), Vector3(1.4969053, -0.92042935, -0.57911885), Vector3(1.432281, -0.9246545, -0.6114671), Vector3(1.2641886, -0.9566417, -0.6956072), Vector3(1.0389299, -1.0518405, -0.8083625), Vector3(0.81182283, -1.2269628, -0.92204297), Vector3(0.63237, -1.4612627, -1.0118697), Vector3(0.524189, -1.7018514, -1.0660205), Vector3(0.47819293, -1.8854597, -1.0890442), Vector3(0.46768892, -1.9568919, -1.0943022), Vector3(0.46768892, -1.9568919, -1.0943022), Vector3(0.46768892, -1.9568919, -1.0943022), Vector3(0.46768892, -1.9568919, -1.0943022), Vector3(0.46768892, -1.9568919, -1.0943022), Vector3(0.46768892, -1.9568919, -1.0943022), Vector3(0.46768892, -1.9568919, -1.0943022), Vector3(0.46768892, -1.9568919, -1.0943022), Vector3(0.46768892, -1.9568919, -1.0943022)]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("连续历史/斜撑3:rotation")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0, 3.234, 6.468, 9.702, 12.936, 16.17, 19.404, 22.638, 25.872, 28.2205, 30.569, 32.9175, 35.266, 37.6145, 39.963, 42.3115, 44.66, 51.0125, 57.365, 63.7175, 70.07, 76.4225, 82.775, 89.1275, 95.48, 97.482, 99.484, 101.486, 103.488, 105.49, 107.492, 109.494, 111.496, 113.90225, 116.3085, 118.71475, 121.121, 123.52725, 125.9335, 128.33975, 130.746, 133.65276, 136.5595, 139.46625, 142.373, 145.27975, 148.1865, 151.09325, 154),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.44775033, -0.84473854, 1.7036225), Vector3(-0.44775033, -0.84473854, 1.7036225), Vector3(-0.44775033, -0.84473854, 1.7036225), Vector3(-0.44775033, -0.84473854, 1.7036225), Vector3(-0.44775033, -0.84473854, 1.7036225), Vector3(-0.44775033, -0.84473854, 1.7036225), Vector3(-0.44775033, -0.84473854, 1.7036225), Vector3(-0.44775033, -0.84473854, 1.7036225), Vector3(-0.44775033, -0.84473854, 1.7036225), Vector3(-0.4712545, -0.8143435, 1.6351146), Vector3(-0.52351415, -0.7243402, 1.4469731), Vector3(-0.569316, -0.5770279, 1.1649227), Vector3(-0.5754852, -0.39461857, 0.8303779), Vector3(-0.5314298, -0.22181222, 0.5038115), Vector3(-0.45721683, -0.09514828, 0.23823212), Vector3(-0.38875228, -0.023240034, 0.063525766), Vector3(-0.36, 0, 0), Vector3(-0.36, 0, 0), Vector3(-0.36, 0, 0), Vector3(-0.36, 0, 0), Vector3(-0.36, 0, 0), Vector3(-0.36, 0, 0), Vector3(-0.36, 0, 0), Vector3(-0.36, 0, 0), Vector3(-0.36, 0, 0), Vector3(-0.362304, -0.0017423703, 0.004930962), Vector3(-0.36833927, -0.0064014047, 0.017972136), Vector3(-0.37677372, -0.013150554, 0.036513243), Vector3(-0.38629654, -0.021121426, 0.057919476), Vector3(-0.39565822, -0.029342435, 0.079490766), Vector3(-0.4036888, -0.036718212, 0.09844526), Vector3(-0.40929025, -0.042050056, 0.11193015), Vector3(-0.4113976, -0.044097334, 0.11706214), Vector3(-0.43541452, -0.06917423, 0.17807592), Vector3(-0.4914437, -0.14412573, 0.34536734), Vector3(-0.5492057, -0.269884, 0.5972083), Vector3(-0.57848346, -0.43363598, 0.9018825), Vector3(-0.56458414, -0.6010166, 1.2095839), Vector3(-0.51859516, -0.73472553, 1.4678352), Vector3(-0.46947923, -0.8168049, 1.6405455), Vector3(-0.44775033, -0.84473854, 1.7036225), Vector3(-0.44775033, -0.84473854, 1.7036225), Vector3(-0.44775033, -0.84473854, 1.7036225), Vector3(-0.44775033, -0.84473854, 1.7036225), Vector3(-0.44775033, -0.84473854, 1.7036225), Vector3(-0.44775033, -0.84473854, 1.7036225), Vector3(-0.44775033, -0.84473854, 1.7036225), Vector3(-0.44775033, -0.84473854, 1.7036225), Vector3(-0.44775033, -0.84473854, 1.7036225)]
+}
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("连续历史/斜撑4:position")
+tracks/42/interp = 1
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(0, 3.40725, 6.8145, 10.22175, 13.629, 17.03625, 20.4435, 23.85075, 27.258, 29.5295, 31.801, 34.0725, 36.344, 38.6155, 40.887, 43.1585, 45.43, 51.898, 58.366, 64.834, 71.302, 77.77, 84.238, 90.706, 97.174, 99.099, 101.024, 102.949, 104.874, 106.799, 108.724, 110.649, 112.574, 115.05725, 117.5405, 120.02375, 122.507, 124.99025, 127.4735, 129.95676, 132.44, 135.135, 137.83, 140.525, 143.22, 145.915, 148.61, 151.305, 154),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.46768892, -1.9568919, 1.0943022), Vector3(0.46768892, -1.9568919, 1.0943022), Vector3(0.46768892, -1.9568919, 1.0943022), Vector3(0.46768892, -1.9568919, 1.0943022), Vector3(0.46768892, -1.9568919, 1.0943022), Vector3(0.46768892, -1.9568919, 1.0943022), Vector3(0.46768892, -1.9568919, 1.0943022), Vector3(0.46768892, -1.9568919, 1.0943022), Vector3(0.46768892, -1.9568919, 1.0943022), Vector3(0.47926533, -1.8794154, 1.0885074), Vector3(0.5312922, -1.6808996, 1.062465), Vector3(0.65520537, -1.4237602, 1.0004392), Vector3(0.8607274, -1.1806078, 0.8975632), Vector3(1.118471, -1.010699, 0.7685474), Vector3(1.3702335, -0.9328753, 0.64252555), Vector3(1.5548803, -0.9203663, 0.550099), Vector3(1.625, -0.92499995, 0.515), Vector3(1.625, -0.92499995, 0.515), Vector3(1.625, -0.92499995, 0.515), Vector3(1.625, -0.92499995, 0.515), Vector3(1.625, -0.92499995, 0.515), Vector3(1.625, -0.92499995, 0.515), Vector3(1.625, -0.92499995, 0.515), Vector3(1.625, -0.92499995, 0.515), Vector3(1.625, -0.92499995, 0.515), Vector3(1.6195118, -0.9244504, 0.51774716), Vector3(1.6050315, -0.92315304, 0.5249954), Vector3(1.5845354, -0.92169476, 0.53525496), Vector3(1.561014, -0.92056537, 0.5470287), Vector3(1.5374762, -0.9200157, 0.55881083), Vector3(1.5169386, -0.92000973, 0.5690911), Vector3(1.5024137, -0.92027223, 0.5763616), Vector3(1.4969053, -0.92042935, 0.57911885), Vector3(1.432281, -0.9246545, 0.6114671), Vector3(1.2641886, -0.9566417, 0.6956072), Vector3(1.0389299, -1.0518405, 0.8083625), Vector3(0.81182283, -1.2269628, 0.92204297), Vector3(0.63237, -1.4612627, 1.0118697), Vector3(0.524189, -1.7018514, 1.0660205), Vector3(0.47819293, -1.8854597, 1.0890442), Vector3(0.46768892, -1.9568919, 1.0943022), Vector3(0.46768892, -1.9568919, 1.0943022), Vector3(0.46768892, -1.9568919, 1.0943022), Vector3(0.46768892, -1.9568919, 1.0943022), Vector3(0.46768892, -1.9568919, 1.0943022), Vector3(0.46768892, -1.9568919, 1.0943022), Vector3(0.46768892, -1.9568919, 1.0943022), Vector3(0.46768892, -1.9568919, 1.0943022), Vector3(0.46768892, -1.9568919, 1.0943022)]
+}
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("连续历史/斜撑4:rotation")
+tracks/43/interp = 1
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(0, 3.40725, 6.8145, 10.22175, 13.629, 17.03625, 20.4435, 23.85075, 27.258, 29.5295, 31.801, 34.0725, 36.344, 38.6155, 40.887, 43.1585, 45.43, 51.898, 58.366, 64.834, 71.302, 77.77, 84.238, 90.706, 97.174, 99.099, 101.024, 102.949, 104.874, 106.799, 108.724, 110.649, 112.574, 115.05725, 117.5405, 120.02375, 122.507, 124.99025, 127.4735, 129.95676, 132.44, 135.135, 137.83, 140.525, 143.22, 145.915, 148.61, 151.305, 154),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.44775033, 0.84473854, 1.7036225), Vector3(0.44775033, 0.84473854, 1.7036225), Vector3(0.44775033, 0.84473854, 1.7036225), Vector3(0.44775033, 0.84473854, 1.7036225), Vector3(0.44775033, 0.84473854, 1.7036225), Vector3(0.44775033, 0.84473854, 1.7036225), Vector3(0.44775033, 0.84473854, 1.7036225), Vector3(0.44775033, 0.84473854, 1.7036225), Vector3(0.44775033, 0.84473854, 1.7036225), Vector3(0.4712545, 0.8143435, 1.6351146), Vector3(0.52351415, 0.7243402, 1.4469731), Vector3(0.569316, 0.5770279, 1.1649227), Vector3(0.5754852, 0.39461857, 0.8303779), Vector3(0.5314298, 0.22181222, 0.5038115), Vector3(0.45721683, 0.09514828, 0.23823212), Vector3(0.38875228, 0.023240034, 0.063525766), Vector3(0.36, 0, 0), Vector3(0.36, 0, 0), Vector3(0.36, 0, 0), Vector3(0.36, 0, 0), Vector3(0.36, 0, 0), Vector3(0.36, 0, 0), Vector3(0.36, 0, 0), Vector3(0.36, 0, 0), Vector3(0.36, 0, 0), Vector3(0.362304, 0.0017423703, 0.004930962), Vector3(0.36833927, 0.0064014047, 0.017972136), Vector3(0.37677372, 0.013150554, 0.036513243), Vector3(0.38629654, 0.021121426, 0.057919476), Vector3(0.39565822, 0.029342435, 0.079490766), Vector3(0.4036888, 0.036718212, 0.09844526), Vector3(0.40929025, 0.042050056, 0.11193015), Vector3(0.4113976, 0.044097334, 0.11706214), Vector3(0.43541452, 0.06917423, 0.17807592), Vector3(0.4914437, 0.14412573, 0.34536734), Vector3(0.5492057, 0.269884, 0.5972083), Vector3(0.57848346, 0.43363598, 0.9018825), Vector3(0.56458414, 0.6010166, 1.2095839), Vector3(0.51859516, 0.73472553, 1.4678352), Vector3(0.46947923, 0.8168049, 1.6405455), Vector3(0.44775033, 0.84473854, 1.7036225), Vector3(0.44775033, 0.84473854, 1.7036225), Vector3(0.44775033, 0.84473854, 1.7036225), Vector3(0.44775033, 0.84473854, 1.7036225), Vector3(0.44775033, 0.84473854, 1.7036225), Vector3(0.44775033, 0.84473854, 1.7036225), Vector3(0.44775033, 0.84473854, 1.7036225), Vector3(0.44775033, 0.84473854, 1.7036225), Vector3(0.44775033, 0.84473854, 1.7036225)]
+}
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("连续历史/纵梁:position")
+tracks/44/interp = 1
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(0, 4.158, 16.478, 21.56, 93.94, 102.102, 127.82, 154),
+"transitions": PackedFloat32Array(1, -1.5, 1, 1, -1.4, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -2.09, -0.49), Vector3(0, -2.09, -0.49), Vector3(0, -0.245, -0.49), Vector3(0, -0.245, -0.76), Vector3(0, -0.245, -0.76), Vector3(0, -0.245, -1.71), Vector3(0, -2.092, -1.71), Vector3(0, -2.092, -1.71)]
+}
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("连续历史/纵梁:rotation")
+tracks/45/interp = 1
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(0, 154),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 1.5707964), Vector3(0, 0, 1.5707964)]
+}
+tracks/46/type = "value"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("连续历史/纵梁2:position")
+tracks/46/interp = 1
+tracks/46/loop_wrap = true
+tracks/46/keys = {
+"times": PackedFloat32Array(0, 4.158, 16.478, 21.56, 93.94, 102.102, 127.82, 154),
+"transitions": PackedFloat32Array(1, -1.5, 1, 1, -1.4, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -2.09, 0.49), Vector3(0, -2.09, 0.49), Vector3(0, -0.245, 0.49), Vector3(0, -0.245, 0.76), Vector3(0, -0.245, 0.76), Vector3(0, -0.245, 1.71), Vector3(0, -2.092, 1.71), Vector3(0, -2.092, 1.71)]
+}
+tracks/47/type = "value"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("连续历史/纵梁2:rotation")
+tracks/47/interp = 1
+tracks/47/loop_wrap = true
+tracks/47/keys = {
+"times": PackedFloat32Array(0, 154),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 1.5707964), Vector3(0, 0, 1.5707964)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uypfx"]
+_data = {
+&"history": SubResource("Animation_rvl03")
+}
+
+[node name="临时便道" type="Node3D" unique_id=967635382 node_paths=PackedStringArray("poses", "history_animation", "interaction_marker")]
+script = ExtResource("1_rvl03")
+title = "临时便道"
+hint = "观察支撑与板面的施工顺序。"
+history_seconds = 154.0
+event_starts = PackedFloat32Array(0, 0.32, 0.73)
+event_names = PackedStringArray("铺设中", "竣工后", "暴雨冲损")
+event_evidence = PackedStringArray("木板还没接到对岸", "横梁和支脚均已卡进石槽", "冲松的支脚撑不起断板")
+poses = [NodePath("铺设未完"), NodePath("竣工承重"), NodePath("暴雨冲损")]
+history_animation = NodePath("历史动画")
+preview_offset = Vector3(0, -0.75, 0.22)
+interaction_offset = Vector3(-2.78, 0, 0.8)
+interaction_marker = NodePath("观察点")
+
+[node name="观察点" type="Marker3D" parent="." unique_id=1094524931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.78, 0, 0.8)
+gizmo_extents = 0.55
+
+[node name="观察位置" type="MeshInstance3D" parent="观察点" unique_id=504355488]
+transform = Transform3D(1, 0, 0, 0, 0.3, 0, 0, 0, 1, 0, 0.047, 0)
+material_override = SubResource("StandardMaterial3D_uypfx")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_a32m7")
+
+[node name="标牌" type="Label3D" parent="观察点" unique_id=1266652401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0)
+pixel_size = 0.0030208332
+billboard = 1
+modulate = Color(0.70980394, 0.9411765, 0.85882354, 1)
+text = "时序"
+font_size = 48
+outline_size = 0
+
+[node name="铺设未完" type="Node3D" parent="." unique_id=5196013]
+process_mode = 4
+
+[node name="已铺板面" type="StaticBody3D" parent="铺设未完" unique_id=401364422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, -0.1, 0)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="铺设未完/已铺板面" unique_id=1865094785]
+shape = SubResource("BoxShape3D_rvl03")
+
+[node name="竣工承重" type="Node3D" parent="." unique_id=1890263622]
+process_mode = 4
+
+[node name="完整承重面" type="StaticBody3D" parent="竣工承重" unique_id=842838510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="竣工承重/完整承重面" unique_id=1318049903]
+shape = SubResource("BoxShape3D_uypfx")
+
+[node name="暴雨冲损" type="Node3D" parent="." unique_id=2004419538]
+
+[node name="连续历史" type="Node3D" parent="." unique_id=196006965]
+
+[node name="已铺木板" type="MeshInstance3D" parent="连续历史" unique_id=1722149868]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, -1.7296429, -0.082, 0)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_a32m7")
+
+[node name="已铺木板2" type="MeshInstance3D" parent="连续历史" unique_id=1661863030]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, -1.4639286, -2.1, 0.046999615)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_sjtau")
+
+[node name="已铺木板3" type="MeshInstance3D" parent="连续历史" unique_id=581156636]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, -1.1982143, -2.1, 0.058430858)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_kml16")
+
+[node name="已铺木板4" type="MeshInstance3D" parent="连续历史" unique_id=2125603780]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, -0.9325, -2.1, 0.025642794)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_8326y")
+
+[node name="已铺木板5" type="MeshInstance3D" parent="连续历史" unique_id=2092917833]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -0.6667857, -2.1, -0.026551226)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_ofpe7")
+
+[node name="已铺木板6" type="MeshInstance3D" parent="连续历史" unique_id=91283810]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.99999994, -0.40107143, -2.1, -0.05865181)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_3tw0n")
+
+[node name="已铺木板7" type="MeshInstance3D" parent="连续历史" unique_id=775594600]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -0.13535714, -2.1, -0.04636587)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_0jr5y")
+
+[node name="已铺木板8" type="MeshInstance3D" parent="连续历史" unique_id=808465157]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.13035715, -2.1, 0.001008834)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_m5b50")
+
+[node name="已铺木板9" type="MeshInstance3D" parent="连续历史" unique_id=1357295487]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.39607143, -2.1, 0.047620073)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_ym538")
+
+[node name="已铺木板10" type="MeshInstance3D" parent="连续历史" unique_id=674326507]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0.6617857, -2.1, 0.05819339)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_aav6m")
+
+[node name="已铺木板11" type="MeshInstance3D" parent="连续历史" unique_id=157173371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.9275, -2.1, 0.02472711)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_7w2e3")
+
+[node name="已铺木板12" type="MeshInstance3D" parent="连续历史" unique_id=1353349050]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 1.1932143, -2.1, -0.027452154)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_63dyx")
+
+[node name="已铺木板13" type="MeshInstance3D" parent="连续历史" unique_id=987642436]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 1.4589286, -2.1, -0.058856174)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_ehh7n")
+
+[node name="已铺木板14" type="MeshInstance3D" parent="连续历史" unique_id=830781434]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 1.7246429, -0.082, 0)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_norta")
+
+[node name="嵌合支脚" type="MeshInstance3D" parent="连续历史" unique_id=1246260620]
+transform = Transform3D(0.23297095, 0.8934832, 0.38394296, -0.89348316, 0.04078498, 0.44724077, 0.383943, -0.4472407, 0.807814, -0.8163978, -2.0780895, -1.1647528)
+material_override = SubResource("StandardMaterial3D_rikxx")
+mesh = SubResource("BoxMesh_iob0m")
+
+[node name="嵌合支脚2" type="MeshInstance3D" parent="连续历史" unique_id=320081148]
+transform = Transform3D(0.23297092, 0.89348316, -0.38394293, -0.89348304, 0.04078498, -0.44724074, -0.38394296, 0.44724068, 0.80781394, -0.8163978, -2.0780895, 1.1647528)
+material_override = SubResource("StandardMaterial3D_rikxx")
+mesh = SubResource("BoxMesh_eu53r")
+
+[node name="嵌合支脚3" type="MeshInstance3D" parent="连续历史" unique_id=1220037367]
+transform = Transform3D(0.23297095, -0.8934832, -0.38394296, 0.89348316, 0.04078498, 0.44724077, -0.383943, -0.4472407, 0.807814, 0.8163978, -2.0780895, -1.1647528)
+material_override = SubResource("StandardMaterial3D_rikxx")
+mesh = SubResource("BoxMesh_lkxdp")
+
+[node name="嵌合支脚4" type="MeshInstance3D" parent="连续历史" unique_id=1944559575]
+transform = Transform3D(0.23297094, -0.8934831, 0.38394293, 0.8934831, 0.040784977, -0.44724074, 0.38394296, 0.44724065, 0.80781394, 0.8163978, -2.0780895, 1.1647528)
+material_override = SubResource("StandardMaterial3D_rikxx")
+mesh = SubResource("BoxMesh_n7q1r")
+
+[node name="斜撑" type="MeshInstance3D" parent="连续历史" unique_id=1411067013]
+transform = Transform3D(0.23297104, 0.70095485, 0.6740821, -0.8934832, -0.11938082, 0.4329387, 0.383943, -0.7031433, 0.5984791, -0.46768892, -1.9568919, -1.0943022)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_dpxh0")
+
+[node name="斜撑2" type="MeshInstance3D" parent="连续历史" unique_id=665733429]
+transform = Transform3D(0.23297104, 0.70095485, -0.6740821, -0.8934832, -0.11938082, -0.4329387, -0.383943, 0.7031433, 0.5984791, -0.46768892, -1.9568919, 1.0943022)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_y6aai")
+
+[node name="斜撑3" type="MeshInstance3D" parent="连续历史" unique_id=959614656]
+transform = Transform3D(0.23297104, -0.70095485, -0.6740821, 0.8934832, -0.11938082, 0.4329387, -0.383943, -0.7031433, 0.5984791, 0.46768892, -1.9568919, -1.0943022)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_nrcp7")
+
+[node name="斜撑4" type="MeshInstance3D" parent="连续历史" unique_id=1691950705]
+transform = Transform3D(0.23297104, -0.70095485, 0.6740821, 0.8934832, -0.11938082, -0.4329387, 0.383943, 0.7031433, 0.5984791, 0.46768892, -1.9568919, 1.0943022)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_d3cig")
+
+[node name="纵梁" type="MeshInstance3D" parent="连续历史" unique_id=545775257]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -2.092, -1.71)
+material_override = SubResource("StandardMaterial3D_rikxx")
+mesh = SubResource("BoxMesh_r3hx3")
+
+[node name="纵梁2" type="MeshInstance3D" parent="连续历史" unique_id=33444925]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -2.092, 1.71)
+material_override = SubResource("StandardMaterial3D_rikxx")
+mesh = SubResource("BoxMesh_sjvyi")
+
+[node name="历史动画" type="AnimationPlayer" parent="." unique_id=1310714381]
+libraries/ = SubResource("AnimationLibrary_uypfx")

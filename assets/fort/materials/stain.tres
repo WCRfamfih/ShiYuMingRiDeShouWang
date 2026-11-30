@@ -1,0 +1,24 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[sub_resource type="Gradient" id="Gradient_mm8jc"]
+colors = PackedColorArray(0.46666667, 0.36862746, 0.23921569, 1, 0.6039216, 0.47843137, 0.31764707, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_r0346"]
+seed = 274811044
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5jrhw"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_r0346")
+color_ramp = SubResource("Gradient_mm8jc")
+seamless = true
+
+[resource]
+resource_name = "stain"
+albedo_texture = SubResource("NoiseTexture2D_5jrhw")
+roughness = 0.91
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+uv1_world_triplanar = true

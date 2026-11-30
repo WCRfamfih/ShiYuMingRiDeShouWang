@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "id": "7204db8d-3a35-4179-9048-698edc6aa26f",
+  "title": "账房封存",
+  "notes": "",
+  "scenes": [
+    {
+      "id": "653fdc26-da78-4987-9df5-ac456cf906ef",
+      "title": "现代账房",
+      "direction": "",
+      "location": "",
+      "music": "",
+      "cast": [],
+      "blueprint": {
+        "nodes": [
+          {
+            "id": "07f019e5-a6ab-4e42-a222-6e954dc53e0d",
+            "type": "monologue",
+            "x": 40,
+            "y": 40,
+            "title": "检查临街柜",
+            "paragraphs": [
+              {
+                "runs": [
+                  { "text": "柜底都被" },
+                  { "text": "虫蛀空了", "style": { "theme": "clue" } },
+                  { "text": "。账册要是留在这儿，迟早跟这些碎木头一起掉下去。" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "9342250a-de7e-421e-ab91-c57874e34ca2",
+            "type": "monologue",
+            "x": 360,
+            "y": 40,
+            "title": "检查夹墙龛",
+            "paragraphs": [
+              {
+                "runs": [
+                  { "text": "这道砖是后来砌的，" },
+                  { "text": "龛口全封住了", "style": { "theme": "clue" } },
+                  { "text": "。就算账册还在里头，我也拿不出来。" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ebb9e2dc-ddc2-49e1-9fd8-2d532770b117",
+            "type": "monologue",
+            "x": 680,
+            "y": 40,
+            "title": "检查石底柜",
+            "paragraphs": [
+              {
+                "runs": [
+                  { "text": "石脚把柜子垫起来了，后头的气孔也没堵。" },
+                  { "text": "抽屉还能拉开", "style": { "theme": "clue" } },
+                  { "text": "……账册放这儿，应该留得住。" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "18e9eb71-a0d9-4492-8093-48fcbf52145c",
+            "type": "monologue",
+            "x": 40,
+            "y": 250,
+            "title": "账册落进临街柜废料",
+            "paragraphs": [
+              {
+                "runs": [
+                  { "text": "这片绿布是账册的封皮。剩下几页一碰就碎……得回去换个地方。" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a55f13f1-f87b-43f0-b6d1-13d2bffc9672",
+            "type": "monologue",
+            "x": 360,
+            "y": 250,
+            "title": "账册被封在夹墙龛",
+            "paragraphs": [
+              {
+                "runs": [
+                  { "text": "账册应该还在砖后头。我得在这道墙砌起来之前，把它挪出来。" }
+                ]
+              }
+            ]
+          }
+        ],
+        "edges": []
+      }
+    }
+  ]
+}

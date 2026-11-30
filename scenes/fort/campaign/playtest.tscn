@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/modern/level_base.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/fort/campaign.gd" id="campaign"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="actor"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/01.tscn" id="level_01"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/02.tscn" id="level_02"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/03.tscn" id="level_03"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/04.tscn" id="level_04"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/05.tscn" id="level_05"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/06.tscn" id="level_06"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/07.tscn" id="level_07"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/08.tscn" id="level_08"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/09.tscn" id="level_09"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/10.tscn" id="level_10"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/11.tscn" id="level_11"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/12.tscn" id="level_12"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/13.tscn" id="level_13"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/14.tscn" id="level_14"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/15.tscn" id="level_15"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/16.tscn" id="level_16"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/17.tscn" id="level_17"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/18.tscn" id="level_18"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/19.tscn" id="level_19"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/20.tscn" id="level_20"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/21.tscn" id="level_21"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/22.tscn" id="level_22"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/23.tscn" id="level_23"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/24.tscn" id="level_24"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/25.tscn" id="level_25"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/26.tscn" id="level_26"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/27.tscn" id="level_27"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/28.tscn" id="level_28"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/29.tscn" id="level_29"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/30.tscn" id="level_30"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/31.tscn" id="level_31"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/32.tscn" id="level_32"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/33.tscn" id="level_33"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/34.tscn" id="level_34"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/35.tscn" id="level_35"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/36.tscn" id="level_36"]
+
+[node name="FortCampaign" instance=ExtResource("base")]
+script = ExtResource("campaign")
+follow_camera_size = 10.5
+levels = Array[PackedScene]([ExtResource("level_01"), ExtResource("level_02"), ExtResource("level_03"), ExtResource("level_04"), ExtResource("level_05"), ExtResource("level_06"), ExtResource("level_07"), ExtResource("level_08"), ExtResource("level_09"), ExtResource("level_10"), ExtResource("level_11"), ExtResource("level_12"), ExtResource("level_13"), ExtResource("level_14"), ExtResource("level_15"), ExtResource("level_16"), ExtResource("level_17"), ExtResource("level_18"), ExtResource("level_19"), ExtResource("level_20"), ExtResource("level_21"), ExtResource("level_22"), ExtResource("level_23"), ExtResource("level_24"), ExtResource("level_25"), ExtResource("level_26"), ExtResource("level_27"), ExtResource("level_28"), ExtResource("level_29"), ExtResource("level_30"), ExtResource("level_31"), ExtResource("level_32"), ExtResource("level_33"), ExtResource("level_34"), ExtResource("level_35"), ExtResource("level_36")])
+
+[node name="KeyLight" parent="." index="2"]
+light_energy = 1.24
+light_angular_distance = 1.35
+
+[node name="HUD" parent="." index="5"]
+location_heading = "永昌堡 · 36 关试玩"
+stage_noun = "关"
+
+[node name="PastPlayer" parent="." index="6" instance=ExtResource("actor")]
+ground_speed = 4.35
+billboard_tint = Color(1, 0.88, 0.66, 1)
+screen_relative_movement = true
+local_note_interaction = false

@@ -2,3 +2,4 @@
 /addons/rigby2d/bin/~rigby_godot.dll*
 /data/dialogue/.trash/
 /data/dialogue/**/.*.tmp
+/data/story/**/.*.tmp

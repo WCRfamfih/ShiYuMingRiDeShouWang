@@ -23,6 +23,8 @@ button.primary:hover:not(:disabled) { background: #b5eff1; }
 button.quiet { background: transparent; border-color: transparent; }
 button.mini { padding: 5px 8px; font-size: 12px; }
 button.danger { color: var(--danger); }
+.tool-link { color: var(--mint); padding: 6px 10px; border: 1px solid #476976; border-radius: 6px; text-decoration: none; white-space: nowrap; }
+.tool-link:hover { background: #21353e; }
 input, select, textarea { width: 100%; min-width: 0; color: var(--ink); background: #101b24; border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px; }
 textarea { resize: vertical; }
 :focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }

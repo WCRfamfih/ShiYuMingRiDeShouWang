@@ -1,0 +1,360 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="wood"]
+[ext_resource type="Material" path="res://assets/fort/materials/cut_stone.tres" id="cut_stone"]
+[ext_resource type="Material" path="res://assets/fort/materials/brick.tres" id="brick"]
+[ext_resource type="Material" path="res://assets/fort/materials/metal.tres" id="metal"]
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="bevel"]
+[ext_resource type="Script" path="res://scripts/fort/era_side_door.gd" id="door"]
+
+[sub_resource type="StandardMaterial3D" id="DoorFinish"]
+albedo_color = Color(0.29, 0.17, 0.122, 1)
+roughness = 0.86
+
+[sub_resource type="PrimitiveMesh" id="Bevel_300_320_550"]
+script = ExtResource("bevel")
+size = Vector3(0.3, 0.32, 0.55)
+bevel = 0.025
+
+[sub_resource type="PrimitiveMesh" id="Bevel_205_2310_360"]
+script = ExtResource("bevel")
+size = Vector3(0.205, 2.31, 0.36)
+bevel = 0.025
+
+[sub_resource type="PrimitiveMesh" id="Bevel_2140_240_400"]
+script = ExtResource("bevel")
+size = Vector3(2.14, 0.24, 0.4)
+bevel = 0.025
+
+[sub_resource type="PrimitiveMesh" id="Bevel_1770_70_550"]
+script = ExtResource("bevel")
+size = Vector3(1.77, 0.07, 0.55)
+bevel = 0.011900000000000003
+
+[sub_resource type="BoxMesh" id="Box_1800_2080_140"]
+size = Vector3(1.8, 2.08, 0.14)
+
+[sub_resource type="BoxShape3D" id="Shape_1800_2080_140"]
+size = Vector3(1.8, 2.08, 0.14)
+
+[sub_resource type="PrimitiveMesh" id="Bevel_281_2040_95"]
+script = ExtResource("bevel")
+size = Vector3(0.281, 2.04, 0.095)
+bevel = 0.01615
+
+[sub_resource type="PrimitiveMesh" id="Bevel_1740_103_55"]
+script = ExtResource("bevel")
+size = Vector3(1.74, 0.103, 0.055)
+bevel = 0.00935
+
+[sub_resource type="PrimitiveMesh" id="Bevel_195_65_55"]
+script = ExtResource("bevel")
+size = Vector3(0.195, 0.065, 0.055)
+bevel = 0.00935
+
+[sub_resource type="BoxMesh" id="Box_1770_2070_284"]
+size = Vector3(1.77, 2.07, 0.284)
+
+[sub_resource type="BoxShape3D" id="Shape_1770_2070_284"]
+size = Vector3(1.77, 2.07, 0.284)
+
+[sub_resource type="BoxMesh" id="Box_1760_13_8"]
+size = Vector3(1.76, 0.013, 0.008)
+
+[sub_resource type="BoxMesh" id="Box_12_220_8"]
+size = Vector3(0.012, 0.22, 0.008)
+
+[sub_resource type="PrimitiveMesh" id="Bevel_820_260_33"]
+script = ExtResource("bevel")
+size = Vector3(0.82, 0.26, 0.033)
+bevel = 0.00561
+
+[node name="旧侧门" type="Node3D" node_paths=PackedStringArray("approach", "hinge", "past_blocker", "past_faces", "future_faces")]
+script = ExtResource("door")
+approach = NodePath("Approach")
+hinge = NodePath("Past/Hinge")
+past_blocker = NodePath("Past/Blocker/Collision")
+past_faces = NodePath("Past")
+future_faces = NodePath("Present")
+
+[node name="LeftStoneFoot" type="MeshInstance3D" parent="."]
+position = Vector3(-0.97, 0.16, 0)
+mesh = SubResource("Bevel_300_320_550")
+material_override = ExtResource("cut_stone")
+
+[node name="LeftJamb" type="MeshInstance3D" parent="."]
+position = Vector3(-0.97, 1.16, 0)
+mesh = SubResource("Bevel_205_2310_360")
+material_override = ExtResource("wood")
+
+[node name="RightStoneFoot" type="MeshInstance3D" parent="."]
+position = Vector3(0.97, 0.16, 0)
+mesh = SubResource("Bevel_300_320_550")
+material_override = ExtResource("cut_stone")
+
+[node name="RightJamb" type="MeshInstance3D" parent="."]
+position = Vector3(0.97, 1.16, 0)
+mesh = SubResource("Bevel_205_2310_360")
+material_override = ExtResource("wood")
+
+[node name="Lintel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.18, 0)
+mesh = SubResource("Bevel_2140_240_400")
+material_override = ExtResource("wood")
+
+[node name="CarvedStone" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.035, 0)
+mesh = SubResource("Bevel_1770_70_550")
+material_override = ExtResource("cut_stone")
+
+[node name="Approach" type="Marker3D" parent="."]
+position = Vector3(0, 0, -0.83)
+
+[node name="Past" type="Node3D" parent="."]
+
+[node name="Blocker" type="StaticBody3D" parent="Past"]
+position = Vector3(0, 1.04, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Past/Blocker"]
+mesh = SubResource("Box_1800_2080_140")
+material_override = SubResource("DoorFinish")
+visible = false
+
+[node name="Collision" type="CollisionShape3D" parent="Past/Blocker"]
+shape = SubResource("Shape_1800_2080_140")
+
+[node name="Hinge" type="Node3D" parent="Past"]
+position = Vector3(-0.865, 0, -0.015)
+
+[node name="LeafSlat1" type="MeshInstance3D" parent="Past/Hinge"]
+position = Vector3(0.145, 1.06, 0)
+mesh = SubResource("Bevel_281_2040_95")
+material_override = SubResource("DoorFinish")
+
+[node name="LeafSlat2" type="MeshInstance3D" parent="Past/Hinge"]
+position = Vector3(0.435, 1.06, 0)
+mesh = SubResource("Bevel_281_2040_95")
+material_override = ExtResource("wood")
+
+[node name="LeafSlat3" type="MeshInstance3D" parent="Past/Hinge"]
+position = Vector3(0.725, 1.06, 0)
+mesh = SubResource("Bevel_281_2040_95")
+material_override = ExtResource("wood")
+
+[node name="LeafSlat4" type="MeshInstance3D" parent="Past/Hinge"]
+position = Vector3(1.015, 1.06, 0)
+mesh = SubResource("Bevel_281_2040_95")
+material_override = SubResource("DoorFinish")
+
+[node name="LeafSlat5" type="MeshInstance3D" parent="Past/Hinge"]
+position = Vector3(1.305, 1.06, 0)
+mesh = SubResource("Bevel_281_2040_95")
+material_override = ExtResource("wood")
+
+[node name="LeafSlat6" type="MeshInstance3D" parent="Past/Hinge"]
+position = Vector3(1.595, 1.06, 0)
+mesh = SubResource("Bevel_281_2040_95")
+material_override = ExtResource("wood")
+
+[node name="Brace1" type="MeshInstance3D" parent="Past/Hinge"]
+position = Vector3(0.86, 0.58, -0.06)
+mesh = SubResource("Bevel_1740_103_55")
+material_override = SubResource("DoorFinish")
+
+[node name="Brace2" type="MeshInstance3D" parent="Past/Hinge"]
+position = Vector3(0.86, 1.57, -0.06)
+mesh = SubResource("Bevel_1740_103_55")
+material_override = SubResource("DoorFinish")
+
+[node name="Latch" type="MeshInstance3D" parent="Past/Hinge"]
+position = Vector3(1.55, 0.99, -0.085)
+mesh = SubResource("Bevel_195_65_55")
+material_override = ExtResource("metal")
+
+[node name="Present" type="Node3D" parent="."]
+visible = false
+
+[node name="Infill" type="StaticBody3D" parent="Present"]
+position = Vector3(0, 1.035, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Present/Infill"]
+mesh = SubResource("Box_1770_2070_284")
+material_override = ExtResource("brick")
+
+[node name="Collision" type="CollisionShape3D" parent="Present/Infill"]
+shape = SubResource("Shape_1770_2070_284")
+
+[node name="Mortar0" type="MeshInstance3D" parent="Present"]
+position = Vector3(0, 0.115, -0.143)
+mesh = SubResource("Box_1760_13_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint0_0" type="MeshInstance3D" parent="Present"]
+position = Vector3(-0.65, 0.229, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint0_1" type="MeshInstance3D" parent="Present"]
+position = Vector3(-0.11, 0.229, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint0_2" type="MeshInstance3D" parent="Present"]
+position = Vector3(0.43, 0.229, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Mortar1" type="MeshInstance3D" parent="Present"]
+position = Vector3(0, 0.36, -0.143)
+mesh = SubResource("Box_1760_13_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint1_0" type="MeshInstance3D" parent="Present"]
+position = Vector3(-0.41, 0.474, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint1_1" type="MeshInstance3D" parent="Present"]
+position = Vector3(0.13, 0.474, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint1_2" type="MeshInstance3D" parent="Present"]
+position = Vector3(0.67, 0.474, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Mortar2" type="MeshInstance3D" parent="Present"]
+position = Vector3(0, 0.605, -0.143)
+mesh = SubResource("Box_1760_13_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint2_0" type="MeshInstance3D" parent="Present"]
+position = Vector3(-0.65, 0.719, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint2_1" type="MeshInstance3D" parent="Present"]
+position = Vector3(-0.11, 0.719, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint2_2" type="MeshInstance3D" parent="Present"]
+position = Vector3(0.43, 0.719, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Mortar3" type="MeshInstance3D" parent="Present"]
+position = Vector3(0, 0.85, -0.143)
+mesh = SubResource("Box_1760_13_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint3_0" type="MeshInstance3D" parent="Present"]
+position = Vector3(-0.41, 0.964, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint3_1" type="MeshInstance3D" parent="Present"]
+position = Vector3(0.13, 0.964, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint3_2" type="MeshInstance3D" parent="Present"]
+position = Vector3(0.67, 0.964, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Mortar4" type="MeshInstance3D" parent="Present"]
+position = Vector3(0, 1.095, -0.143)
+mesh = SubResource("Box_1760_13_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint4_0" type="MeshInstance3D" parent="Present"]
+position = Vector3(-0.65, 1.209, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint4_1" type="MeshInstance3D" parent="Present"]
+position = Vector3(-0.11, 1.209, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint4_2" type="MeshInstance3D" parent="Present"]
+position = Vector3(0.43, 1.209, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Mortar5" type="MeshInstance3D" parent="Present"]
+position = Vector3(0, 1.34, -0.143)
+mesh = SubResource("Box_1760_13_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint5_0" type="MeshInstance3D" parent="Present"]
+position = Vector3(-0.41, 1.454, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint5_1" type="MeshInstance3D" parent="Present"]
+position = Vector3(0.13, 1.454, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint5_2" type="MeshInstance3D" parent="Present"]
+position = Vector3(0.67, 1.454, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Mortar6" type="MeshInstance3D" parent="Present"]
+position = Vector3(0, 1.585, -0.143)
+mesh = SubResource("Box_1760_13_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint6_0" type="MeshInstance3D" parent="Present"]
+position = Vector3(-0.65, 1.699, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint6_1" type="MeshInstance3D" parent="Present"]
+position = Vector3(-0.11, 1.699, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint6_2" type="MeshInstance3D" parent="Present"]
+position = Vector3(0.43, 1.699, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Mortar7" type="MeshInstance3D" parent="Present"]
+position = Vector3(0, 1.83, -0.143)
+mesh = SubResource("Box_1760_13_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint7_0" type="MeshInstance3D" parent="Present"]
+position = Vector3(-0.41, 1.944, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint7_1" type="MeshInstance3D" parent="Present"]
+position = Vector3(0.13, 1.944, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="Joint7_2" type="MeshInstance3D" parent="Present"]
+position = Vector3(0.67, 1.944, -0.144)
+mesh = SubResource("Box_12_220_8")
+material_override = ExtResource("cut_stone")
+
+[node name="RevisionBadge" type="MeshInstance3D" parent="Present"]
+position = Vector3(0.02, 1.53, -0.172)
+mesh = SubResource("Bevel_820_260_33")
+material_override = ExtResource("metal")
+
+[node name="RevisionText" type="Label3D" parent="Present"]
+position = Vector3(0.02, 1.53, -0.191)
+rotation_degrees = Vector3(0, 180, 0)
+text = "封存旧门"
+font_size = 34
+pixel_size = 0.0032
+modulate = Color(0.96, 0.87, 0.68, 1)
+outline_size = 3
+outline_modulate = Color(0.11, 0.085, 0.064, 1)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=59 format=3]
+[gd_scene load_steps=60 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1"]
 [ext_resource type="Shader" path="res://scenes/floor_grid.gdshader" id="2"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/lost_watch.tscn" id="7"]
 [ext_resource type="PackedScene" path="res://scenes/era_debug.tscn" id="8"]
 [ext_resource type="Script" path="res://scripts/dialogue/dialogue_controller.gd" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/props/crate_note.tscn" id="10"]
 
 [sub_resource type="StandardMaterial3D" id="WallMat"]
 albedo_color = Color(0.73, 0.72, 0.69, 1)
@@ -458,6 +459,11 @@ position = Vector3(0, 0, -3.15)
 [node name="LostWatch" parent="Level" instance=ExtResource("7")]
 visible = false
 position = Vector3(-2.95, 0, -1.25)
+
+[node name="CrateNote" parent="Level" instance=ExtResource("10")]
+position = Vector3(2.4, 0, 2.55)
+rotation = Vector3(0, -0.19, 0)
+blueprint_note_ref = "1a2fcc2f-d1d1-4258-9a1c-71d549ef2a1b/245ac187-4ba7-4701-9282-d7c0649672ff"
 
 [node name="PastPlayer" parent="." instance=ExtResource("1")]
 position = Vector3(0, 0.065, 2.5)

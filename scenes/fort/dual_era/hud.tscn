@@ -1,0 +1,255 @@
+[gd_scene format=3]
+
+[sub_resource type="StyleBoxFlat" id="HudStyle"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 11.0
+content_margin_bottom = 11.0
+bg_color = Color(0.074, 0.11, 0.132, 0.94)
+border_color = Color(0.32, 0.4, 0.39, 0.82)
+border_width_left = 1
+border_width_right = 1
+border_width_bottom = 1
+border_width_top = 1
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+
+[node name="HUD" type="CanvasLayer"]
+layer = 5
+
+[node name="Screen" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Header" type="PanelContainer" parent="Screen"]
+theme_override_styles/panel = SubResource("HudStyle")
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 20
+offset_top = 17
+offset_right = 640
+offset_bottom = 99
+
+[node name="Rows" type="VBoxContainer" parent="Screen/Header"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleRow" type="HBoxContainer" parent="Screen/Header/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="Screen/Header/Rows/TitleRow"]
+unique_name_in_owner = true
+text = "永昌堡   /   后院旧梯"
+layout_mode = 2
+theme_override_colors/font_color = Color(0.912, 0.93, 0.892, 1)
+theme_override_font_sizes/font_size = 21
+size_flags_horizontal = 3
+
+[node name="EraTitle" type="Label" parent="Screen/Header/Rows/TitleRow"]
+text = ""
+layout_mode = 2
+theme_override_colors/font_color = Color(0.912, 0.93, 0.892, 1)
+theme_override_font_sizes/font_size = 16
+unique_name_in_owner = true
+
+[node name="Objective" type="Label" parent="Screen/Header/Rows"]
+text = ""
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.83, 0.823, 1)
+theme_override_font_sizes/font_size = 15
+unique_name_in_owner = true
+
+[node name="Navigation" type="PanelContainer" parent="Screen"]
+theme_override_styles/panel = SubResource("HudStyle")
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -445
+offset_top = 17
+offset_right = -20
+offset_bottom = 61
+
+[node name="Actions" type="HBoxContainer" parent="Screen/Navigation"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CoursePicker" type="OptionButton" parent="Screen/Navigation/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 32)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="SwitchEra" type="Button" parent="Screen/Navigation/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "切换到过去 · Tab"
+mouse_default_cursor_shape = 2
+custom_minimum_size = Vector2(0, 32)
+
+[node name="Restart" type="Button" parent="Screen/Navigation/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "重置"
+mouse_default_cursor_shape = 2
+custom_minimum_size = Vector2(0, 32)
+
+[node name="Back" type="Button" parent="Screen/Navigation/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "返回白盒"
+mouse_default_cursor_shape = 2
+custom_minimum_size = Vector2(0, 32)
+
+[node name="WalkPanel" type="PanelContainer" parent="Screen"]
+theme_override_styles/panel = SubResource("HudStyle")
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 20
+offset_top = -94
+offset_right = -20
+offset_bottom = -17
+unique_name_in_owner = true
+
+[node name="Rows" type="VBoxContainer" parent="Screen/WalkPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Message" type="Label" parent="Screen/WalkPanel/Rows"]
+text = ""
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.83, 0.64, 1)
+theme_override_font_sizes/font_size = 15
+unique_name_in_owner = true
+
+[node name="ControlRow" type="HBoxContainer" parent="Screen/WalkPanel/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Prompt" type="Label" parent="Screen/WalkPanel/Rows/ControlRow"]
+text = "靠近纸条或机关"
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.918, 0.9, 1)
+theme_override_font_sizes/font_size = 19
+unique_name_in_owner = true
+size_flags_horizontal = 3
+
+[node name="Controls" type="Label" parent="Screen/WalkPanel/Rows/ControlRow"]
+text = "WASD / 方向键  移动     E  交互     Tab  切换时代"
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.83, 0.823, 1)
+theme_override_font_sizes/font_size = 14
+
+[node name="Replay" type="PanelContainer" parent="Screen"]
+theme_override_styles/panel = SubResource("HudStyle")
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -360
+offset_top = -119
+offset_right = 360
+offset_bottom = -17
+unique_name_in_owner = true
+visible = false
+
+[node name="Rows" type="VBoxContainer" parent="Screen/Replay"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HistoryTitle" type="Label" parent="Screen/Replay/Rows"]
+unique_name_in_owner = true
+text = "木楼梯  /  历史回放"
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.91, 0.89, 1)
+theme_override_font_sizes/font_size = 17
+
+[node name="SeekRow" type="HBoxContainer" parent="Screen/Replay/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HistorySlider" type="HSlider" parent="Screen/Replay/Rows/SeekRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 1.0
+step = 0.001
+custom_minimum_size = Vector2(0, 28)
+
+[node name="Record" type="Button" parent="Screen/Replay/Rows/SeekRow"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "记下松脱处"
+mouse_default_cursor_shape = 2
+custom_minimum_size = Vector2(0, 32)
+
+[node name="CloseReplay" type="Button" parent="Screen/Replay/Rows/SeekRow"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "收起 · Esc"
+mouse_default_cursor_shape = 2
+custom_minimum_size = Vector2(0, 32)
+
+[node name="HistoryText" type="Label" parent="Screen/Replay/Rows"]
+text = ""
+layout_mode = 2
+theme_override_colors/font_color = Color(0.912, 0.93, 0.892, 1)
+theme_override_font_sizes/font_size = 15
+unique_name_in_owner = true
+
+[node name="FinishPanel" type="PanelContainer" parent="Screen"]
+theme_override_styles/panel = SubResource("HudStyle")
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -385
+offset_top = -100
+offset_right = 385
+offset_bottom = -17
+unique_name_in_owner = true
+visible = false
+
+[node name="Result" type="HBoxContainer" parent="Screen/FinishPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Done" type="Label" parent="Screen/FinishPanel/Result"]
+unique_name_in_owner = true
+text = "已到达二层   ·   木梯留到了现代"
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.918, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+size_flags_horizontal = 3
+
+[node name="FinishNext" type="Button" parent="Screen/FinishPanel/Result"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "下一关"
+
+[node name="FinishBack" type="Button" parent="Screen/FinishPanel/Result"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "返回白盒"
+mouse_default_cursor_shape = 2
+custom_minimum_size = Vector2(0, 32)

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "title": "环海楼序幕 · 过去",
+  "catalog": {"chapter": "第一章", "scene": "环海楼", "era": "past", "stage": "draft"},
+  "speakers": {"player": "男主 · 心声", "npc": "楼内的同伴"},
+  "palette": {"text": "#F0E6D8"},
+  "defaults": {"cps": 25},
+  "entry": "watch",
+  "nodes": [
+    {"id": "watch", "speaker": "player", "paragraphs": [{"runs": [{"text": "城头已点火。今夜的事，不能耽搁。"}]}], "next": "call"},
+    {"id": "call", "speaker": "npc", "paragraphs": [{"runs": [{"text": "外面风大，先回来吧。"}]}], "next": null}
+  ]
+}

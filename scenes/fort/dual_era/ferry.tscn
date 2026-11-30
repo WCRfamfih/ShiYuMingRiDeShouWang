@@ -1,0 +1,778 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fort/dual_era_courtyard.gd" id="root"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/fort/dual_era/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/fort/dual_era/water_crossing.tscn" id="mechanism"]
+[ext_resource type="Material" path="res://assets/fort/materials/cut_stone.tres" id="cut_stone"]
+[ext_resource type="Material" path="res://assets/fort/materials/paving.tres" id="paving"]
+[ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="wood"]
+[ext_resource type="Material" path="res://assets/fort/materials/zinc.tres" id="zinc"]
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="bevel"]
+[ext_resource type="PackedScene" path="res://scenes/fort/dual_era/legacy_landing.tscn" id="island"]
+[ext_resource type="PackedScene" path="res://assets/fort/brush/planter.tscn" id="planter"]
+
+[sub_resource type="Environment" id="CourtyardSky"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0.095, 0.139, 0.145, 1)
+ambient_light_source = 2
+ambient_light_energy = 0.73
+reflected_light_source = 2
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 1.15
+ssao_intensity = 1.35
+
+[sub_resource type="StandardMaterial3D" id="WaterMark"]
+albedo_color = Color(0.27, 0.46, 0.45, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="SurveyBrass"]
+albedo_color = Color(0.68, 0.5, 0.225, 1)
+roughness = 0.86
+
+[sub_resource type="PrimitiveMesh" id="Box_13020_290_8250"]
+script = ExtResource("bevel")
+size = Vector3(13.02, 0.29, 8.25)
+bevel = 0.029
+
+[sub_resource type="PrimitiveMesh" id="Box_3280_2130_8220"]
+script = ExtResource("bevel")
+size = Vector3(3.28, 2.13, 8.22)
+bevel = 0.029
+
+[sub_resource type="BoxShape3D" id="Solid_3280_2130_8220"]
+size = Vector3(3.28, 2.13, 8.22)
+
+[sub_resource type="PrimitiveMesh" id="Box_3280_3230_8220"]
+script = ExtResource("bevel")
+size = Vector3(3.28, 3.23, 8.22)
+bevel = 0.029
+
+[sub_resource type="BoxShape3D" id="Solid_3280_3230_8220"]
+size = Vector3(3.28, 3.23, 8.22)
+
+[sub_resource type="PrimitiveMesh" id="Box_1063_45_988"]
+script = ExtResource("bevel")
+size = Vector3(1.063, 0.045, 0.988)
+bevel = 0.0081
+
+[sub_resource type="PrimitiveMesh" id="Box_3240_520_215"]
+script = ExtResource("bevel")
+size = Vector3(3.24, 0.52, 0.215)
+bevel = 0.029
+
+[sub_resource type="BoxShape3D" id="Solid_3240_520_215"]
+size = Vector3(3.24, 0.52, 0.215)
+
+[sub_resource type="PrimitiveMesh" id="Box_3290_85_270"]
+script = ExtResource("bevel")
+size = Vector3(3.29, 0.085, 0.27)
+bevel = 0.015300000000000001
+
+[sub_resource type="PrimitiveMesh" id="Box_180_940_7950"]
+script = ExtResource("bevel")
+size = Vector3(0.18, 0.94, 7.95)
+bevel = 0.029
+
+[sub_resource type="BoxShape3D" id="Solid_180_940_7950"]
+size = Vector3(0.18, 0.94, 7.95)
+
+[sub_resource type="PrimitiveMesh" id="Box_250_140_7950"]
+script = ExtResource("bevel")
+size = Vector3(0.25, 0.14, 7.95)
+bevel = 0.0252
+
+[sub_resource type="PrimitiveMesh" id="Box_220_320_220"]
+script = ExtResource("bevel")
+size = Vector3(0.22, 0.32, 0.22)
+bevel = 0.029
+
+[sub_resource type="PrimitiveMesh" id="Box_4040_260_1200"]
+script = ExtResource("bevel")
+size = Vector3(4.04, 0.26, 1.2)
+bevel = 0.029
+
+[sub_resource type="BoxShape3D" id="Solid_4040_260_1200"]
+size = Vector3(4.04, 0.26, 1.2)
+
+[sub_resource type="PrimitiveMesh" id="Box_332_50_1150"]
+script = ExtResource("bevel")
+size = Vector3(0.332, 0.05, 1.15)
+bevel = 0.009
+
+[sub_resource type="PrimitiveMesh" id="Box_570_680_510"]
+script = ExtResource("bevel")
+size = Vector3(0.57, 0.68, 0.51)
+bevel = 0.029
+
+[sub_resource type="BoxShape3D" id="Solid_570_680_510"]
+size = Vector3(0.57, 0.68, 0.51)
+
+[sub_resource type="PrimitiveMesh" id="Box_220_72_106"]
+script = ExtResource("bevel")
+size = Vector3(0.22, 0.072, 0.106)
+bevel = 0.01296
+
+[sub_resource type="PrimitiveMesh" id="Box_1270_390_97"]
+script = ExtResource("bevel")
+size = Vector3(1.27, 0.39, 0.097)
+bevel = 0.01746
+
+[sub_resource type="PrimitiveMesh" id="Box_690_220_220"]
+script = ExtResource("bevel")
+size = Vector3(0.69, 0.22, 0.22)
+bevel = 0.029
+
+[sub_resource type="PrimitiveMesh" id="Box_720_740_470"]
+script = ExtResource("bevel")
+size = Vector3(0.72, 0.74, 0.47)
+bevel = 0.029
+
+[sub_resource type="BoxShape3D" id="Solid_720_740_470"]
+size = Vector3(0.72, 0.74, 0.47)
+
+[sub_resource type="PrimitiveMesh" id="Box_580_50_327"]
+script = ExtResource("bevel")
+size = Vector3(0.58, 0.05, 0.327)
+bevel = 0.009
+
+[sub_resource type="TorusMesh" id="ExitRing"]
+inner_radius = 0.34
+outer_radius = 0.397
+rings = 24
+ring_segments = 9
+
+[sub_resource type="StandardMaterial3D" id="ExitMint"]
+albedo_color = Color(0.36, 0.73, 0.66, 1)
+emission_enabled = true
+emission = Color(0.28, 0.61, 0.41, 1)
+emission_energy_multiplier = 0.24
+
+[node name="河埠栈渡" type="Node3D" node_paths=PackedStringArray("past_set", "future_set", "exit_point", "goal_module")]
+script = ExtResource("root")
+process_physics_priority = 10
+past_set = NodePath("PastSet")
+future_set = NodePath("FutureSet")
+exit_point = NodePath("Exit")
+goal_module = NodePath("Crossing")
+course_title = "河埠栈渡"
+finish_text = "已过河埠   ·   两段浮板都已接通"
+reset_below = -1.45
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("CourtyardSky")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-56, -35, 0)
+light_energy = 1.53
+shadow_enabled = true
+light_angular_distance = 1.05
+shadow_bias = 0.059
+shadow_normal_bias = 0.86
+directional_shadow_max_distance = 34.0
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(9.62, 13.85, 12.56)
+rotation_degrees = Vector3(-50, 34, 0)
+projection = 1
+size = 11.4
+far = 45
+current = true
+
+[node name="Shared" type="Node3D" parent="."]
+
+[node name="PastSet" type="Node3D" parent="."]
+visible = false
+
+[node name="FutureSet" type="Node3D" parent="."]
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+[node name="ChannelBed" type="MeshInstance3D" parent="Shared"]
+position = Vector3(0, -2.29, 0)
+mesh = SubResource("Box_13020_290_8250")
+material_override = ExtResource("cut_stone")
+
+[node name="WestBank" type="StaticBody3D" parent="Shared"]
+position = Vector3(-4.79, -1.065, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Shared/WestBank"]
+shape = SubResource("Solid_3280_2130_8220")
+
+[node name="Mesh" type="MeshInstance3D" parent="Shared/WestBank"]
+mesh = SubResource("Box_3280_2130_8220")
+material_override = ExtResource("cut_stone")
+
+[node name="EastBank" type="StaticBody3D" parent="Shared"]
+position = Vector3(4.79, -0.515, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Shared/EastBank"]
+shape = SubResource("Solid_3280_3230_8220")
+
+[node name="Mesh" type="MeshInstance3D" parent="Shared/EastBank"]
+mesh = SubResource("Box_3280_3230_8220")
+material_override = ExtResource("cut_stone")
+
+[node name="WestPaver0_0" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-5.868, -0.018, -3.5105)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver0_1" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-5.868, -0.018, -2.5075)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver0_2" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-5.868, -0.018, -1.5045)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver0_3" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-5.868, -0.018, -0.5015)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver0_4" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-5.868, -0.018, 0.5015)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver0_5" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-5.868, -0.018, 1.5045)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver0_6" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-5.868, -0.018, 2.5075)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver0_7" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-5.868, -0.018, 3.5105)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver1_0" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-4.79, -0.018, -3.5105)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver1_1" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-4.79, -0.018, -2.5075)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver1_2" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-4.79, -0.018, -1.5045)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver1_3" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-4.79, -0.018, -0.5015)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver1_4" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-4.79, -0.018, 0.5015)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver1_5" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-4.79, -0.018, 1.5045)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver1_6" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-4.79, -0.018, 2.5075)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver1_7" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-4.79, -0.018, 3.5105)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver2_0" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-3.712, -0.018, -3.5105)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver2_1" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-3.712, -0.018, -2.5075)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver2_2" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-3.712, -0.018, -1.5045)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver2_3" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-3.712, -0.018, -0.5015)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver2_4" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-3.712, -0.018, 0.5015)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver2_5" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-3.712, -0.018, 1.5045)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver2_6" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-3.712, -0.018, 2.5075)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestPaver2_7" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-3.712, -0.018, 3.5105)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="WestWall0" type="StaticBody3D" parent="Shared"]
+position = Vector3(-4.79, 0.26, -3.99)
+
+[node name="Collision" type="CollisionShape3D" parent="Shared/WestWall0"]
+shape = SubResource("Solid_3240_520_215")
+
+[node name="Mesh" type="MeshInstance3D" parent="Shared/WestWall0"]
+mesh = SubResource("Box_3240_520_215")
+material_override = ExtResource("cut_stone")
+
+[node name="WestWallCap0" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-4.79, 0.55, -3.99)
+mesh = SubResource("Box_3290_85_270")
+material_override = ExtResource("zinc")
+
+[node name="WestWall1" type="StaticBody3D" parent="Shared"]
+position = Vector3(-4.79, 0.26, 3.99)
+
+[node name="Collision" type="CollisionShape3D" parent="Shared/WestWall1"]
+shape = SubResource("Solid_3240_520_215")
+
+[node name="Mesh" type="MeshInstance3D" parent="Shared/WestWall1"]
+mesh = SubResource("Box_3240_520_215")
+material_override = ExtResource("cut_stone")
+
+[node name="WestWallCap1" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-4.79, 0.55, 3.99)
+mesh = SubResource("Box_3290_85_270")
+material_override = ExtResource("zinc")
+
+[node name="WestOuterEdge" type="StaticBody3D" parent="Shared"]
+position = Vector3(-6.38, 0.47, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Shared/WestOuterEdge"]
+shape = SubResource("Solid_180_940_7950")
+
+[node name="Mesh" type="MeshInstance3D" parent="Shared/WestOuterEdge"]
+mesh = SubResource("Box_180_940_7950")
+material_override = ExtResource("cut_stone")
+
+[node name="WestRailCap" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-6.38, 1.0, 0)
+mesh = SubResource("Box_250_140_7950")
+material_override = ExtResource("paving")
+
+[node name="EastPaver0_0" type="MeshInstance3D" parent="Shared"]
+position = Vector3(3.712, 1.082, -3.5105)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver0_1" type="MeshInstance3D" parent="Shared"]
+position = Vector3(3.712, 1.082, -2.5075)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver0_2" type="MeshInstance3D" parent="Shared"]
+position = Vector3(3.712, 1.082, -1.5045)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver0_3" type="MeshInstance3D" parent="Shared"]
+position = Vector3(3.712, 1.082, -0.5015)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver0_4" type="MeshInstance3D" parent="Shared"]
+position = Vector3(3.712, 1.082, 0.5015)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver0_5" type="MeshInstance3D" parent="Shared"]
+position = Vector3(3.712, 1.082, 1.5045)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver0_6" type="MeshInstance3D" parent="Shared"]
+position = Vector3(3.712, 1.082, 2.5075)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver0_7" type="MeshInstance3D" parent="Shared"]
+position = Vector3(3.712, 1.082, 3.5105)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver1_0" type="MeshInstance3D" parent="Shared"]
+position = Vector3(4.79, 1.082, -3.5105)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver1_1" type="MeshInstance3D" parent="Shared"]
+position = Vector3(4.79, 1.082, -2.5075)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver1_2" type="MeshInstance3D" parent="Shared"]
+position = Vector3(4.79, 1.082, -1.5045)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver1_3" type="MeshInstance3D" parent="Shared"]
+position = Vector3(4.79, 1.082, -0.5015)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver1_4" type="MeshInstance3D" parent="Shared"]
+position = Vector3(4.79, 1.082, 0.5015)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver1_5" type="MeshInstance3D" parent="Shared"]
+position = Vector3(4.79, 1.082, 1.5045)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver1_6" type="MeshInstance3D" parent="Shared"]
+position = Vector3(4.79, 1.082, 2.5075)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver1_7" type="MeshInstance3D" parent="Shared"]
+position = Vector3(4.79, 1.082, 3.5105)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver2_0" type="MeshInstance3D" parent="Shared"]
+position = Vector3(5.868, 1.082, -3.5105)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver2_1" type="MeshInstance3D" parent="Shared"]
+position = Vector3(5.868, 1.082, -2.5075)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver2_2" type="MeshInstance3D" parent="Shared"]
+position = Vector3(5.868, 1.082, -1.5045)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver2_3" type="MeshInstance3D" parent="Shared"]
+position = Vector3(5.868, 1.082, -0.5015)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver2_4" type="MeshInstance3D" parent="Shared"]
+position = Vector3(5.868, 1.082, 0.5015)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver2_5" type="MeshInstance3D" parent="Shared"]
+position = Vector3(5.868, 1.082, 1.5045)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver2_6" type="MeshInstance3D" parent="Shared"]
+position = Vector3(5.868, 1.082, 2.5075)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastPaver2_7" type="MeshInstance3D" parent="Shared"]
+position = Vector3(5.868, 1.082, 3.5105)
+mesh = SubResource("Box_1063_45_988")
+material_override = ExtResource("paving")
+
+[node name="EastWall0" type="StaticBody3D" parent="Shared"]
+position = Vector3(4.79, 1.36, -3.99)
+
+[node name="Collision" type="CollisionShape3D" parent="Shared/EastWall0"]
+shape = SubResource("Solid_3240_520_215")
+
+[node name="Mesh" type="MeshInstance3D" parent="Shared/EastWall0"]
+mesh = SubResource("Box_3240_520_215")
+material_override = ExtResource("cut_stone")
+
+[node name="EastWallCap0" type="MeshInstance3D" parent="Shared"]
+position = Vector3(4.79, 1.65, -3.99)
+mesh = SubResource("Box_3290_85_270")
+material_override = ExtResource("zinc")
+
+[node name="EastWall1" type="StaticBody3D" parent="Shared"]
+position = Vector3(4.79, 1.36, 3.99)
+
+[node name="Collision" type="CollisionShape3D" parent="Shared/EastWall1"]
+shape = SubResource("Solid_3240_520_215")
+
+[node name="Mesh" type="MeshInstance3D" parent="Shared/EastWall1"]
+mesh = SubResource("Box_3240_520_215")
+material_override = ExtResource("cut_stone")
+
+[node name="EastWallCap1" type="MeshInstance3D" parent="Shared"]
+position = Vector3(4.79, 1.65, 3.99)
+mesh = SubResource("Box_3290_85_270")
+material_override = ExtResource("zinc")
+
+[node name="EastOuterEdge" type="StaticBody3D" parent="Shared"]
+position = Vector3(6.38, 1.57, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Shared/EastOuterEdge"]
+shape = SubResource("Solid_180_940_7950")
+
+[node name="Mesh" type="MeshInstance3D" parent="Shared/EastOuterEdge"]
+mesh = SubResource("Box_180_940_7950")
+material_override = ExtResource("cut_stone")
+
+[node name="EastRailCap" type="MeshInstance3D" parent="Shared"]
+position = Vector3(6.38, 2.1, 0)
+mesh = SubResource("Box_250_140_7950")
+material_override = ExtResource("paving")
+
+[node name="WestStonehead0" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-3.16, 0.16, -3.8)
+mesh = SubResource("Box_220_320_220")
+material_override = ExtResource("paving")
+
+[node name="EastStonehead0" type="MeshInstance3D" parent="Shared"]
+position = Vector3(3.16, 1.26, -3.8)
+mesh = SubResource("Box_220_320_220")
+material_override = ExtResource("paving")
+
+[node name="WestStonehead1" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-3.16, 0.16, -3.0)
+mesh = SubResource("Box_220_320_220")
+material_override = ExtResource("paving")
+
+[node name="EastStonehead1" type="MeshInstance3D" parent="Shared"]
+position = Vector3(3.16, 1.26, -3.0)
+mesh = SubResource("Box_220_320_220")
+material_override = ExtResource("paving")
+
+[node name="WestStonehead2" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-3.16, 0.16, -2.2)
+mesh = SubResource("Box_220_320_220")
+material_override = ExtResource("paving")
+
+[node name="EastStonehead2" type="MeshInstance3D" parent="Shared"]
+position = Vector3(3.16, 1.26, -2.2)
+mesh = SubResource("Box_220_320_220")
+material_override = ExtResource("paving")
+
+[node name="WestStonehead3" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-3.16, 0.16, 2.4)
+mesh = SubResource("Box_220_320_220")
+material_override = ExtResource("paving")
+
+[node name="EastStonehead3" type="MeshInstance3D" parent="Shared"]
+position = Vector3(3.16, 1.26, 2.4)
+mesh = SubResource("Box_220_320_220")
+material_override = ExtResource("paving")
+
+[node name="WestStonehead4" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-3.16, 0.16, 3.2)
+mesh = SubResource("Box_220_320_220")
+material_override = ExtResource("paving")
+
+[node name="EastStonehead4" type="MeshInstance3D" parent="Shared"]
+position = Vector3(3.16, 1.26, 3.2)
+mesh = SubResource("Box_220_320_220")
+material_override = ExtResource("paving")
+
+[node name="WestStonehead5" type="MeshInstance3D" parent="Shared"]
+position = Vector3(-3.16, 0.16, 3.78)
+mesh = SubResource("Box_220_320_220")
+material_override = ExtResource("paving")
+
+[node name="EastStonehead5" type="MeshInstance3D" parent="Shared"]
+position = Vector3(3.16, 1.26, 3.78)
+mesh = SubResource("Box_220_320_220")
+material_override = ExtResource("paving")
+
+[node name="Crossing" parent="." node_paths=PackedStringArray("landing") instance=ExtResource("mechanism")]
+landing = NodePath("../StoneLanding")
+
+[node name="StoneLanding" parent="." instance=ExtResource("island")]
+
+[node name="OldAccessPlanks" type="StaticBody3D" parent="PastSet"]
+position = Vector3(-1.23, -0.131, -2.75)
+
+[node name="Collision" type="CollisionShape3D" parent="PastSet/OldAccessPlanks"]
+shape = SubResource("Solid_4040_260_1200")
+
+[node name="Mesh" type="MeshInstance3D" parent="PastSet/OldAccessPlanks"]
+mesh = SubResource("Box_4040_260_1200")
+material_override = ExtResource("wood")
+
+[node name="AccessPlank0" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(-3.05, 0.014, -2.75)
+mesh = SubResource("Box_332_50_1150")
+material_override = ExtResource("wood")
+
+[node name="AccessPlank1" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(-2.708, 0.014, -2.75)
+mesh = SubResource("Box_332_50_1150")
+material_override = ExtResource("wood")
+
+[node name="AccessPlank2" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(-2.366, 0.014, -2.75)
+mesh = SubResource("Box_332_50_1150")
+material_override = ExtResource("wood")
+
+[node name="AccessPlank3" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(-2.024, 0.014, -2.75)
+mesh = SubResource("Box_332_50_1150")
+material_override = ExtResource("wood")
+
+[node name="AccessPlank4" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(-1.682, 0.014, -2.75)
+mesh = SubResource("Box_332_50_1150")
+material_override = ExtResource("wood")
+
+[node name="AccessPlank5" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(-1.34, 0.014, -2.75)
+mesh = SubResource("Box_332_50_1150")
+material_override = ExtResource("wood")
+
+[node name="AccessPlank6" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(-0.998, 0.014, -2.75)
+mesh = SubResource("Box_332_50_1150")
+material_override = ExtResource("wood")
+
+[node name="AccessPlank7" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(-0.656, 0.014, -2.75)
+mesh = SubResource("Box_332_50_1150")
+material_override = ExtResource("wood")
+
+[node name="AccessPlank8" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(-0.314, 0.014, -2.75)
+mesh = SubResource("Box_332_50_1150")
+material_override = ExtResource("wood")
+
+[node name="AccessPlank9" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(0.028, 0.014, -2.75)
+mesh = SubResource("Box_332_50_1150")
+material_override = ExtResource("wood")
+
+[node name="AccessPlank10" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(0.37, 0.014, -2.75)
+mesh = SubResource("Box_332_50_1150")
+material_override = ExtResource("wood")
+
+[node name="AccessPlank11" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(0.712, 0.014, -2.75)
+mesh = SubResource("Box_332_50_1150")
+material_override = ExtResource("wood")
+
+[node name="WorkBench" type="StaticBody3D" parent="PastSet"]
+position = Vector3(-0.82, 0.34, -3.16)
+
+[node name="Collision" type="CollisionShape3D" parent="PastSet/WorkBench"]
+shape = SubResource("Solid_570_680_510")
+
+[node name="Mesh" type="MeshInstance3D" parent="PastSet/WorkBench"]
+mesh = SubResource("Box_570_680_510")
+material_override = ExtResource("cut_stone")
+
+[node name="Mallet" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(-0.75, 0.72, -3.17)
+rotation_degrees = Vector3(0, 22, 0)
+mesh = SubResource("Box_220_72_106")
+material_override = ExtResource("wood")
+
+[node name="PastPlaque" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(-5.18, 1.06, -3.65)
+mesh = SubResource("Box_1270_390_97")
+material_override = ExtResource("wood")
+
+[node name="PastPlaqueText" type="Label3D" parent="PastSet"]
+position = Vector3(-5.18, 1.06, -3.59)
+text = "河埠施工"
+font_size = 40
+pixel_size = 0.0046
+modulate = Color(0.96, 0.9, 0.73, 1)
+outline_size = 5
+outline_modulate = Color(0.14, 0.125, 0.1, 1)
+
+[node name="ModernPlaque" type="MeshInstance3D" parent="FutureSet"]
+position = Vector3(-5.18, 1.06, -3.65)
+mesh = SubResource("Box_1270_390_97")
+material_override = SubResource("WaterMark")
+
+[node name="ModernPlaqueText" type="Label3D" parent="FutureSet"]
+position = Vector3(-5.18, 1.06, -3.59)
+text = "水位观测"
+font_size = 40
+pixel_size = 0.0046
+modulate = Color(0.96, 0.9, 0.73, 1)
+outline_size = 5
+outline_modulate = Color(0.14, 0.125, 0.1, 1)
+
+[node name="RelayMark" type="MeshInstance3D" parent="FutureSet"]
+position = Vector3(4.32, 1.215, -1.57)
+mesh = SubResource("Box_690_220_220")
+material_override = SubResource("WaterMark")
+
+[node name="Planter0" parent="Shared" instance=ExtResource("planter")]
+position = Vector3(-5.82, 0, -2.87)
+
+[node name="Planter1" parent="Shared" instance=ExtResource("planter")]
+position = Vector3(-5.63, 0, 2.49)
+
+[node name="Planter2" parent="Shared" instance=ExtResource("planter")]
+position = Vector3(5.57, 1.1, 2.55)
+
+[node name="Planter3" parent="Shared" instance=ExtResource("planter")]
+position = Vector3(5.63, 1.1, -2.55)
+
+[node name="SurveyTable" type="StaticBody3D" parent="FutureSet"]
+position = Vector3(-5.51, 0.37, -1.85)
+
+[node name="Collision" type="CollisionShape3D" parent="FutureSet/SurveyTable"]
+shape = SubResource("Solid_720_740_470")
+
+[node name="Mesh" type="MeshInstance3D" parent="FutureSet/SurveyTable"]
+mesh = SubResource("Box_720_740_470")
+material_override = SubResource("WaterMark")
+
+[node name="TideBadge" type="MeshInstance3D" parent="FutureSet"]
+position = Vector3(-5.51, 0.78, -1.85)
+mesh = SubResource("Box_580_50_327")
+material_override = SubResource("SurveyBrass")
+
+[node name="Exit" type="Marker3D" parent="."]
+position = Vector3(5.24, 1.11, -1.13)
+
+[node name="FinishRing" type="MeshInstance3D" parent="Exit"]
+position = Vector3(0, 0.035, 0)
+mesh = SubResource("ExitRing")
+material_override = SubResource("ExitMint")
+cast_shadow = 0
+
+[node name="PastPlayer" parent="." instance=ExtResource("player")]
+position = Vector3(-5.0, 0.064, -2.47)
+billboard_tint = Color(1, 0.89, 0.71, 1)
+screen_relative_movement = true
+local_note_interaction = false
+
+[node name="FuturePlayer" parent="." instance=ExtResource("player")]
+position = Vector3(-5.06, 0.064, 1.11)
+billboard_tint = Color(0.77, 0.94, 1, 1)
+screen_relative_movement = true
+local_note_interaction = false

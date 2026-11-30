@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/fort/stage/props/watch_roof.res" id="roof"]
+
+[node name="筒瓦四坡顶" type="MeshInstance3D"]
+mesh = ExtResource("roof")

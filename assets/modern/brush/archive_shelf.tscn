@@ -1,0 +1,558 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_0sfah"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5r8yc"]
+albedo_color = Color(0.16078432, 0.21960784, 0.19215687, 1)
+metallic = 0.32
+roughness = 0.51
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_l6yqp"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_0sfah")
+size = Vector3(1.97, 2.22, 0.82)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c5p47"]
+size = Vector3(1.97, 2.22, 0.82)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_infkq"]
+albedo_color = Color(0.30980393, 0.3882353, 0.3529412, 1)
+metallic = 0.23
+roughness = 0.48
+
+[sub_resource type="BoxMesh" id="BoxMesh_gky3k"]
+size = Vector3(1.91, 2.15, 0.075)
+
+[sub_resource type="Gradient" id="Gradient_l5hry"]
+colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_odonp"]
+frequency = 0.16
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lw3yy"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_odonp")
+color_ramp = SubResource("Gradient_l5hry")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_civ3n"]
+albedo_color = Color(0.15294118, 0.16862746, 0.16078432, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.85
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_yipuv"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_0sfah")
+size = Vector3(1.98, 0.3, 0.866)
+bevel = 0.032
+
+[sub_resource type="BoxMesh" id="BoxMesh_x2e6a"]
+size = Vector3(2.02, 0.108, 0.865)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o26w7"]
+size = Vector3(0.126, 1.99, 0.091)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0edjl"]
+albedo_color = Color(0.67058825, 0.5803922, 0.42352942, 1)
+metallic = 0.53
+roughness = 0.38
+
+[sub_resource type="BoxMesh" id="BoxMesh_maqev"]
+size = Vector3(0.27, 0.08, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y8ptg"]
+size = Vector3(1.76, 0.059, 0.112)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cqt0k"]
+albedo_color = Color(0.36862746, 0.4862745, 0.4509804, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.82
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_wei8l"]
+size = Vector3(0.27, 0.32, 0.102)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aecee"]
+albedo_color = Color(0.8745098, 0.8352941, 0.6784314, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.8
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_cbptf"]
+size = Vector3(0.15, 0.068, 0.011)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jf7gf"]
+size = Vector3(0.048, 0.039, 0.014)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bx3ma"]
+albedo_color = Color(0.54509807, 0.3882353, 0.33333334, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.82
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_h5s71"]
+size = Vector3(0.27, 0.386, 0.102)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6u4vy"]
+albedo_color = Color(0.5686275, 0.5176471, 0.40392157, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.82
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_2lpia"]
+size = Vector3(0.27, 0.353, 0.102)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k4ml2"]
+albedo_color = Color(0.4, 0.44313726, 0.41568628, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.82
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g308k"]
+albedo_color = Color(0.69411767, 0.63529414, 0.5058824, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.82
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8yurg"]
+albedo_color = Color(0.6509804, 0.5411765, 0.38039216, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.82
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_66xvt"]
+size = Vector3(1.43, 0.197, 0.09)
+
+[node name="密集档案架" type="Node3D" unique_id=24506929]
+
+[node name="WestArchiveCarriage" type="StaticBody3D" parent="." unique_id=1318283571]
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage" unique_id=565934212]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("PrimitiveMesh_l6yqp")
+
+[node name="Collision" type="CollisionShape3D" parent="WestArchiveCarriage" unique_id=1802665342]
+shape = SubResource("BoxShape3D_c5p47")
+
+[node name="BackPanel" type="Node3D" parent="WestArchiveCarriage" unique_id=802549260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.385)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BackPanel" unique_id=1453576101]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_gky3k")
+
+[node name="RackBase" type="Node3D" parent="WestArchiveCarriage" unique_id=463249200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.965, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/RackBase" unique_id=85494591]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("PrimitiveMesh_yipuv")
+
+[node name="TopCover" type="Node3D" parent="WestArchiveCarriage" unique_id=105806860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.064, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/TopCover" unique_id=1538597637]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_x2e6a")
+
+[node name="FrontUpright" type="Node3D" parent="WestArchiveCarriage" unique_id=1724437473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.91, 0.06, 0.403)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/FrontUpright" unique_id=832306543]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_o26w7")
+
+[node name="BogieAxleCover" type="Node3D" parent="WestArchiveCarriage" unique_id=863507756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63, -1.072, 0.28)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BogieAxleCover" unique_id=928669287]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_maqev")
+
+[node name="FrontUpright2" type="Node3D" parent="WestArchiveCarriage" unique_id=366937117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.91, 0.06, 0.403)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/FrontUpright2" unique_id=319566296]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_o26w7")
+
+[node name="BogieAxleCover2" type="Node3D" parent="WestArchiveCarriage" unique_id=198338251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63, -1.072, 0.28)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BogieAxleCover2" unique_id=750140814]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_maqev")
+
+[node name="Divider" type="Node3D" parent="WestArchiveCarriage" unique_id=216380363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.79, 0.408)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/Divider" unique_id=1891480561]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_y8ptg")
+
+[node name="BinderSpine" type="Node3D" parent="WestArchiveCarriage" unique_id=14819909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.594, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderSpine" unique_id=919460124]
+material_override = SubResource("StandardMaterial3D_cqt0k")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel" type="Node3D" parent="WestArchiveCarriage" unique_id=348706064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/IndexLabel" unique_id=1328142688]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull" type="Node3D" parent="WestArchiveCarriage" unique_id=634092903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderPull" unique_id=1169787331]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine2" type="Node3D" parent="WestArchiveCarriage" unique_id=1632321512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.561, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderSpine2" unique_id=824790033]
+material_override = SubResource("StandardMaterial3D_bx3ma")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel2" type="Node3D" parent="WestArchiveCarriage" unique_id=1015451318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/IndexLabel2" unique_id=1857723392]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull2" type="Node3D" parent="WestArchiveCarriage" unique_id=1595937578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderPull2" unique_id=2097601200]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine3" type="Node3D" parent="WestArchiveCarriage" unique_id=1892585889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.5775, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderSpine3" unique_id=617107874]
+material_override = SubResource("StandardMaterial3D_6u4vy")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel3" type="Node3D" parent="WestArchiveCarriage" unique_id=1161938395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/IndexLabel3" unique_id=695856960]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull3" type="Node3D" parent="WestArchiveCarriage" unique_id=606213462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderPull3" unique_id=1941381659]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine4" type="Node3D" parent="WestArchiveCarriage" unique_id=969819330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.594, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderSpine4" unique_id=621426735]
+material_override = SubResource("StandardMaterial3D_k4ml2")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel4" type="Node3D" parent="WestArchiveCarriage" unique_id=2117344715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/IndexLabel4" unique_id=613095948]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull4" type="Node3D" parent="WestArchiveCarriage" unique_id=2032193277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderPull4" unique_id=1387087724]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine5" type="Node3D" parent="WestArchiveCarriage" unique_id=1815890158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.561, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderSpine5" unique_id=1124662139]
+material_override = SubResource("StandardMaterial3D_g308k")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel5" type="Node3D" parent="WestArchiveCarriage" unique_id=1372772558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/IndexLabel5" unique_id=1571637513]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull5" type="Node3D" parent="WestArchiveCarriage" unique_id=2060954251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderPull5" unique_id=1299605260]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="Divider2" type="Node3D" parent="WestArchiveCarriage" unique_id=2024078284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0.408)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/Divider2" unique_id=888582147]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_y8ptg")
+
+[node name="BinderSpine6" type="Node3D" parent="WestArchiveCarriage" unique_id=473548756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.0375, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderSpine6" unique_id=1210967680]
+material_override = SubResource("StandardMaterial3D_bx3ma")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel6" type="Node3D" parent="WestArchiveCarriage" unique_id=390271478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/IndexLabel6" unique_id=623603858]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull6" type="Node3D" parent="WestArchiveCarriage" unique_id=1126298118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderPull6" unique_id=1628316914]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine7" type="Node3D" parent="WestArchiveCarriage" unique_id=2022451177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.054, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderSpine7" unique_id=1871530313]
+material_override = SubResource("StandardMaterial3D_6u4vy")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel7" type="Node3D" parent="WestArchiveCarriage" unique_id=1125107144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/IndexLabel7" unique_id=1602455462]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull7" type="Node3D" parent="WestArchiveCarriage" unique_id=1623984595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderPull7" unique_id=892310554]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine8" type="Node3D" parent="WestArchiveCarriage" unique_id=728301271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.021, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderSpine8" unique_id=338384885]
+material_override = SubResource("StandardMaterial3D_k4ml2")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel8" type="Node3D" parent="WestArchiveCarriage" unique_id=1663946404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/IndexLabel8" unique_id=1879464919]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull8" type="Node3D" parent="WestArchiveCarriage" unique_id=13470035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderPull8" unique_id=1977123269]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine9" type="Node3D" parent="WestArchiveCarriage" unique_id=2008991190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.0375, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderSpine9" unique_id=70636223]
+material_override = SubResource("StandardMaterial3D_g308k")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel9" type="Node3D" parent="WestArchiveCarriage" unique_id=221986995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/IndexLabel9" unique_id=1789434929]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull9" type="Node3D" parent="WestArchiveCarriage" unique_id=764219242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderPull9" unique_id=1881030024]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine10" type="Node3D" parent="WestArchiveCarriage" unique_id=1853377262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.054, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderSpine10" unique_id=376723737]
+material_override = SubResource("StandardMaterial3D_8yurg")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel10" type="Node3D" parent="WestArchiveCarriage" unique_id=550427813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/IndexLabel10" unique_id=1067089530]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull10" type="Node3D" parent="WestArchiveCarriage" unique_id=1960542230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderPull10" unique_id=249390835]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="Divider3" type="Node3D" parent="WestArchiveCarriage" unique_id=1318333692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29, 0.408)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/Divider3" unique_id=579829547]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_y8ptg")
+
+[node name="BinderSpine11" type="Node3D" parent="WestArchiveCarriage" unique_id=1942910651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.519, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderSpine11" unique_id=750375527]
+material_override = SubResource("StandardMaterial3D_6u4vy")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel11" type="Node3D" parent="WestArchiveCarriage" unique_id=113517946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/IndexLabel11" unique_id=239220022]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull11" type="Node3D" parent="WestArchiveCarriage" unique_id=1706698969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderPull11" unique_id=1391829431]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine12" type="Node3D" parent="WestArchiveCarriage" unique_id=1265789928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.5025, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderSpine12" unique_id=1247289628]
+material_override = SubResource("StandardMaterial3D_k4ml2")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel12" type="Node3D" parent="WestArchiveCarriage" unique_id=59850412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/IndexLabel12" unique_id=1162111254]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull12" type="Node3D" parent="WestArchiveCarriage" unique_id=2040651051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderPull12" unique_id=338057607]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine13" type="Node3D" parent="WestArchiveCarriage" unique_id=1356891653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.486, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderSpine13" unique_id=1923725904]
+material_override = SubResource("StandardMaterial3D_g308k")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel13" type="Node3D" parent="WestArchiveCarriage" unique_id=900612029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/IndexLabel13" unique_id=1109671890]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull13" type="Node3D" parent="WestArchiveCarriage" unique_id=1522752986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderPull13" unique_id=1590170655]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine14" type="Node3D" parent="WestArchiveCarriage" unique_id=1517339662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.519, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderSpine14" unique_id=1018028955]
+material_override = SubResource("StandardMaterial3D_8yurg")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel14" type="Node3D" parent="WestArchiveCarriage" unique_id=1608708599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/IndexLabel14" unique_id=1010525325]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull14" type="Node3D" parent="WestArchiveCarriage" unique_id=950126571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderPull14" unique_id=1688789163]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine15" type="Node3D" parent="WestArchiveCarriage" unique_id=145061863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.5025, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderSpine15" unique_id=1035997346]
+material_override = SubResource("StandardMaterial3D_cqt0k")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel15" type="Node3D" parent="WestArchiveCarriage" unique_id=155713290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/IndexLabel15" unique_id=402687641]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull15" type="Node3D" parent="WestArchiveCarriage" unique_id=555816190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/BinderPull15" unique_id=1260226108]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="RackPlate" type="Node3D" parent="WestArchiveCarriage" unique_id=933212142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0.44)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestArchiveCarriage/RackPlate" unique_id=1005650292]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_66xvt")
+
+[node name="Sign" type="Label3D" parent="WestArchiveCarriage" unique_id=1966926528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0.49)
+pixel_size = 0.003125
+modulate = Color(0.90588236, 0.93333334, 0.9098039, 1)
+text = "A · 01"
+font_size = 48
+outline_size = 0

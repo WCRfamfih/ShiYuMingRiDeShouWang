@@ -1,0 +1,1664 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="wood"]
+[ext_resource type="Material" path="res://assets/fort/materials/timber.tres" id="timber"]
+[ext_resource type="Material" path="res://assets/fort/materials/cut_stone.tres" id="cut_stone"]
+[ext_resource type="Material" path="res://assets/fort/materials/paving.tres" id="paving"]
+[ext_resource type="Material" path="res://assets/fort/materials/plaster.tres" id="plaster"]
+[ext_resource type="Material" path="res://assets/fort/materials/metal.tres" id="metal"]
+[ext_resource type="Material" path="res://assets/fort/materials/zinc.tres" id="zinc"]
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="bevel"]
+[ext_resource type="Script" path="res://scripts/fort/dual_era_courtyard.gd" id="court"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/fort/dual_era/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/fort/dual_era/side_door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://scenes/fort/dual_era/timber_stair.tscn" id="stair"]
+[ext_resource type="PackedScene" path="res://scenes/props/crate_note.tscn" id="note"]
+[ext_resource type="PackedScene" path="res://assets/fort/brush/planter.tscn" id="planter"]
+[ext_resource type="PackedScene" path="res://assets/fort/brush/crates.tscn" id="crates"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/red_lantern.tscn" id="lantern"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/lattice_window.tscn" id="window"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/past_house.tscn" id="home"]
+
+[sub_resource type="Environment" id="CourtyardSky"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0.086, 0.121, 0.129, 1)
+ambient_light_source = 2
+ambient_light_energy = 0.72
+reflected_light_source = 2
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 1.15
+ssao_intensity = 1.5
+
+[sub_resource type="PrimitiveMesh" id="Bevel_12800_465_9800"]
+script = ExtResource("bevel")
+size = Vector3(12.8, 0.465, 9.8)
+bevel = 0.025
+
+[sub_resource type="BoxShape3D" id="Shape_12800_465_9800"]
+size = Vector3(12.8, 0.465, 9.8)
+
+[sub_resource type="PrimitiveMesh" id="Bevel_961_41_960"]
+script = ExtResource("bevel")
+size = Vector3(0.961, 0.041, 0.96)
+bevel = 0.0069700000000000005
+
+[sub_resource type="StandardMaterial3D" id="DarkWood"]
+albedo_color = Color(0.272, 0.177, 0.121, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="Facing"]
+albedo_color = Color(0.56, 0.46, 0.35, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="SurveyGreen"]
+albedo_color = Color(0.255, 0.468, 0.464, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="MarkerBrass"]
+albedo_color = Color(0.74, 0.48, 0.22, 1)
+roughness = 0.86
+
+[sub_resource type="PrimitiveMesh" id="Bevel_12700_3420_300"]
+script = ExtResource("bevel")
+size = Vector3(12.7, 3.42, 0.3)
+bevel = 0.025
+
+[sub_resource type="BoxShape3D" id="Shape_12700_3420_300"]
+size = Vector3(12.7, 3.42, 0.3)
+
+[sub_resource type="PrimitiveMesh" id="Bevel_12735_280_365"]
+script = ExtResource("bevel")
+size = Vector3(12.735, 0.28, 0.365)
+bevel = 0.025
+
+[sub_resource type="PrimitiveMesh" id="Bevel_12800_90_460"]
+script = ExtResource("bevel")
+size = Vector3(12.8, 0.09, 0.46)
+bevel = 0.015300000000000001
+
+[sub_resource type="PrimitiveMesh" id="Bevel_280_2760_9250"]
+script = ExtResource("bevel")
+size = Vector3(0.28, 2.76, 9.25)
+bevel = 0.025
+
+[sub_resource type="BoxShape3D" id="Shape_280_2760_9250"]
+size = Vector3(0.28, 2.76, 9.25)
+
+[sub_resource type="PrimitiveMesh" id="Bevel_315_280_9315"]
+script = ExtResource("bevel")
+size = Vector3(0.315, 0.28, 9.315)
+bevel = 0.025
+
+[sub_resource type="PrimitiveMesh" id="Bevel_380_90_9410"]
+script = ExtResource("bevel")
+size = Vector3(0.38, 0.09, 9.41)
+bevel = 0.015300000000000001
+
+[sub_resource type="PrimitiveMesh" id="Bevel_12750_380_220"]
+script = ExtResource("bevel")
+size = Vector3(12.75, 0.38, 0.22)
+bevel = 0.025
+
+[sub_resource type="BoxShape3D" id="Shape_12750_380_220"]
+size = Vector3(12.75, 0.38, 0.22)
+
+[sub_resource type="PrimitiveMesh" id="Bevel_12785_280_285"]
+script = ExtResource("bevel")
+size = Vector3(12.785, 0.28, 0.285)
+bevel = 0.025
+
+[sub_resource type="PrimitiveMesh" id="Bevel_12850_90_380"]
+script = ExtResource("bevel")
+size = Vector3(12.85, 0.09, 0.38)
+bevel = 0.015300000000000001
+
+[sub_resource type="PrimitiveMesh" id="Bevel_260_430_9540"]
+script = ExtResource("bevel")
+size = Vector3(0.26, 0.43, 9.54)
+bevel = 0.025
+
+[sub_resource type="BoxShape3D" id="Shape_260_430_9540"]
+size = Vector3(0.26, 0.43, 9.54)
+
+[sub_resource type="PrimitiveMesh" id="Bevel_295_280_9605"]
+script = ExtResource("bevel")
+size = Vector3(0.295, 0.28, 9.605)
+bevel = 0.025
+
+[sub_resource type="PrimitiveMesh" id="Bevel_360_90_9700"]
+script = ExtResource("bevel")
+size = Vector3(0.36, 0.09, 9.7)
+bevel = 0.015300000000000001
+
+[sub_resource type="PrimitiveMesh" id="Bevel_340_2310_4150"]
+script = ExtResource("bevel")
+size = Vector3(0.34, 2.31, 4.15)
+bevel = 0.025
+
+[sub_resource type="BoxShape3D" id="Shape_340_2310_4150"]
+size = Vector3(0.34, 2.31, 4.15)
+
+[sub_resource type="PrimitiveMesh" id="Bevel_375_280_4215"]
+script = ExtResource("bevel")
+size = Vector3(0.375, 0.28, 4.215)
+bevel = 0.025
+
+[sub_resource type="PrimitiveMesh" id="Bevel_440_90_4310"]
+script = ExtResource("bevel")
+size = Vector3(0.44, 0.09, 4.31)
+bevel = 0.015300000000000001
+
+[sub_resource type="PrimitiveMesh" id="Bevel_340_2310_1080"]
+script = ExtResource("bevel")
+size = Vector3(0.34, 2.31, 1.08)
+bevel = 0.025
+
+[sub_resource type="BoxShape3D" id="Shape_340_2310_1080"]
+size = Vector3(0.34, 2.31, 1.08)
+
+[sub_resource type="PrimitiveMesh" id="Bevel_375_280_1145"]
+script = ExtResource("bevel")
+size = Vector3(0.375, 0.28, 1.145)
+bevel = 0.025
+
+[sub_resource type="PrimitiveMesh" id="Bevel_440_90_1240"]
+script = ExtResource("bevel")
+size = Vector3(0.44, 0.09, 1.24)
+bevel = 0.015300000000000001
+
+[sub_resource type="PrimitiveMesh" id="Bevel_220_3350_260"]
+script = ExtResource("bevel")
+size = Vector3(0.22, 3.35, 0.26)
+bevel = 0.025
+
+[sub_resource type="PrimitiveMesh" id="Bevel_230_2900_240"]
+script = ExtResource("bevel")
+size = Vector3(0.23, 2.9, 0.24)
+bevel = 0.025
+
+[sub_resource type="PrimitiveMesh" id="Bevel_370_220_370"]
+script = ExtResource("bevel")
+size = Vector3(0.37, 0.22, 0.37)
+bevel = 0.025
+
+[sub_resource type="PrimitiveMesh" id="Bevel_5700_240_2660"]
+script = ExtResource("bevel")
+size = Vector3(5.7, 0.24, 2.66)
+bevel = 0.025
+
+[sub_resource type="BoxShape3D" id="Shape_5700_240_2660"]
+size = Vector3(5.7, 0.24, 2.66)
+
+[sub_resource type="PrimitiveMesh" id="Bevel_5680_330_120"]
+script = ExtResource("bevel")
+size = Vector3(5.68, 0.33, 0.12)
+bevel = 0.0204
+
+[sub_resource type="PrimitiveMesh" id="Bevel_209_25_2610"]
+script = ExtResource("bevel")
+size = Vector3(0.209, 0.025, 2.61)
+bevel = 0.00425
+
+[sub_resource type="BoxMesh" id="Box_1660_670_105"]
+size = Vector3(1.66, 0.67, 0.105)
+
+[sub_resource type="BoxShape3D" id="Shape_1660_670_105"]
+size = Vector3(1.66, 0.67, 0.105)
+
+[sub_resource type="PrimitiveMesh" id="Bevel_1740_105_155"]
+script = ExtResource("bevel")
+size = Vector3(1.74, 0.105, 0.155)
+bevel = 0.01785
+
+[sub_resource type="BoxMesh" id="Box_1840_670_105"]
+size = Vector3(1.84, 0.67, 0.105)
+
+[sub_resource type="BoxShape3D" id="Shape_1840_670_105"]
+size = Vector3(1.84, 0.67, 0.105)
+
+[sub_resource type="PrimitiveMesh" id="Bevel_1920_105_155"]
+script = ExtResource("bevel")
+size = Vector3(1.92, 0.105, 0.155)
+bevel = 0.01785
+
+[sub_resource type="BoxMesh" id="Box_110_690_2350"]
+size = Vector3(0.11, 0.69, 2.35)
+
+[sub_resource type="BoxShape3D" id="Shape_110_690_2350"]
+size = Vector3(0.11, 0.69, 2.35)
+
+[sub_resource type="CylinderShape3D" id="WellShape"]
+radius = 0.50
+height = 0.53
+
+[sub_resource type="StandardMaterial3D" id="WellDepth"]
+albedo_color = Color(0.13, 0.17, 0.162, 1)
+roughness = 0.86
+
+[sub_resource type="CylinderMesh" id="WellInner"]
+top_radius = 0.34
+bottom_radius = 0.34
+height = 0.035
+radial_segments = 16
+
+[sub_resource type="PrimitiveMesh" id="Bevel_252_470_170"]
+script = ExtResource("bevel")
+size = Vector3(0.252, 0.47, 0.17)
+bevel = 0.025
+
+[sub_resource type="PrimitiveMesh" id="Bevel_270_85_220"]
+script = ExtResource("bevel")
+size = Vector3(0.27, 0.085, 0.22)
+bevel = 0.014450000000000003
+
+[sub_resource type="TorusMesh" id="ExitRing"]
+inner_radius = 0.34
+outer_radius = 0.399
+rings = 24
+ring_segments = 9
+
+[sub_resource type="StandardMaterial3D" id="Mark"]
+albedo_color = Color(0.39, 0.74, 0.65, 1)
+roughness = 0.82
+emission_enabled = true
+emission = Color(0.27, 0.64, 0.49, 1)
+emission_energy_multiplier = 0.28
+
+[sub_resource type="PrimitiveMesh" id="Bevel_450_1100_2180"]
+script = ExtResource("bevel")
+size = Vector3(0.45, 1.1, 2.18)
+bevel = 0.025
+
+[sub_resource type="BoxShape3D" id="Shape_450_1100_2180"]
+size = Vector3(0.45, 1.1, 2.18)
+
+[sub_resource type="PrimitiveMesh" id="Bevel_510_1190_105"]
+script = ExtResource("bevel")
+size = Vector3(0.51, 1.19, 0.105)
+bevel = 0.01785
+
+[sub_resource type="PrimitiveMesh" id="Bevel_620_22_170"]
+script = ExtResource("bevel")
+size = Vector3(0.62, 0.022, 0.17)
+bevel = 0.00374
+
+[sub_resource type="PrimitiveMesh" id="Bevel_75_700_80"]
+script = ExtResource("bevel")
+size = Vector3(0.075, 0.7, 0.08)
+bevel = 0.012750000000000001
+
+[sub_resource type="PrimitiveMesh" id="Bevel_86_140_86"]
+script = ExtResource("bevel")
+size = Vector3(0.086, 0.14, 0.086)
+bevel = 0.01462
+
+[sub_resource type="PrimitiveMesh" id="Bevel_1440_560_110"]
+script = ExtResource("bevel")
+size = Vector3(1.44, 0.56, 0.11)
+bevel = 0.0187
+
+[sub_resource type="PrimitiveMesh" id="Bevel_620_980_650"]
+script = ExtResource("bevel")
+size = Vector3(0.62, 0.98, 0.65)
+bevel = 0.025
+
+[sub_resource type="BoxShape3D" id="Shape_620_980_650"]
+size = Vector3(0.62, 0.98, 0.65)
+
+[node name="双时间线院落" type="Node3D" node_paths=PackedStringArray("past_set", "future_set", "exit_point", "exit_stair")]
+script = ExtResource("court")
+process_physics_priority = 10
+past_set = NodePath("PastSet")
+future_set = NodePath("FutureSet")
+exit_point = NodePath("Exit")
+exit_stair = NodePath("TimberStair")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("CourtyardSky")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-49, -34, 0)
+light_energy = 1.58
+shadow_enabled = true
+light_angular_distance = 1.1
+shadow_bias = 0.065
+shadow_normal_bias = 0.95
+directional_shadow_max_distance = 33.0
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(9.62, 13.85, 12.56)
+rotation_degrees = Vector3(-50, 34, 0)
+projection = 1
+size = 11.4
+far = 45.0
+current = true
+
+[node name="Courtyard" type="Node3D" parent="."]
+
+[node name="CourtFoundation" type="StaticBody3D" parent="Courtyard"]
+position = Vector3(0, -0.235, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/CourtFoundation"]
+mesh = SubResource("Bevel_12800_465_9800")
+material_override = ExtResource("cut_stone")
+
+[node name="Collision" type="CollisionShape3D" parent="Courtyard/CourtFoundation"]
+shape = SubResource("Shape_12800_465_9800")
+
+[node name="Paver_0_0" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-5.85, -0.0182, -4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_0_1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-5.85, -0.01496, -3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_0_2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-5.85, -0.0155, -2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_0_3" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-5.85, -0.01604, -1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_0_4" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-5.85, -0.01658, -0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_0_5" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-5.85, -0.01712, 0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_0_6" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-5.85, -0.01766, 1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_0_7" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-5.85, -0.0182, 2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_0_8" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-5.85, -0.01496, 3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_0_9" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-5.85, -0.0155, 4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_1_0" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-4.875, -0.01658, -4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_1_1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-4.875, -0.01712, -3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_1_2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-4.875, -0.01766, -2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_1_3" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-4.875, -0.0182, -1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_1_4" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-4.875, -0.01496, -0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_1_5" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-4.875, -0.0155, 0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_1_6" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-4.875, -0.01604, 1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_1_7" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-4.875, -0.01658, 2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_1_8" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-4.875, -0.01712, 3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_1_9" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-4.875, -0.01766, 4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_2_0" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-3.9, -0.01496, -4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_2_1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-3.9, -0.0155, -3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_2_2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-3.9, -0.01604, -2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_2_3" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-3.9, -0.01658, -1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_2_4" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-3.9, -0.01712, -0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_2_5" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-3.9, -0.01766, 0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_2_6" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-3.9, -0.0182, 1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_2_7" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-3.9, -0.01496, 2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_2_8" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-3.9, -0.0155, 3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_2_9" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-3.9, -0.01604, 4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_3_0" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-2.925, -0.01712, -4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_3_1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-2.925, -0.01766, -3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_3_2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-2.925, -0.0182, -2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_3_3" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-2.925, -0.01496, -1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_3_4" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-2.925, -0.0155, -0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_3_5" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-2.925, -0.01604, 0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_3_6" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-2.925, -0.01658, 1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_3_7" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-2.925, -0.01712, 2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_3_8" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-2.925, -0.01766, 3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_3_9" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-2.925, -0.0182, 4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_4_0" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-1.95, -0.0155, -4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_4_1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-1.95, -0.01604, -3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_4_2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-1.95, -0.01658, -2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_4_3" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-1.95, -0.01712, -1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_4_4" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-1.95, -0.01766, -0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_4_5" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-1.95, -0.0182, 0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_4_6" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-1.95, -0.01496, 1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_4_7" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-1.95, -0.0155, 2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_4_8" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-1.95, -0.01604, 3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_4_9" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-1.95, -0.01658, 4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_5_0" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-0.975, -0.01766, -4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_5_1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-0.975, -0.0182, -3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_5_2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-0.975, -0.01496, -2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_5_3" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-0.975, -0.0155, -1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_5_4" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-0.975, -0.01604, -0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_5_5" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-0.975, -0.01658, 0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_5_6" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-0.975, -0.01712, 1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_5_7" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-0.975, -0.01766, 2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_5_8" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-0.975, -0.0182, 3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_5_9" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-0.975, -0.01496, 4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_6_0" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.0, -0.01604, -4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_6_1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.0, -0.01658, -3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_6_2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.0, -0.01712, -2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_6_3" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.0, -0.01766, -1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_6_4" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.0, -0.0182, -0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_6_5" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.0, -0.01496, 0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_6_6" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.0, -0.0155, 1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_6_7" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.0, -0.01604, 2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_6_8" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.0, -0.01658, 3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_6_9" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.0, -0.01712, 4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_7_0" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.975, -0.0182, -4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_7_1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.975, -0.01496, -3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_7_2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.975, -0.0155, -2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_7_3" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.975, -0.01604, -1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_7_4" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.975, -0.01658, -0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_7_5" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.975, -0.01712, 0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_7_6" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.975, -0.01766, 1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_7_7" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.975, -0.0182, 2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_7_8" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.975, -0.01496, 3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_7_9" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.975, -0.0155, 4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_8_0" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(1.95, -0.01658, -4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_8_1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(1.95, -0.01712, -3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_8_2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(1.95, -0.01766, -2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_8_3" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(1.95, -0.0182, -1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_8_4" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(1.95, -0.01496, -0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_8_5" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(1.95, -0.0155, 0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_8_6" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(1.95, -0.01604, 1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_8_7" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(1.95, -0.01658, 2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_8_8" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(1.95, -0.01712, 3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_8_9" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(1.95, -0.01766, 4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_9_0" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(2.925, -0.01496, -4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_9_1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(2.925, -0.0155, -3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_9_2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(2.925, -0.01604, -2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_9_3" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(2.925, -0.01658, -1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_9_4" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(2.925, -0.01712, -0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_9_5" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(2.925, -0.01766, 0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_9_6" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(2.925, -0.0182, 1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_9_7" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(2.925, -0.01496, 2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_9_8" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(2.925, -0.0155, 3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_9_9" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(2.925, -0.01604, 4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_10_0" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(3.9, -0.01712, -4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_10_1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(3.9, -0.01766, -3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_10_2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(3.9, -0.0182, -2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_10_3" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(3.9, -0.01496, -1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_10_4" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(3.9, -0.0155, -0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_10_5" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(3.9, -0.01604, 0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_10_6" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(3.9, -0.01658, 1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_10_7" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(3.9, -0.01712, 2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_10_8" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(3.9, -0.01766, 3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_10_9" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(3.9, -0.0182, 4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_11_0" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.875, -0.0155, -4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_11_1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.875, -0.01604, -3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_11_2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.875, -0.01658, -2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_11_3" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.875, -0.01712, -1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_11_4" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.875, -0.01766, -0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_11_5" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.875, -0.0182, 0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_11_6" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.875, -0.01496, 1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_11_7" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.875, -0.0155, 2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_11_8" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.875, -0.01604, 3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_11_9" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.875, -0.01658, 4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_12_0" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.85, -0.01766, -4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_12_1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.85, -0.0182, -3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_12_2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.85, -0.01496, -2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_12_3" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.85, -0.0155, -1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_12_4" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.85, -0.01604, -0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_12_5" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.85, -0.01658, 0.4875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_12_6" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.85, -0.01712, 1.4625)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_12_7" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.85, -0.01766, 2.4375)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_12_8" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.85, -0.0182, 3.4125)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="Paver_12_9" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.85, -0.01496, 4.3875)
+mesh = SubResource("Bevel_961_41_960")
+material_override = ExtResource("paving")
+
+[node name="NorthWall" type="StaticBody3D" parent="Courtyard"]
+position = Vector3(0, 1.71, -4.72)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/NorthWall"]
+mesh = SubResource("Bevel_12700_3420_300")
+material_override = ExtResource("plaster")
+
+[node name="Collision" type="CollisionShape3D" parent="Courtyard/NorthWall"]
+shape = SubResource("Shape_12700_3420_300")
+
+[node name="NorthWallPlinth" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0, 0.14, -4.72)
+mesh = SubResource("Bevel_12735_280_365")
+material_override = ExtResource("cut_stone")
+
+[node name="NorthWallCap" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0, 3.445, -4.72)
+mesh = SubResource("Bevel_12800_90_460")
+material_override = ExtResource("zinc")
+
+[node name="WestWall" type="StaticBody3D" parent="Courtyard"]
+position = Vector3(-6.23, 1.38, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/WestWall"]
+mesh = SubResource("Bevel_280_2760_9250")
+material_override = ExtResource("plaster")
+
+[node name="Collision" type="CollisionShape3D" parent="Courtyard/WestWall"]
+shape = SubResource("Shape_280_2760_9250")
+
+[node name="WestWallPlinth" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-6.23, 0.14, 0)
+mesh = SubResource("Bevel_315_280_9315")
+material_override = ExtResource("cut_stone")
+
+[node name="WestWallCap" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-6.23, 2.785, 0)
+mesh = SubResource("Bevel_380_90_9410")
+material_override = ExtResource("zinc")
+
+[node name="NearParapet" type="StaticBody3D" parent="Courtyard"]
+position = Vector3(0, 0.19, 4.72)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/NearParapet"]
+mesh = SubResource("Bevel_12750_380_220")
+material_override = ExtResource("plaster")
+
+[node name="Collision" type="CollisionShape3D" parent="Courtyard/NearParapet"]
+shape = SubResource("Shape_12750_380_220")
+
+[node name="NearParapetPlinth" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0, 0.14, 4.72)
+mesh = SubResource("Bevel_12785_280_285")
+material_override = ExtResource("cut_stone")
+
+[node name="NearParapetCap" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0, 0.405, 4.72)
+mesh = SubResource("Bevel_12850_90_380")
+material_override = ExtResource("zinc")
+
+[node name="EastParapet" type="StaticBody3D" parent="Courtyard"]
+position = Vector3(6.22, 0.215, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/EastParapet"]
+mesh = SubResource("Bevel_260_430_9540")
+material_override = ExtResource("plaster")
+
+[node name="Collision" type="CollisionShape3D" parent="Courtyard/EastParapet"]
+shape = SubResource("Shape_260_430_9540")
+
+[node name="EastParapetPlinth" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(6.22, 0.14, 0)
+mesh = SubResource("Bevel_295_280_9605")
+material_override = ExtResource("cut_stone")
+
+[node name="EastParapetCap" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(6.22, 0.455, 0)
+mesh = SubResource("Bevel_360_90_9700")
+material_override = ExtResource("zinc")
+
+[node name="AlleyPartition" type="StaticBody3D" parent="Courtyard"]
+position = Vector3(-0.94, 1.155, -2.61)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/AlleyPartition"]
+mesh = SubResource("Bevel_340_2310_4150")
+material_override = ExtResource("plaster")
+
+[node name="Collision" type="CollisionShape3D" parent="Courtyard/AlleyPartition"]
+shape = SubResource("Shape_340_2310_4150")
+
+[node name="AlleyPartitionPlinth" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-0.94, 0.14, -2.61)
+mesh = SubResource("Bevel_375_280_4215")
+material_override = ExtResource("cut_stone")
+
+[node name="AlleyPartitionCap" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-0.94, 2.335, -2.61)
+mesh = SubResource("Bevel_440_90_4310")
+material_override = ExtResource("zinc")
+
+[node name="ShortReturn" type="StaticBody3D" parent="Courtyard"]
+position = Vector3(-0.94, 1.155, 1.94)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/ShortReturn"]
+mesh = SubResource("Bevel_340_2310_1080")
+material_override = ExtResource("plaster")
+
+[node name="Collision" type="CollisionShape3D" parent="Courtyard/ShortReturn"]
+shape = SubResource("Shape_340_2310_1080")
+
+[node name="ShortReturnPlinth" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-0.94, 0.14, 1.94)
+mesh = SubResource("Bevel_375_280_1145")
+material_override = ExtResource("cut_stone")
+
+[node name="ShortReturnCap" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-0.94, 2.335, 1.94)
+mesh = SubResource("Bevel_440_90_1240")
+material_override = ExtResource("zinc")
+
+[node name="NorthPillar0" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-5.8, 1.69, -4.49)
+mesh = SubResource("Bevel_220_3350_260")
+material_override = SubResource("DarkWood")
+
+[node name="NorthPillar1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(-0.25, 1.69, -4.49)
+mesh = SubResource("Bevel_220_3350_260")
+material_override = SubResource("DarkWood")
+
+[node name="NorthPillar2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.68, 1.69, -4.49)
+mesh = SubResource("Bevel_220_3350_260")
+material_override = SubResource("DarkWood")
+
+[node name="LoftPost0" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.08, 1.45, -2.26)
+mesh = SubResource("Bevel_230_2900_240")
+material_override = SubResource("DarkWood")
+
+[node name="PostFoot0" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.08, 0.11, -2.26)
+mesh = SubResource("Bevel_370_220_370")
+material_override = ExtResource("cut_stone")
+
+[node name="LoftPost1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.58, 1.45, -2.26)
+mesh = SubResource("Bevel_230_2900_240")
+material_override = SubResource("DarkWood")
+
+[node name="PostFoot1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.58, 0.11, -2.26)
+mesh = SubResource("Bevel_370_220_370")
+material_override = ExtResource("cut_stone")
+
+[node name="LoftDeck" type="StaticBody3D" parent="Courtyard"]
+position = Vector3(2.83, 1.98, -3.41)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/LoftDeck"]
+mesh = SubResource("Bevel_5700_240_2660")
+material_override = ExtResource("timber")
+
+[node name="Collision" type="CollisionShape3D" parent="Courtyard/LoftDeck"]
+shape = SubResource("Shape_5700_240_2660")
+
+[node name="LoftFascia" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(2.83, 1.9, -2.075)
+mesh = SubResource("Bevel_5680_330_120")
+material_override = SubResource("DarkWood")
+
+[node name="LoftBoard0" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.082, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.301, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard2" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.52, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard3" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.739, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard4" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.958, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard5" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(1.177, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard6" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(1.396, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard7" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(1.615, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard8" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(1.834, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard9" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(2.053, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard10" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(2.272, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard11" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(2.491, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard12" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(2.71, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard13" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(2.929, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard14" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(3.148, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard15" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(3.367, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard16" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(3.586, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard17" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(3.805, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard18" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.024, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard19" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.243, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard20" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.462, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard21" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.681, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard22" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.9, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard23" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.119, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard24" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.338, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftBoard25" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(5.557, 2.111, -3.41)
+mesh = SubResource("Bevel_209_25_2610")
+material_override = ExtResource("timber")
+
+[node name="LoftRailing0" type="StaticBody3D" parent="Courtyard"]
+position = Vector3(0.83, 2.45, -2.24)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/LoftRailing0"]
+mesh = SubResource("Box_1660_670_105")
+material_override = SubResource("DarkWood")
+
+[node name="Collision" type="CollisionShape3D" parent="Courtyard/LoftRailing0"]
+shape = SubResource("Shape_1660_670_105")
+
+[node name="LoftHandrail0" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(0.83, 2.79, -2.24)
+mesh = SubResource("Bevel_1740_105_155")
+material_override = ExtResource("wood")
+
+[node name="LoftRailing1" type="StaticBody3D" parent="Courtyard"]
+position = Vector3(4.72, 2.45, -2.24)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/LoftRailing1"]
+mesh = SubResource("Box_1840_670_105")
+material_override = SubResource("DarkWood")
+
+[node name="Collision" type="CollisionShape3D" parent="Courtyard/LoftRailing1"]
+shape = SubResource("Shape_1840_670_105")
+
+[node name="LoftHandrail1" type="MeshInstance3D" parent="Courtyard"]
+position = Vector3(4.72, 2.79, -2.24)
+mesh = SubResource("Bevel_1920_105_155")
+material_override = ExtResource("wood")
+
+[node name="LoftEastRail" type="StaticBody3D" parent="Courtyard"]
+position = Vector3(5.66, 2.45, -3.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/LoftEastRail"]
+mesh = SubResource("Box_110_690_2350")
+material_override = SubResource("DarkWood")
+
+[node name="Collision" type="CollisionShape3D" parent="Courtyard/LoftEastRail"]
+shape = SubResource("Shape_110_690_2350")
+
+[node name="LoftWestRail" type="StaticBody3D" parent="Courtyard"]
+position = Vector3(0.01, 2.45, -3.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Courtyard/LoftWestRail"]
+mesh = SubResource("Box_110_690_2350")
+material_override = SubResource("DarkWood")
+
+[node name="Collision" type="CollisionShape3D" parent="Courtyard/LoftWestRail"]
+shape = SubResource("Shape_110_690_2350")
+
+[node name="LoftWindow0" parent="Courtyard" instance=ExtResource("window")]
+position = Vector3(1.02, 2.82, -4.545)
+scale = Vector3(0.69, 0.7, 0.7)
+
+[node name="LoftWindow1" parent="Courtyard" instance=ExtResource("window")]
+position = Vector3(4.75, 2.82, -4.545)
+scale = Vector3(0.69, 0.7, 0.7)
+
+[node name="StreetHouse" parent="Courtyard" instance=ExtResource("home")]
+position = Vector3(-4.01, 0, -3.39)
+scale = Vector3(0.93, 0.87, 0.83)
+
+[node name="Planter0" parent="Courtyard" instance=ExtResource("planter")]
+position = Vector3(5.46, 0, -0.71)
+
+[node name="Planter1" parent="Courtyard" instance=ExtResource("planter")]
+position = Vector3(-5.31, 0, 0.39)
+
+[node name="Planter2" parent="Courtyard" instance=ExtResource("planter")]
+position = Vector3(-2.2, 0, -3.4)
+
+[node name="Planter3" parent="Courtyard" instance=ExtResource("planter")]
+position = Vector3(4.85, 2.12, -4.12)
+
+[node name="StoneWell" type="StaticBody3D" parent="Courtyard"]
+position = Vector3(0.38, 0, -1.19)
+
+[node name="Collision" type="CollisionShape3D" parent="Courtyard/StoneWell"]
+position = Vector3(0, 0.265, 0)
+shape = SubResource("WellShape")
+
+[node name="InnerShadow" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(0, 0.13, 0)
+mesh = SubResource("WellInner")
+material_override = SubResource("WellDepth")
+
+[node name="WellCourse0" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(0.0, 0.25, 0.4)
+rotation_degrees = Vector3(0, 0.0, 0)
+mesh = SubResource("Bevel_252_470_170")
+material_override = ExtResource("cut_stone")
+
+[node name="Rim0" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(0.0, 0.49, 0.4)
+rotation_degrees = Vector3(0, 0.0, 0)
+mesh = SubResource("Bevel_270_85_220")
+material_override = ExtResource("paving")
+
+[node name="WellCourse1" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(0.23511, 0.25, 0.32361)
+rotation_degrees = Vector3(0, 36.0, 0)
+mesh = SubResource("Bevel_252_470_170")
+material_override = ExtResource("cut_stone")
+
+[node name="Rim1" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(0.23511, 0.49, 0.32361)
+rotation_degrees = Vector3(0, 36.0, 0)
+mesh = SubResource("Bevel_270_85_220")
+material_override = ExtResource("paving")
+
+[node name="WellCourse2" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(0.38042, 0.25, 0.12361)
+rotation_degrees = Vector3(0, 72.0, 0)
+mesh = SubResource("Bevel_252_470_170")
+material_override = ExtResource("cut_stone")
+
+[node name="Rim2" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(0.38042, 0.49, 0.12361)
+rotation_degrees = Vector3(0, 72.0, 0)
+mesh = SubResource("Bevel_270_85_220")
+material_override = ExtResource("paving")
+
+[node name="WellCourse3" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(0.38042, 0.25, -0.12361)
+rotation_degrees = Vector3(0, 108.0, 0)
+mesh = SubResource("Bevel_252_470_170")
+material_override = ExtResource("cut_stone")
+
+[node name="Rim3" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(0.38042, 0.49, -0.12361)
+rotation_degrees = Vector3(0, 108.0, 0)
+mesh = SubResource("Bevel_270_85_220")
+material_override = ExtResource("paving")
+
+[node name="WellCourse4" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(0.23511, 0.25, -0.32361)
+rotation_degrees = Vector3(0, 144.0, 0)
+mesh = SubResource("Bevel_252_470_170")
+material_override = ExtResource("cut_stone")
+
+[node name="Rim4" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(0.23511, 0.49, -0.32361)
+rotation_degrees = Vector3(0, 144.0, 0)
+mesh = SubResource("Bevel_270_85_220")
+material_override = ExtResource("paving")
+
+[node name="WellCourse5" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(0.0, 0.25, -0.4)
+rotation_degrees = Vector3(0, 180.0, 0)
+mesh = SubResource("Bevel_252_470_170")
+material_override = ExtResource("cut_stone")
+
+[node name="Rim5" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(0.0, 0.49, -0.4)
+rotation_degrees = Vector3(0, 180.0, 0)
+mesh = SubResource("Bevel_270_85_220")
+material_override = ExtResource("paving")
+
+[node name="WellCourse6" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(-0.23511, 0.25, -0.32361)
+rotation_degrees = Vector3(0, 216.0, 0)
+mesh = SubResource("Bevel_252_470_170")
+material_override = ExtResource("cut_stone")
+
+[node name="Rim6" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(-0.23511, 0.49, -0.32361)
+rotation_degrees = Vector3(0, 216.0, 0)
+mesh = SubResource("Bevel_270_85_220")
+material_override = ExtResource("paving")
+
+[node name="WellCourse7" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(-0.38042, 0.25, -0.12361)
+rotation_degrees = Vector3(0, 252.0, 0)
+mesh = SubResource("Bevel_252_470_170")
+material_override = ExtResource("cut_stone")
+
+[node name="Rim7" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(-0.38042, 0.49, -0.12361)
+rotation_degrees = Vector3(0, 252.0, 0)
+mesh = SubResource("Bevel_270_85_220")
+material_override = ExtResource("paving")
+
+[node name="WellCourse8" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(-0.38042, 0.25, 0.12361)
+rotation_degrees = Vector3(0, 288.0, 0)
+mesh = SubResource("Bevel_252_470_170")
+material_override = ExtResource("cut_stone")
+
+[node name="Rim8" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(-0.38042, 0.49, 0.12361)
+rotation_degrees = Vector3(0, 288.0, 0)
+mesh = SubResource("Bevel_270_85_220")
+material_override = ExtResource("paving")
+
+[node name="WellCourse9" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(-0.23511, 0.25, 0.32361)
+rotation_degrees = Vector3(0, 324.0, 0)
+mesh = SubResource("Bevel_252_470_170")
+material_override = ExtResource("cut_stone")
+
+[node name="Rim9" type="MeshInstance3D" parent="Courtyard/StoneWell"]
+position = Vector3(-0.23511, 0.49, 0.32361)
+rotation_degrees = Vector3(0, 324.0, 0)
+mesh = SubResource("Bevel_270_85_220")
+material_override = ExtResource("paving")
+
+[node name="SideDoor" parent="." instance=ExtResource("door") node_paths=PackedStringArray("evidence_note")]
+position = Vector3(-0.94, 0, 0.425)
+rotation_degrees = Vector3(0, 90, 0)
+evidence_note = NodePath("../FutureSet/RepairNote")
+
+[node name="TimberStair" parent="." instance=ExtResource("stair")]
+position = Vector3(2.67, 0.0, 0)
+failure_monologue_refs = PackedStringArray("e38bfe22-5915-4b12-9fa5-9564a9701542/f37f0fac-a507-4418-9679-2ab17ea77044", "e38bfe22-5915-4b12-9fa5-9564a9701542/77e9c23b-bd9d-4d5c-9158-c8aa7dd1907a")
+
+[node name="Exit" type="Marker3D" parent="."]
+position = Vector3(2.72, 2.11, -3.73)
+
+[node name="LandingRing" type="MeshInstance3D" parent="Exit"]
+position = Vector3(0, 0.042, 0)
+mesh = SubResource("ExitRing")
+material_override = SubResource("Mark")
+cast_shadow = 0
+
+[node name="PastSet" type="Node3D" parent="."]
+visible = false
+
+[node name="TimberStack" type="StaticBody3D" parent="PastSet"]
+position = Vector3(-0.94, 0.55, 3.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="PastSet/TimberStack"]
+mesh = SubResource("Bevel_450_1100_2180")
+material_override = ExtResource("wood")
+
+[node name="Collision" type="CollisionShape3D" parent="PastSet/TimberStack"]
+shape = SubResource("Shape_450_1100_2180")
+
+[node name="StackEnd0" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(-0.938, 0.61, 2.7)
+mesh = SubResource("Bevel_510_1190_105")
+material_override = SubResource("DarkWood")
+
+[node name="StackEnd1" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(-0.938, 0.61, 3.11)
+mesh = SubResource("Bevel_510_1190_105")
+material_override = SubResource("DarkWood")
+
+[node name="StackEnd2" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(-0.938, 0.61, 3.52)
+mesh = SubResource("Bevel_510_1190_105")
+material_override = SubResource("DarkWood")
+
+[node name="StackEnd3" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(-0.938, 0.61, 3.93)
+mesh = SubResource("Bevel_510_1190_105")
+material_override = SubResource("DarkWood")
+
+[node name="StackEnd4" type="MeshInstance3D" parent="PastSet"]
+position = Vector3(-0.938, 0.61, 4.34)
+mesh = SubResource("Bevel_510_1190_105")
+material_override = SubResource("DarkWood")
+
+[node name="Lantern0" parent="PastSet" instance=ExtResource("lantern")]
+position = Vector3(-4.21, 2.76, -4.26)
+scale = Vector3(0.68, 0.68, 0.68)
+
+[node name="Lantern1" parent="PastSet" instance=ExtResource("lantern")]
+position = Vector3(1.35, 2.76, -4.26)
+scale = Vector3(0.68, 0.68, 0.68)
+
+[node name="Lantern2" parent="PastSet" instance=ExtResource("lantern")]
+position = Vector3(4.27, 2.76, -4.26)
+scale = Vector3(0.68, 0.68, 0.68)
+
+[node name="YardBaskets" parent="PastSet" instance=ExtResource("crates")]
+position = Vector3(0.04, 0, -3.06)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="ClothBundle" parent="PastSet" instance=ExtResource("crates")]
+position = Vector3(-5.33, 0, 2.74)
+rotation_degrees = Vector3(0, 28, 0)
+
+[node name="FutureSet" type="Node3D" parent="."]
+
+[node name="RepairNote" parent="FutureSet" instance=ExtResource("note")]
+position = Vector3(-3.37, 0, 1.34)
+rotation_degrees = Vector3(0, -18, 0)
+blueprint_note_ref = "e38bfe22-5915-4b12-9fa5-9564a9701542/b9c26681-4a01-4157-a2a6-911fd071bc4a"
+read_distance = 1.48
+
+[node name="RouteMarker" type="MeshInstance3D" parent="FutureSet"]
+position = Vector3(-1.48, 0.027, 3.55)
+mesh = SubResource("Bevel_620_22_170")
+material_override = SubResource("SurveyGreen")
+
+[node name="RouteMarker2" type="MeshInstance3D" parent="FutureSet"]
+position = Vector3(-0.37, 0.027, 3.55)
+mesh = SubResource("Bevel_620_22_170")
+material_override = SubResource("SurveyGreen")
+
+[node name="RouteMarker3" type="MeshInstance3D" parent="FutureSet"]
+position = Vector3(0.83, 0.027, 3.55)
+mesh = SubResource("Bevel_620_22_170")
+material_override = SubResource("SurveyGreen")
+
+[node name="SurveyPost0" type="MeshInstance3D" parent="FutureSet"]
+position = Vector3(1.38, 0.35, 2.51)
+mesh = SubResource("Bevel_75_700_80")
+material_override = ExtResource("metal")
+
+[node name="SurveyBand0" type="MeshInstance3D" parent="FutureSet"]
+position = Vector3(1.38, 0.54, 2.51)
+mesh = SubResource("Bevel_86_140_86")
+material_override = SubResource("MarkerBrass")
+
+[node name="SurveyPost1" type="MeshInstance3D" parent="FutureSet"]
+position = Vector3(3.97, 0.35, 2.51)
+mesh = SubResource("Bevel_75_700_80")
+material_override = ExtResource("metal")
+
+[node name="SurveyBand1" type="MeshInstance3D" parent="FutureSet"]
+position = Vector3(3.97, 0.54, 2.51)
+mesh = SubResource("Bevel_86_140_86")
+material_override = SubResource("MarkerBrass")
+
+[node name="NoticeBoard" type="MeshInstance3D" parent="FutureSet"]
+position = Vector3(-2.81, 1.61, -4.52)
+mesh = SubResource("Bevel_1440_560_110")
+material_override = SubResource("SurveyGreen")
+
+[node name="NoticeText" type="Label3D" parent="FutureSet"]
+position = Vector3(-2.81, 1.61, -4.45)
+rotation_degrees = Vector3(0, 0, 0)
+text = "旧宅修缮"
+font_size = 34
+pixel_size = 0.0032
+modulate = Color(0.96, 0.87, 0.68, 1)
+outline_size = 3
+outline_modulate = Color(0.11, 0.085, 0.064, 1)
+
+[node name="SurveyCabinet" type="StaticBody3D" parent="FutureSet"]
+position = Vector3(5.28, 0.49, -0.05)
+
+[node name="Mesh" type="MeshInstance3D" parent="FutureSet/SurveyCabinet"]
+mesh = SubResource("Bevel_620_980_650")
+material_override = SubResource("SurveyGreen")
+
+[node name="Collision" type="CollisionShape3D" parent="FutureSet/SurveyCabinet"]
+shape = SubResource("Shape_620_980_650")
+
+[node name="PastPlayer" parent="." instance=ExtResource("player")]
+position = Vector3(-4.47, 0.06, -0.1)
+visible = false
+billboard_tint = Color(1, 0.89, 0.71, 1)
+screen_relative_movement = true
+local_note_interaction = false
+
+[node name="FuturePlayer" parent="." instance=ExtResource("player")]
+position = Vector3(-4.51, 0.06, 2.03)
+billboard_tint = Color(0.77, 0.94, 1, 1)
+screen_relative_movement = true
+local_note_interaction = false
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

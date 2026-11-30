@@ -1,0 +1,3030 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/modern/modern_module.gd" id="1_cmkvb"]
+[ext_resource type="PackedScene" path="res://scenes/fort/mechanisms/canal_water.tscn" id="2_77aj8"]
+[ext_resource type="Script" path="res://scripts/fort/timeline_object.gd" id="3_tdcj3"]
+[ext_resource type="Script" path="res://scripts/modern/modern_control_point.gd" id="4_1gtww"]
+[ext_resource type="PackedScene" path="res://scenes/fort/mechanisms/broken_plank.tscn" id="5_rp0pj"]
+[ext_resource type="PackedScene" path="res://assets/fort/landmarks/stone_bridge.tscn" id="6_3kt02"]
+[ext_resource type="Shader" path="res://assets/fort/stream.gdshader" id="7_8wkpe"]
+[ext_resource type="PackedScene" path="res://assets/fort/brush/planter.tscn" id="8_m1151"]
+[ext_resource type="PackedScene" path="res://assets/fort/brush/street_sign.tscn" id="9_1pj6y"]
+[ext_resource type="PackedScene" path="res://assets/fort/brush/canal_home.tscn" id="10_1oo0m"]
+
+[sub_resource type="Gradient" id="Gradient_wkyym"]
+colors = PackedColorArray(0.24313726, 0.6392157, 0.6039216, 1, 0.41568628, 0.83137256, 0.7529412, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gueel"]
+seed = 2090166448
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2bfyf"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_gueel")
+color_ramp = SubResource("Gradient_wkyym")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uypfx"]
+resource_name = "cyan"
+albedo_texture = SubResource("NoiseTexture2D_2bfyf")
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.41568628, 0.83137256, 0.7529412, 1)
+emission_energy_multiplier = 0.25
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="TorusMesh" id="TorusMesh_ickqg"]
+inner_radius = 0.235
+outer_radius = 0.282
+rings = 20
+ring_segments = 8
+
+[sub_resource type="Gradient" id="Gradient_u8i3x"]
+colors = PackedColorArray(0.49411765, 0.5176471, 0.48235294, 1, 0.64705884, 0.6509804, 0.59607846, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_337sv"]
+seed = 274826446
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hpt6q"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_337sv")
+color_ramp = SubResource("Gradient_u8i3x")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cf3jn"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_337sv")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c0ey6"]
+resource_name = "stone"
+albedo_color = Color(0.86, 0.88, 0.86, 1)
+albedo_texture = SubResource("NoiseTexture2D_hpt6q")
+roughness = 0.9
+normal_enabled = true
+normal_scale = 0.65
+normal_texture = SubResource("NoiseTexture2D_cf3jn")
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_yxuiy"]
+size = Vector3(5.58, 2.62, 3.51)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bfgwp"]
+size = Vector3(5.58, 2.62, 3.51)
+
+[sub_resource type="Gradient" id="Gradient_nik5q"]
+colors = PackedColorArray(0.27058825, 0.30588236, 0.28627452, 1, 0.4117647, 0.44313726, 0.41568628, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_hpxhd"]
+seed = 263966953
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_eiue4"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_hpxhd")
+color_ramp = SubResource("Gradient_nik5q")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_yrcm4"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_hpxhd")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8v4ke"]
+resource_name = "joint"
+albedo_texture = SubResource("NoiseTexture2D_eiue4")
+roughness = 0.94
+normal_enabled = true
+normal_scale = 0.65
+normal_texture = SubResource("NoiseTexture2D_yrcm4")
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_tjwsg"]
+size = Vector3(5.58, 0.28, 3.51)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1rgvu"]
+size = Vector3(5.58, 0.34, 3.51)
+
+[sub_resource type="Gradient" id="Gradient_dntsk"]
+colors = PackedColorArray(0.5294118, 0.5176471, 0.46666667, 1, 0.74509805, 0.7137255, 0.6313726, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_hwg0j"]
+seed = 339645962
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0kivs"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_hwg0j")
+color_ramp = SubResource("Gradient_dntsk")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ycsrd"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_hwg0j")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c6nwv"]
+resource_name = "paving"
+albedo_color = Color(0.86, 0.88, 0.86, 1)
+albedo_texture = SubResource("NoiseTexture2D_0kivs")
+roughness = 0.86
+normal_enabled = true
+normal_scale = 0.65
+normal_texture = SubResource("NoiseTexture2D_ycsrd")
+uv1_scale = Vector3(1.9, 1.9, 1.9)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_vsyhs"]
+size = Vector3(1.093, 0.096, 0.679)
+
+[sub_resource type="Gradient" id="Gradient_nuurw"]
+colors = PackedColorArray(0.6156863, 0.60784316, 0.54509807, 1, 0.74509805, 0.7294118, 0.63529414, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_sr615"]
+seed = -1078810439
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0lenk"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_sr615")
+color_ramp = SubResource("Gradient_nuurw")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_u37jo"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_sr615")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yh0t0"]
+resource_name = "cut_stone"
+albedo_color = Color(0.86, 0.88, 0.86, 1)
+albedo_texture = SubResource("NoiseTexture2D_0lenk")
+roughness = 0.88
+normal_enabled = true
+normal_scale = 0.65
+normal_texture = SubResource("NoiseTexture2D_u37jo")
+uv1_scale = Vector3(2.5, 2.5, 2.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_3ao4d"]
+size = Vector3(2.27, 1.36, 2.47)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_570av"]
+size = Vector3(2.27, 1.36, 2.47)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2uxeh"]
+size = Vector3(2.27, 0.28, 2.47)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dxn5n"]
+size = Vector3(2.27, 0.34, 2.47)
+
+[sub_resource type="BoxMesh" id="BoxMesh_khk01"]
+size = Vector3(1.112, 0.096, 0.8003333)
+
+[sub_resource type="BoxMesh" id="BoxMesh_seevn"]
+size = Vector3(2.27, 1.05, 3.71)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hnaif"]
+size = Vector3(2.27, 1.05, 3.71)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ixdtd"]
+size = Vector3(2.27, 0.28, 3.71)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p8smd"]
+size = Vector3(2.27, 0.34, 3.71)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jby62"]
+size = Vector3(1.112, 0.096, 0.719)
+
+[sub_resource type="BoxMesh" id="BoxMesh_01guw"]
+size = Vector3(4.8, 1.05, 3.68)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eostk"]
+size = Vector3(4.8, 1.05, 3.68)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yvmwr"]
+size = Vector3(4.8, 0.28, 3.68)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yvx1f"]
+size = Vector3(4.8, 0.34, 3.68)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pkwej"]
+size = Vector3(0.937, 0.096, 0.713)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tnssv"]
+size = Vector3(2.42, 1.53, 2.14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8efav"]
+size = Vector3(2.42, 1.53, 2.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xxq4y"]
+size = Vector3(2.42, 0.28, 2.14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_402dj"]
+size = Vector3(2.42, 0.34, 2.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2j5dg"]
+size = Vector3(1.187, 0.096, 0.6903333)
+
+[sub_resource type="Gradient" id="Gradient_kfv7u"]
+colors = PackedColorArray(0.2627451, 0.34117648, 0.3529412, 1, 0.34901962, 0.44313726, 0.45882353, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fxj8t"]
+seed = 267176888
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_b7acs"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_fxj8t")
+color_ramp = SubResource("Gradient_kfv7u")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rcl4t"]
+resource_name = "metal"
+albedo_texture = SubResource("NoiseTexture2D_b7acs")
+metallic = 0.35
+roughness = 0.45
+uv1_scale = Vector3(1.7, 1.7, 1.7)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_0hru0"]
+size = Vector3(0.07, 0.78, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f8cr3"]
+size = Vector3(0.16, 0.055, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_obkym"]
+size = Vector3(0.068, 5.4699993, 0.068)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ogt1o"]
+size = Vector3(0.043, 5.4699993, 0.043)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6j0gv"]
+size = Vector3(5.4699993, 0.78, 0.13)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6kee7"]
+size = Vector3(5.4699993, 0.78, 0.13)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hh7ic"]
+size = Vector3(0.59000003, 0.8, 0.13)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4xhs0"]
+size = Vector3(0.66999984, 0.8, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5dap5"]
+size = Vector3(0.07, 0.79, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m562g"]
+size = Vector3(0.068, 2.26, 0.068)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oh27l"]
+size = Vector3(0.043, 2.26, 0.043)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h05df"]
+size = Vector3(2.26, 0.79, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e4hmv"]
+size = Vector3(0.07, 0.84, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mo07d"]
+size = Vector3(0.068, 1.9300001, 0.068)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n0w6l"]
+size = Vector3(0.043, 1.9300001, 0.043)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vtljx"]
+size = Vector3(1.9300001, 0.84, 0.13)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2je70"]
+size = Vector3(1.9300001, 0.84, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vftpx"]
+size = Vector3(0.07, 0.8, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gn6wi"]
+size = Vector3(0.068, 4.5699997, 0.068)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4xpht"]
+size = Vector3(0.043, 4.5699997, 0.043)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sxgye"]
+size = Vector3(4.5699997, 0.8, 0.13)
+
+[sub_resource type="TorusMesh" id="TorusMesh_64u2b"]
+inner_radius = 0.235
+outer_radius = 0.282
+rings = 20
+ring_segments = 8
+
+[sub_resource type="Gradient" id="Gradient_gth2x"]
+colors = PackedColorArray(0.28627452, 0.30588236, 0.25490198, 1, 0.4117647, 0.45490196, 0.39215687, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_a1xkx"]
+seed = 2090730812
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hct0o"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_a1xkx")
+color_ramp = SubResource("Gradient_gth2x")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4i86i"]
+resource_name = "soil"
+albedo_texture = SubResource("NoiseTexture2D_hct0o")
+roughness = 0.98
+uv1_scale = Vector3(1.4, 1.4, 1.4)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_0lqew"]
+size = Vector3(8.16, 0.21, 6.53)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s8hlk"]
+size = Vector3(8.12, 2.07, 0.43)
+
+[sub_resource type="BoxMesh" id="BoxMesh_27b62"]
+size = Vector3(0.6473333, 0.388, 0.065)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0kbkt"]
+size = Vector3(0.2539, 0.388, 0.065)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dmx05"]
+size = Vector3(0.36243334, 0.388, 0.065)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wo5hn"]
+size = Vector3(8.18, 0.11, 0.55)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w8q5o"]
+render_priority = 0
+shader = ExtResource("7_8wkpe")
+
+[sub_resource type="BoxMesh" id="BoxMesh_hiqdv"]
+size = Vector3(15.6, 0.1, 4.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lt1wf"]
+size = Vector3(3.98, 2.2, 0.81)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b3r6u"]
+size = Vector3(3.98, 2.2, 0.81)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kjv3y"]
+size = Vector3(0.63566667, 0.34066668, 0.065)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o3108"]
+size = Vector3(0.249, 0.34066668, 0.065)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y88yr"]
+size = Vector3(0.35566667, 0.34066668, 0.065)
+
+[sub_resource type="BoxMesh" id="BoxMesh_njmyq"]
+size = Vector3(3.98, 1.97, 0.77)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3ggxf"]
+size = Vector3(3.98, 1.97, 0.77)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qrj5x"]
+size = Vector3(0.63566667, 0.368, 0.065)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ashsg"]
+size = Vector3(0.249, 0.368, 0.065)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2tpv5"]
+size = Vector3(0.35566667, 0.368, 0.065)
+
+[sub_resource type="Gradient" id="Gradient_5w0dh"]
+colors = PackedColorArray(0.33333334, 0.20784314, 0.17254902, 1, 0.5254902, 0.34901962, 0.28627452, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cxtvk"]
+seed = 2090874750
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ddsyg"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_cxtvk")
+color_ramp = SubResource("Gradient_5w0dh")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rikxx"]
+resource_name = "wood"
+albedo_texture = SubResource("NoiseTexture2D_ddsyg")
+roughness = 0.8
+uv1_scale = Vector3(1.3, 1.3, 1.3)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ltr5o"]
+size = Vector3(0.138, 1.3257432, 0.138)
+
+[sub_resource type="Gradient" id="Gradient_ho1fo"]
+colors = PackedColorArray(0.20392157, 0.30588236, 0.22352941, 1, 0.3764706, 0.47058824, 0.34509805, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_s7tcv"]
+seed = 2090515527
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_iliw6"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_s7tcv")
+color_ramp = SubResource("Gradient_ho1fo")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ikha2"]
+resource_name = "moss"
+albedo_texture = SubResource("NoiseTexture2D_iliw6")
+roughness = 0.94
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_8ytsp"]
+radial_segments = 10
+rings = 6
+
+[sub_resource type="Gradient" id="Gradient_bn3mo"]
+colors = PackedColorArray(0.22745098, 0.35686275, 0.27450982, 1, 0.39607844, 0.5019608, 0.40784314, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kb0kf"]
+seed = 2090468093
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bm2vb"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_kb0kf")
+color_ramp = SubResource("Gradient_bn3mo")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_54wjq"]
+resource_name = "leaf"
+albedo_texture = SubResource("NoiseTexture2D_bm2vb")
+roughness = 0.89
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_3g2ty"]
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_hw56j"]
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_unqu5"]
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_n57qk"]
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_j4re5"]
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_wa755"]
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_0rt6h"]
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_umcqe"]
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_3if3d"]
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_fa6on"]
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_bepy5"]
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_eenhg"]
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_cfvg4"]
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_nbil2"]
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_hd06b"]
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_e524c"]
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_lvxny"]
+radial_segments = 10
+rings = 6
+
+[node name="石桥与支渠" type="Node3D" unique_id=919971295 node_paths=PackedStringArray("spawn_point", "camera_focus", "exit_point")]
+script = ExtResource("1_cmkvb")
+title = "石桥与支渠"
+description = "先借暴雨时的浮台到河埠。收下两个不同时点的状态，再回河埠走下层。"
+camera_size = 13.6
+spawn_point = NodePath("路线标记/起点")
+camera_focus = NodePath("路线标记/镜头焦点")
+exit_point = NodePath("路线标记/出口")
+
+[node name="路线标记" type="Node3D" parent="." unique_id=455379411]
+
+[node name="起点" type="Marker3D" parent="路线标记" unique_id=1175929846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.85, 0, -1.43)
+gizmo_extents = 0.55
+
+[node name="镜头焦点" type="Marker3D" parent="路线标记" unique_id=771611639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -0.6)
+gizmo_extents = 0.55
+
+[node name="出口" type="Marker3D" parent="路线标记" unique_id=104704792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, -1.35, 1.61)
+gizmo_extents = 0.55
+
+[node name="观察位置" type="MeshInstance3D" parent="路线标记/出口" unique_id=180068100]
+transform = Transform3D(1, 0, 0, 0, 0.3, 0, 0, 0, 1, 0, 0.047, 0)
+material_override = SubResource("StandardMaterial3D_uypfx")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_ickqg")
+
+[node name="标牌" type="Label3D" parent="路线标记/出口" unique_id=673969052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0)
+pixel_size = 0.0030208332
+billboard = 1
+modulate = Color(0.70980394, 0.9411765, 0.85882354, 1)
+text = "前往"
+font_size = 48
+outline_size = 0
+
+[node name="两层石岸与固定河埠" type="Node3D" parent="." unique_id=1556617658]
+
+[node name="台地石基" type="StaticBody3D" parent="两层石岸与固定河埠" unique_id=2031228007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.24, -1.6, -1.48)
+
+[node name="网格" type="MeshInstance3D" parent="两层石岸与固定河埠/台地石基" unique_id=446129187]
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_yxuiy")
+
+[node name="碰撞形状" type="CollisionShape3D" parent="两层石岸与固定河埠/台地石基" unique_id=1928672520]
+shape = SubResource("BoxShape3D_bfgwp")
+
+[node name="石板铺面" type="Node3D" parent="两层石岸与固定河埠" unique_id=1919304895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.24, 0, -1.48)
+
+[node name="基层" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=584977413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21, 0)
+material_override = SubResource("StandardMaterial3D_8v4ke")
+mesh = SubResource("BoxMesh_tjwsg")
+
+[node name="地面碰撞" type="StaticBody3D" parent="两层石岸与固定河埠/石板铺面" unique_id=2029909443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="两层石岸与固定河埠/石板铺面/地面碰撞" unique_id=497452618]
+shape = SubResource("BoxShape3D_1rgvu")
+
+[node name="青石板" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=581229266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.232, -0.048, -1.404)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板2" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=912632091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.232, -0.048, -0.702)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板3" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=2029391228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.232, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板4" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=96141173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.232, -0.048, 0.702)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板5" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=641347793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.232, -0.048, 1.404)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板6" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=162493207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.116, -0.048, -1.404)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板7" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=1740289303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.116, -0.048, -0.702)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板8" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=1206094461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.116, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板9" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=1259072789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.116, -0.048, 0.702)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板10" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=1402767776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.116, -0.048, 1.404)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板11" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=1651253380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, -1.404)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板12" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=1302551766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, -0.702)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板13" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=1605904543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板14" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=1483818321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, 0.702)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板15" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=707556185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, 1.404)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板16" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=1478192788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.116, -0.048, -1.404)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板17" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=629406023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.116, -0.048, -0.702)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板18" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=340408379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.116, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板19" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=1544111979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.116, -0.048, 0.702)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板20" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=2057070127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.116, -0.048, 1.404)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板21" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=1550667961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.232, -0.048, -1.404)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板22" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=1645781656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.232, -0.048, -0.702)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板23" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=499237412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.232, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板24" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=2075623217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.232, -0.048, 0.702)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="青石板25" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面" unique_id=1519825335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.232, -0.048, 1.404)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_vsyhs")
+
+[node name="台地石基2" type="StaticBody3D" parent="两层石岸与固定河埠" unique_id=1676613884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, -0.97, -1.51)
+
+[node name="网格" type="MeshInstance3D" parent="两层石岸与固定河埠/台地石基2" unique_id=722894962]
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_3ao4d")
+
+[node name="碰撞形状" type="CollisionShape3D" parent="两层石岸与固定河埠/台地石基2" unique_id=169753454]
+shape = SubResource("BoxShape3D_570av")
+
+[node name="石板铺面2" type="Node3D" parent="两层石岸与固定河埠" unique_id=2097050497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0, -1.51)
+
+[node name="基层" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面2" unique_id=923878596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21, 0)
+material_override = SubResource("StandardMaterial3D_8v4ke")
+mesh = SubResource("BoxMesh_2uxeh")
+
+[node name="地面碰撞" type="StaticBody3D" parent="两层石岸与固定河埠/石板铺面2" unique_id=1768221940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="两层石岸与固定河埠/石板铺面2/地面碰撞" unique_id=914447837]
+shape = SubResource("BoxShape3D_dxn5n")
+
+[node name="青石板" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面2" unique_id=1053465794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5675, -0.048, -0.8233333)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_khk01")
+
+[node name="青石板2" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面2" unique_id=485793751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5675, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_khk01")
+
+[node name="青石板3" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面2" unique_id=986408929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5675, -0.048, 0.8233333)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_khk01")
+
+[node name="青石板4" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面2" unique_id=514147733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5675, -0.048, -0.8233333)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_khk01")
+
+[node name="青石板5" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面2" unique_id=212495199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5675, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_khk01")
+
+[node name="青石板6" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面2" unique_id=202993825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5675, -0.048, 0.8233333)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_khk01")
+
+[node name="台地石基3" type="StaticBody3D" parent="两层石岸与固定河埠" unique_id=104389242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, -2.165, 1.55)
+
+[node name="网格" type="MeshInstance3D" parent="两层石岸与固定河埠/台地石基3" unique_id=968498361]
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_seevn")
+
+[node name="碰撞形状" type="CollisionShape3D" parent="两层石岸与固定河埠/台地石基3" unique_id=479613746]
+shape = SubResource("BoxShape3D_hnaif")
+
+[node name="石板铺面3" type="Node3D" parent="两层石岸与固定河埠" unique_id=858076611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, -1.35, 1.55)
+
+[node name="基层" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面3" unique_id=1626922456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21, 0)
+material_override = SubResource("StandardMaterial3D_8v4ke")
+mesh = SubResource("BoxMesh_ixdtd")
+
+[node name="地面碰撞" type="StaticBody3D" parent="两层石岸与固定河埠/石板铺面3" unique_id=1053872333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="两层石岸与固定河埠/石板铺面3/地面碰撞" unique_id=2119494089]
+shape = SubResource("BoxShape3D_p8smd")
+
+[node name="青石板" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面3" unique_id=1113660078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5675, -0.048, -1.484)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_jby62")
+
+[node name="青石板2" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面3" unique_id=1850755869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5675, -0.048, -0.742)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_jby62")
+
+[node name="青石板3" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面3" unique_id=1037355165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5675, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_jby62")
+
+[node name="青石板4" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面3" unique_id=780318149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5675, -0.048, 0.742)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_jby62")
+
+[node name="青石板5" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面3" unique_id=117326651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5675, -0.048, 1.484)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_jby62")
+
+[node name="青石板6" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面3" unique_id=1494385687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5675, -0.048, -1.484)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_jby62")
+
+[node name="青石板7" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面3" unique_id=1179695613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5675, -0.048, -0.742)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_jby62")
+
+[node name="青石板8" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面3" unique_id=1665385454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5675, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_jby62")
+
+[node name="青石板9" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面3" unique_id=274340087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5675, -0.048, 0.742)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_jby62")
+
+[node name="青石板10" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面3" unique_id=1170015292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5675, -0.048, 1.484)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_jby62")
+
+[node name="台地石基4" type="StaticBody3D" parent="两层石岸与固定河埠" unique_id=552223206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.03, -2.165, 1.58)
+
+[node name="网格" type="MeshInstance3D" parent="两层石岸与固定河埠/台地石基4" unique_id=1542916197]
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_01guw")
+
+[node name="碰撞形状" type="CollisionShape3D" parent="两层石岸与固定河埠/台地石基4" unique_id=1421591330]
+shape = SubResource("BoxShape3D_eostk")
+
+[node name="石板铺面4" type="Node3D" parent="两层石岸与固定河埠" unique_id=1920038752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.03, -1.35, 1.58)
+
+[node name="基层" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=1333979459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21, 0)
+material_override = SubResource("StandardMaterial3D_8v4ke")
+mesh = SubResource("BoxMesh_yvmwr")
+
+[node name="地面碰撞" type="StaticBody3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=981629424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="两层石岸与固定河埠/石板铺面4/地面碰撞" unique_id=1471719301]
+shape = SubResource("BoxShape3D_yvx1f")
+
+[node name="青石板" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=860004018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.92, -0.048, -1.472)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板2" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=1202643648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.92, -0.048, -0.736)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板3" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=2003779894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.92, -0.048, -2.220446e-16)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板4" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=954990808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.92, -0.048, 0.736)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板5" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=1272801917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.92, -0.048, 1.472)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板6" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=1134770607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, -0.048, -1.472)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板7" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=1072301658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, -0.048, -0.736)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板8" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=87338094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, -0.048, -2.220446e-16)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板9" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=1261493591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, -0.048, 0.736)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板10" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=1736196279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, -0.048, 1.472)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板11" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=1229777057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, -1.472)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板12" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=1752437292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, -0.736)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板13" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=1070330099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, -2.220446e-16)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板14" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=1024785142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, 0.736)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板15" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=1988106350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, 1.472)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板16" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=1085355278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, -0.048, -1.472)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板17" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=2129911726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, -0.048, -0.736)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板18" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=1475168757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, -0.048, -2.220446e-16)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板19" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=2091638853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, -0.048, 0.736)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板20" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=6805775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, -0.048, 1.472)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板21" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=427602471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.92, -0.048, -1.472)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板22" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=1779466671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.92, -0.048, -0.736)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板23" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=593952673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.92, -0.048, -2.220446e-16)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板24" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=1495902396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.92, -0.048, 0.736)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="青石板25" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面4" unique_id=1177277091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.92, -0.048, 1.472)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_pkwej")
+
+[node name="台地石基5" type="StaticBody3D" parent="两层石岸与固定河埠" unique_id=239438067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61, -2.105, -3.84)
+
+[node name="网格" type="MeshInstance3D" parent="两层石岸与固定河埠/台地石基5" unique_id=901283655]
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_tnssv")
+
+[node name="碰撞形状" type="CollisionShape3D" parent="两层石岸与固定河埠/台地石基5" unique_id=1569222938]
+shape = SubResource("BoxShape3D_8efav")
+
+[node name="石板铺面5" type="Node3D" parent="两层石岸与固定河埠" unique_id=790956382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61, -1.05, -3.84)
+
+[node name="基层" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面5" unique_id=1527667683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21, 0)
+material_override = SubResource("StandardMaterial3D_8v4ke")
+mesh = SubResource("BoxMesh_xxq4y")
+
+[node name="地面碰撞" type="StaticBody3D" parent="两层石岸与固定河埠/石板铺面5" unique_id=266283335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="两层石岸与固定河埠/石板铺面5/地面碰撞" unique_id=1094946434]
+shape = SubResource("BoxShape3D_402dj")
+
+[node name="青石板" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面5" unique_id=583864020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.605, -0.048, -0.7133333)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_2j5dg")
+
+[node name="青石板2" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面5" unique_id=1081577758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.605, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_2j5dg")
+
+[node name="青石板3" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面5" unique_id=1070107889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.605, -0.048, 0.7133333)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_2j5dg")
+
+[node name="青石板4" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面5" unique_id=844868837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.605, -0.048, -0.7133333)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_2j5dg")
+
+[node name="青石板5" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面5" unique_id=1324978543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.605, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_2j5dg")
+
+[node name="青石板6" type="MeshInstance3D" parent="两层石岸与固定河埠/石板铺面5" unique_id=1665857030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.605, -0.048, 0.7133333)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_2j5dg")
+
+[node name="栏柱" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=324167622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.94, 0.39, 0.22)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_0hru0")
+
+[node name="柱脚" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1877490577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.94, 0.028, 0.22)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱2" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=295215884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8459997, 0.39, 0.22)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_0hru0")
+
+[node name="柱脚2" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=501642176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8459997, 0.028, 0.22)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱3" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=258660749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.752, 0.39, 0.22)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_0hru0")
+
+[node name="柱脚3" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=818806500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.752, 0.028, 0.22)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱4" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=754567129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.658, 0.39, 0.22)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_0hru0")
+
+[node name="柱脚4" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=291768719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.658, 0.028, 0.22)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱5" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1596254439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.564, 0.39, 0.22)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_0hru0")
+
+[node name="柱脚5" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1546308677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.564, 0.028, 0.22)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱6" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1052203984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4700003, 0.39, 0.22)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_0hru0")
+
+[node name="柱脚6" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1735175784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4700003, 0.028, 0.22)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="扶手" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=669656870]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -6.205, 0.78, 0.22)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_obkym")
+
+[node name="横挡" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1077084487]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -6.205, 0.3588, 0.22)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_ogt1o")
+
+[node name="路沿碰撞" type="StaticBody3D" parent="两层石岸与固定河埠" unique_id=1892611876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.205, 0.39, 0.22)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="两层石岸与固定河埠/路沿碰撞" unique_id=106423513]
+shape = SubResource("BoxShape3D_6j0gv")
+
+[node name="栏柱7" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1019841340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.94, 0.39, -3.12)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_0hru0")
+
+[node name="柱脚7" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=235461907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.94, 0.028, -3.12)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱8" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=176584985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8459997, 0.39, -3.12)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_0hru0")
+
+[node name="柱脚8" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=331024464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8459997, 0.028, -3.12)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱9" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=730738393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.752, 0.39, -3.12)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_0hru0")
+
+[node name="柱脚9" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1772102871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.752, 0.028, -3.12)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱10" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=978742805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.658, 0.39, -3.12)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_0hru0")
+
+[node name="柱脚10" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=970288262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.658, 0.028, -3.12)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱11" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=2118734190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.564, 0.39, -3.12)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_0hru0")
+
+[node name="柱脚11" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1951378164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.564, 0.028, -3.12)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱12" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=185406967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4700003, 0.39, -3.12)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_0hru0")
+
+[node name="柱脚12" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1821026798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4700003, 0.028, -3.12)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="扶手2" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=2073997705]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -6.205, 0.78, -3.12)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_obkym")
+
+[node name="横挡2" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1020298422]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -6.205, 0.3588, -3.12)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_ogt1o")
+
+[node name="路沿碰撞2" type="StaticBody3D" parent="两层石岸与固定河埠" unique_id=1309467442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.205, 0.39, -3.12)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="两层石岸与固定河埠/路沿碰撞2" unique_id=342106519]
+shape = SubResource("BoxShape3D_6kee7")
+
+[node name="路沿碰撞3" type="StaticBody3D" parent="两层石岸与固定河埠" unique_id=1468119665]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.47, 0.4, -0.165)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="两层石岸与固定河埠/路沿碰撞3" unique_id=523256176]
+shape = SubResource("BoxShape3D_hh7ic")
+
+[node name="路沿碰撞4" type="StaticBody3D" parent="两层石岸与固定河埠" unique_id=2886890]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.47, 0.4, -2.7849998)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="两层石岸与固定河埠/路沿碰撞4" unique_id=1369670244]
+shape = SubResource("BoxShape3D_4xhs0")
+
+[node name="栏柱13" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=16259048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.51, -0.655, -4.82)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_5dap5")
+
+[node name="柱脚13" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=52997368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.51, -1.022, -4.82)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱14" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1300997022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24333334, -0.655, -4.82)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_5dap5")
+
+[node name="柱脚14" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=210229938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24333334, -1.022, -4.82)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱15" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=2112976585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99666667, -0.655, -4.82)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_5dap5")
+
+[node name="柱脚15" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1161037347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99666667, -1.022, -4.82)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱16" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=502828922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -0.655, -4.82)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_5dap5")
+
+[node name="柱脚16" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=2121201277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -1.022, -4.82)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="扶手3" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1147354297]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.62, -0.25999993, -4.82)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_m562g")
+
+[node name="横挡3" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1893196349]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.62, -0.68659997, -4.82)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_oh27l")
+
+[node name="路沿碰撞5" type="StaticBody3D" parent="两层石岸与固定河埠" unique_id=275961700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.655, -4.82)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="两层石岸与固定河埠/路沿碰撞5" unique_id=617821348]
+shape = SubResource("BoxShape3D_h05df")
+
+[node name="栏柱17" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1722117104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -0.63, -4.82)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_e4hmv")
+
+[node name="柱脚17" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=492073482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -1.022, -4.82)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱18" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1670359625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -0.63, -3.855)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_e4hmv")
+
+[node name="柱脚18" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1099765633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -1.022, -3.855)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱19" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=360956410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -0.63, -2.89)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_e4hmv")
+
+[node name="柱脚19" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1966672627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -1.022, -2.89)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="扶手4" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=652058071]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.75, -0.20999998, -3.855)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_mo07d")
+
+[node name="横挡4" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1190261909]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.75, -0.66359997, -3.855)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_n0w6l")
+
+[node name="路沿碰撞6" type="StaticBody3D" parent="两层石岸与固定河埠" unique_id=1529546066]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.75, -0.63, -3.855)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="两层石岸与固定河埠/路沿碰撞6" unique_id=384688107]
+shape = SubResource("BoxShape3D_vtljx")
+
+[node name="栏柱20" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=53674365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, -0.63, -4.82)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_e4hmv")
+
+[node name="柱脚20" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1803844471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, -1.022, -4.82)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱21" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=387969237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, -0.63, -3.855)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_e4hmv")
+
+[node name="柱脚21" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=896026760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, -1.022, -3.855)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱22" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=725721912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, -0.63, -2.89)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_e4hmv")
+
+[node name="柱脚22" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=244706536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, -1.022, -2.89)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="扶手5" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1313140190]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.55, -0.20999998, -3.855)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_mo07d")
+
+[node name="横挡5" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=719704557]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.55, -0.66359997, -3.855)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_n0w6l")
+
+[node name="路沿碰撞7" type="StaticBody3D" parent="两层石岸与固定河埠" unique_id=371201224]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.55, -0.63, -3.855)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="两层石岸与固定河埠/路沿碰撞7" unique_id=206359386]
+shape = SubResource("BoxShape3D_2je70")
+
+[node name="栏柱23" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1807551098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.76, -0.95000005, 3.36)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_vftpx")
+
+[node name="柱脚23" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1300260060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.76, -1.322, 3.36)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱24" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1168224660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6740003, -0.95000005, 3.36)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_vftpx")
+
+[node name="柱脚24" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=965662569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6740003, -1.322, 3.36)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱25" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1141187781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5880003, -0.95000005, 3.36)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_vftpx")
+
+[node name="柱脚25" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=18147438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5880003, -1.322, 3.36)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱26" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1287790350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.502, -0.95000005, 3.36)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_vftpx")
+
+[node name="柱脚26" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=376351922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.502, -1.322, 3.36)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱27" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=724130326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.416, -0.95000005, 3.36)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_vftpx")
+
+[node name="柱脚27" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1943974544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.416, -1.322, 3.36)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱28" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1021385373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.33, -0.95000005, 3.36)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_vftpx")
+
+[node name="柱脚28" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=2137700246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.33, -1.322, 3.36)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="扶手6" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=1816616659]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 7.045, -0.55, 3.36)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_gn6wi")
+
+[node name="横挡6" type="MeshInstance3D" parent="两层石岸与固定河埠" unique_id=40662756]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 7.045, -0.982, 3.36)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_4xpht")
+
+[node name="路沿碰撞8" type="StaticBody3D" parent="两层石岸与固定河埠" unique_id=1634809084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.045, -0.95000005, 3.36)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="两层石岸与固定河埠/路沿碰撞8" unique_id=401679623]
+shape = SubResource("BoxShape3D_sxgye")
+
+[node name="可替换机关" type="Node3D" parent="." unique_id=1017052442]
+
+[node name="水位与浮台" type="Node3D" parent="可替换机关" unique_id=1931531902 node_paths=PackedStringArray("poses", "interaction_marker") instance=ExtResource("2_77aj8")]
+script = ExtResource("3_tdcj3")
+title = "水位与浮台"
+hint = "看水尺和两层石岸。浮台随历史水位一同变化。"
+history_seconds = 420.0
+event_starts = PackedFloat32Array(0, 0.33, 0.7)
+event_names = PackedStringArray("雨前低水", "暴雨涨水", "雨后回落")
+event_evidence = PackedStringArray("石阶露出，浮台处在下方", "水淹过下层，浮台与上层对齐", "退水露出石阶，墙脚仍有高水痕")
+poses = [NodePath("雨前的支渠"), NodePath("暴雨的支渠"), NodePath("退水后的水痕")]
+interaction_offset = Vector3(-0.06, -1.05, -4.04)
+interaction_marker = NodePath("观察点")
+
+[node name="近岸水位观察点" type="Marker3D" parent="可替换机关" unique_id=386597146 node_paths=PackedStringArray("history_object")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.72, 0, -2.42)
+gizmo_extents = 0.55
+script = ExtResource("4_1gtww")
+reach = 1.35
+history_object = NodePath("../水位与浮台")
+
+[node name="观察标记" type="Marker3D" parent="可替换机关/近岸水位观察点" unique_id=1119336407]
+gizmo_extents = 0.55
+
+[node name="观察位置" type="MeshInstance3D" parent="可替换机关/近岸水位观察点/观察标记" unique_id=1039590455]
+transform = Transform3D(1, 0, 0, 0, 0.3, 0, 0, 0, 1, 0, 0.047, 0)
+material_override = SubResource("StandardMaterial3D_uypfx")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_64u2b")
+
+[node name="标牌" type="Label3D" parent="可替换机关/近岸水位观察点/观察标记" unique_id=1986580135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0)
+pixel_size = 0.0030208332
+billboard = 1
+modulate = Color(0.70980394, 0.9411765, 0.85882354, 1)
+text = "水痕"
+font_size = 48
+outline_size = 0
+
+[node name="损坏的检修跨板" type="Node3D" parent="可替换机关" unique_id=1282031489 node_paths=PackedStringArray("poses", "interaction_marker") instance=ExtResource("5_rp0pj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.13, -1.35, 1.57)
+script = ExtResource("3_tdcj3")
+title = "损坏的检修跨板"
+hint = "找板面完整且两头卡住的历史。"
+history_seconds = 420.0
+event_starts = PackedFloat32Array(0, 0.41, 0.68)
+event_names = PackedStringArray("铺板以前", "两端已卡稳", "跨板冲断")
+event_evidence = PackedStringArray("对岸支点空着", "板面接住两个石支点", "只剩两头的断板")
+poses = [NodePath("空支点"), NodePath("跨板架稳"), NodePath("冲断之后")]
+interaction_offset = Vector3(-1.7100002, 0.30000007, -5.01)
+interaction_marker = NodePath("观察点")
+
+[node name="石桥与沿河地标" type="Node3D" parent="." unique_id=23898235]
+
+[node name="渠底外观" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=153548855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, -2.99, 0.57)
+material_override = SubResource("StandardMaterial3D_4i86i")
+mesh = SubResource("BoxMesh_0lqew")
+
+[node name="砌石" type="Node3D" parent="石桥与沿河地标" unique_id=615647244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, -3.08, 3.77)
+
+[node name="墙芯" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1047806133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.035, 0)
+material_override = SubResource("StandardMaterial3D_8v4ke")
+mesh = SubResource("BoxMesh_s8hlk")
+
+[node name="砌块" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=132293250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7308333, 0.207, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块2" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1151999093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7308333, 0.207, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块3" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=580556419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0525, 0.207, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块4" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=2019019363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0525, 0.207, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块5" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=504088802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3741667, 0.207, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块6" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1062190897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3741667, 0.207, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块7" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1065495205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6958333, 0.207, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块8" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1810320981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6958333, 0.207, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块9" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=306276342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0175, 0.207, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块10" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1735357580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0175, 0.207, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块11" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1016781916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33916667, 0.207, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块12" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1384278045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33916667, 0.207, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块13" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=302482335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33916667, 0.207, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块14" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=925200069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33916667, 0.207, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块15" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=324280503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0175, 0.207, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块16" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=588546820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0175, 0.207, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块17" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1440395661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6958333, 0.207, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块18" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=2120004062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6958333, 0.207, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块19" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1895576899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3741667, 0.207, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块20" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1199363573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3741667, 0.207, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块21" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1761081709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0525, 0.207, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块22" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1598941028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0525, 0.207, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块23" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=504134045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7308333, 0.207, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块24" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1844034193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7308333, 0.207, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块25" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1331468742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.92755, 0.621, -0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_0kbkt")
+
+[node name="砌块26" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=507150844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.92755, 0.621, 0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_0kbkt")
+
+[node name="砌块27" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1060398531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4459333, 0.621, -0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块28" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1906143564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4459333, 0.621, 0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块29" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=993046704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7676, 0.621, -0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块30" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1196131047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7676, 0.621, 0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块31" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1115862418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0892668, 0.621, -0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块32" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1047891191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0892668, 0.621, 0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块33" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=416869585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4109334, 0.621, -0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块34" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=968020489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4109334, 0.621, 0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块35" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=850935788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7326, 0.621, -0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块36" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=503324729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7326, 0.621, 0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块37" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1694877845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.054266665, 0.621, -0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块38" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=495672113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.054266665, 0.621, 0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块39" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=838031264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62406665, 0.621, -0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块40" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=2001904437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62406665, 0.621, 0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块41" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=2124469858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3024, 0.621, -0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块42" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1341858925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3024, 0.621, 0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块43" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=700236011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9807333, 0.621, -0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块44" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=406955221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9807333, 0.621, 0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块45" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1582639970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6590667, 0.621, -0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块46" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1560052786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6590667, 0.621, 0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块47" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1027229388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3374, 0.621, -0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块48" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1880925886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3374, 0.621, 0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块49" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=206591139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8732834, 0.621, -0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_dmx05")
+
+[node name="砌块50" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=336097739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8732834, 0.621, 0.223)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_dmx05")
+
+[node name="砌块51" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1380327309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7308333, 1.035, -0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块52" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=2106204387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7308333, 1.035, 0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块53" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=363431722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0525, 1.035, -0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块54" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1976751918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0525, 1.035, 0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块55" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1444760854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3741667, 1.035, -0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块56" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=635163369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3741667, 1.035, 0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块57" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=292703224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6958333, 1.035, -0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块58" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=637638792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6958333, 1.035, 0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块59" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1063244960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0175, 1.035, -0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块60" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1131607074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0175, 1.035, 0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块61" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1791816329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33916667, 1.035, -0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块62" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1135424675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33916667, 1.035, 0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块63" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1834588397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33916667, 1.035, -0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块64" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=985826866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33916667, 1.035, 0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块65" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1774078647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0175, 1.035, -0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块66" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1867583276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0175, 1.035, 0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块67" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1134576570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6958333, 1.035, -0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块68" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1875659169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6958333, 1.035, 0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块69" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=441388973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3741667, 1.035, -0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块70" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=2041957202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3741667, 1.035, 0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块71" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1193914420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0525, 1.035, -0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块72" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1338301897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0525, 1.035, 0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块73" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=118711703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7308333, 1.035, -0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块74" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=405531222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7308333, 1.035, 0.233)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块75" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=2016355320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.92755, 1.449, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_0kbkt")
+
+[node name="砌块76" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1772443491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.92755, 1.449, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_0kbkt")
+
+[node name="砌块77" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1717315948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4459333, 1.449, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块78" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1181859972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4459333, 1.449, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块79" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1099992064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7676, 1.449, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块80" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1632219718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7676, 1.449, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块81" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=2035210600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0892668, 1.449, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块82" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1661034464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0892668, 1.449, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块83" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1053817132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4109334, 1.449, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块84" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1216617171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4109334, 1.449, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块85" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=348300361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7326, 1.449, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块86" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=2092201593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7326, 1.449, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块87" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1657386218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.054266665, 1.449, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块88" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=181193956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.054266665, 1.449, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块89" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1689283643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62406665, 1.449, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块90" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1305658973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62406665, 1.449, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块91" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=19501028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3024, 1.449, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块92" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1623618169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3024, 1.449, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块93" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=743121305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9807333, 1.449, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块94" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1327676330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9807333, 1.449, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块95" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=322409080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6590667, 1.449, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块96" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=675575434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6590667, 1.449, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块97" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=606595657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3374, 1.449, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块98" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=852844635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3374, 1.449, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块99" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=100967023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8732834, 1.449, -0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_dmx05")
+
+[node name="砌块100" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=237038146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8732834, 1.449, 0.213)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_dmx05")
+
+[node name="砌块101" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1989590113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7308333, 1.863, -0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块102" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=508087106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7308333, 1.863, 0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块103" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=558173409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0525, 1.863, -0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块104" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1315438615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0525, 1.863, 0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块105" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=732798966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3741667, 1.863, -0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块106" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=245666100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3741667, 1.863, 0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块107" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=795406462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6958333, 1.863, -0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块108" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1103934025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6958333, 1.863, 0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块109" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=76555430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0175, 1.863, -0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块110" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1919879875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0175, 1.863, 0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块111" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=310049364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33916667, 1.863, -0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块112" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1762462327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33916667, 1.863, 0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块113" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=967513988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33916667, 1.863, -0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块114" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1688304258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33916667, 1.863, 0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块115" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1072327276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0175, 1.863, -0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块116" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=40207822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0175, 1.863, 0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块117" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1524657184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6958333, 1.863, -0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块118" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1956072512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6958333, 1.863, 0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块119" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=2063103076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3741667, 1.863, -0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块120" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=531530167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3741667, 1.863, 0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块121" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1533603852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0525, 1.863, -0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块122" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=969096016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0525, 1.863, 0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块123" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=659186399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7308333, 1.863, -0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="砌块124" type="MeshInstance3D" parent="石桥与沿河地标/砌石" unique_id=1534940255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7308333, 1.863, 0.223)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_27b62")
+
+[node name="渠岸压顶" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=1617940555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, -0.99, 3.77)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_wo5hn")
+
+[node name="堡内石桥" type="Node3D" parent="石桥与沿河地标" unique_id=1063298356 instance=ExtResource("6_3kt02")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -1.28, -5.75)
+
+[node name="岸外水道" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=1286796094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -2.72, -6.02)
+material_override = SubResource("ShaderMaterial_w8q5o")
+mesh = SubResource("BoxMesh_hiqdv")
+
+[node name="砌石2" type="Node3D" parent="石桥与沿河地标" unique_id=767915906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, -1.92, -5.14)
+
+[node name="墙芯" type="StaticBody3D" parent="石桥与沿河地标/砌石2" unique_id=174891991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+
+[node name="网格" type="MeshInstance3D" parent="石桥与沿河地标/砌石2/墙芯" unique_id=2073352386]
+material_override = SubResource("StandardMaterial3D_8v4ke")
+mesh = SubResource("BoxMesh_lt1wf")
+
+[node name="碰撞形状" type="CollisionShape3D" parent="石桥与沿河地标/砌石2/墙芯" unique_id=424447211]
+shape = SubResource("BoxShape3D_b3r6u")
+
+[node name="砌块" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=211652008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6666666, 0.18333334, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块2" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1594288239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6666666, 0.18333334, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块3" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=252119870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.18333334, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块4" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1250838413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.18333334, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块5" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=665114876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33333334, 0.18333334, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块6" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1339767143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33333334, 0.18333334, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块7" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1474061404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33333334, 0.18333334, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块8" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=2062362531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33333334, 0.18333334, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块9" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=614653867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.18333334, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块10" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1815179611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.18333334, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块11" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1597038221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6666666, 0.18333334, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块12" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=827450957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6666666, 0.18333334, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块13" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1589097555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.86, 0.55, -0.413)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_o3108")
+
+[node name="砌块14" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1288004409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.86, 0.55, 0.413)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_o3108")
+
+[node name="砌块15" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=46012917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3866667, 0.55, -0.413)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块16" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1057283292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3866667, 0.55, 0.413)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块17" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=362589517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.55, -0.413)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块18" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1619928826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.55, 0.413)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块19" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1251765373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.053333335, 0.55, -0.413)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块20" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1413432006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.053333335, 0.55, 0.413)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块21" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=895019416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61333334, 0.55, -0.413)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块22" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=2062871222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61333334, 0.55, 0.413)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块23" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=2053015488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28, 0.55, -0.413)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块24" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=2063588036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28, 0.55, 0.413)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块25" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1105258109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8066666, 0.55, -0.413)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_y88yr")
+
+[node name="砌块26" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=111844403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8066666, 0.55, 0.413)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_y88yr")
+
+[node name="砌块27" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1512988860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6666666, 0.9166667, -0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块28" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=783871936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6666666, 0.9166667, 0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块29" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1639927923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.9166667, -0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块30" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=525310388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.9166667, 0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块31" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=781730499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33333334, 0.9166667, -0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块32" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=924581664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33333334, 0.9166667, 0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块33" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1551287486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33333334, 0.9166667, -0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块34" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=611261748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33333334, 0.9166667, 0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块35" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=916233162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.9166667, -0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块36" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=203229686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.9166667, 0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块37" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=574420887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6666666, 0.9166667, -0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块38" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=724918578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6666666, 0.9166667, 0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块39" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=660077913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.86, 1.2833333, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_o3108")
+
+[node name="砌块40" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=854193277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.86, 1.2833333, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_o3108")
+
+[node name="砌块41" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=2046717463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3866667, 1.2833333, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块42" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=530640028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3866667, 1.2833333, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块43" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=426374228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 1.2833333, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块44" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1313203251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 1.2833333, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块45" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=512743995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.053333335, 1.2833333, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块46" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=866033339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.053333335, 1.2833333, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块47" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1262454272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61333334, 1.2833333, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块48" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1772360809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61333334, 1.2833333, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块49" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=601575928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28, 1.2833333, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块50" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=506669727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28, 1.2833333, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块51" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1989084752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8066666, 1.2833333, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_y88yr")
+
+[node name="砌块52" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=279000284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8066666, 1.2833333, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_y88yr")
+
+[node name="砌块53" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1589464218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6666666, 1.65, -0.413)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块54" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1918638845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6666666, 1.65, 0.413)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块55" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=454797545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.65, -0.413)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块56" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=188840174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.65, 0.413)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块57" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=789752965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33333334, 1.65, -0.413)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块58" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1613612902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33333334, 1.65, 0.413)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块59" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=655786534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33333334, 1.65, -0.413)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块60" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=572609178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33333334, 1.65, 0.413)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块61" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1119257495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.65, -0.413)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块62" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=914312119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.65, 0.413)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块63" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1088131452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6666666, 1.65, -0.413)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块64" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=75527824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6666666, 1.65, 0.413)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块65" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1948679571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.86, 2.0166667, -0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_o3108")
+
+[node name="砌块66" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=2056515366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.86, 2.0166667, 0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_o3108")
+
+[node name="砌块67" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=152250679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3866667, 2.0166667, -0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块68" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1437496758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3866667, 2.0166667, 0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块69" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=2130267081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 2.0166667, -0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块70" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1307283173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 2.0166667, 0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块71" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=601718761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.053333335, 2.0166667, -0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块72" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1843638452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.053333335, 2.0166667, 0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块73" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1995294594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61333334, 2.0166667, -0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块74" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1386867947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61333334, 2.0166667, 0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块75" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=1901032544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28, 2.0166667, -0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块76" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=2048994669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28, 2.0166667, 0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_kjv3y")
+
+[node name="砌块77" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=316827522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8066666, 2.0166667, -0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_y88yr")
+
+[node name="砌块78" type="MeshInstance3D" parent="石桥与沿河地标/砌石2" unique_id=815245467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8066666, 2.0166667, 0.423)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_y88yr")
+
+[node name="砌石3" type="Node3D" parent="石桥与沿河地标" unique_id=599871732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.04, -1.72, -5.11)
+
+[node name="墙芯" type="StaticBody3D" parent="石桥与沿河地标/砌石3" unique_id=140458986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.985, 0)
+
+[node name="网格" type="MeshInstance3D" parent="石桥与沿河地标/砌石3/墙芯" unique_id=477554431]
+material_override = SubResource("StandardMaterial3D_8v4ke")
+mesh = SubResource("BoxMesh_njmyq")
+
+[node name="碰撞形状" type="CollisionShape3D" parent="石桥与沿河地标/砌石3/墙芯" unique_id=1560396385]
+shape = SubResource("BoxShape3D_3ggxf")
+
+[node name="砌块" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=179357195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6666666, 0.197, -0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块2" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=22567818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6666666, 0.197, 0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块3" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=116789789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.197, -0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块4" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1763639722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.197, 0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块5" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1329742908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33333334, 0.197, -0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块6" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1028974429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33333334, 0.197, 0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块7" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1239163479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33333334, 0.197, -0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块8" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1243869669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33333334, 0.197, 0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块9" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1200441100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.197, -0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块10" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=214377375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.197, 0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块11" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=739655441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6666666, 0.197, -0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块12" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=172798787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6666666, 0.197, 0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块13" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1504104216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.86, 0.591, -0.393)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_ashsg")
+
+[node name="砌块14" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=337348791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.86, 0.591, 0.393)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_ashsg")
+
+[node name="砌块15" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1373606700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3866667, 0.591, -0.393)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块16" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=565114105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3866667, 0.591, 0.393)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块17" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=2088222919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.591, -0.393)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块18" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1026716787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.591, 0.393)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块19" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=727037325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.053333335, 0.591, -0.393)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块20" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1833202900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.053333335, 0.591, 0.393)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块21" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1064603936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61333334, 0.591, -0.393)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块22" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=527071318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61333334, 0.591, 0.393)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块23" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=124058116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28, 0.591, -0.393)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块24" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=179642308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28, 0.591, 0.393)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块25" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1696103672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8066666, 0.591, -0.393)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_2tpv5")
+
+[node name="砌块26" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1926695449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8066666, 0.591, 0.393)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_2tpv5")
+
+[node name="砌块27" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=2251289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6666666, 0.985, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块28" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1647516166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6666666, 0.985, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块29" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=2137305265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.985, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块30" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=775742300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.985, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块31" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=699602011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33333334, 0.985, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块32" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=716316216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33333334, 0.985, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块33" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1632216416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33333334, 0.985, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块34" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1774303953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33333334, 0.985, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块35" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=471223111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.985, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块36" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1889863107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.985, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块37" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1488444541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6666666, 0.985, -0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块38" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=529503267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6666666, 0.985, 0.403)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块39" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=107677329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.86, 1.379, -0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_ashsg")
+
+[node name="砌块40" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=170982484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.86, 1.379, 0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_ashsg")
+
+[node name="砌块41" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=124416848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3866667, 1.379, -0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块42" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=827421794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3866667, 1.379, 0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块43" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1740486297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 1.379, -0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块44" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1272410904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 1.379, 0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块45" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1578948629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.053333335, 1.379, -0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块46" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=863608746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.053333335, 1.379, 0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块47" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1046904219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61333334, 1.379, -0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块48" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1283562814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61333334, 1.379, 0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块49" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1893561731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28, 1.379, -0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块50" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1622009532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28, 1.379, 0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块51" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=549777666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8066666, 1.379, -0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_2tpv5")
+
+[node name="砌块52" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=482452510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8066666, 1.379, 0.383)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_2tpv5")
+
+[node name="砌块53" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=533903720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6666666, 1.773, -0.393)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块54" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1102083844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6666666, 1.773, 0.393)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块55" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=948081735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.773, -0.393)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块56" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1258419072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.773, 0.393)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块57" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1533650503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33333334, 1.773, -0.393)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块58" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1713996077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33333334, 1.773, 0.393)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块59" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1775900566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33333334, 1.773, -0.393)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块60" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1195411747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33333334, 1.773, 0.393)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块61" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1038223094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.773, -0.393)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块62" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=466640854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.773, 0.393)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块63" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=450620667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6666666, 1.773, -0.393)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="砌块64" type="MeshInstance3D" parent="石桥与沿河地标/砌石3" unique_id=1003865591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6666666, 1.773, 0.393)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_qrj5x")
+
+[node name="墙边花盆" type="Node3D" parent="石桥与沿河地标" unique_id=1148195831 instance=ExtResource("8_m1151")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.47, 0, -2.63)
+
+[node name="旧城导向牌" type="Node3D" parent="石桥与沿河地标" unique_id=705447585 instance=ExtResource("9_1pj6y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.16, -1.35, 2.67)
+
+[node name="临水民居" type="Node3D" parent="石桥与沿河地标" unique_id=2108340724 instance=ExtResource("10_1oo0m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, -1.48, -1.65)
+
+[node name="枝干" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=429476001]
+transform = Transform3D(0.99928856, 0.037714835, 0, -0.037714835, 0.99928856, 0, 0, 0, 1, -6.6749997, -0.43760002, -5.77)
+material_override = SubResource("StandardMaterial3D_rikxx")
+mesh = SubResource("BoxMesh_ltr5o")
+
+[node name="冠叶" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=2111497106]
+transform = Transform3D(1.0488, 0, 0, 0, 0.765624, 0, 0, 0, 1.0488, -6.3434076, 0.0316, -5.77)
+material_override = SubResource("StandardMaterial3D_ikha2")
+mesh = SubResource("SphereMesh_8ytsp")
+
+[node name="冠叶2" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=965264579]
+transform = Transform3D(1.311, 0, 0, 0, 0.95703, 0, 0, 0, 1.311, -7.028384, 0.16960001, -5.4685907)
+material_override = SubResource("StandardMaterial3D_54wjq")
+mesh = SubResource("SphereMesh_3g2ty")
+
+[node name="冠叶3" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=363111307]
+transform = Transform3D(1.0488, 0, 0, 0, 0.765624, 0, 0, 0, 1.0488, -6.669509, 0.30760002, -6.125286)
+material_override = SubResource("StandardMaterial3D_ikha2")
+mesh = SubResource("SphereMesh_hw56j")
+
+[node name="冠叶4" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=1358089075]
+transform = Transform3D(1.311, 0, 0, 0, 0.95703, 0, 0, 0, 1.311, -6.427773, 0.44560003, -5.4170456)
+material_override = SubResource("StandardMaterial3D_54wjq")
+mesh = SubResource("SphereMesh_unqu5")
+
+[node name="冠叶5" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=623516043]
+transform = Transform3D(1.0488, 0, 0, 0, 0.765624, 0, 0, 0, 1.0488, -7.0513773, 0.5835999, -5.8307586)
+material_override = SubResource("StandardMaterial3D_ikha2")
+mesh = SubResource("SphereMesh_n57qk")
+
+[node name="冠叶6" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=755266799]
+transform = Transform3D(1.311, 0, 0, 0, 0.95703, 0, 0, 0, 1.311, -6.325061, 0.72159994, -6.0110497)
+material_override = SubResource("StandardMaterial3D_54wjq")
+mesh = SubResource("SphereMesh_j4re5")
+
+[node name="枝干2" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=1341588138]
+transform = Transform3D(0.99928856, 0.037714835, 0, -0.037714835, 0.99928856, 0, 0, 0, 1, 5.5950003, -0.43760002, -5.77)
+material_override = SubResource("StandardMaterial3D_rikxx")
+mesh = SubResource("BoxMesh_ltr5o")
+
+[node name="冠叶7" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=1380982137]
+transform = Transform3D(1.0488, 0, 0, 0, 0.765624, 0, 0, 0, 1.0488, 5.9265924, 0.0316, -5.77)
+material_override = SubResource("StandardMaterial3D_ikha2")
+mesh = SubResource("SphereMesh_wa755")
+
+[node name="冠叶8" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=1842180034]
+transform = Transform3D(1.311, 0, 0, 0, 0.95703, 0, 0, 0, 1.311, 5.2416153, 0.16960001, -5.4685907)
+material_override = SubResource("StandardMaterial3D_54wjq")
+mesh = SubResource("SphereMesh_0rt6h")
+
+[node name="冠叶9" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=870870043]
+transform = Transform3D(1.0488, 0, 0, 0, 0.765624, 0, 0, 0, 1.0488, 5.600491, 0.30760002, -6.125286)
+material_override = SubResource("StandardMaterial3D_ikha2")
+mesh = SubResource("SphereMesh_umcqe")
+
+[node name="冠叶10" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=567789423]
+transform = Transform3D(1.311, 0, 0, 0, 0.95703, 0, 0, 0, 1.311, 5.842227, 0.44560003, -5.4170456)
+material_override = SubResource("StandardMaterial3D_54wjq")
+mesh = SubResource("SphereMesh_3if3d")
+
+[node name="冠叶11" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=1665995466]
+transform = Transform3D(1.0488, 0, 0, 0, 0.765624, 0, 0, 0, 1.0488, 5.2186227, 0.5835999, -5.8307586)
+material_override = SubResource("StandardMaterial3D_ikha2")
+mesh = SubResource("SphereMesh_fa6on")
+
+[node name="冠叶12" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=996847323]
+transform = Transform3D(1.311, 0, 0, 0, 0.95703, 0, 0, 0, 1.311, 5.944939, 0.72159994, -6.0110497)
+material_override = SubResource("StandardMaterial3D_54wjq")
+mesh = SubResource("SphereMesh_bepy5")
+
+[node name="枝干3" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=1067302211]
+transform = Transform3D(0.99928856, 0.037714835, 0, -0.037714835, 0.99928856, 0, 0, 0, 1, 7.695, -0.43760002, -5.77)
+material_override = SubResource("StandardMaterial3D_rikxx")
+mesh = SubResource("BoxMesh_ltr5o")
+
+[node name="冠叶13" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=1818630008]
+transform = Transform3D(1.0488, 0, 0, 0, 0.765624, 0, 0, 0, 1.0488, 8.026592, 0.0316, -5.77)
+material_override = SubResource("StandardMaterial3D_ikha2")
+mesh = SubResource("SphereMesh_eenhg")
+
+[node name="冠叶14" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=1406158100]
+transform = Transform3D(1.311, 0, 0, 0, 0.95703, 0, 0, 0, 1.311, 7.3416157, 0.16960001, -5.4685907)
+material_override = SubResource("StandardMaterial3D_54wjq")
+mesh = SubResource("SphereMesh_cfvg4")
+
+[node name="冠叶15" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=237313095]
+transform = Transform3D(1.0488, 0, 0, 0, 0.765624, 0, 0, 0, 1.0488, 7.700491, 0.30760002, -6.125286)
+material_override = SubResource("StandardMaterial3D_ikha2")
+mesh = SubResource("SphereMesh_nbil2")
+
+[node name="冠叶16" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=620201667]
+transform = Transform3D(1.311, 0, 0, 0, 0.95703, 0, 0, 0, 1.311, 7.942227, 0.44560003, -5.4170456)
+material_override = SubResource("StandardMaterial3D_54wjq")
+mesh = SubResource("SphereMesh_hd06b")
+
+[node name="冠叶17" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=1297014094]
+transform = Transform3D(1.0488, 0, 0, 0, 0.765624, 0, 0, 0, 1.0488, 7.3186226, 0.5835999, -5.8307586)
+material_override = SubResource("StandardMaterial3D_ikha2")
+mesh = SubResource("SphereMesh_e524c")
+
+[node name="冠叶18" type="MeshInstance3D" parent="石桥与沿河地标" unique_id=2095447252]
+transform = Transform3D(1.311, 0, 0, 0, 0.95703, 0, 0, 0, 1.311, 8.044939, 0.72159994, -6.0110497)
+material_override = SubResource("StandardMaterial3D_54wjq")
+mesh = SubResource("SphereMesh_lvxny")

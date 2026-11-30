@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/fort/stage/surfaces/lacquer.tres" id="wood"]
+
+[sub_resource type="StandardMaterial3D" id="silhouette"]
+albedo_color = Color(0.21, 0.158, 0.109, 1)
+roughness = 0.97
+
+[sub_resource type="BoxMesh" id="panel"]
+size = Vector3(1.20, 0.86, 0.032)
+material = SubResource("silhouette")
+
+[sub_resource type="BoxMesh" id="bar"]
+size = Vector3(1,1,1)
+material = ExtResource("wood")
+
+[node name="朱漆槛窗" type="Node3D"]
+
+[node name="窗心" type="MeshInstance3D" parent="."]
+mesh = SubResource("panel")
+
+[node name="直棂1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.58, 0, 0.035)
+scale = Vector3(0.055, 0.87, 0.045)
+mesh = SubResource("bar")
+
+[node name="直棂2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.34, 0, 0.035)
+scale = Vector3(0.028, 0.87, 0.045)
+mesh = SubResource("bar")
+
+[node name="直棂3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.035)
+scale = Vector3(0.028, 0.87, 0.045)
+mesh = SubResource("bar")
+
+[node name="直棂4" type="MeshInstance3D" parent="."]
+position = Vector3(0.34, 0, 0.035)
+scale = Vector3(0.028, 0.87, 0.045)
+mesh = SubResource("bar")
+
+[node name="直棂5" type="MeshInstance3D" parent="."]
+position = Vector3(0.58, 0, 0.035)
+scale = Vector3(0.055, 0.87, 0.045)
+mesh = SubResource("bar")
+
+[node name="横枋1" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.407, 0.035)
+scale = Vector3(1.2, 0.062, 0.062)
+mesh = SubResource("bar")
+
+[node name="横枋2" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.24, 0.035)
+scale = Vector3(1.2, 0.033, 0.062)
+mesh = SubResource("bar")
+
+[node name="横枋3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.22, 0.035)
+scale = Vector3(1.2, 0.033, 0.062)
+mesh = SubResource("bar")
+
+[node name="横枋4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.405, 0.035)
+scale = Vector3(1.2, 0.062, 0.062)
+mesh = SubResource("bar")
+
+[node name="短棂1_1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.46, -0.325, 0.035)
+scale = Vector3(0.026, 0.145, 0.04)
+mesh = SubResource("bar")
+
+[node name="短棂1_2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.46, 0.31, 0.035)
+scale = Vector3(0.026, 0.145, 0.04)
+mesh = SubResource("bar")
+
+[node name="短棂2_1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.17, -0.325, 0.035)
+scale = Vector3(0.026, 0.145, 0.04)
+mesh = SubResource("bar")
+
+[node name="短棂2_2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.17, 0.31, 0.035)
+scale = Vector3(0.026, 0.145, 0.04)
+mesh = SubResource("bar")
+
+[node name="短棂3_1" type="MeshInstance3D" parent="."]
+position = Vector3(0.17, -0.325, 0.035)
+scale = Vector3(0.026, 0.145, 0.04)
+mesh = SubResource("bar")
+
+[node name="短棂3_2" type="MeshInstance3D" parent="."]
+position = Vector3(0.17, 0.31, 0.035)
+scale = Vector3(0.026, 0.145, 0.04)
+mesh = SubResource("bar")
+
+[node name="短棂4_1" type="MeshInstance3D" parent="."]
+position = Vector3(0.46, -0.325, 0.035)
+scale = Vector3(0.026, 0.145, 0.04)
+mesh = SubResource("bar")
+
+[node name="短棂4_2" type="MeshInstance3D" parent="."]
+position = Vector3(0.46, 0.31, 0.035)
+scale = Vector3(0.026, 0.145, 0.04)
+mesh = SubResource("bar")

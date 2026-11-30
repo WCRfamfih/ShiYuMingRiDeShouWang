@@ -1,0 +1,350 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_4sfob"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1c6jq"]
+albedo_color = Color(0.13333334, 0.18431373, 0.21176471, 1)
+metallic = 0.42
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="BoxMesh_7mb41"]
+size = Vector3(0.42, 2.5, 0.14)
+
+[sub_resource type="Gradient" id="Gradient_l5hry"]
+colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_odonp"]
+frequency = 0.16
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lw3yy"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_odonp")
+color_ramp = SubResource("Gradient_l5hry")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ne3vy"]
+albedo_color = Color(0.8117647, 0.6156863, 0.2627451, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.22
+roughness = 0.72
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_gfvq6"]
+size = Vector3(0.044, 1.55, 0.12)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_0faym"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_4sfob")
+size = Vector3(0.63, 0.39, 2.9)
+bevel = 0.032
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n8sqt"]
+albedo_color = Color(0.45490196, 0.5176471, 0.5294118, 1)
+metallic = 0.56
+roughness = 0.46
+
+[sub_resource type="BoxMesh" id="BoxMesh_d1adb"]
+size = Vector3(0.078, 0.12, 2.94)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4ygm7"]
+size = Vector3(0.27, 2.32, 2.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2qvn1"]
+albedo_color = Color(0.19607843, 0.4627451, 0.45490196, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.34
+roughness = 0.63
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_fqfg0"]
+size = Vector3(0.15, 0.143, 2.68)
+
+[sub_resource type="BoxMesh" id="BoxMesh_liqqx"]
+size = Vector3(0.033, 0.024, 2.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_iuxsp"]
+size = Vector3(0.42, 0.032, 2.71)
+
+[node name="卷帘门" type="Node3D" unique_id=1297516276]
+
+[node name="ShutterTrack" type="Node3D" parent="." unique_id=578172053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -1.36)
+
+[node name="Mesh" type="MeshInstance3D" parent="ShutterTrack" unique_id=1238096677]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_7mb41")
+
+[node name="GuideYellow" type="Node3D" parent="." unique_id=1484812416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21999997, 0.79, -1.36)
+
+[node name="Mesh" type="MeshInstance3D" parent="GuideYellow" unique_id=1521339696]
+material_override = SubResource("StandardMaterial3D_ne3vy")
+mesh = SubResource("BoxMesh_gfvq6")
+
+[node name="ShutterTrack2" type="Node3D" parent="." unique_id=60332451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 1.3599999)
+
+[node name="Mesh" type="MeshInstance3D" parent="ShutterTrack2" unique_id=1730970869]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_7mb41")
+
+[node name="GuideYellow2" type="Node3D" parent="." unique_id=1975899406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21999997, 0.79, 1.3599999)
+
+[node name="Mesh" type="MeshInstance3D" parent="GuideYellow2" unique_id=863033104]
+material_override = SubResource("StandardMaterial3D_ne3vy")
+mesh = SubResource("BoxMesh_gfvq6")
+
+[node name="ShutterHousing" type="Node3D" parent="." unique_id=2004114346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.54, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="ShutterHousing" unique_id=123825291]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("PrimitiveMesh_0faym")
+
+[node name="HousingFlange" type="Node3D" parent="." unique_id=843017830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28999996, 2.73, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="HousingFlange" unique_id=211589515]
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("BoxMesh_d1adb")
+
+[node name="Sign2" type="Label3D" parent="." unique_id=627878526]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.34999996, 2.55, 0)
+pixel_size = 0.0033333334
+modulate = Color(0.95686275, 0.9019608, 0.78431374, 1)
+text = "连锁卷帘门"
+font_size = 48
+outline_size = 0
+
+[node name="ShutterBlock" type="StaticBody3D" parent="." unique_id=93215074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16, 0)
+
+[node name="_CollisionShape3D_56" type="CollisionShape3D" parent="ShutterBlock" unique_id=179259611]
+shape = SubResource("BoxShape3D_4ygm7")
+
+[node name="RolledShutterSlat" type="Node3D" parent="." unique_id=412915074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat" unique_id=2093146998]
+material_override = SubResource("StandardMaterial3D_2qvn1")
+mesh = SubResource("BoxMesh_fqfg0")
+
+[node name="Fold" type="Node3D" parent="RolledShutterSlat" unique_id=1293171795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082, 0.047, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat/Fold" unique_id=1109714752]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_liqqx")
+
+[node name="RolledShutterSlat2" type="Node3D" parent="." unique_id=1124446619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.221, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat2" unique_id=1537109408]
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("BoxMesh_fqfg0")
+
+[node name="Fold" type="Node3D" parent="RolledShutterSlat2" unique_id=1716363257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082, 0.047, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat2/Fold" unique_id=1751264735]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_liqqx")
+
+[node name="RolledShutterSlat3" type="Node3D" parent="." unique_id=1581332623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.372, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat3" unique_id=1846898737]
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("BoxMesh_fqfg0")
+
+[node name="Fold" type="Node3D" parent="RolledShutterSlat3" unique_id=1799194580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082, 0.047, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat3/Fold" unique_id=82724256]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_liqqx")
+
+[node name="RolledShutterSlat4" type="Node3D" parent="." unique_id=943500990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.523, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat4" unique_id=1937745743]
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("BoxMesh_fqfg0")
+
+[node name="Fold" type="Node3D" parent="RolledShutterSlat4" unique_id=563802700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082, 0.047, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat4/Fold" unique_id=641971057]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_liqqx")
+
+[node name="RolledShutterSlat5" type="Node3D" parent="." unique_id=183551551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.674, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat5" unique_id=1758021244]
+material_override = SubResource("StandardMaterial3D_2qvn1")
+mesh = SubResource("BoxMesh_fqfg0")
+
+[node name="Fold" type="Node3D" parent="RolledShutterSlat5" unique_id=1950918450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082, 0.047, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat5/Fold" unique_id=48004182]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_liqqx")
+
+[node name="RolledShutterSlat6" type="Node3D" parent="." unique_id=1682766213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat6" unique_id=2041670295]
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("BoxMesh_fqfg0")
+
+[node name="Fold" type="Node3D" parent="RolledShutterSlat6" unique_id=141213766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082, 0.047, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat6/Fold" unique_id=929828033]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_liqqx")
+
+[node name="RolledShutterSlat7" type="Node3D" parent="." unique_id=1266674215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.976, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat7" unique_id=1375313113]
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("BoxMesh_fqfg0")
+
+[node name="Fold" type="Node3D" parent="RolledShutterSlat7" unique_id=797352915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082, 0.047, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat7/Fold" unique_id=880433112]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_liqqx")
+
+[node name="RolledShutterSlat8" type="Node3D" parent="." unique_id=212514778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.127, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat8" unique_id=386037603]
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("BoxMesh_fqfg0")
+
+[node name="Fold" type="Node3D" parent="RolledShutterSlat8" unique_id=491188982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082, 0.047, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat8/Fold" unique_id=58783696]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_liqqx")
+
+[node name="RolledShutterSlat9" type="Node3D" parent="." unique_id=711910594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.278, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat9" unique_id=1324534214]
+material_override = SubResource("StandardMaterial3D_2qvn1")
+mesh = SubResource("BoxMesh_fqfg0")
+
+[node name="Fold" type="Node3D" parent="RolledShutterSlat9" unique_id=952065772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082, 0.047, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat9/Fold" unique_id=1788397679]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_liqqx")
+
+[node name="RolledShutterSlat10" type="Node3D" parent="." unique_id=12688840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.429, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat10" unique_id=1755864868]
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("BoxMesh_fqfg0")
+
+[node name="Fold" type="Node3D" parent="RolledShutterSlat10" unique_id=436785640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082, 0.047, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat10/Fold" unique_id=116309826]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_liqqx")
+
+[node name="RolledShutterSlat11" type="Node3D" parent="." unique_id=333813137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat11" unique_id=1854117734]
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("BoxMesh_fqfg0")
+
+[node name="Fold" type="Node3D" parent="RolledShutterSlat11" unique_id=1938316494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082, 0.047, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat11/Fold" unique_id=456192124]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_liqqx")
+
+[node name="RolledShutterSlat12" type="Node3D" parent="." unique_id=1093388450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.731, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat12" unique_id=1636507281]
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("BoxMesh_fqfg0")
+
+[node name="Fold" type="Node3D" parent="RolledShutterSlat12" unique_id=1280089416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082, 0.047, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat12/Fold" unique_id=1057695645]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_liqqx")
+
+[node name="RolledShutterSlat13" type="Node3D" parent="." unique_id=574786095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.882, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat13" unique_id=684052211]
+material_override = SubResource("StandardMaterial3D_2qvn1")
+mesh = SubResource("BoxMesh_fqfg0")
+
+[node name="Fold" type="Node3D" parent="RolledShutterSlat13" unique_id=296892165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082, 0.047, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat13/Fold" unique_id=1684598433]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_liqqx")
+
+[node name="RolledShutterSlat14" type="Node3D" parent="." unique_id=1834163176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.033, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat14" unique_id=169257897]
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("BoxMesh_fqfg0")
+
+[node name="Fold" type="Node3D" parent="RolledShutterSlat14" unique_id=338205497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082, 0.047, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat14/Fold" unique_id=1219666197]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_liqqx")
+
+[node name="RolledShutterSlat15" type="Node3D" parent="." unique_id=1942959147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.184, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat15" unique_id=753829916]
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("BoxMesh_fqfg0")
+
+[node name="Fold" type="Node3D" parent="RolledShutterSlat15" unique_id=429468916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082, 0.047, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="RolledShutterSlat15/Fold" unique_id=898909971]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_liqqx")
+
+[node name="ShutterThreshold" type="Node3D" parent="." unique_id=1478628541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="ShutterThreshold" unique_id=1540699446]
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("BoxMesh_iuxsp")

@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/modern/level_base.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/modern/modules/blank.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://assets/fort/brush/stone_paving.tscn" id="3"]
+
+[node name="自制永昌堡关卡" instance=ExtResource("1")]
+follow_camera_size = 11.5
+
+[node name="自制模块" parent="Rooms" index="0" instance=ExtResource("2")]
+title = "自制永昌堡场景"
+description = "在场景树里布置地形、机关和出口，按 F6 试玩。"
+
+[node name="起始路面" type="Node3D" parent="Rooms/自制模块" index="1"]
+
+[node name="西段" parent="Rooms/自制模块/起始路面" instance=ExtResource("3")]
+position = Vector3(-2, 0, 0)
+
+[node name="中段" parent="Rooms/自制模块/起始路面" instance=ExtResource("3")]
+
+[node name="东段" parent="Rooms/自制模块/起始路面" instance=ExtResource("3")]
+position = Vector3(2, 0, 0)
+
+[node name="HUD" parent="." index="5"]
+location_heading = "永昌堡自制关卡"
+
+[editable path="Rooms/自制模块"]

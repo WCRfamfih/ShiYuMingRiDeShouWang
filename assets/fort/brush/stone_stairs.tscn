@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[sub_resource type="Gradient" id="Gradient_nuurw"]
+colors = PackedColorArray(0.6156863, 0.60784316, 0.54509807, 1, 0.74509805, 0.7294118, 0.63529414, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_sr615"]
+seed = -1078810439
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0lenk"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_sr615")
+color_ramp = SubResource("Gradient_nuurw")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_u37jo"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_sr615")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yh0t0"]
+resource_name = "cut_stone"
+albedo_color = Color(0.86, 0.88, 0.86, 1)
+albedo_texture = SubResource("NoiseTexture2D_0lenk")
+roughness = 0.88
+normal_enabled = true
+normal_scale = 0.65
+normal_texture = SubResource("NoiseTexture2D_u37jo")
+uv1_scale = Vector3(2.5, 2.5, 2.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_vjp13"]
+size = Vector3(2, 0.21, 0.332)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j3jun"]
+size = Vector3(2, 0.42, 0.332)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i0f1v"]
+size = Vector3(2, 0.63, 0.332)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7o1bk"]
+size = Vector3(2, 0.84, 0.332)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2lfhx"]
+size = Vector3(2, 1.05, 0.332)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eripi"]
+size = Vector3(2, 1.26, 0.332)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cks5d"]
+size = Vector3(2, 0.19, 2.397749)
+
+[node name="河埠石阶" type="Node3D" unique_id=763110413]
+
+[node name="石阶" type="Node3D" parent="." unique_id=244098878]
+
+[node name="踏步" type="MeshInstance3D" parent="石阶" unique_id=1036485149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, -0.17)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_vjp13")
+
+[node name="踏步2" type="MeshInstance3D" parent="石阶" unique_id=1072867395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, -0.51)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_j3jun")
+
+[node name="踏步3" type="MeshInstance3D" parent="石阶" unique_id=285170856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.315, -0.85)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_i0f1v")
+
+[node name="踏步4" type="MeshInstance3D" parent="石阶" unique_id=806372579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, -1.19)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_7o1bk")
+
+[node name="踏步5" type="MeshInstance3D" parent="石阶" unique_id=575268671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, -1.53)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_2lfhx")
+
+[node name="踏步6" type="MeshInstance3D" parent="石阶" unique_id=166500057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63, -1.87)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_eripi")
+
+[node name="连续碰撞坡面" type="StaticBody3D" parent="石阶" unique_id=1118109904]
+transform = Transform3D(1, 0, 0, 0, 0.850798, -0.52549285, 0, 0.52549285, 0.850798, 0, 0.53, -1.02)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="石阶/连续碰撞坡面" unique_id=1928660283]
+shape = SubResource("BoxShape3D_cks5d")

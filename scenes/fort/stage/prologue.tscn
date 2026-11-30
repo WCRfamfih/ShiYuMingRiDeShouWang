@@ -1,0 +1,584 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/director.gd" id="1_ax527"]
+[ext_resource type="Script" path="res://scripts/stage/cue.gd" id="2_8nmoe"]
+[ext_resource type="PackedScene" path="res://scenes/fort/stage/east_gate_set.tscn" id="3_d4xh2"]
+[ext_resource type="Script" path="res://scripts/stage/fort_atmosphere.gd" id="4_el1ju"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/actors/traveler.tscn" id="5_e5obk"]
+[ext_resource type="Script" path="res://scripts/stage/stage_actor.gd" id="6_elufh"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/actors/watchman.tscn" id="7_cicxe"]
+[ext_resource type="Shader" path="res://assets/fort/stage/defocus.gdshader" id="8_dg7ta"]
+[ext_resource type="AudioStream" path="res://assets/fort/stage/carrion_crow.ogg" id="9_fobnw"]
+
+[sub_resource type="Resource" id="Resource_ninl4"]
+script = ExtResource("2_8nmoe")
+animation = &"落日与入场"
+dialogue_path = "res://data/dialogue/fort_prologue_present.dialogue.json"
+player_anchor = NodePath("角色/女主/头部")
+line_animations = Dictionary[String, StringName]({
+"lantern": &"女主仰望"
+})
+caption_offset = Vector2(373, -11)
+
+[sub_resource type="Resource" id="Resource_8jwuf"]
+script = ExtResource("2_8nmoe")
+animation = &"灯笼与入夜"
+dialogue_path = "res://data/dialogue/fort_prologue_past.dialogue.json"
+player_anchor = NodePath("角色/男主/头部")
+npc_anchor = NodePath("角色/楼内同伴")
+line_animations = Dictionary[String, StringName]({
+"call": &"应声回望"
+})
+caption_offset = Vector2(-390, -14)
+
+[sub_resource type="Resource" id="Resource_jakh5"]
+script = ExtResource("2_8nmoe")
+animation = &"归入城楼"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8dggh"]
+resource_local_to_scene = true
+shader = ExtResource("8_dg7ta")
+shader_parameter/blur = null
+
+[sub_resource type="Animation" id="Animation_hspky"]
+resource_name = "女主仰望"
+length = 1.06
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("角色/女主/头部:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.36, 1.06),
+"transitions": PackedFloat32Array(-1.55, -1.9, 1),
+"update": 0,
+"values": [Vector3(0.11, 0, 0), Vector3(0.17, 0, 0), Vector3(-0.4, 0, -0.08)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("角色/女主:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-1.6, 1),
+"update": 0,
+"values": [Vector3(0, -1.65, 0), Vector3(0, -1.94, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bq8br"]
+resource_name = "应声回望"
+length = 0.7
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("角色/男主/头部:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(-1.6, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.03, 0.53, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ixt1g"]
+resource_name = "归入城楼"
+length = 1.68
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("角色/男主:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.45),
+"transitions": PackedFloat32Array(-1.55, 1),
+"update": 0,
+"values": [Vector3(0.26, 3.71, 1.33), Vector3(0.92, 3.71, 0.44)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("角色/男主:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.33),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -0.63, 0), Vector3(0, -3.88, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("角色/男主:walk_amount")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25, 1.23, 1.46),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.92, 0.92, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("角色/男主:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.47),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("转场/收幕:color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.62, 1.68),
+"transitions": PackedFloat32Array(1, -1.45, 1),
+"update": 0,
+"values": [Color(0.01, 0.02, 0.03, 0), Color(0.01, 0.02, 0.03, 0), Color(0.01, 0.02, 0.03, 0.86)]
+}
+
+[sub_resource type="Animation" id="Animation_n831r"]
+resource_name = "灯笼与入夜"
+length = 7.1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("固定角度镜头:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.2, 3.99, 7.08),
+"transitions": PackedFloat32Array(-1.65, 1, -1.55, 1),
+"update": 0,
+"values": [Vector3(5.6738567, 8.572075, 36.625362), Vector3(4.383857, 11.242075, 36.475365), Vector3(4.383857, 11.242075, 36.475365), Vector3(6.6438565, 10.9720745, 35.685364)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("固定角度镜头:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.26, 4.03, 7.07),
+"transitions": PackedFloat32Array(-1.67, 1, -1.53, 1),
+"update": 0,
+"values": [7.3, 1.98, 1.98, 7.85]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("转场/虚焦:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.61, 4.12),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("转场/虚焦:material:shader_parameter/blur")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.61, 2.52, 2.91, 4.12),
+"transitions": PackedFloat32Array(1, -1.7, 1, -1.65, 1),
+"update": 0,
+"values": [0.0, 0.0, 5.14, 5.14, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("布景:past")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 2.62),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("布景:night")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 2.08, 3.31),
+"transitions": PackedFloat32Array(1, -1.7, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("角色/女主:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 2.58),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("角色/男主:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 2.64),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("角色/男主:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.26, 3.71, 1.33)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("角色/男主:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.63, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("角色/男主:walk_amount")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("角色/男主/头部:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hodvi"]
+resource_name = "落日与入场"
+length = 8.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("固定角度镜头:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.25, 5, 5.62, 8.1),
+"transitions": PackedFloat32Array(1, -1.6, -1.45, -1.52, 1),
+"update": 0,
+"values": [Vector3(-33.709892, 16.4547, 17.858875), Vector3(-33.709892, 16.4547, 17.858875), Vector3(6.6938567, 10.922075, 31.375364), Vector3(6.6938567, 10.922075, 31.375364), Vector3(5.6738567, 8.572075, 36.625362)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("固定角度镜头:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.25, 4.9, 5.63, 8.15),
+"transitions": PackedFloat32Array(1, -1.7, 1, -1.55, 1),
+"update": 0,
+"values": [10.6, 10.6, 16.3, 15.9, 7.3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("布景:past")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("布景:night")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("转场/虚焦:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("转场/虚焦:material:shader_parameter/blur")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("转场/收幕:color")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.01, 0.02, 0.03, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("角色/男主:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("角色/女主:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 4.93),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("角色/女主/头部:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 7.66, 8.28),
+"transitions": PackedFloat32Array(1, -1.7, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0.11, 0, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("角色/女主:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 4.97, 7.67),
+"transitions": PackedFloat32Array(1, -1.5, 1),
+"update": 0,
+"values": [Vector3(-3.7, 0, 5.7), Vector3(-3.7, 0, 5.7), Vector3(-1, 0, 2.26)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("角色/女主:walk_amount")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 4.97, 5.14, 7.45, 7.73),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0, 1.0, 0.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("角色/女主:rotation")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 7.59, 8.24),
+"transitions": PackedFloat32Array(1, -1.8, 1),
+"update": 0,
+"values": [Vector3(0, -3.9, 0), Vector3(0, -3.9, 0), Vector3(0, -1.65, 0)]
+}
+tracks/13/type = "audio"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("乌鸦声")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("9_fobnw")
+}],
+"times": PackedFloat32Array(0.68)
+}
+tracks/13/use_blend = true
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jy18b"]
+_data = {
+&"女主仰望": SubResource("Animation_hspky"),
+&"应声回望": SubResource("Animation_bq8br"),
+&"归入城楼": SubResource("Animation_ixt1g"),
+&"灯笼与入夜": SubResource("Animation_n831r"),
+&"落日与入场": SubResource("Animation_hodvi")
+}
+
+[node name="第一幕_环海楼" type="Node3D" unique_id=1355965127 node_paths=PackedStringArray("camera", "playback", "caption_layer", "ending")]
+script = ExtResource("1_ax527")
+cues = Array[ExtResource("2_8nmoe")]([SubResource("Resource_ninl4"), SubResource("Resource_8jwuf"), SubResource("Resource_jakh5")])
+camera = NodePath("固定角度镜头")
+playback = NodePath("演出时间线")
+caption_layer = NodePath("对白")
+ending = NodePath("对白/结束操作")
+
+[node name="布景" type="Node3D" parent="." unique_id=160172540 node_paths=PackedStringArray("environment_node", "key_light", "backdrop", "present_details", "past_details") instance=ExtResource("3_d4xh2")]
+script = ExtResource("4_el1ju")
+environment_node = NodePath("环境")
+key_light = NodePath("斜照")
+backdrop = NodePath("云海与落日")
+present_details = NodePath("现代陈设")
+past_details = NodePath("过去陈设")
+
+[node name="角色" type="Node3D" parent="." unique_id=666277716]
+
+[node name="女主" type="Node3D" parent="角色" unique_id=981378491 node_paths=PackedStringArray("left_leg", "right_leg", "left_arm", "right_arm") instance=ExtResource("5_e5obk")]
+transform = Transform3D(-0.72593224, 0, 0.68776625, 0, 1, 0, -0.68776625, 0, -0.72593224, -3.7, 0, 5.7)
+script = ExtResource("6_elufh")
+left_leg = NodePath("步伐")
+right_leg = NodePath("步伐2")
+left_arm = NodePath("摆臂")
+right_arm = NodePath("摆臂2")
+
+[node name="男主" type="Node3D" parent="角色" unique_id=642109176 node_paths=PackedStringArray("left_leg", "right_leg", "left_arm", "right_arm") instance=ExtResource("7_cicxe")]
+transform = Transform3D(0.5898601, 0, -0.4300757, 0, 0.73, 0, 0.4300757, 0, 0.5898601, 0.26, 3.71, 1.33)
+visible = false
+script = ExtResource("6_elufh")
+left_leg = NodePath("步伐")
+right_leg = NodePath("步伐2")
+left_arm = NodePath("摆臂")
+right_arm = NodePath("摆臂2")
+
+[node name="楼内同伴" type="Node3D" parent="角色" unique_id=1784286431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.69, 4.96, 0.32)
+
+[node name="固定角度镜头" type="Camera3D" parent="." unique_id=1685787567]
+transform = Transform3D(0.9827518, -0.03401712, 0.1817738, 0, 0.98293626, 0.18394653, -0.18492939, -0.18077378, 0.9659824, -33.709892, 16.4547, 17.858875)
+projection = 1
+current = true
+size = 10.6
+far = 220.0
+
+[node name="转场" type="CanvasLayer" parent="." unique_id=1642235051]
+layer = 2
+
+[node name="虚焦" type="ColorRect" parent="转场" unique_id=54600013]
+visible = false
+material = SubResource("ShaderMaterial_8dggh")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="收幕" type="ColorRect" parent="转场" unique_id=504015704]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.01, 0.02, 0.03, 0)
+
+[node name="对白" type="CanvasLayer" parent="." unique_id=118570528]
+layer = 5
+
+[node name="结束操作" type="CenterContainer" parent="对白" unique_id=479578238]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -89.0
+offset_bottom = -22.0
+
+[node name="按钮" type="HBoxContainer" parent="对白/结束操作" unique_id=2113569657]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="重看" type="Button" parent="对白/结束操作/按钮" unique_id=1073341762]
+custom_minimum_size = Vector2(105, 40)
+layout_mode = 2
+text = "重看序幕"
+
+[node name="返回" type="Button" parent="对白/结束操作/按钮" unique_id=943038215]
+custom_minimum_size = Vector2(105, 40)
+layout_mode = 2
+text = "返回白盒"
+
+[node name="乌鸦声" type="AudioStreamPlayer" parent="." unique_id=741559985]
+volume_db = -14.0
+
+[node name="演出时间线" type="AnimationPlayer" parent="." unique_id=1584812936]
+libraries/ = SubResource("AnimationLibrary_jy18b")
+
+[connection signal="pressed" from="对白/结束操作/按钮/重看" to="." method="restart"]
+[connection signal="pressed" from="对白/结束操作/按钮/返回" to="." method="return_to_whitebox"]

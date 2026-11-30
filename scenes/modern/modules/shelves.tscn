@@ -1,0 +1,2911 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/modern/modules/shelves.gd" id="1_g5o4k"]
+[ext_resource type="Script" path="res://scripts/modern/modern_control_point.gd" id="2_rrx3d"]
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="3_diuc2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jd3ba"]
+albedo_color = Color(0.44313726, 0.89411765, 0.7137255, 1)
+roughness = 0.38
+emission_enabled = true
+emission = Color(0.44313726, 0.89411765, 0.7137255, 1)
+emission_energy_multiplier = 0.32
+
+[sub_resource type="BoxMesh" id="BoxMesh_pquy7"]
+size = Vector3(0.09, 0.05, 1)
+
+[sub_resource type="Gradient" id="Gradient_l5hry"]
+colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_odonp"]
+frequency = 0.16
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lw3yy"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_odonp")
+color_ramp = SubResource("Gradient_l5hry")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t5jka"]
+albedo_color = Color(0.5137255, 0.5686275, 0.5372549, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.84
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_83cnh"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("3_diuc2")
+size = Vector3(17.8, 0.64, 11.6)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rskc1"]
+size = Vector3(17.8, 0.64, 11.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3v3i7"]
+albedo_color = Color(0.65882355, 0.6627451, 0.5921569, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.86
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_hrbqg"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("3_diuc2")
+size = Vector3(3.24, 1.68, 0.36)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6hn5g"]
+size = Vector3(3.24, 1.68, 0.36)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_blvks"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("3_diuc2")
+size = Vector3(4.52, 1.68, 0.36)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w50pv"]
+size = Vector3(4.52, 1.68, 0.36)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_5cb2f"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("3_diuc2")
+size = Vector3(6.22, 1.68, 0.36)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3rllt"]
+size = Vector3(6.22, 1.68, 0.36)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_lhved"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("3_diuc2")
+size = Vector3(0.29, 1.76, 3.58)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bbumg"]
+size = Vector3(0.29, 1.76, 3.58)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_gohoj"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("3_diuc2")
+size = Vector3(17.8, 1.76, 0.24)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wu2mk"]
+size = Vector3(17.8, 1.76, 0.24)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_f6ujy"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("3_diuc2")
+size = Vector3(0.24, 1.6, 11.3)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_06ftb"]
+size = Vector3(0.24, 1.6, 11.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hjhfk"]
+size = Vector3(0.24, 1.6, 11.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5r8yc"]
+albedo_color = Color(0.16078432, 0.21960784, 0.19215687, 1)
+metallic = 0.32
+roughness = 0.51
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_pt8p6"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("3_diuc2")
+size = Vector3(17.8, 0.24, 0.22)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tkgd5"]
+size = Vector3(17.8, 0.24, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g26kf"]
+size = Vector3(0.085, 2.06, 0.43)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_icd5n"]
+size = Vector3(0.085, 2.06, 0.43)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b18vs"]
+size = Vector3(0.085, 2.06, 0.43)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_wq7mo"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("3_diuc2")
+size = Vector3(2.01, 0.26, 0.45)
+bevel = 0.032
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7y3jx"]
+albedo_color = Color(1, 0.8901961, 0.65882355, 1)
+roughness = 0.51
+emission_enabled = true
+emission = Color(1, 0.8901961, 0.65882355, 1)
+emission_energy_multiplier = 0.66
+
+[sub_resource type="BoxMesh" id="BoxMesh_xgcx7"]
+size = Vector3(1.57, 0.039, 0.023)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f438c"]
+size = Vector3(0.085, 2.06, 0.43)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oycge"]
+size = Vector3(0.085, 2.06, 0.43)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ctmr8"]
+albedo_color = Color(0.6156863, 0.9019608, 0.77254903, 1)
+roughness = 0.55
+emission_enabled = true
+emission = Color(0.6156863, 0.9019608, 0.77254903, 1)
+emission_energy_multiplier = 0.57
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_l6yqp"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("3_diuc2")
+size = Vector3(1.97, 2.22, 0.82)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_niocg"]
+size = Vector3(1.97, 2.22, 0.82)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_infkq"]
+albedo_color = Color(0.30980393, 0.3882353, 0.3529412, 1)
+metallic = 0.23
+roughness = 0.48
+
+[sub_resource type="BoxMesh" id="BoxMesh_gky3k"]
+size = Vector3(1.91, 2.15, 0.075)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_civ3n"]
+albedo_color = Color(0.15294118, 0.16862746, 0.16078432, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.85
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_yipuv"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("3_diuc2")
+size = Vector3(1.98, 0.3, 0.866)
+bevel = 0.032
+
+[sub_resource type="BoxMesh" id="BoxMesh_x2e6a"]
+size = Vector3(2.02, 0.108, 0.865)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o26w7"]
+size = Vector3(0.126, 1.99, 0.091)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0edjl"]
+albedo_color = Color(0.67058825, 0.5803922, 0.42352942, 1)
+metallic = 0.53
+roughness = 0.38
+
+[sub_resource type="BoxMesh" id="BoxMesh_maqev"]
+size = Vector3(0.27, 0.08, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y8ptg"]
+size = Vector3(1.76, 0.059, 0.112)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8yurg"]
+albedo_color = Color(0.6509804, 0.5411765, 0.38039216, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.82
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_wei8l"]
+size = Vector3(0.27, 0.32, 0.102)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aecee"]
+albedo_color = Color(0.8745098, 0.8352941, 0.6784314, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.8
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_cbptf"]
+size = Vector3(0.15, 0.068, 0.011)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jf7gf"]
+size = Vector3(0.048, 0.039, 0.014)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cqt0k"]
+albedo_color = Color(0.36862746, 0.4862745, 0.4509804, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.82
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_h5s71"]
+size = Vector3(0.27, 0.386, 0.102)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bx3ma"]
+albedo_color = Color(0.54509807, 0.3882353, 0.33333334, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.82
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_2lpia"]
+size = Vector3(0.27, 0.353, 0.102)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6u4vy"]
+albedo_color = Color(0.5686275, 0.5176471, 0.40392157, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.82
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k4ml2"]
+albedo_color = Color(0.4, 0.44313726, 0.41568628, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.82
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g308k"]
+albedo_color = Color(0.69411767, 0.63529414, 0.5058824, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.82
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_66xvt"]
+size = Vector3(1.43, 0.197, 0.09)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jfe4g"]
+size = Vector3(1.97, 2.22, 0.82)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_230qq"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("3_diuc2")
+size = Vector3(0.88, 0.22, 0.63)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8afic"]
+size = Vector3(0.88, 0.22, 0.63)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_3liub"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("3_diuc2")
+size = Vector3(0.51, 1.1, 0.34)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8123x"]
+size = Vector3(0.51, 1.1, 0.34)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_7vwhb"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("3_diuc2")
+size = Vector3(0.92, 0.61, 0.19)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_orduc"]
+size = Vector3(0.92, 0.61, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xnadp"]
+size = Vector3(0.78, 0.47, 0.013)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u6dvw"]
+size = Vector3(0.075, 0.023, 0.011)
+
+[sub_resource type="BoxMesh" id="BoxMesh_afjol"]
+size = Vector3(0.66, 0.08, 0.22)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_8qfam"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("3_diuc2")
+size = Vector3(1.47, 1.16, 0.82)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7lacq"]
+size = Vector3(1.47, 1.16, 0.82)
+
+[sub_resource type="BoxMesh" id="BoxMesh_epq08"]
+size = Vector3(1.12, 0.043, 0.043)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0pcra"]
+size = Vector3(1.01, 0.094, 0.095)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jf2kr"]
+albedo_color = Color(0.8666667, 0.64705884, 0.30588236, 1)
+roughness = 0.67
+emission_enabled = true
+emission = Color(0.8666667, 0.64705884, 0.30588236, 1)
+emission_energy_multiplier = 0.14
+
+[sub_resource type="BoxMesh" id="BoxMesh_bhhkr"]
+size = Vector3(1.64, 0.024, 0.078)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ydhi4"]
+size = Vector3(0.056, 0.019, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xj7mn"]
+size = Vector3(1.55, 0.024, 0.51)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vl6ki"]
+albedo_color = Color(0.39215687, 0.4, 0.3647059, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.88
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_muiyi"]
+size = Vector3(0.012, 0.006, 11)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xthwx"]
+size = Vector3(17.14, 0.006, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wj1yn"]
+size = Vector3(17.38, 0.03, 0.063)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5euov"]
+size = Vector3(17.37, 0.008, 0.022)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mglpq"]
+size = Vector3(0.025, 0.018, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_85fox"]
+size = Vector3(0.025, 0.018, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_im3o0"]
+size = Vector3(1.82, 0.022, 0.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c5p47"]
+size = Vector3(1.97, 2.22, 0.82)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_66lj6"]
+size = Vector3(1.97, 2.22, 0.82)
+
+[node name="密集档案架" type="Node3D" unique_id=100426641 node_paths=PackedStringArray("west_shelf", "east_shelf", "spawn_point", "camera_focus", "exit_point")]
+script = ExtResource("1_g5o4k")
+west_shelf = NodePath("机关部件/WestArchiveCarriage")
+east_shelf = NodePath("机关部件/EastArchiveCarriage")
+title = "密集档案架"
+description = "左侧检修通道通向控制台，出口在右侧借阅通道之后。先经过右门前的黄线。"
+camera_size = 14.799999762438015
+spawn_point = NodePath("路线标记/起点")
+camera_focus = NodePath("路线标记/镜头焦点")
+exit_point = NodePath("路线标记/出口")
+
+[node name="操作点" type="Node3D" parent="." unique_id=2010814119]
+
+[node name="电动密集档案架" type="Marker3D" parent="操作点" unique_id=64946827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 0, -4.42)
+gizmo_extents = 0.65
+script = ExtResource("2_rrx3d")
+title = "电动密集档案架"
+hint = "观察档案架的滑轨和右门。让架间空隙与右门对齐，再回溯到黄线附近。"
+apply_method = &"_apply_shelf_time"
+readout_method = &"_shelf_readout"
+
+[node name="路线标记" type="Node3D" parent="." unique_id=1987097053]
+
+[node name="起点" type="Marker3D" parent="路线标记" unique_id=28356749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, 3.55)
+gizmo_extents = 0.65
+
+[node name="镜头焦点" type="Marker3D" parent="路线标记" unique_id=1026433461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.10000038)
+gizmo_extents = 0.65
+
+[node name="出口" type="Marker3D" parent="路线标记" unique_id=1950571292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0, -4.75)
+gizmo_extents = 0.65
+
+[node name="ExitIndicator" type="Node3D" parent="路线标记/出口" unique_id=1862947598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56999993, 0.028, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="路线标记/出口/ExitIndicator" unique_id=1282753856]
+material_override = SubResource("StandardMaterial3D_jd3ba")
+mesh = SubResource("BoxMesh_pquy7")
+
+[node name="ExitIndicator2" type="Node3D" parent="路线标记/出口" unique_id=355566497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56999993, 0.028, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="路线标记/出口/ExitIndicator2" unique_id=1156443497]
+material_override = SubResource("StandardMaterial3D_jd3ba")
+mesh = SubResource("BoxMesh_pquy7")
+
+[node name="墙体与地面" type="Node3D" parent="." unique_id=557540756]
+
+[node name="CompactArchiveFoundation" type="StaticBody3D" parent="墙体与地面" unique_id=1151735491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/CompactArchiveFoundation" unique_id=873944534]
+material_override = SubResource("StandardMaterial3D_t5jka")
+mesh = SubResource("PrimitiveMesh_83cnh")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/CompactArchiveFoundation" unique_id=1369060047]
+shape = SubResource("BoxShape3D_rskc1")
+
+[node name="WestFixedWall" type="StaticBody3D" parent="墙体与地面" unique_id=648379671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.28, 0.84, -2.18)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/WestFixedWall" unique_id=1566942461]
+material_override = SubResource("StandardMaterial3D_3v3i7")
+mesh = SubResource("PrimitiveMesh_hrbqg")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/WestFixedWall" unique_id=532836137]
+shape = SubResource("BoxShape3D_6hn5g")
+
+[node name="CentralFixedWall" type="StaticBody3D" parent="墙体与地面" unique_id=648895276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0.84, -2.18)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/CentralFixedWall" unique_id=1041516119]
+material_override = SubResource("StandardMaterial3D_3v3i7")
+mesh = SubResource("PrimitiveMesh_blvks")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/CentralFixedWall" unique_id=833730347]
+shape = SubResource("BoxShape3D_w50pv")
+
+[node name="EastFixedWall" type="StaticBody3D" parent="墙体与地面" unique_id=1973091005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0.84, -2.18)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/EastFixedWall" unique_id=1588339112]
+material_override = SubResource("StandardMaterial3D_3v3i7")
+mesh = SubResource("PrimitiveMesh_5cb2f")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/EastFixedWall" unique_id=1543386490]
+shape = SubResource("BoxShape3D_3rllt")
+
+[node name="ServiceSeparationWall" type="StaticBody3D" parent="墙体与地面" unique_id=1461564613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0.88, -3.96)
+
+[node name="Mesh" type="MeshInstance3D" parent="墙体与地面/ServiceSeparationWall" unique_id=1111356252]
+material_override = SubResource("StandardMaterial3D_3v3i7")
+mesh = SubResource("PrimitiveMesh_lhved")
+
+[node name="Collision" type="CollisionShape3D" parent="墙体与地面/ServiceSeparationWall" unique_id=8621023]
+shape = SubResource("BoxShape3D_bbumg")
+
+[node name="展陈与设备" type="Node3D" parent="." unique_id=2080346108]
+
+[node name="ArchiveRear" type="StaticBody3D" parent="展陈与设备" unique_id=819024588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, -5.67)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/ArchiveRear" unique_id=1685793075]
+material_override = SubResource("StandardMaterial3D_3v3i7")
+mesh = SubResource("PrimitiveMesh_gohoj")
+
+[node name="Collision" type="CollisionShape3D" parent="展陈与设备/ArchiveRear" unique_id=78313876]
+shape = SubResource("BoxShape3D_wu2mk")
+
+[node name="ArchiveSide" type="StaticBody3D" parent="展陈与设备" unique_id=884224283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.78, 0.8, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/ArchiveSide" unique_id=1872927059]
+material_override = SubResource("StandardMaterial3D_3v3i7")
+mesh = SubResource("PrimitiveMesh_f6ujy")
+
+[node name="Collision" type="CollisionShape3D" parent="展陈与设备/ArchiveSide" unique_id=1102572386]
+shape = SubResource("BoxShape3D_06ftb")
+
+[node name="ArchiveSide2" type="StaticBody3D" parent="展陈与设备" unique_id=656117479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.78, 0.8, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/ArchiveSide2" unique_id=383082359]
+material_override = SubResource("StandardMaterial3D_3v3i7")
+mesh = SubResource("PrimitiveMesh_f6ujy")
+
+[node name="Collision" type="CollisionShape3D" parent="展陈与设备/ArchiveSide2" unique_id=590495110]
+shape = SubResource("BoxShape3D_hjhfk")
+
+[node name="ArchiveFront" type="StaticBody3D" parent="展陈与设备" unique_id=912561082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 5.67)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/ArchiveFront" unique_id=1749700116]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("PrimitiveMesh_pt8p6")
+
+[node name="Collision" type="CollisionShape3D" parent="展陈与设备/ArchiveFront" unique_id=1332160622]
+shape = SubResource("BoxShape3D_tkgd5")
+
+[node name="PortalJamb" type="StaticBody3D" parent="展陈与设备" unique_id=849969764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.59, 1.03, -2.16)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/PortalJamb" unique_id=1006213780]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("BoxMesh_g26kf")
+
+[node name="Collision" type="CollisionShape3D" parent="展陈与设备/PortalJamb" unique_id=1794991110]
+shape = SubResource("BoxShape3D_icd5n")
+
+[node name="PortalJamb2" type="StaticBody3D" parent="展陈与设备" unique_id=1403001445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.71, 1.03, -2.16)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/PortalJamb2" unique_id=174672612]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("BoxMesh_g26kf")
+
+[node name="Collision" type="CollisionShape3D" parent="展陈与设备/PortalJamb2" unique_id=285995324]
+shape = SubResource("BoxShape3D_b18vs")
+
+[node name="PortalLintel" type="Node3D" parent="展陈与设备" unique_id=465625881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 2.17, -2.16)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/PortalLintel" unique_id=1222400286]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("PrimitiveMesh_wq7mo")
+
+[node name="PortalLight" type="Node3D" parent="展陈与设备" unique_id=1855925542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 2.13, -1.925)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/PortalLight" unique_id=1815396576]
+material_override = SubResource("StandardMaterial3D_7y3jx")
+mesh = SubResource("BoxMesh_xgcx7")
+
+[node name="Sign" type="Label3D" parent="展陈与设备" unique_id=1754033332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 2.45, -2.03)
+modulate = Color(0.90588236, 0.93333334, 0.9098039, 1)
+text = "检 修"
+font_size = 48
+outline_size = 0
+
+[node name="PortalJamb3" type="StaticBody3D" parent="展陈与设备" unique_id=112217097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.81, 1.03, -2.16)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/PortalJamb3" unique_id=703480039]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("BoxMesh_g26kf")
+
+[node name="Collision" type="CollisionShape3D" parent="展陈与设备/PortalJamb3" unique_id=115082733]
+shape = SubResource("BoxShape3D_f438c")
+
+[node name="PortalJamb4" type="StaticBody3D" parent="展陈与设备" unique_id=1925987553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.69, 1.03, -2.16)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/PortalJamb4" unique_id=1374216101]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("BoxMesh_g26kf")
+
+[node name="Collision" type="CollisionShape3D" parent="展陈与设备/PortalJamb4" unique_id=1292551869]
+shape = SubResource("BoxShape3D_oycge")
+
+[node name="PortalLintel2" type="Node3D" parent="展陈与设备" unique_id=1639292313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 2.17, -2.16)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/PortalLintel2" unique_id=1612944945]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("PrimitiveMesh_wq7mo")
+
+[node name="PortalLight2" type="Node3D" parent="展陈与设备" unique_id=1972162165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 2.13, -1.925)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/PortalLight2" unique_id=1926380824]
+material_override = SubResource("StandardMaterial3D_ctmr8")
+mesh = SubResource("BoxMesh_xgcx7")
+
+[node name="Sign2" type="Label3D" parent="展陈与设备" unique_id=560981412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 2.45, -2.03)
+modulate = Color(0.90588236, 0.93333334, 0.9098039, 1)
+text = "借 阅"
+font_size = 48
+outline_size = 0
+
+[node name="WestParkingCabinet" type="StaticBody3D" parent="展陈与设备" unique_id=1318403478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.03, 1.11, -3.45)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet" unique_id=747146336]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("PrimitiveMesh_l6yqp")
+
+[node name="Collision" type="CollisionShape3D" parent="展陈与设备/WestParkingCabinet" unique_id=1058532554]
+shape = SubResource("BoxShape3D_niocg")
+
+[node name="BackPanel" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1776382223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.385)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BackPanel" unique_id=1679858787]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_gky3k")
+
+[node name="RackBase" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1152000049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.965, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/RackBase" unique_id=289397389]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("PrimitiveMesh_yipuv")
+
+[node name="TopCover" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=269040277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.064, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/TopCover" unique_id=1003456248]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_x2e6a")
+
+[node name="FrontUpright" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=264348120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.91, 0.06, 0.403)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/FrontUpright" unique_id=1576057298]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_o26w7")
+
+[node name="BogieAxleCover" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1410273491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63, -1.072, 0.28)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BogieAxleCover" unique_id=1910259132]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_maqev")
+
+[node name="FrontUpright2" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=762683642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.91, 0.06, 0.403)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/FrontUpright2" unique_id=1124916986]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_o26w7")
+
+[node name="BogieAxleCover2" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1653267202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63, -1.072, 0.28)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BogieAxleCover2" unique_id=2038493264]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_maqev")
+
+[node name="Divider" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=279992042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.79, 0.408)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/Divider" unique_id=1275024647]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_y8ptg")
+
+[node name="BinderSpine" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1164942948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.594, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderSpine" unique_id=728747554]
+material_override = SubResource("StandardMaterial3D_8yurg")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1001669660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/IndexLabel" unique_id=34919486]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=2036237122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderPull" unique_id=1362362872]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine2" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=280612405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.561, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderSpine2" unique_id=1129539313]
+material_override = SubResource("StandardMaterial3D_cqt0k")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel2" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1255994177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/IndexLabel2" unique_id=486310454]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull2" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1214031846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderPull2" unique_id=573875738]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine3" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1742308219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.5775, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderSpine3" unique_id=255788230]
+material_override = SubResource("StandardMaterial3D_bx3ma")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel3" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=353247340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/IndexLabel3" unique_id=266336327]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull3" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1431662593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderPull3" unique_id=1664582549]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine4" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1347734330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.594, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderSpine4" unique_id=441415213]
+material_override = SubResource("StandardMaterial3D_6u4vy")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel4" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=2110699059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/IndexLabel4" unique_id=1816284582]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull4" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1113539054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderPull4" unique_id=1508952854]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine5" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1682540442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.561, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderSpine5" unique_id=185000537]
+material_override = SubResource("StandardMaterial3D_k4ml2")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel5" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=324287317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/IndexLabel5" unique_id=123728205]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull5" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1510182022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderPull5" unique_id=877757962]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="Divider2" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=52440928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0.408)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/Divider2" unique_id=1238512911]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_y8ptg")
+
+[node name="BinderSpine6" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1330266335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.0375, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderSpine6" unique_id=28855417]
+material_override = SubResource("StandardMaterial3D_cqt0k")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel6" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=909269424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/IndexLabel6" unique_id=51387238]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull6" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=513476633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderPull6" unique_id=807835537]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine7" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=90280800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.054, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderSpine7" unique_id=407666673]
+material_override = SubResource("StandardMaterial3D_bx3ma")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel7" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1207303460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/IndexLabel7" unique_id=1389153020]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull7" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1179777840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderPull7" unique_id=919794874]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine8" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1908773287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.021, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderSpine8" unique_id=1884643022]
+material_override = SubResource("StandardMaterial3D_6u4vy")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel8" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=997256654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/IndexLabel8" unique_id=1093487346]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull8" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1187235136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderPull8" unique_id=905722449]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine9" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1854320833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.0375, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderSpine9" unique_id=1622581786]
+material_override = SubResource("StandardMaterial3D_k4ml2")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel9" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1089893451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/IndexLabel9" unique_id=621538819]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull9" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=593146470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderPull9" unique_id=1794350194]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine10" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1357113500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.054, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderSpine10" unique_id=1512805194]
+material_override = SubResource("StandardMaterial3D_g308k")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel10" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=459475146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/IndexLabel10" unique_id=2041569461]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull10" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1009867500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderPull10" unique_id=1634441642]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="Divider3" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=337484613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29, 0.408)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/Divider3" unique_id=175809954]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_y8ptg")
+
+[node name="BinderSpine11" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1556940052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.519, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderSpine11" unique_id=212342733]
+material_override = SubResource("StandardMaterial3D_bx3ma")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel11" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=687711526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/IndexLabel11" unique_id=1068603883]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull11" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=361146155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderPull11" unique_id=19887416]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine12" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=509124504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.5025, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderSpine12" unique_id=2017779110]
+material_override = SubResource("StandardMaterial3D_6u4vy")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel12" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1855205164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/IndexLabel12" unique_id=803679909]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull12" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1392445829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderPull12" unique_id=1435189550]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine13" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1053563190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.486, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderSpine13" unique_id=506309571]
+material_override = SubResource("StandardMaterial3D_k4ml2")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel13" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1180181027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/IndexLabel13" unique_id=146283870]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull13" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1862400166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderPull13" unique_id=331884985]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine14" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1885359642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.519, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderSpine14" unique_id=63194037]
+material_override = SubResource("StandardMaterial3D_g308k")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel14" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=679476919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/IndexLabel14" unique_id=410671086]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull14" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1578131634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderPull14" unique_id=2117242625]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine15" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=2062530312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.5025, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderSpine15" unique_id=188667150]
+material_override = SubResource("StandardMaterial3D_8yurg")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel15" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1256358614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/IndexLabel15" unique_id=1175424926]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull15" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1163923428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/BinderPull15" unique_id=462931978]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="RackPlate" type="Node3D" parent="展陈与设备/WestParkingCabinet" unique_id=1190491452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0.44)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/WestParkingCabinet/RackPlate" unique_id=1637513368]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_66xvt")
+
+[node name="Sign" type="Label3D" parent="展陈与设备/WestParkingCabinet" unique_id=73902944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0.49)
+pixel_size = 0.003125
+modulate = Color(0.90588236, 0.93333334, 0.9098039, 1)
+text = "A · 00"
+font_size = 48
+outline_size = 0
+
+[node name="EastReferenceCabinet" type="StaticBody3D" parent="展陈与设备" unique_id=324640781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.43, 1.11, -3.42)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1884256282]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("PrimitiveMesh_l6yqp")
+
+[node name="Collision" type="CollisionShape3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1089200093]
+shape = SubResource("BoxShape3D_jfe4g")
+
+[node name="BackPanel" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1305970752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.385)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BackPanel" unique_id=1574040859]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_gky3k")
+
+[node name="RackBase" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1564651867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.965, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/RackBase" unique_id=1143095780]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("PrimitiveMesh_yipuv")
+
+[node name="TopCover" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1405733919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.064, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/TopCover" unique_id=1679509284]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_x2e6a")
+
+[node name="FrontUpright" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1365786533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.91, 0.06, 0.403)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/FrontUpright" unique_id=650266990]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_o26w7")
+
+[node name="BogieAxleCover" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1591353874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63, -1.072, 0.28)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BogieAxleCover" unique_id=1304210817]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_maqev")
+
+[node name="FrontUpright2" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=119961527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.91, 0.06, 0.403)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/FrontUpright2" unique_id=558091166]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_o26w7")
+
+[node name="BogieAxleCover2" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=2082982779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63, -1.072, 0.28)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BogieAxleCover2" unique_id=981600789]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_maqev")
+
+[node name="Divider" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1964558861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.79, 0.408)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/Divider" unique_id=2103571748]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_y8ptg")
+
+[node name="BinderSpine" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=964246244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.594, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderSpine" unique_id=101664036]
+material_override = SubResource("StandardMaterial3D_bx3ma")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=2033140093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/IndexLabel" unique_id=2121372203]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=419155597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderPull" unique_id=1041163893]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine2" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=937393250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.561, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderSpine2" unique_id=1571678722]
+material_override = SubResource("StandardMaterial3D_6u4vy")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel2" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1135307441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/IndexLabel2" unique_id=851404315]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull2" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1692997972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderPull2" unique_id=2039371679]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine3" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=978091827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.5775, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderSpine3" unique_id=1178716585]
+material_override = SubResource("StandardMaterial3D_k4ml2")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel3" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=458560435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/IndexLabel3" unique_id=1184466034]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull3" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=281735825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderPull3" unique_id=1015527619]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine4" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1440959379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.594, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderSpine4" unique_id=115932523]
+material_override = SubResource("StandardMaterial3D_g308k")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel4" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1643394048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/IndexLabel4" unique_id=442886107]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull4" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1502436091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderPull4" unique_id=1974201625]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine5" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1691399107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.561, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderSpine5" unique_id=1822192517]
+material_override = SubResource("StandardMaterial3D_8yurg")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel5" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1191373935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/IndexLabel5" unique_id=2147153413]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull5" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=750925269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderPull5" unique_id=1642687170]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="Divider2" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=194753009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0.408)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/Divider2" unique_id=1955514828]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_y8ptg")
+
+[node name="BinderSpine6" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1463146767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.0375, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderSpine6" unique_id=2051901478]
+material_override = SubResource("StandardMaterial3D_6u4vy")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel6" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1102264034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/IndexLabel6" unique_id=1962323200]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull6" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=8540762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderPull6" unique_id=204666337]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine7" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=65332626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.054, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderSpine7" unique_id=1315653730]
+material_override = SubResource("StandardMaterial3D_k4ml2")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel7" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1261808636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/IndexLabel7" unique_id=809620225]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull7" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1056939008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderPull7" unique_id=66759409]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine8" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=2092255574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.021, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderSpine8" unique_id=383452596]
+material_override = SubResource("StandardMaterial3D_g308k")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel8" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=2010215464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/IndexLabel8" unique_id=1918495529]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull8" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=18084421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderPull8" unique_id=328655768]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine9" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1911960791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.0375, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderSpine9" unique_id=599361859]
+material_override = SubResource("StandardMaterial3D_8yurg")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel9" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=958628579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/IndexLabel9" unique_id=1136790211]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull9" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1223577736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderPull9" unique_id=1268051662]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine10" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=851966796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.054, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderSpine10" unique_id=776625670]
+material_override = SubResource("StandardMaterial3D_cqt0k")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel10" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1722763547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/IndexLabel10" unique_id=653513863]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull10" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1053050862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderPull10" unique_id=383176443]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="Divider3" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=889346825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29, 0.408)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/Divider3" unique_id=1319252122]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_y8ptg")
+
+[node name="BinderSpine11" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=179723962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.519, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderSpine11" unique_id=1700074804]
+material_override = SubResource("StandardMaterial3D_k4ml2")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel11" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1849727520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/IndexLabel11" unique_id=2033032873]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull11" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=474917489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderPull11" unique_id=820305413]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine12" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=333317201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.5025, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderSpine12" unique_id=536004321]
+material_override = SubResource("StandardMaterial3D_g308k")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel12" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1578470164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/IndexLabel12" unique_id=1683003595]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull12" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1586322072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderPull12" unique_id=154087651]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine13" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1630289501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.486, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderSpine13" unique_id=2035622159]
+material_override = SubResource("StandardMaterial3D_8yurg")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel13" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1953687461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/IndexLabel13" unique_id=617271072]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull13" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1545943129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderPull13" unique_id=52938505]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine14" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1847404434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.519, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderSpine14" unique_id=783689336]
+material_override = SubResource("StandardMaterial3D_cqt0k")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel14" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=793841093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/IndexLabel14" unique_id=400068240]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull14" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=946976821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderPull14" unique_id=2022885790]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine15" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=275771772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.5025, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderSpine15" unique_id=2105894443]
+material_override = SubResource("StandardMaterial3D_bx3ma")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel15" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1447102380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/IndexLabel15" unique_id=698670718]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull15" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1450238198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/BinderPull15" unique_id=157410004]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="RackPlate" type="Node3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1402769991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0.44)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastReferenceCabinet/RackPlate" unique_id=823605734]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_66xvt")
+
+[node name="Sign" type="Label3D" parent="展陈与设备/EastReferenceCabinet" unique_id=1493262098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0.49)
+pixel_size = 0.003125
+modulate = Color(0.90588236, 0.93333334, 0.9098039, 1)
+text = "B · 03"
+font_size = 48
+outline_size = 0
+
+[node name="ShelfDriveConsole" type="Node3D" parent="展陈与设备" unique_id=66210700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 0, -5.18)
+
+[node name="KioskPlinth" type="StaticBody3D" parent="展陈与设备/ShelfDriveConsole" unique_id=1604636423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/ShelfDriveConsole/KioskPlinth" unique_id=1744684140]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("PrimitiveMesh_230qq")
+
+[node name="Collision" type="CollisionShape3D" parent="展陈与设备/ShelfDriveConsole/KioskPlinth" unique_id=1046928933]
+shape = SubResource("BoxShape3D_8afic")
+
+[node name="KioskStand" type="StaticBody3D" parent="展陈与设备/ShelfDriveConsole" unique_id=629491450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/ShelfDriveConsole/KioskStand" unique_id=129268012]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("PrimitiveMesh_3liub")
+
+[node name="Collision" type="CollisionShape3D" parent="展陈与设备/ShelfDriveConsole/KioskStand" unique_id=1559192574]
+shape = SubResource("BoxShape3D_8123x")
+
+[node name="KioskDisplay" type="StaticBody3D" parent="展陈与设备/ShelfDriveConsole" unique_id=618043277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0.16)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/ShelfDriveConsole/KioskDisplay" unique_id=767012987]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("PrimitiveMesh_7vwhb")
+
+[node name="Collision" type="CollisionShape3D" parent="展陈与设备/ShelfDriveConsole/KioskDisplay" unique_id=1533558744]
+shape = SubResource("BoxShape3D_orduc")
+
+[node name="KioskDisplayGlass" type="Node3D" parent="展陈与设备/ShelfDriveConsole" unique_id=536051495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.39, 0.26)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/ShelfDriveConsole/KioskDisplayGlass" unique_id=418160316]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_xnadp")
+
+[node name="KioskStatusLight" type="Node3D" parent="展陈与设备/ShelfDriveConsole" unique_id=878401535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.345, 1.12, 0.264)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/ShelfDriveConsole/KioskStatusLight" unique_id=161258642]
+material_override = SubResource("StandardMaterial3D_ctmr8")
+mesh = SubResource("BoxMesh_u6dvw")
+
+[node name="KioskControls" type="Node3D" parent="展陈与设备/ShelfDriveConsole" unique_id=75276472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.09, 0.31)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/ShelfDriveConsole/KioskControls" unique_id=190354458]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_afjol")
+
+[node name="Sign" type="Label3D" parent="展陈与设备/ShelfDriveConsole" unique_id=1887623363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.47, 0.264)
+pixel_size = 0.0033333334
+modulate = Color(0.90588236, 0.93333334, 0.9098039, 1)
+text = "轨道控制"
+font_size = 48
+outline_size = 0
+
+[node name="Sign2" type="Label3D" parent="展陈与设备/ShelfDriveConsole" unique_id=1215105390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0.265)
+pixel_size = 0.0033333334
+modulate = Color(0.9490196, 0.76862746, 0.47058824, 1)
+text = "A  ⇄  B"
+font_size = 48
+outline_size = 0
+
+[node name="MotorEnclosure" type="StaticBody3D" parent="展陈与设备" unique_id=1388772006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.29, 0.58, -5.04)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/MotorEnclosure" unique_id=770497712]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("PrimitiveMesh_8qfam")
+
+[node name="Collision" type="CollisionShape3D" parent="展陈与设备/MotorEnclosure" unique_id=1636737582]
+shape = SubResource("BoxShape3D_7lacq")
+
+[node name="MotorVent" type="Node3D" parent="展陈与设备" unique_id=100911828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.29, 0.38, -4.62)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/MotorVent" unique_id=287838856]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("BoxMesh_epq08")
+
+[node name="MotorVent2" type="Node3D" parent="展陈与设备" unique_id=333046548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.29, 0.483, -4.62)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/MotorVent2" unique_id=620634053]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("BoxMesh_epq08")
+
+[node name="MotorVent3" type="Node3D" parent="展陈与设备" unique_id=501718382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.29, 0.586, -4.62)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/MotorVent3" unique_id=684084915]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("BoxMesh_epq08")
+
+[node name="MotorVent4" type="Node3D" parent="展陈与设备" unique_id=136466597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.29, 0.689, -4.62)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/MotorVent4" unique_id=460325169]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("BoxMesh_epq08")
+
+[node name="MotorVent5" type="Node3D" parent="展陈与设备" unique_id=423220510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.29, 0.792, -4.62)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/MotorVent5" unique_id=341863163]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("BoxMesh_epq08")
+
+[node name="MotorVent6" type="Node3D" parent="展陈与设备" unique_id=1136425812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.29, 0.895, -4.62)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/MotorVent6" unique_id=416710111]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("BoxMesh_epq08")
+
+[node name="MotorConduit" type="Node3D" parent="展陈与设备" unique_id=337377856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 1.1, -5.43)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/MotorConduit" unique_id=1885301621]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_0pcra")
+
+[node name="ServiceThreshold" type="Node3D" parent="展陈与设备" unique_id=1554567802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 0.012, -2.54)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/ServiceThreshold" unique_id=1713020580]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_bhhkr")
+
+[node name="EastApproachTape" type="Node3D" parent="展陈与设备" unique_id=1839072985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.01, 0.014, -0.34)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastApproachTape" unique_id=905846436]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_ydhi4")
+
+[node name="EastApproachTape2" type="Node3D" parent="展陈与设备" unique_id=688187699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.49, 0.014, -0.34)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/EastApproachTape2" unique_id=1084004230]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_ydhi4")
+
+[node name="Sign3" type="Label3D" parent="展陈与设备" unique_id=1910400868]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.75, 0.026, 0.52)
+pixel_size = 0.0048958333
+modulate = Color(0.9490196, 0.76862746, 0.47058824, 1)
+text = "借阅通道"
+font_size = 48
+outline_size = 0
+
+[node name="Sign4" type="Label3D" parent="展陈与设备" unique_id=228318948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 1.35, -5.51)
+pixel_size = 0.0070833336
+modulate = Color(0.90588236, 0.93333334, 0.9098039, 1)
+text = "电动密集档案库"
+font_size = 48
+outline_size = 0
+
+[node name="Sign5" type="Label3D" parent="展陈与设备" unique_id=1754512306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 0.91, -5.49)
+pixel_size = 0.0035416668
+modulate = Color(0.9490196, 0.76862746, 0.47058824, 1)
+text = "库区 B  /  COMPACT STORAGE"
+font_size = 48
+outline_size = 0
+
+[node name="ShelfExitMark" type="Node3D" parent="展陈与设备" unique_id=1183432811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0.016, -4.75)
+
+[node name="Mesh" type="MeshInstance3D" parent="展陈与设备/ShelfExitMark" unique_id=692056286]
+material_override = SubResource("StandardMaterial3D_ctmr8")
+mesh = SubResource("BoxMesh_xj7mn")
+
+[node name="Sign6" type="Label3D" parent="展陈与设备" unique_id=22716956]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 2.05, 0.028, -4.28)
+pixel_size = 0.004166667
+modulate = Color(0.90588236, 0.93333334, 0.9098039, 1)
+text = "归档出口"
+font_size = 48
+outline_size = 0
+
+[node name="栏杆与标线" type="Node3D" parent="." unique_id=1514584278]
+
+[node name="TileJoint" type="Node3D" parent="栏杆与标线" unique_id=1462811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.45, 0.004, -0.01)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint" unique_id=1583117823]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_muiyi")
+
+[node name="TileJoint2" type="Node3D" parent="栏杆与标线" unique_id=2126438723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.33, 0.004, -0.01)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint2" unique_id=1914412376]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_muiyi")
+
+[node name="TileJoint3" type="Node3D" parent="栏杆与标线" unique_id=1879931395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.21, 0.004, -0.01)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint3" unique_id=1301942731]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_muiyi")
+
+[node name="TileJoint4" type="Node3D" parent="栏杆与标线" unique_id=263012727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.09, 0.004, -0.01)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint4" unique_id=549043297]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_muiyi")
+
+[node name="TileJoint5" type="Node3D" parent="栏杆与标线" unique_id=483109831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.97, 0.004, -0.01)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint5" unique_id=1306983816]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_muiyi")
+
+[node name="TileJoint6" type="Node3D" parent="栏杆与标线" unique_id=617688752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 0.004, -0.01)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint6" unique_id=257439467]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_muiyi")
+
+[node name="TileJoint7" type="Node3D" parent="栏杆与标线" unique_id=12069590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73, 0.004, -0.01)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint7" unique_id=522672877]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_muiyi")
+
+[node name="TileJoint8" type="Node3D" parent="栏杆与标线" unique_id=1203695327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39, 0.004, -0.01)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint8" unique_id=1725697010]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_muiyi")
+
+[node name="TileJoint9" type="Node3D" parent="栏杆与标线" unique_id=1809819838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.51, 0.004, -0.01)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint9" unique_id=1111440114]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_muiyi")
+
+[node name="TileJoint10" type="Node3D" parent="栏杆与标线" unique_id=1230652203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.63, 0.004, -0.01)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint10" unique_id=624689061]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_muiyi")
+
+[node name="TileJoint11" type="Node3D" parent="栏杆与标线" unique_id=1008948285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.004, -0.01)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint11" unique_id=1870492181]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_muiyi")
+
+[node name="TileJoint12" type="Node3D" parent="栏杆与标线" unique_id=691323828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.87, 0.004, -0.01)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint12" unique_id=25490826]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_muiyi")
+
+[node name="TileJoint13" type="Node3D" parent="栏杆与标线" unique_id=1810141999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.99, 0.004, -0.01)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint13" unique_id=1763682618]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_muiyi")
+
+[node name="TileJoint14" type="Node3D" parent="栏杆与标线" unique_id=312359010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.11, 0.004, -0.01)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint14" unique_id=1623536241]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_muiyi")
+
+[node name="TileJoint15" type="Node3D" parent="栏杆与标线" unique_id=2135327331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.23, 0.004, -0.01)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint15" unique_id=1727309757]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_muiyi")
+
+[node name="TileJoint16" type="Node3D" parent="栏杆与标线" unique_id=1761957321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, -4.39)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint16" unique_id=1138932527]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_xthwx")
+
+[node name="TileJoint17" type="Node3D" parent="栏杆与标线" unique_id=466701322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, -3.27)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint17" unique_id=425293100]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_xthwx")
+
+[node name="TileJoint18" type="Node3D" parent="栏杆与标线" unique_id=1263045633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, -2.15)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint18" unique_id=234693602]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_xthwx")
+
+[node name="TileJoint19" type="Node3D" parent="栏杆与标线" unique_id=631610190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, -1.03)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint19" unique_id=1074757984]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_xthwx")
+
+[node name="TileJoint20" type="Node3D" parent="栏杆与标线" unique_id=2021161729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, 0.09)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint20" unique_id=2099300634]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_xthwx")
+
+[node name="TileJoint21" type="Node3D" parent="栏杆与标线" unique_id=18530811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, 1.21)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint21" unique_id=69778090]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_xthwx")
+
+[node name="TileJoint22" type="Node3D" parent="栏杆与标线" unique_id=1139123576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, 2.33)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint22" unique_id=14444649]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_xthwx")
+
+[node name="TileJoint23" type="Node3D" parent="栏杆与标线" unique_id=588203538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, 3.45)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint23" unique_id=1488425193]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_xthwx")
+
+[node name="TileJoint24" type="Node3D" parent="栏杆与标线" unique_id=1137236043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, 4.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TileJoint24" unique_id=1922708764]
+material_override = SubResource("StandardMaterial3D_vl6ki")
+mesh = SubResource("BoxMesh_xthwx")
+
+[node name="ShelfTrack" type="Node3D" parent="栏杆与标线" unique_id=236369526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, -1.74)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ShelfTrack" unique_id=1474830395]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_wj1yn")
+
+[node name="TrackInset" type="Node3D" parent="栏杆与标线" unique_id=1771286335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.033, -1.74)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackInset" unique_id=1174585745]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_5euov")
+
+[node name="ShelfTrack2" type="Node3D" parent="栏杆与标线" unique_id=1834250448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, -1.11)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/ShelfTrack2" unique_id=1569334477]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_wj1yn")
+
+[node name="TrackInset2" type="Node3D" parent="栏杆与标线" unique_id=155995749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.033, -1.11)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackInset2" unique_id=2121178847]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_5euov")
+
+[node name="TrackMarker" type="Node3D" parent="栏杆与标线" unique_id=1204093706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker" unique_id=1179488357]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_mglpq")
+
+[node name="TrackMarker2" type="Node3D" parent="栏杆与标线" unique_id=1803222317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker2" unique_id=1147079995]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_85fox")
+
+[node name="TrackMarker3" type="Node3D" parent="栏杆与标线" unique_id=1919978288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker3" unique_id=1560075314]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_85fox")
+
+[node name="TrackMarker4" type="Node3D" parent="栏杆与标线" unique_id=1242263770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker4" unique_id=1651036466]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_85fox")
+
+[node name="TrackMarker5" type="Node3D" parent="栏杆与标线" unique_id=1750555913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker5" unique_id=45109618]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_mglpq")
+
+[node name="TrackMarker6" type="Node3D" parent="栏杆与标线" unique_id=321133084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker6" unique_id=1031172151]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_85fox")
+
+[node name="TrackMarker7" type="Node3D" parent="栏杆与标线" unique_id=500338502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker7" unique_id=1064968874]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_85fox")
+
+[node name="TrackMarker8" type="Node3D" parent="栏杆与标线" unique_id=56532090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker8" unique_id=1611818643]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_85fox")
+
+[node name="TrackMarker9" type="Node3D" parent="栏杆与标线" unique_id=1873315753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker9" unique_id=919566961]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_mglpq")
+
+[node name="TrackMarker10" type="Node3D" parent="栏杆与标线" unique_id=1350656278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker10" unique_id=1035302299]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_85fox")
+
+[node name="TrackMarker11" type="Node3D" parent="栏杆与标线" unique_id=1183955667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker11" unique_id=2062356867]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_85fox")
+
+[node name="TrackMarker12" type="Node3D" parent="栏杆与标线" unique_id=1012895116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.881784e-16, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker12" unique_id=1344778545]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_85fox")
+
+[node name="TrackMarker13" type="Node3D" parent="栏杆与标线" unique_id=2042405385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker13" unique_id=463641311]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_mglpq")
+
+[node name="TrackMarker14" type="Node3D" parent="栏杆与标线" unique_id=1392564659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker14" unique_id=1070690706]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_85fox")
+
+[node name="TrackMarker15" type="Node3D" parent="栏杆与标线" unique_id=408343690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker15" unique_id=699258232]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_85fox")
+
+[node name="TrackMarker16" type="Node3D" parent="栏杆与标线" unique_id=650849811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker16" unique_id=2101275541]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_85fox")
+
+[node name="TrackMarker17" type="Node3D" parent="栏杆与标线" unique_id=959970331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker17" unique_id=725351783]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_mglpq")
+
+[node name="TrackMarker18" type="Node3D" parent="栏杆与标线" unique_id=1841246075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker18" unique_id=1321484161]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_85fox")
+
+[node name="TrackMarker19" type="Node3D" parent="栏杆与标线" unique_id=993220706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker19" unique_id=1368584533]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_85fox")
+
+[node name="TrackMarker20" type="Node3D" parent="栏杆与标线" unique_id=1687605901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker20" unique_id=1478889789]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_85fox")
+
+[node name="TrackMarker21" type="Node3D" parent="栏杆与标线" unique_id=1319795154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker21" unique_id=397884676]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_mglpq")
+
+[node name="TrackMarker22" type="Node3D" parent="栏杆与标线" unique_id=571063791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker22" unique_id=381397874]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_85fox")
+
+[node name="TrackMarker23" type="Node3D" parent="栏杆与标线" unique_id=649812152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 0.019, -0.79)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/TrackMarker23" unique_id=733614135]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_85fox")
+
+[node name="EastSafeMarker" type="Node3D" parent="栏杆与标线" unique_id=645406112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.013, 0.08)
+
+[node name="Mesh" type="MeshInstance3D" parent="栏杆与标线/EastSafeMarker" unique_id=1707963047]
+material_override = SubResource("StandardMaterial3D_jf2kr")
+mesh = SubResource("BoxMesh_im3o0")
+
+[node name="机关部件" type="Node3D" parent="." unique_id=267752154]
+
+[node name="WestArchiveCarriage" type="StaticBody3D" parent="机关部件" unique_id=744206510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.25, 1.11, -1.39)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage" unique_id=349191313]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("PrimitiveMesh_l6yqp")
+
+[node name="Collision" type="CollisionShape3D" parent="机关部件/WestArchiveCarriage" unique_id=1224792099]
+shape = SubResource("BoxShape3D_c5p47")
+
+[node name="BackPanel" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1549369045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.385)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BackPanel" unique_id=21592399]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_gky3k")
+
+[node name="RackBase" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=729492080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.965, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/RackBase" unique_id=1212726748]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("PrimitiveMesh_yipuv")
+
+[node name="TopCover" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=2102551287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.064, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/TopCover" unique_id=1968676553]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_x2e6a")
+
+[node name="FrontUpright" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=967918359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.91, 0.06, 0.403)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/FrontUpright" unique_id=736447370]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_o26w7")
+
+[node name="BogieAxleCover" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1774301015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63, -1.072, 0.28)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BogieAxleCover" unique_id=1165629209]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_maqev")
+
+[node name="FrontUpright2" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1309949326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.91, 0.06, 0.403)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/FrontUpright2" unique_id=1866803768]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_o26w7")
+
+[node name="BogieAxleCover2" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=341618011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63, -1.072, 0.28)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BogieAxleCover2" unique_id=198026559]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_maqev")
+
+[node name="Divider" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1719362320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.79, 0.408)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/Divider" unique_id=2059094541]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_y8ptg")
+
+[node name="BinderSpine" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1159238318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.594, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderSpine" unique_id=1848800203]
+material_override = SubResource("StandardMaterial3D_cqt0k")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=795182556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/IndexLabel" unique_id=720490634]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=772266635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderPull" unique_id=464708072]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine2" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=869032755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.561, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderSpine2" unique_id=1853144217]
+material_override = SubResource("StandardMaterial3D_bx3ma")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel2" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=949470223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/IndexLabel2" unique_id=325274881]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull2" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=80696391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderPull2" unique_id=379001020]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine3" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1307522296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.5775, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderSpine3" unique_id=424623581]
+material_override = SubResource("StandardMaterial3D_6u4vy")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel3" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1441520860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/IndexLabel3" unique_id=2137097283]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull3" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=780019865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderPull3" unique_id=455114037]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine4" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=881694928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.594, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderSpine4" unique_id=1588838430]
+material_override = SubResource("StandardMaterial3D_k4ml2")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel4" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=967983117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/IndexLabel4" unique_id=1186658384]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull4" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1807779611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderPull4" unique_id=322492867]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine5" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1748970098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.561, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderSpine5" unique_id=802274364]
+material_override = SubResource("StandardMaterial3D_g308k")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel5" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=634690509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/IndexLabel5" unique_id=1611070210]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull5" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1912954679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderPull5" unique_id=1898435215]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="Divider2" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=121301738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0.408)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/Divider2" unique_id=942898059]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_y8ptg")
+
+[node name="BinderSpine6" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1053426764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.0375, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderSpine6" unique_id=1332246795]
+material_override = SubResource("StandardMaterial3D_bx3ma")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel6" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1071851547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/IndexLabel6" unique_id=2129871611]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull6" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=740665674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderPull6" unique_id=593431112]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine7" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=189170439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.054, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderSpine7" unique_id=1035680940]
+material_override = SubResource("StandardMaterial3D_6u4vy")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel7" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1530709317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/IndexLabel7" unique_id=1576617794]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull7" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=977308032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderPull7" unique_id=805629516]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine8" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1978203540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.021, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderSpine8" unique_id=1010889987]
+material_override = SubResource("StandardMaterial3D_k4ml2")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel8" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1239811237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/IndexLabel8" unique_id=1198222135]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull8" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1529629622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderPull8" unique_id=1305684462]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine9" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=454665547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.0375, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderSpine9" unique_id=2009513988]
+material_override = SubResource("StandardMaterial3D_g308k")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel9" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=312477628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/IndexLabel9" unique_id=530799775]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull9" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=295769150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderPull9" unique_id=1974005336]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine10" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1962519841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.054, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderSpine10" unique_id=1331569569]
+material_override = SubResource("StandardMaterial3D_8yurg")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel10" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1667827974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/IndexLabel10" unique_id=1350345970]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull10" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=492582244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderPull10" unique_id=805267164]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="Divider3" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1661827527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29, 0.408)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/Divider3" unique_id=751937931]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_y8ptg")
+
+[node name="BinderSpine11" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1377071894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.519, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderSpine11" unique_id=186569825]
+material_override = SubResource("StandardMaterial3D_6u4vy")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel11" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=2136616256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/IndexLabel11" unique_id=1219683252]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull11" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=670277314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderPull11" unique_id=24806561]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine12" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1460599284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.5025, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderSpine12" unique_id=1386483069]
+material_override = SubResource("StandardMaterial3D_k4ml2")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel12" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1255566107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/IndexLabel12" unique_id=696881939]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull12" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=493539207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderPull12" unique_id=425747047]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine13" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1735165636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.486, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderSpine13" unique_id=563018989]
+material_override = SubResource("StandardMaterial3D_g308k")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel13" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1828671929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/IndexLabel13" unique_id=1403513534]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull13" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=640956411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderPull13" unique_id=485146663]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine14" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=2085214042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.519, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderSpine14" unique_id=2096406861]
+material_override = SubResource("StandardMaterial3D_8yurg")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel14" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1233000447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/IndexLabel14" unique_id=1720180835]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull14" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=253897378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderPull14" unique_id=510073578]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine15" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=2113467160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.5025, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderSpine15" unique_id=1866446746]
+material_override = SubResource("StandardMaterial3D_cqt0k")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel15" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=21798705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/IndexLabel15" unique_id=71079120]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull15" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=1246716224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/BinderPull15" unique_id=1826633740]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="RackPlate" type="Node3D" parent="机关部件/WestArchiveCarriage" unique_id=805569992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0.44)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/WestArchiveCarriage/RackPlate" unique_id=232343042]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_66xvt")
+
+[node name="Sign" type="Label3D" parent="机关部件/WestArchiveCarriage" unique_id=1980401779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0.49)
+pixel_size = 0.003125
+modulate = Color(0.90588236, 0.93333334, 0.9098039, 1)
+text = "A · 01"
+font_size = 48
+outline_size = 0
+
+[node name="EastArchiveCarriage" type="StaticBody3D" parent="机关部件" unique_id=1679446874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 1.11, -1.39)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage" unique_id=497145154]
+material_override = SubResource("StandardMaterial3D_5r8yc")
+mesh = SubResource("PrimitiveMesh_l6yqp")
+
+[node name="Collision" type="CollisionShape3D" parent="机关部件/EastArchiveCarriage" unique_id=1366638764]
+shape = SubResource("BoxShape3D_66lj6")
+
+[node name="BackPanel" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1233079892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.385)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BackPanel" unique_id=1657547674]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_gky3k")
+
+[node name="RackBase" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1549833352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.965, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/RackBase" unique_id=403201208]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("PrimitiveMesh_yipuv")
+
+[node name="TopCover" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=563161503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.064, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/TopCover" unique_id=1764702062]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_x2e6a")
+
+[node name="FrontUpright" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=815163125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.91, 0.06, 0.403)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/FrontUpright" unique_id=1997000746]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_o26w7")
+
+[node name="BogieAxleCover" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=41845824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63, -1.072, 0.28)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BogieAxleCover" unique_id=609562961]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_maqev")
+
+[node name="FrontUpright2" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1524967253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.91, 0.06, 0.403)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/FrontUpright2" unique_id=1606267124]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_o26w7")
+
+[node name="BogieAxleCover2" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1607723229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63, -1.072, 0.28)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BogieAxleCover2" unique_id=202157143]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_maqev")
+
+[node name="Divider" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=726602318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.79, 0.408)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/Divider" unique_id=572629234]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_y8ptg")
+
+[node name="BinderSpine" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1486318249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.594, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderSpine" unique_id=1360905071]
+material_override = SubResource("StandardMaterial3D_6u4vy")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=2038372241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/IndexLabel" unique_id=491714061]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=2115834561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderPull" unique_id=1931823509]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine2" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1531048820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.561, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderSpine2" unique_id=652431363]
+material_override = SubResource("StandardMaterial3D_k4ml2")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel2" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1251915462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/IndexLabel2" unique_id=1931907831]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull2" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=667177027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderPull2" unique_id=1741914686]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine3" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=508283064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.5775, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderSpine3" unique_id=54868631]
+material_override = SubResource("StandardMaterial3D_g308k")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel3" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=91862897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/IndexLabel3" unique_id=433781216]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull3" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=631034063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderPull3" unique_id=1863991466]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine4" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=404751444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.594, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderSpine4" unique_id=249430113]
+material_override = SubResource("StandardMaterial3D_8yurg")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel4" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1195123108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/IndexLabel4" unique_id=1662312725]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull4" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1951125159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderPull4" unique_id=507087394]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine5" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=963608970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.561, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderSpine5" unique_id=1764609557]
+material_override = SubResource("StandardMaterial3D_cqt0k")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel5" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=595235029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.51, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/IndexLabel5" unique_id=1532440756]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull5" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=63205747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.671, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderPull5" unique_id=364767585]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="Divider2" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1389457414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0.408)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/Divider2" unique_id=117048682]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_y8ptg")
+
+[node name="BinderSpine6" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=886333727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.0375, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderSpine6" unique_id=519970564]
+material_override = SubResource("StandardMaterial3D_k4ml2")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel6" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1905800969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/IndexLabel6" unique_id=536427057]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull6" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=176427382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderPull6" unique_id=337370844]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine7" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=36867353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.054, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderSpine7" unique_id=1734296970]
+material_override = SubResource("StandardMaterial3D_g308k")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel7" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=297067074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/IndexLabel7" unique_id=1710541271]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull7" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=19795607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderPull7" unique_id=36820535]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine8" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=454543159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.021, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderSpine8" unique_id=60874079]
+material_override = SubResource("StandardMaterial3D_8yurg")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel8" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=2028410905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/IndexLabel8" unique_id=367843577]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull8" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1360522091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderPull8" unique_id=705073206]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine9" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=384313723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.0375, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderSpine9" unique_id=1703094510]
+material_override = SubResource("StandardMaterial3D_cqt0k")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel9" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1531268701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/IndexLabel9" unique_id=134755136]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull9" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=408021258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderPull9" unique_id=1445477844]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine10" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1877011071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.054, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderSpine10" unique_id=1814364862]
+material_override = SubResource("StandardMaterial3D_bx3ma")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel10" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=755811170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.03, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/IndexLabel10" unique_id=1465798084]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull10" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=456807675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, -0.131, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderPull10" unique_id=894862704]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="Divider3" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1544346696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29, 0.408)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/Divider3" unique_id=856531238]
+material_override = SubResource("StandardMaterial3D_0edjl")
+mesh = SubResource("BoxMesh_y8ptg")
+
+[node name="BinderSpine11" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=400812728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.519, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderSpine11" unique_id=1634600519]
+material_override = SubResource("StandardMaterial3D_g308k")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel11" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=688882836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/IndexLabel11" unique_id=595864939]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull11" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=873937235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderPull11" unique_id=1640003233]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine12" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=495690021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.5025, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderSpine12" unique_id=882750474]
+material_override = SubResource("StandardMaterial3D_8yurg")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel12" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=639692018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/IndexLabel12" unique_id=327789109]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull12" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=272504316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.335, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderPull12" unique_id=1094709364]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine13" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=2116354555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.486, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderSpine13" unique_id=766557153]
+material_override = SubResource("StandardMaterial3D_cqt0k")
+mesh = SubResource("BoxMesh_wei8l")
+
+[node name="IndexLabel13" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=136387016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/IndexLabel13" unique_id=84930650]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull13" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=853690443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderPull13" unique_id=653798466]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine14" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1068751951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.519, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderSpine14" unique_id=710572642]
+material_override = SubResource("StandardMaterial3D_bx3ma")
+mesh = SubResource("BoxMesh_h5s71")
+
+[node name="IndexLabel14" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=469234623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/IndexLabel14" unique_id=329184099]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull14" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=739975138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderPull14" unique_id=1595976390]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="BinderSpine15" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=303784707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.5025, 0.423)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderSpine15" unique_id=170401601]
+material_override = SubResource("StandardMaterial3D_6u4vy")
+mesh = SubResource("BoxMesh_2lpia")
+
+[node name="IndexLabel15" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1298051648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.57, 0.478)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/IndexLabel15" unique_id=621668516]
+material_override = SubResource("StandardMaterial3D_aecee")
+mesh = SubResource("BoxMesh_cbptf")
+
+[node name="BinderPull15" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1168446461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.409, 0.482)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/BinderPull15" unique_id=1772394282]
+material_override = SubResource("StandardMaterial3D_civ3n")
+mesh = SubResource("BoxMesh_jf7gf")
+
+[node name="RackPlate" type="Node3D" parent="机关部件/EastArchiveCarriage" unique_id=1427987898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0.44)
+
+[node name="Mesh" type="MeshInstance3D" parent="机关部件/EastArchiveCarriage/RackPlate" unique_id=1184948245]
+material_override = SubResource("StandardMaterial3D_infkq")
+mesh = SubResource("BoxMesh_66xvt")
+
+[node name="Sign" type="Label3D" parent="机关部件/EastArchiveCarriage" unique_id=1353967274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0.49)
+pixel_size = 0.003125
+modulate = Color(0.90588236, 0.93333334, 0.9098039, 1)
+text = "B · 02"
+font_size = 48
+outline_size = 0
+
+[node name="照明" type="Node3D" parent="." unique_id=1884634732]
+
+[node name="FillLight" type="OmniLight3D" parent="照明" unique_id=482530080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.32, 2.05, -4.57)
+light_color = Color(0.7294118, 1, 0.8627451, 1)
+light_energy = 3.0
+omni_range = 5.4
+
+[node name="FillLight2" type="OmniLight3D" parent="照明" unique_id=72693002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 2.1, -4.72)
+light_color = Color(0.8352941, 0.972549, 0.8980392, 1)
+light_energy = 2.6
+
+[node name="SpotLight" type="SpotLight3D" parent="照明" unique_id=653688242]
+transform = Transform3D(0.99948525, -0.021822132, 0.023517331, 0, 0.73303264, 0.6801935, -0.03208224, -0.67984337, 0.73265535, 1.88, 3.8, 2.7)
+light_color = Color(1, 0.8627451, 0.57254905, 1)
+light_energy = 3.8
+spot_range = 7.5
+spot_angle = 42.0

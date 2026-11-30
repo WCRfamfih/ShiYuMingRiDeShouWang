@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/modern/modern_module.gd" id="1"]
+
+[node name="自制模块" type="Node3D" node_paths=PackedStringArray("spawn_point", "camera_focus", "exit_point")]
+script = ExtResource("1")
+title = "自制模块"
+description = "移动到出口标记的位置。"
+camera_size = 8.0
+spawn_point = NodePath("路线标记/起点")
+camera_focus = NodePath("路线标记/镜头焦点")
+exit_point = NodePath("路线标记/出口")
+
+[node name="路线标记" type="Node3D" parent="."]
+
+[node name="起点" type="Marker3D" parent="路线标记"]
+position = Vector3(-2.8, 0, 0)
+gizmo_extents = 0.65
+
+[node name="镜头焦点" type="Marker3D" parent="路线标记"]
+gizmo_extents = 0.65
+
+[node name="出口" type="Marker3D" parent="路线标记"]
+position = Vector3(2.8, 0, 0)
+gizmo_extents = 0.65

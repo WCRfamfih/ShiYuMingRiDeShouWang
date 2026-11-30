@@ -1,0 +1,206 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fort/campaign_level.gd" id="level"]
+[ext_resource type="Material" path="res://assets/fort/materials/paving.tres" id="paving"]
+[ext_resource type="Material" path="res://assets/fort/materials/cut_stone.tres" id="cut_stone"]
+[ext_resource type="Material" path="res://assets/fort/materials/plaster.tres" id="plaster"]
+[ext_resource type="Material" path="res://assets/fort/materials/timber.tres" id="timber"]
+[ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="wood"]
+[ext_resource type="PackedScene" path="res://assets/fort/brush/planter.tscn" id="planter"]
+
+[sub_resource type="BoxMesh" id="Resource1"]
+size = Vector3(6.55, 0.54, 3.9)
+material = ExtResource("paving")
+
+[sub_resource type="BoxShape3D" id="Resource2"]
+size = Vector3(6.55, 0.54, 3.9)
+
+[sub_resource type="BoxMesh" id="Resource3"]
+size = Vector3(6.55, 0.77, 0.22)
+material = ExtResource("cut_stone")
+
+[sub_resource type="BoxShape3D" id="Resource4"]
+size = Vector3(6.55, 0.77, 0.22)
+
+[sub_resource type="BoxMesh" id="Resource5"]
+size = Vector3(3.8, 0.54, 2.62)
+material = ExtResource("paving")
+
+[sub_resource type="BoxShape3D" id="Resource6"]
+size = Vector3(3.8, 0.54, 2.62)
+
+[sub_resource type="BoxMesh" id="Resource7"]
+size = Vector3(3.8, 0.77, 0.22)
+material = ExtResource("cut_stone")
+
+[sub_resource type="BoxShape3D" id="Resource8"]
+size = Vector3(3.8, 0.77, 0.22)
+
+[sub_resource type="BoxMesh" id="Resource9"]
+size = Vector3(0.14, 0.76, 2.58)
+material = ExtResource("cut_stone")
+
+[sub_resource type="BoxShape3D" id="Resource10"]
+size = Vector3(0.14, 0.76, 2.58)
+
+[sub_resource type="StandardMaterial3D" id="Resource11"]
+shading_mode = 0
+albedo_color = Color(0.34, 0.93, 0.79, 1)
+
+[sub_resource type="TorusMesh" id="Resource12"]
+inner_radius = 0.25
+outer_radius = 0.32
+rings = 18
+ring_segments = 8
+material = SubResource("Resource11")
+
+[sub_resource type="StandardMaterial3D" id="Resource13"]
+shading_mode = 0
+albedo_color = Color(1, 0.71, 0.28, 1)
+
+[sub_resource type="TorusMesh" id="Resource14"]
+inner_radius = 0.25
+outer_radius = 0.32
+rings = 18
+ring_segments = 8
+material = SubResource("Resource13")
+
+[node name="Level01" type="Node3D" node_paths=PackedStringArray("spawn_point", "camera_focus", "exit_point", "future_set", "past_set")]
+script = ExtResource("level")
+title = "落下石台"
+description = "走下石台，试着回到高处。"
+opening_monologue_ref = "7796dd63-d25f-4ef5-9438-f4618bd267e7/ac0cb71d-f989-5920-b9b2-07ab4a43efd0"
+spawn_point = NodePath("Markers/起点")
+camera_focus = NodePath("Markers/起点")
+exit_point = NodePath("Markers/出口")
+future_set = NodePath("Present")
+past_set = NodePath("Past")
+requires_rewind = true
+rewind_minimum_rise = 0.9
+
+[node name="Terrain" type="Node3D" parent="."]
+
+[node name="Mechanisms" type="Node3D" parent="."]
+
+[node name="Past" type="Node3D" parent="."]
+
+[node name="Present" type="Node3D" parent="."]
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Dressing" type="Node3D" parent="."]
+
+[node name="初始高地" type="StaticBody3D" parent="Terrain"]
+position = Vector3(-1.025, -0.27, -0.4)
+
+[node name="铺面" type="MeshInstance3D" parent="Terrain/初始高地"]
+mesh = SubResource("Resource1")
+
+[node name="碰撞" type="CollisionShape3D" parent="Terrain/初始高地"]
+shape = SubResource("Resource2")
+
+[node name="初始高地围墙" type="StaticBody3D" parent="Terrain"]
+position = Vector3(-1.025, 0.385, -2.32)
+
+[node name="铺面" type="MeshInstance3D" parent="Terrain/初始高地围墙"]
+mesh = SubResource("Resource3")
+
+[node name="碰撞" type="CollisionShape3D" parent="Terrain/初始高地围墙"]
+shape = SubResource("Resource4")
+
+[node name="落脚的低地" type="StaticBody3D" parent="Terrain"]
+position = Vector3(0.35, -1.75, 2.81)
+
+[node name="铺面" type="MeshInstance3D" parent="Terrain/落脚的低地"]
+mesh = SubResource("Resource5")
+
+[node name="碰撞" type="CollisionShape3D" parent="Terrain/落脚的低地"]
+shape = SubResource("Resource6")
+
+[node name="低地围挡" type="StaticBody3D" parent="Terrain"]
+position = Vector3(0.35, -1.095, 4.1)
+
+[node name="铺面" type="MeshInstance3D" parent="Terrain/低地围挡"]
+mesh = SubResource("Resource7")
+
+[node name="碰撞" type="CollisionShape3D" parent="Terrain/低地围挡"]
+shape = SubResource("Resource8")
+
+[node name="低地左墙" type="StaticBody3D" parent="Terrain"]
+position = Vector3(-1.5, -1.1, 2.8)
+
+[node name="铺面" type="MeshInstance3D" parent="Terrain/低地左墙"]
+mesh = SubResource("Resource9")
+
+[node name="碰撞" type="CollisionShape3D" parent="Terrain/低地左墙"]
+shape = SubResource("Resource10")
+
+[node name="低地右墙" type="StaticBody3D" parent="Terrain"]
+position = Vector3(2.2, -1.1, 2.8)
+
+[node name="铺面" type="MeshInstance3D" parent="Terrain/低地右墙"]
+mesh = SubResource("Resource9")
+
+[node name="碰撞" type="CollisionShape3D" parent="Terrain/低地右墙"]
+shape = SubResource("Resource10")
+
+[node name="落下的位置" type="Marker3D" parent="Markers"]
+position = Vector3(0.8, -1.48, 2.92)
+
+[node name="地面标记" type="MeshInstance3D" parent="Markers/落下的位置"]
+position = Vector3(0, 0.027, 0)
+scale = Vector3(1, 0.27, 1)
+cast_shadow = 0
+mesh = SubResource("Resource12")
+
+[node name="提示" type="Label3D" parent="Markers/落下的位置"]
+position = Vector3(0, 0.42, 0)
+billboard = 1
+pixel_size = 0.0044
+font_size = 29
+outline_size = 6
+modulate = Color(0.34, 0.93, 0.79, 1)
+text = "回溯到高处"
+
+[node name="高地边缘" type="Marker3D" parent="Markers"]
+position = Vector3(0.6, 0, 0.95)
+
+[node name="地面标记" type="MeshInstance3D" parent="Markers/高地边缘"]
+position = Vector3(0, 0.027, 0)
+scale = Vector3(1, 0.27, 1)
+cast_shadow = 0
+mesh = SubResource("Resource12")
+
+[node name="提示" type="Label3D" parent="Markers/高地边缘"]
+position = Vector3(0, 0.42, 0)
+billboard = 1
+pixel_size = 0.0044
+font_size = 29
+outline_size = 6
+modulate = Color(0.34, 0.93, 0.79, 1)
+text = "沿石台边缘下去"
+
+[node name="起点" type="Marker3D" parent="Markers"]
+position = Vector3(0.25, 0, 0)
+
+[node name="出口" type="Marker3D" parent="Markers"]
+position = Vector3(-3.02, 0, -0.35)
+
+[node name="地面标记" type="MeshInstance3D" parent="Markers/出口"]
+position = Vector3(0, 0.027, 0)
+scale = Vector3(1, 0.27, 1)
+cast_shadow = 0
+mesh = SubResource("Resource14")
+
+[node name="提示" type="Label3D" parent="Markers/出口"]
+position = Vector3(0, 0.42, 0)
+billboard = 1
+pixel_size = 0.0044
+font_size = 29
+outline_size = 6
+modulate = Color(1, 0.71, 0.28, 1)
+text = "终点"
+
+[node name="高处花盆" parent="Dressing" instance=ExtResource("planter")]
+position = Vector3(-3.7, 0, 0.55)
+rotation_degrees = Vector3(0, 0, 0)

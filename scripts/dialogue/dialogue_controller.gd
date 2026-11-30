@@ -183,7 +183,7 @@ func _move_camera(target: Vector3, size: float, duration: float) -> void:
 
 
 func _can_talk(player: CharacterBody3D) -> bool:
-	if player.global_position.distance_squared_to(npc.global_position) > INTERACTION_RANGE * INTERACTION_RANGE:
+	if player.movement_locked or player.global_position.distance_squared_to(npc.global_position) > INTERACTION_RANGE * INTERACTION_RANGE:
 		return false
 	var eye := Vector3.UP * 0.95
 	var query := PhysicsRayQueryParameters3D.create(player.global_position + eye, npc.global_position + eye)

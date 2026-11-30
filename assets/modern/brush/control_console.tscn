@@ -1,0 +1,210 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_m1wju"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u44cx"]
+albedo_color = Color(0.13333334, 0.18431373, 0.21176471, 1)
+metallic = 0.42
+roughness = 0.55
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_0xqou"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_m1wju")
+size = Vector3(1.26, 0.17, 0.72)
+bevel = 0.032
+
+[sub_resource type="Gradient" id="Gradient_l5hry"]
+colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_odonp"]
+frequency = 0.16
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lw3yy"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_odonp")
+color_ramp = SubResource("Gradient_l5hry")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t8wkk"]
+albedo_color = Color(0.19607843, 0.4627451, 0.45490196, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.34
+roughness = 0.63
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_x0pxs"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_m1wju")
+size = Vector3(1.09, 0.89, 0.63)
+bevel = 0.032
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_yviro"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_m1wju")
+size = Vector3(1.19, 0.32, 0.55)
+bevel = 0.032
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_utmss"]
+albedo_color = Color(0.29803923, 0.80784315, 0.74509805, 1)
+metallic = 0.11
+roughness = 0.43
+emission_enabled = true
+emission = Color(0.29803923, 0.80784315, 0.74509805, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_e6u1q"]
+size = Vector3(0.99, 0.185, 0.033)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n5bjg"]
+size = Vector3(0.63, 0.095, 0.035)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_31dgv"]
+albedo_color = Color(0.5647059, 0.24705882, 0.1882353, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.28
+roughness = 0.73
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ml0d2"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.06
+radial_segments = 18
+rings = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_616kr"]
+albedo_color = Color(0.8117647, 0.6156863, 0.2627451, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.22
+roughness = 0.72
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_igwtu"]
+top_radius = 0.039
+bottom_radius = 0.039
+height = 0.037
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_21lk0"]
+top_radius = 0.039
+bottom_radius = 0.039
+height = 0.037
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kam62"]
+top_radius = 0.039
+bottom_radius = 0.039
+height = 0.037
+radial_segments = 18
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p7tse"]
+top_radius = 0.039
+bottom_radius = 0.039
+height = 0.037
+radial_segments = 18
+rings = 2
+
+[node name="货梯控制台外壳" type="Node3D" unique_id=1454846629]
+
+[node name="TimeControlConsole" type="Node3D" parent="." unique_id=1889347810]
+
+[node name="ConsoleFoot" type="Node3D" parent="TimeControlConsole" unique_id=160525820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="TimeControlConsole/ConsoleFoot" unique_id=811574930]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_0xqou")
+
+[node name="ConsoleHousing" type="Node3D" parent="TimeControlConsole" unique_id=1650742522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="TimeControlConsole/ConsoleHousing" unique_id=303203422]
+material_override = SubResource("StandardMaterial3D_t8wkk")
+mesh = SubResource("PrimitiveMesh_x0pxs")
+
+[node name="ConsoleBackFrame" type="Node3D" parent="TimeControlConsole" unique_id=2010839571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.055)
+
+[node name="Mesh" type="MeshInstance3D" parent="TimeControlConsole/ConsoleBackFrame" unique_id=1553347705]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("PrimitiveMesh_yviro")
+
+[node name="Readout" type="Node3D" parent="TimeControlConsole" unique_id=1347820624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0.239)
+
+[node name="Mesh" type="MeshInstance3D" parent="TimeControlConsole/Readout" unique_id=1328819590]
+material_override = SubResource("StandardMaterial3D_utmss")
+mesh = SubResource("BoxMesh_e6u1q")
+
+[node name="Sign" type="Label3D" parent="TimeControlConsole" unique_id=923569098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0.263)
+pixel_size = 0.0027708334
+modulate = Color(0.12156863, 0.20392157, 0.23529412, 1)
+text = "货梯位姿"
+font_size = 48
+outline_size = 0
+
+[node name="ConsoleBadge" type="Node3D" parent="TimeControlConsole" unique_id=1626949880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.58, 0.327)
+
+[node name="Mesh" type="MeshInstance3D" parent="TimeControlConsole/ConsoleBadge" unique_id=1396255441]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_n5bjg")
+
+[node name="Sign2" type="Label3D" parent="TimeControlConsole" unique_id=1332307051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.58, 0.35)
+pixel_size = 0.0015208333
+modulate = Color(0.95686275, 0.9019608, 0.78431374, 1)
+text = "TIMELINE"
+font_size = 48
+outline_size = 0
+
+[node name="EmergencyStop" type="MeshInstance3D" parent="TimeControlConsole" unique_id=1495735160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41, 0.95, 0.18)
+material_override = SubResource("StandardMaterial3D_31dgv")
+mesh = SubResource("CylinderMesh_ml0d2")
+
+[node name="ConsoleButton" type="MeshInstance3D" parent="TimeControlConsole" unique_id=1330393162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.949, 0.22)
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("CylinderMesh_igwtu")
+
+[node name="ConsoleButton2" type="MeshInstance3D" parent="TimeControlConsole" unique_id=1366647073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.949, 0.22)
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("CylinderMesh_21lk0")
+
+[node name="ConsoleButton3" type="MeshInstance3D" parent="TimeControlConsole" unique_id=153088393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.949, 0.22)
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("CylinderMesh_kam62")
+
+[node name="ConsoleButton4" type="MeshInstance3D" parent="TimeControlConsole" unique_id=1556943262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.949, 0.22)
+material_override = SubResource("StandardMaterial3D_616kr")
+mesh = SubResource("CylinderMesh_p7tse")

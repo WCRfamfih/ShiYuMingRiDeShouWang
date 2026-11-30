@@ -1,0 +1,236 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_l684w"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hye8h"]
+albedo_color = Color(0.22745098, 0.4117647, 0.45490196, 1)
+metallic = 0.45
+roughness = 0.49
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_a10t3"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_l684w")
+size = Vector3(3.9, 0.25, 0.34)
+bevel = 0.032
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_mytnm"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_l684w")
+size = Vector3(0.32, 3.85, 0.4)
+bevel = 0.032
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_177xc"]
+albedo_color = Color(0.5294118, 0.6156863, 0.627451, 1)
+metallic = 0.58
+roughness = 0.42
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xj2cr"]
+top_radius = 0.063
+bottom_radius = 0.063
+height = 3.29
+radial_segments = 14
+rings = 1
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_odiwm"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_l684w")
+size = Vector3(3.36, 1.75, 0.19)
+bevel = 0.032
+
+[sub_resource type="BoxMesh" id="BoxMesh_csx0s"]
+size = Vector3(0.1, 1.6, 0.095)
+
+[sub_resource type="Gradient" id="Gradient_l5hry"]
+colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_odonp"]
+frequency = 0.16
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lw3yy"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_odonp")
+color_ramp = SubResource("Gradient_l5hry")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_87ytb"]
+albedo_color = Color(0.85882354, 0.6509804, 0.30588236, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.16
+roughness = 0.7
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_3876i"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_l684w")
+size = Vector3(0.73, 0.34, 0.48)
+bevel = 0.032
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_neqvo"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_l684w")
+size = Vector3(0.42, 0.29, 0.34)
+bevel = 0.032
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_676k2"]
+top_radius = 0.046
+bottom_radius = 0.046
+height = 1.38
+radial_segments = 14
+rings = 1
+
+[node name="排涝闸" type="Node3D" unique_id=2030742069]
+
+[node name="GateFrameHeader" type="Node3D" parent="." unique_id=1117377977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5300002, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="GateFrameHeader" unique_id=1337237635]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("PrimitiveMesh_a10t3")
+
+[node name="GateUpright" type="Node3D" parent="." unique_id=1401261258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9000001, 1.7, -0.00999999)
+
+[node name="Mesh" type="MeshInstance3D" parent="GateUpright" unique_id=1772425995]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("PrimitiveMesh_mytnm")
+
+[node name="GuideRod" type="MeshInstance3D" parent="." unique_id=1924119494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5724001, 2.0100002, 0.25)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_xj2cr")
+
+[node name="GateUpright2" type="Node3D" parent="." unique_id=343811566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.7, -0.00999999)
+
+[node name="Mesh" type="MeshInstance3D" parent="GateUpright2" unique_id=1397908448]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("PrimitiveMesh_mytnm")
+
+[node name="IntakeSluiceBlade" type="Node3D" parent="." unique_id=1211441241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85000014, 0.049999952)
+
+[node name="Mesh" type="MeshInstance3D" parent="IntakeSluiceBlade" unique_id=720831305]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("PrimitiveMesh_odiwm")
+
+[node name="BladeRib" type="Node3D" parent="IntakeSluiceBlade" unique_id=1581376229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0, 0.13)
+
+[node name="Mesh" type="MeshInstance3D" parent="IntakeSluiceBlade/BladeRib" unique_id=241183684]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_csx0s")
+
+[node name="BladeRib2" type="Node3D" parent="IntakeSluiceBlade" unique_id=586582250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0, 0.13)
+
+[node name="Mesh" type="MeshInstance3D" parent="IntakeSluiceBlade/BladeRib2" unique_id=348828907]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_csx0s")
+
+[node name="BladeRib3" type="Node3D" parent="IntakeSluiceBlade" unique_id=1998249360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0, 0.13)
+
+[node name="Mesh" type="MeshInstance3D" parent="IntakeSluiceBlade/BladeRib3" unique_id=681600619]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_csx0s")
+
+[node name="BladeRib4" type="Node3D" parent="IntakeSluiceBlade" unique_id=1114497795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0, 0.13)
+
+[node name="Mesh" type="MeshInstance3D" parent="IntakeSluiceBlade/BladeRib4" unique_id=1034104802]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_csx0s")
+
+[node name="BladeRib5" type="Node3D" parent="IntakeSluiceBlade" unique_id=1924912881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0, 0.13)
+
+[node name="Mesh" type="MeshInstance3D" parent="IntakeSluiceBlade/BladeRib5" unique_id=1713454710]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_csx0s")
+
+[node name="BladeRib6" type="Node3D" parent="IntakeSluiceBlade" unique_id=1668524395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0, 0.13)
+
+[node name="Mesh" type="MeshInstance3D" parent="IntakeSluiceBlade/BladeRib6" unique_id=817460099]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_csx0s")
+
+[node name="BladeRib7" type="Node3D" parent="IntakeSluiceBlade" unique_id=167379084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0, 0.13)
+
+[node name="Mesh" type="MeshInstance3D" parent="IntakeSluiceBlade/BladeRib7" unique_id=1751761632]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_csx0s")
+
+[node name="BladeRib8" type="Node3D" parent="IntakeSluiceBlade" unique_id=377403455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 0.13)
+
+[node name="Mesh" type="MeshInstance3D" parent="IntakeSluiceBlade/BladeRib8" unique_id=1844848514]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_csx0s")
+
+[node name="SluiceTopCover" type="Node3D" parent="." unique_id=2028801870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.73, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="SluiceTopCover" unique_id=237802816]
+material_override = SubResource("StandardMaterial3D_87ytb")
+mesh = SubResource("PrimitiveMesh_3876i")
+
+[node name="SluiceGearbox" type="Node3D" parent="." unique_id=1631871468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="SluiceGearbox" unique_id=1707645214]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("PrimitiveMesh_neqvo")
+
+[node name="GateSpindle" type="MeshInstance3D" parent="." unique_id=102452220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.74, 0.01999998)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_676k2")
+
+[node name="Sign" type="Label3D" parent="." unique_id=814189819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5600002, 0.21499991)
+modulate = Color(0.972549, 0.9254902, 0.8235294, 1)
+text = "排涝闸"
+font_size = 48
+outline_size = 0
+
+[node name="Sign4" type="Label3D" parent="." unique_id=137052906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 3.7, -0.55999994)
+pixel_size = 0.004166667
+modulate = Color(0.7411765, 0.84705883, 0.8117647, 1)
+text = "排涝联动 · 低水位检修"
+font_size = 48
+outline_size = 0

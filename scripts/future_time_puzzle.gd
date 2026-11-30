@@ -56,7 +56,7 @@ func _physics_process(_delta: float) -> void:
 			_close_panel()
 		else:
 			timeline_help.text = "该位置被物体占用。请选择附近可停留的位置。"
-	if mode != Mode.WALK:
+	if mode != Mode.WALK or player.is_reading_note():
 		return
 	history.record(player)
 	if exit.overlaps_body(player) and player.is_on_floor():

@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/ground_0035_color_2k.jpg" id="color"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/ground_0035_normal_opengl_2k.jpg" id="normal"]
+
+[resource]
+albedo_texture = ExtResource("color")
+albedo_color = Color(0.73, 0.74, 0.69, 1)
+normal_enabled = true
+normal_scale = 0.36
+normal_texture = ExtResource("normal")
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.52, 0.52, 0.52)
+texture_filter = 5

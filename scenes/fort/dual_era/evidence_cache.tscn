@@ -1,0 +1,681 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fort/era_evidence_cache.gd" id="script"]
+[ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="wood"]
+[ext_resource type="Material" path="res://assets/fort/materials/cut_stone.tres" id="cut_stone"]
+[ext_resource type="Material" path="res://assets/fort/materials/brick.tres" id="brick"]
+[ext_resource type="Material" path="res://assets/fort/materials/paper.tres" id="paper"]
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="bevel"]
+
+[sub_resource type="StandardMaterial3D" id="CabinetBrown"]
+albedo_color = Color(0.265, 0.156, 0.09, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="DrawerInterior"]
+albedo_color = Color(0.16, 0.099, 0.059, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="OldPine"]
+albedo_color = Color(0.53, 0.341, 0.166, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="LedgerGreen"]
+albedo_color = Color(0.194, 0.362, 0.319, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="Handle"]
+albedo_color = Color(0.56, 0.382, 0.147, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="Survey"]
+albedo_color = Color(0.23, 0.38, 0.4, 1)
+roughness = 0.86
+
+[sub_resource type="PrimitiveMesh" id="Box_1530_130_750"]
+script = ExtResource("bevel")
+size = Vector3(1.53, 0.13, 0.75)
+bevel = 0.0234
+
+[sub_resource type="BoxShape3D" id="Solid_1530_130_750"]
+size = Vector3(1.53, 0.13, 0.75)
+
+[sub_resource type="PrimitiveMesh" id="Box_130_720_125"]
+script = ExtResource("bevel")
+size = Vector3(0.13, 0.72, 0.125)
+bevel = 0.0225
+
+[sub_resource type="PrimitiveMesh" id="Box_140_61_130"]
+script = ExtResource("bevel")
+size = Vector3(0.14, 0.061, 0.13)
+bevel = 0.01098
+
+[sub_resource type="PrimitiveMesh" id="Box_255_33_327"]
+script = ExtResource("bevel")
+size = Vector3(0.255, 0.033, 0.327)
+bevel = 0.00594
+
+[sub_resource type="PrimitiveMesh" id="Box_280_12_345"]
+script = ExtResource("bevel")
+size = Vector3(0.28, 0.012, 0.345)
+bevel = 0.00216
+
+[sub_resource type="PrimitiveMesh" id="Box_71_6_112"]
+script = ExtResource("bevel")
+size = Vector3(0.071, 0.006, 0.112)
+bevel = 0.00108
+
+[sub_resource type="PrimitiveMesh" id="Box_35_48_345"]
+script = ExtResource("bevel")
+size = Vector3(0.035, 0.048, 0.345)
+bevel = 0.0063
+
+[sub_resource type="PrimitiveMesh" id="Box_1670_1960_760"]
+script = ExtResource("bevel")
+size = Vector3(1.67, 1.96, 0.76)
+bevel = 0.029
+
+[sub_resource type="BoxShape3D" id="Solid_1670_1960_760"]
+size = Vector3(1.67, 1.96, 0.76)
+
+[sub_resource type="PrimitiveMesh" id="Box_1480_1420_20"]
+script = ExtResource("bevel")
+size = Vector3(1.48, 1.42, 0.02)
+bevel = 0.0036
+
+[sub_resource type="PrimitiveMesh" id="Box_1850_155_860"]
+script = ExtResource("bevel")
+size = Vector3(1.85, 0.155, 0.86)
+bevel = 0.027899999999999998
+
+[sub_resource type="PrimitiveMesh" id="Box_118_1840_110"]
+script = ExtResource("bevel")
+size = Vector3(0.118, 1.84, 0.11)
+bevel = 0.019799999999999998
+
+[sub_resource type="PrimitiveMesh" id="Box_240_320_490"]
+script = ExtResource("bevel")
+size = Vector3(0.24, 0.32, 0.49)
+bevel = 0.029
+
+[sub_resource type="PrimitiveMesh" id="Box_1470_105_440"]
+script = ExtResource("bevel")
+size = Vector3(1.47, 0.105, 0.44)
+bevel = 0.0189
+
+[sub_resource type="PrimitiveMesh" id="Box_720_235_52"]
+script = ExtResource("bevel")
+size = Vector3(0.72, 0.235, 0.052)
+bevel = 0.009359999999999999
+
+[sub_resource type="PrimitiveMesh" id="Box_1210_75_340"]
+script = ExtResource("bevel")
+size = Vector3(1.21, 0.075, 0.34)
+bevel = 0.0135
+
+[sub_resource type="PrimitiveMesh" id="Box_1160_115_532"]
+script = ExtResource("bevel")
+size = Vector3(1.16, 0.115, 0.532)
+bevel = 0.0207
+
+[sub_resource type="PrimitiveMesh" id="Box_100_120_440"]
+script = ExtResource("bevel")
+size = Vector3(0.1, 0.12, 0.44)
+bevel = 0.018
+
+[sub_resource type="PrimitiveMesh" id="Box_73_44_220"]
+script = ExtResource("bevel")
+size = Vector3(0.073, 0.044, 0.22)
+bevel = 0.00792
+
+[sub_resource type="PrimitiveMesh" id="Box_130_12_160"]
+script = ExtResource("bevel")
+size = Vector3(0.13, 0.012, 0.16)
+bevel = 0.00216
+
+[sub_resource type="PrimitiveMesh" id="Box_1430_1320_170"]
+script = ExtResource("bevel")
+size = Vector3(1.43, 1.32, 0.17)
+bevel = 0.029
+
+[sub_resource type="BoxMesh" id="Flat_1415_15_18"]
+size = Vector3(1.415, 0.015, 0.018)
+
+[sub_resource type="PrimitiveMesh" id="Box_1310_104_590"]
+script = ExtResource("bevel")
+size = Vector3(1.31, 0.104, 0.59)
+bevel = 0.018719999999999997
+
+[sub_resource type="PrimitiveMesh" id="Box_1350_179_90"]
+script = ExtResource("bevel")
+size = Vector3(1.35, 0.179, 0.09)
+bevel = 0.0162
+
+[sub_resource type="PrimitiveMesh" id="Box_210_62_43"]
+script = ExtResource("bevel")
+size = Vector3(0.21, 0.062, 0.043)
+bevel = 0.0077399999999999995
+
+[sub_resource type="PrimitiveMesh" id="Box_37_190_100"]
+script = ExtResource("bevel")
+size = Vector3(0.037, 0.19, 0.1)
+bevel = 0.006659999999999999
+
+[node name="封存物证" type="Node3D" node_paths=PackedStringArray("pickup", "slots", "slot_labels", "original", "stored", "recovered", "lost_pages", "past_fittings", "future_fittings")]
+script = ExtResource("script")
+pickup = NodePath("Pickup")
+slots = [NodePath("StreetCasePoint"), NodePath("WallNichePoint"), NodePath("StoneCasePoint")]
+slot_labels = [NodePath("StreetCaseName"), NodePath("WallNicheName"), NodePath("StoneCaseName")]
+original = NodePath("DeskLedger")
+lost_pages = NodePath("Future/LostLedger")
+stored = [NodePath("Past/Stored0"), NodePath("Past/Stored1"), NodePath("Past/Stored2")]
+recovered = NodePath("Future/Recovered")
+past_fittings = NodePath("Past")
+future_fittings = NodePath("Future")
+
+[node name="Pickup" type="Marker3D" parent="."]
+position = Vector3(-4.2, 0, 2.42)
+
+[node name="Past" type="Node3D" parent="."]
+
+[node name="Future" type="Node3D" parent="."]
+visible = false
+
+[node name="WritingDesk" type="StaticBody3D" parent="."]
+position = Vector3(-4.21, 0.76, 1.63)
+
+[node name="Collision" type="CollisionShape3D" parent="WritingDesk"]
+shape = SubResource("Solid_1530_130_750")
+
+[node name="Mesh" type="MeshInstance3D" parent="WritingDesk"]
+mesh = SubResource("Box_1530_130_750")
+material_override = ExtResource("wood")
+
+[node name="Leg_-4.84_1.36" type="MeshInstance3D" parent="."]
+position = Vector3(-4.84, 0.36, 1.36)
+mesh = SubResource("Box_130_720_125")
+material_override = SubResource("CabinetBrown")
+
+[node name="Leg_-4.84_1.9" type="MeshInstance3D" parent="."]
+position = Vector3(-4.84, 0.36, 1.9)
+mesh = SubResource("Box_130_720_125")
+material_override = SubResource("CabinetBrown")
+
+[node name="Leg_-3.58_1.36" type="MeshInstance3D" parent="."]
+position = Vector3(-3.58, 0.36, 1.36)
+mesh = SubResource("Box_130_720_125")
+material_override = SubResource("CabinetBrown")
+
+[node name="Leg_-3.58_1.9" type="MeshInstance3D" parent="."]
+position = Vector3(-3.58, 0.36, 1.9)
+mesh = SubResource("Box_130_720_125")
+material_override = SubResource("CabinetBrown")
+
+[node name="Inkwell" type="MeshInstance3D" parent="."]
+position = Vector3(-4.71, 0.857, 1.62)
+mesh = SubResource("Box_140_61_130")
+material_override = SubResource("DrawerInterior")
+
+[node name="DeskLedger" type="Node3D" parent="."]
+position = Vector3(-4.23, 0.84, 1.65)
+visible = false
+
+[node name="Pages" type="MeshInstance3D" parent="DeskLedger"]
+position = Vector3(0, 0.022, 0)
+mesh = SubResource("Box_255_33_327")
+material_override = ExtResource("paper")
+
+[node name="Cover0" type="MeshInstance3D" parent="DeskLedger"]
+position = Vector3(0, 0.003, 0)
+mesh = SubResource("Box_280_12_345")
+material_override = SubResource("LedgerGreen")
+
+[node name="Cover1" type="MeshInstance3D" parent="DeskLedger"]
+position = Vector3(0, 0.045, 0)
+mesh = SubResource("Box_280_12_345")
+material_override = SubResource("LedgerGreen")
+
+[node name="TitleSlip" type="MeshInstance3D" parent="DeskLedger"]
+position = Vector3(0, 0.053, -0.063)
+mesh = SubResource("Box_71_6_112")
+material_override = ExtResource("paper")
+
+[node name="Binding" type="MeshInstance3D" parent="DeskLedger"]
+position = Vector3(-0.117, 0.027, 0)
+mesh = SubResource("Box_35_48_345")
+material_override = SubResource("LedgerGreen")
+
+[node name="StreetCasePoint" type="Marker3D" parent="."]
+position = Vector3(-3.45, 0, -1.37)
+
+[node name="StreetCaseBody" type="StaticBody3D" parent="."]
+position = Vector3(-3.45, 0.98, -2.86)
+
+[node name="Collision" type="CollisionShape3D" parent="StreetCaseBody"]
+shape = SubResource("Solid_1670_1960_760")
+
+[node name="Mesh" type="MeshInstance3D" parent="StreetCaseBody"]
+mesh = SubResource("Box_1670_1960_760")
+material_override = SubResource("CabinetBrown")
+
+[node name="StreetCaseInset" type="MeshInstance3D" parent="."]
+position = Vector3(-3.45, 1.07, -2.473)
+mesh = SubResource("Box_1480_1420_20")
+material_override = SubResource("DrawerInterior")
+
+[node name="StreetCaseLintel" type="MeshInstance3D" parent="."]
+position = Vector3(-3.45, 1.98, -2.85)
+mesh = SubResource("Box_1850_155_860")
+material_override = ExtResource("wood")
+
+[node name="StreetCaseL" type="MeshInstance3D" parent="."]
+position = Vector3(-4.262, 1.02, -2.44)
+mesh = SubResource("Box_118_1840_110")
+material_override = ExtResource("wood")
+
+[node name="StreetCaseFootL" type="MeshInstance3D" parent="."]
+position = Vector3(-4.08, 0.16, -2.6)
+mesh = SubResource("Box_240_320_490")
+material_override = SubResource("CabinetBrown")
+
+[node name="StreetCaseR" type="MeshInstance3D" parent="."]
+position = Vector3(-2.638, 1.02, -2.44)
+mesh = SubResource("Box_118_1840_110")
+material_override = ExtResource("wood")
+
+[node name="StreetCaseFootR" type="MeshInstance3D" parent="."]
+position = Vector3(-2.82, 0.16, -2.6)
+mesh = SubResource("Box_240_320_490")
+material_override = SubResource("CabinetBrown")
+
+[node name="StreetCaseShelf" type="MeshInstance3D" parent="."]
+position = Vector3(-3.45, 0.87, -2.4)
+mesh = SubResource("Box_1470_105_440")
+material_override = ExtResource("wood")
+
+[node name="StreetCasePlaque" type="MeshInstance3D" parent="."]
+position = Vector3(-3.45, 1.735, -2.451)
+mesh = SubResource("Box_720_235_52")
+material_override = SubResource("CabinetBrown")
+
+[node name="StreetCaseName" type="Label3D" parent="."]
+position = Vector3(-3.45, 1.73, -2.416)
+text = "临街柜"
+font_size = 40
+pixel_size = 0.0047
+modulate = Color(0.96, 0.9, 0.73, 1)
+outline_size = 5
+outline_modulate = Color(0.14, 0.125, 0.1, 1)
+
+[node name="Stored0" type="Node3D" parent="Past"]
+position = Vector3(-3.45, 0.927, -2.32)
+visible = false
+
+[node name="Pages" type="MeshInstance3D" parent="Past/Stored0"]
+position = Vector3(0, 0.022, 0)
+mesh = SubResource("Box_255_33_327")
+material_override = ExtResource("paper")
+
+[node name="Cover0" type="MeshInstance3D" parent="Past/Stored0"]
+position = Vector3(0, 0.003, 0)
+mesh = SubResource("Box_280_12_345")
+material_override = SubResource("LedgerGreen")
+
+[node name="Cover1" type="MeshInstance3D" parent="Past/Stored0"]
+position = Vector3(0, 0.045, 0)
+mesh = SubResource("Box_280_12_345")
+material_override = SubResource("LedgerGreen")
+
+[node name="TitleSlip" type="MeshInstance3D" parent="Past/Stored0"]
+position = Vector3(0, 0.053, -0.063)
+mesh = SubResource("Box_71_6_112")
+material_override = ExtResource("paper")
+
+[node name="Binding" type="MeshInstance3D" parent="Past/Stored0"]
+position = Vector3(-0.117, 0.027, 0)
+mesh = SubResource("Box_35_48_345")
+material_override = SubResource("LedgerGreen")
+
+[node name="BrokenShelf" type="MeshInstance3D" parent="Future"]
+position = Vector3(-3.6, 0.56, -2.29)
+rotation_degrees = Vector3(7, 0, -22)
+mesh = SubResource("Box_1210_75_340")
+material_override = SubResource("OldPine")
+
+[node name="DisplacedDrawer" type="MeshInstance3D" parent="Future"]
+position = Vector3(-3.57, 0.21, -1.98)
+rotation_degrees = Vector3(13, 9, 3)
+mesh = SubResource("Box_1160_115_532")
+material_override = SubResource("CabinetBrown")
+
+[node name="Scrap0" type="MeshInstance3D" parent="Future"]
+position = Vector3(-3.88, 0.089, -1.9)
+rotation_degrees = Vector3(0, -22, 0)
+mesh = SubResource("Box_100_120_440")
+material_override = SubResource("OldPine")
+
+[node name="Scrap1" type="MeshInstance3D" parent="Future"]
+position = Vector3(-3.64, 0.089, -1.74)
+rotation_degrees = Vector3(0, -4, 0)
+mesh = SubResource("Box_100_120_440")
+material_override = SubResource("OldPine")
+
+[node name="Scrap2" type="MeshInstance3D" parent="Future"]
+position = Vector3(-3.4, 0.089, -1.9)
+rotation_degrees = Vector3(0, 14, 0)
+mesh = SubResource("Box_100_120_440")
+material_override = SubResource("OldPine")
+
+[node name="Scrap3" type="MeshInstance3D" parent="Future"]
+position = Vector3(-3.16, 0.089, -1.74)
+rotation_degrees = Vector3(0, 32, 0)
+mesh = SubResource("Box_100_120_440")
+material_override = SubResource("OldPine")
+
+[node name="LostLedger" type="Node3D" parent="Future"]
+position = Vector3(-3.56, 0.11, -1.71)
+visible = false
+
+[node name="TornBinding" type="MeshInstance3D" parent="Future/LostLedger"]
+position = Vector3(0.008, 0.024, 0.012)
+rotation_degrees = Vector3(0, 22, 0)
+mesh = SubResource("Box_73_44_220")
+material_override = SubResource("LedgerGreen")
+
+[node name="LooseLeaf0" type="MeshInstance3D" parent="Future/LostLedger"]
+position = Vector3(0.0, 0.025, 0.0)
+rotation_degrees = Vector3(0, -15, 0)
+mesh = SubResource("Box_130_12_160")
+material_override = ExtResource("paper")
+
+[node name="LooseLeaf1" type="MeshInstance3D" parent="Future/LostLedger"]
+position = Vector3(0.08, 0.025, -0.075)
+rotation_degrees = Vector3(0, -1, 0)
+mesh = SubResource("Box_130_12_160")
+material_override = ExtResource("paper")
+
+[node name="LooseLeaf2" type="MeshInstance3D" parent="Future/LostLedger"]
+position = Vector3(0.16, 0.025, -0.15)
+rotation_degrees = Vector3(0, 13, 0)
+mesh = SubResource("Box_130_12_160")
+material_override = ExtResource("paper")
+
+[node name="WallNichePoint" type="Marker3D" parent="."]
+position = Vector3(0.0, 0, -1.37)
+
+[node name="WallNicheBody" type="StaticBody3D" parent="."]
+position = Vector3(0.0, 0.98, -2.86)
+
+[node name="Collision" type="CollisionShape3D" parent="WallNicheBody"]
+shape = SubResource("Solid_1670_1960_760")
+
+[node name="Mesh" type="MeshInstance3D" parent="WallNicheBody"]
+mesh = SubResource("Box_1670_1960_760")
+material_override = SubResource("CabinetBrown")
+
+[node name="WallNicheInset" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 1.07, -2.473)
+mesh = SubResource("Box_1480_1420_20")
+material_override = SubResource("DrawerInterior")
+
+[node name="WallNicheLintel" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 1.98, -2.85)
+mesh = SubResource("Box_1850_155_860")
+material_override = ExtResource("wood")
+
+[node name="WallNicheL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.812, 1.02, -2.44)
+mesh = SubResource("Box_118_1840_110")
+material_override = ExtResource("wood")
+
+[node name="WallNicheFootL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.63, 0.16, -2.6)
+mesh = SubResource("Box_240_320_490")
+material_override = SubResource("CabinetBrown")
+
+[node name="WallNicheR" type="MeshInstance3D" parent="."]
+position = Vector3(0.812, 1.02, -2.44)
+mesh = SubResource("Box_118_1840_110")
+material_override = ExtResource("wood")
+
+[node name="WallNicheFootR" type="MeshInstance3D" parent="."]
+position = Vector3(0.63, 0.16, -2.6)
+mesh = SubResource("Box_240_320_490")
+material_override = SubResource("CabinetBrown")
+
+[node name="WallNicheShelf" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 0.87, -2.4)
+mesh = SubResource("Box_1470_105_440")
+material_override = ExtResource("wood")
+
+[node name="WallNichePlaque" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 1.735, -2.451)
+mesh = SubResource("Box_720_235_52")
+material_override = SubResource("CabinetBrown")
+
+[node name="WallNicheName" type="Label3D" parent="."]
+position = Vector3(0.0, 1.73, -2.416)
+text = "夹墙龛"
+font_size = 40
+pixel_size = 0.0047
+modulate = Color(0.96, 0.9, 0.73, 1)
+outline_size = 5
+outline_modulate = Color(0.14, 0.125, 0.1, 1)
+
+[node name="Stored1" type="Node3D" parent="Past"]
+position = Vector3(0.0, 0.927, -2.32)
+visible = false
+
+[node name="Pages" type="MeshInstance3D" parent="Past/Stored1"]
+position = Vector3(0, 0.022, 0)
+mesh = SubResource("Box_255_33_327")
+material_override = ExtResource("paper")
+
+[node name="Cover0" type="MeshInstance3D" parent="Past/Stored1"]
+position = Vector3(0, 0.003, 0)
+mesh = SubResource("Box_280_12_345")
+material_override = SubResource("LedgerGreen")
+
+[node name="Cover1" type="MeshInstance3D" parent="Past/Stored1"]
+position = Vector3(0, 0.045, 0)
+mesh = SubResource("Box_280_12_345")
+material_override = SubResource("LedgerGreen")
+
+[node name="TitleSlip" type="MeshInstance3D" parent="Past/Stored1"]
+position = Vector3(0, 0.053, -0.063)
+mesh = SubResource("Box_71_6_112")
+material_override = ExtResource("paper")
+
+[node name="Binding" type="MeshInstance3D" parent="Past/Stored1"]
+position = Vector3(-0.117, 0.027, 0)
+mesh = SubResource("Box_35_48_345")
+material_override = SubResource("LedgerGreen")
+
+[node name="BrickSeal" type="MeshInstance3D" parent="Future"]
+position = Vector3(0.0, 0.92, -2.431)
+mesh = SubResource("Box_1430_1320_170")
+material_override = ExtResource("brick")
+
+[node name="Mortar0" type="MeshInstance3D" parent="Future"]
+position = Vector3(0.0, 0.36, -2.341)
+mesh = SubResource("Flat_1415_15_18")
+material_override = ExtResource("cut_stone")
+
+[node name="Mortar1" type="MeshInstance3D" parent="Future"]
+position = Vector3(0.0, 0.616, -2.341)
+mesh = SubResource("Flat_1415_15_18")
+material_override = ExtResource("cut_stone")
+
+[node name="Mortar2" type="MeshInstance3D" parent="Future"]
+position = Vector3(0.0, 0.872, -2.341)
+mesh = SubResource("Flat_1415_15_18")
+material_override = ExtResource("cut_stone")
+
+[node name="Mortar3" type="MeshInstance3D" parent="Future"]
+position = Vector3(0.0, 1.128, -2.341)
+mesh = SubResource("Flat_1415_15_18")
+material_override = ExtResource("cut_stone")
+
+[node name="Mortar4" type="MeshInstance3D" parent="Future"]
+position = Vector3(0.0, 1.384, -2.341)
+mesh = SubResource("Flat_1415_15_18")
+material_override = ExtResource("cut_stone")
+
+[node name="StoneCasePoint" type="Marker3D" parent="."]
+position = Vector3(3.45, 0, -1.37)
+
+[node name="StoneCaseBody" type="StaticBody3D" parent="."]
+position = Vector3(3.45, 0.98, -2.86)
+
+[node name="Collision" type="CollisionShape3D" parent="StoneCaseBody"]
+shape = SubResource("Solid_1670_1960_760")
+
+[node name="Mesh" type="MeshInstance3D" parent="StoneCaseBody"]
+mesh = SubResource("Box_1670_1960_760")
+material_override = SubResource("CabinetBrown")
+
+[node name="StoneCaseInset" type="MeshInstance3D" parent="."]
+position = Vector3(3.45, 1.07, -2.473)
+mesh = SubResource("Box_1480_1420_20")
+material_override = SubResource("DrawerInterior")
+
+[node name="StoneCaseLintel" type="MeshInstance3D" parent="."]
+position = Vector3(3.45, 1.98, -2.85)
+mesh = SubResource("Box_1850_155_860")
+material_override = ExtResource("wood")
+
+[node name="StoneCaseL" type="MeshInstance3D" parent="."]
+position = Vector3(2.638, 1.02, -2.44)
+mesh = SubResource("Box_118_1840_110")
+material_override = ExtResource("wood")
+
+[node name="StoneCaseFootL" type="MeshInstance3D" parent="."]
+position = Vector3(2.82, 0.16, -2.6)
+mesh = SubResource("Box_240_320_490")
+material_override = ExtResource("cut_stone")
+
+[node name="StoneCaseR" type="MeshInstance3D" parent="."]
+position = Vector3(4.262, 1.02, -2.44)
+mesh = SubResource("Box_118_1840_110")
+material_override = ExtResource("wood")
+
+[node name="StoneCaseFootR" type="MeshInstance3D" parent="."]
+position = Vector3(4.08, 0.16, -2.6)
+mesh = SubResource("Box_240_320_490")
+material_override = ExtResource("cut_stone")
+
+[node name="StoneCaseShelf" type="MeshInstance3D" parent="."]
+position = Vector3(3.45, 0.87, -2.4)
+mesh = SubResource("Box_1470_105_440")
+material_override = ExtResource("wood")
+
+[node name="StoneCasePlaque" type="MeshInstance3D" parent="."]
+position = Vector3(3.45, 1.735, -2.451)
+mesh = SubResource("Box_720_235_52")
+material_override = SubResource("CabinetBrown")
+
+[node name="StoneCaseName" type="Label3D" parent="."]
+position = Vector3(3.45, 1.73, -2.416)
+text = "石底柜"
+font_size = 40
+pixel_size = 0.0047
+modulate = Color(0.96, 0.9, 0.73, 1)
+outline_size = 5
+outline_modulate = Color(0.14, 0.125, 0.1, 1)
+
+[node name="Stored2" type="Node3D" parent="Past"]
+position = Vector3(3.45, 0.927, -2.32)
+visible = false
+
+[node name="Pages" type="MeshInstance3D" parent="Past/Stored2"]
+position = Vector3(0, 0.022, 0)
+mesh = SubResource("Box_255_33_327")
+material_override = ExtResource("paper")
+
+[node name="Cover0" type="MeshInstance3D" parent="Past/Stored2"]
+position = Vector3(0, 0.003, 0)
+mesh = SubResource("Box_280_12_345")
+material_override = SubResource("LedgerGreen")
+
+[node name="Cover1" type="MeshInstance3D" parent="Past/Stored2"]
+position = Vector3(0, 0.045, 0)
+mesh = SubResource("Box_280_12_345")
+material_override = SubResource("LedgerGreen")
+
+[node name="TitleSlip" type="MeshInstance3D" parent="Past/Stored2"]
+position = Vector3(0, 0.053, -0.063)
+mesh = SubResource("Box_71_6_112")
+material_override = ExtResource("paper")
+
+[node name="Binding" type="MeshInstance3D" parent="Past/Stored2"]
+position = Vector3(-0.117, 0.027, 0)
+mesh = SubResource("Box_35_48_345")
+material_override = SubResource("LedgerGreen")
+
+[node name="OpenDrawer" type="MeshInstance3D" parent="Future"]
+position = Vector3(3.45, 0.89, -2.267)
+mesh = SubResource("Box_1310_104_590")
+material_override = SubResource("OldPine")
+
+[node name="DrawerFace" type="MeshInstance3D" parent="Future"]
+position = Vector3(3.45, 0.936, -1.97)
+mesh = SubResource("Box_1350_179_90")
+material_override = ExtResource("wood")
+
+[node name="DrawerPull" type="MeshInstance3D" parent="Future"]
+position = Vector3(3.45, 0.96, -1.907)
+mesh = SubResource("Box_210_62_43")
+material_override = SubResource("Handle")
+
+[node name="Vent0" type="MeshInstance3D" parent="Future"]
+position = Vector3(3.06, 1.3, -2.45)
+mesh = SubResource("Box_37_190_100")
+material_override = SubResource("Survey")
+
+[node name="Vent1" type="MeshInstance3D" parent="Future"]
+position = Vector3(3.255, 1.3, -2.45)
+mesh = SubResource("Box_37_190_100")
+material_override = SubResource("Survey")
+
+[node name="Vent2" type="MeshInstance3D" parent="Future"]
+position = Vector3(3.45, 1.3, -2.45)
+mesh = SubResource("Box_37_190_100")
+material_override = SubResource("Survey")
+
+[node name="Vent3" type="MeshInstance3D" parent="Future"]
+position = Vector3(3.645, 1.3, -2.45)
+mesh = SubResource("Box_37_190_100")
+material_override = SubResource("Survey")
+
+[node name="Vent4" type="MeshInstance3D" parent="Future"]
+position = Vector3(3.84, 1.3, -2.45)
+mesh = SubResource("Box_37_190_100")
+material_override = SubResource("Survey")
+
+[node name="Recovered" type="Node3D" parent="Future"]
+position = Vector3(3.45, 0.958, -2.21)
+visible = false
+
+[node name="Pages" type="MeshInstance3D" parent="Future/Recovered"]
+position = Vector3(0, 0.022, 0)
+mesh = SubResource("Box_255_33_327")
+material_override = ExtResource("paper")
+
+[node name="Cover0" type="MeshInstance3D" parent="Future/Recovered"]
+position = Vector3(0, 0.003, 0)
+mesh = SubResource("Box_280_12_345")
+material_override = SubResource("LedgerGreen")
+
+[node name="Cover1" type="MeshInstance3D" parent="Future/Recovered"]
+position = Vector3(0, 0.045, 0)
+mesh = SubResource("Box_280_12_345")
+material_override = SubResource("LedgerGreen")
+
+[node name="TitleSlip" type="MeshInstance3D" parent="Future/Recovered"]
+position = Vector3(0, 0.053, -0.063)
+mesh = SubResource("Box_71_6_112")
+material_override = ExtResource("paper")
+
+[node name="Binding" type="MeshInstance3D" parent="Future/Recovered"]
+position = Vector3(-0.117, 0.027, 0)
+mesh = SubResource("Box_35_48_345")
+material_override = SubResource("LedgerGreen")

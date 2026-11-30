@@ -1,0 +1,1392 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/modern/modern_module.gd" id="1_0o3qw"]
+[ext_resource type="PackedScene" path="res://assets/fort/brush/bank_straight.tscn" id="2_tsyce"]
+[ext_resource type="Shader" path="res://assets/fort/stream.gdshader" id="3_o28iq"]
+[ext_resource type="PackedScene" path="res://assets/fort/landmarks/ancestral_hall.tscn" id="4_6mc77"]
+[ext_resource type="PackedScene" path="res://assets/fort/brush/alley_shop.tscn" id="5_lhutk"]
+[ext_resource type="PackedScene" path="res://assets/fort/brush/planter.tscn" id="6_or2j3"]
+[ext_resource type="PackedScene" path="res://assets/fort/brush/crates.tscn" id="7_n4k40"]
+[ext_resource type="PackedScene" path="res://scenes/fort/mechanisms/inspection_map.tscn" id="8_73hpd"]
+[ext_resource type="Script" path="res://scripts/fort/inspection_map.gd" id="9_7fmge"]
+
+[sub_resource type="Gradient" id="Gradient_wkyym"]
+colors = PackedColorArray(0.24313726, 0.6392157, 0.6039216, 1, 0.41568628, 0.83137256, 0.7529412, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gueel"]
+seed = 2090166448
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2bfyf"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_gueel")
+color_ramp = SubResource("Gradient_wkyym")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uypfx"]
+resource_name = "cyan"
+albedo_texture = SubResource("NoiseTexture2D_2bfyf")
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.41568628, 0.83137256, 0.7529412, 1)
+emission_energy_multiplier = 0.25
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="TorusMesh" id="TorusMesh_73a5u"]
+inner_radius = 0.235
+outer_radius = 0.282
+rings = 20
+ring_segments = 8
+
+[sub_resource type="Gradient" id="Gradient_nik5q"]
+colors = PackedColorArray(0.27058825, 0.30588236, 0.28627452, 1, 0.4117647, 0.44313726, 0.41568628, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_hpxhd"]
+seed = 263966953
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_eiue4"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_hpxhd")
+color_ramp = SubResource("Gradient_nik5q")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_yrcm4"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_hpxhd")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8v4ke"]
+resource_name = "joint"
+albedo_texture = SubResource("NoiseTexture2D_eiue4")
+roughness = 0.94
+normal_enabled = true
+normal_scale = 0.65
+normal_texture = SubResource("NoiseTexture2D_yrcm4")
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_c4je6"]
+size = Vector3(18.2, 0.28, 6.92)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ylis0"]
+size = Vector3(18.2, 0.34, 6.92)
+
+[sub_resource type="Gradient" id="Gradient_dntsk"]
+colors = PackedColorArray(0.5294118, 0.5176471, 0.46666667, 1, 0.74509805, 0.7137255, 0.6313726, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_hwg0j"]
+seed = 339645962
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0kivs"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_hwg0j")
+color_ramp = SubResource("Gradient_dntsk")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ycsrd"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_hwg0j")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c6nwv"]
+resource_name = "paving"
+albedo_color = Color(0.86, 0.88, 0.86, 1)
+albedo_texture = SubResource("NoiseTexture2D_0kivs")
+roughness = 0.86
+normal_enabled = true
+normal_scale = 0.65
+normal_texture = SubResource("NoiseTexture2D_ycsrd")
+uv1_scale = Vector3(1.9, 1.9, 1.9)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_nte4u"]
+size = Vector3(1.0475882, 0.096, 0.7458889)
+
+[sub_resource type="Gradient" id="Gradient_nuurw"]
+colors = PackedColorArray(0.6156863, 0.60784316, 0.54509807, 1, 0.74509805, 0.7294118, 0.63529414, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_sr615"]
+seed = -1078810439
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0lenk"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_sr615")
+color_ramp = SubResource("Gradient_nuurw")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_u37jo"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_sr615")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yh0t0"]
+resource_name = "cut_stone"
+albedo_color = Color(0.86, 0.88, 0.86, 1)
+albedo_texture = SubResource("NoiseTexture2D_0lenk")
+roughness = 0.88
+normal_enabled = true
+normal_scale = 0.65
+normal_texture = SubResource("NoiseTexture2D_u37jo")
+uv1_scale = Vector3(2.5, 2.5, 2.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="Gradient" id="Gradient_kfv7u"]
+colors = PackedColorArray(0.2627451, 0.34117648, 0.3529412, 1, 0.34901962, 0.44313726, 0.45882353, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fxj8t"]
+seed = 267176888
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_b7acs"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_fxj8t")
+color_ramp = SubResource("Gradient_kfv7u")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rcl4t"]
+resource_name = "metal"
+albedo_texture = SubResource("NoiseTexture2D_b7acs")
+metallic = 0.35
+roughness = 0.45
+uv1_scale = Vector3(1.7, 1.7, 1.7)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_sfw6i"]
+size = Vector3(0.07, 0.77, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f8cr3"]
+size = Vector3(0.16, 0.055, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ex5in"]
+size = Vector3(0.068, 17.599998, 0.068)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0gm5i"]
+size = Vector3(0.043, 17.599998, 0.043)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1ow50"]
+size = Vector3(17.599998, 0.77, 0.13)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w8q5o"]
+render_priority = 0
+shader = ExtResource("3_o28iq")
+
+[sub_resource type="BoxMesh" id="BoxMesh_a7eff"]
+size = Vector3(17.65, 0.12, 1.91)
+
+[sub_resource type="Gradient" id="Gradient_u8i3x"]
+colors = PackedColorArray(0.49411765, 0.5176471, 0.48235294, 1, 0.64705884, 0.6509804, 0.59607846, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_337sv"]
+seed = 274826446
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hpt6q"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_337sv")
+color_ramp = SubResource("Gradient_u8i3x")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cf3jn"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_337sv")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c0ey6"]
+resource_name = "stone"
+albedo_color = Color(0.86, 0.88, 0.86, 1)
+albedo_texture = SubResource("NoiseTexture2D_hpt6q")
+roughness = 0.9
+normal_enabled = true
+normal_scale = 0.65
+normal_texture = SubResource("NoiseTexture2D_cf3jn")
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_fy1dy"]
+size = Vector3(17.78, 1.01, 3.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a0cey"]
+size = Vector3(0.09, 1.26, 0.09)
+
+[sub_resource type="Gradient" id="Gradient_4s0um"]
+colors = PackedColorArray(0.34509805, 0.39607844, 0.3764706, 1, 0.43137255, 0.4862745, 0.45882353, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_oaolo"]
+seed = 273233008
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6xddf"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_oaolo")
+color_ramp = SubResource("Gradient_4s0um")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_17wdb"]
+resource_name = "ridge"
+albedo_texture = SubResource("NoiseTexture2D_6xddf")
+roughness = 0.84
+uv1_scale = Vector3(2.2, 2.2, 2.2)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_8jo76"]
+size = Vector3(1.72, 0.31, 0.11)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3jrej"]
+size = Vector3(1.63, 0.24, 0.012)
+
+[node name="王氏宗祠外" type="Node3D" unique_id=2011416656 node_paths=PackedStringArray("spawn_point", "camera_focus", "exit_point", "passage_checks")]
+script = ExtResource("1_0o3qw")
+title = "王氏宗祠外"
+description = "对读受潮前的路线与雨后补记的门牌，核对后前往出口。"
+camera_size = 13.4
+spawn_point = NodePath("路线标记/起点")
+camera_focus = NodePath("路线标记/镜头焦点")
+exit_point = NodePath("路线标记/出口")
+passage_checks = [NodePath("可替换机关/旧检修图")]
+
+[node name="路线标记" type="Node3D" parent="." unique_id=1991615207]
+
+[node name="起点" type="Marker3D" parent="路线标记" unique_id=842105800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.22, 0, 0.42)
+gizmo_extents = 0.55
+
+[node name="镜头焦点" type="Marker3D" parent="路线标记" unique_id=779069630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.92, -0.48)
+gizmo_extents = 0.55
+
+[node name="出口" type="Marker3D" parent="路线标记" unique_id=1741742525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.92, 0, 1.38)
+gizmo_extents = 0.55
+
+[node name="观察位置" type="MeshInstance3D" parent="路线标记/出口" unique_id=886145143]
+transform = Transform3D(1, 0, 0, 0, 0.3, 0, 0, 0, 1, 0, 0.047, 0)
+material_override = SubResource("StandardMaterial3D_uypfx")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_73a5u")
+
+[node name="标牌" type="Label3D" parent="路线标记/出口" unique_id=1881018769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0)
+pixel_size = 0.0030208332
+billboard = 1
+modulate = Color(0.70980394, 0.9411765, 0.85882354, 1)
+text = "前往"
+font_size = 48
+outline_size = 0
+
+[node name="宗祠外石坪" type="Node3D" parent="." unique_id=1947537905]
+
+[node name="石板铺面" type="Node3D" parent="宗祠外石坪" unique_id=1942985663]
+
+[node name="基层" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=535822227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21, 0)
+material_override = SubResource("StandardMaterial3D_8v4ke")
+mesh = SubResource("BoxMesh_c4je6")
+
+[node name="地面碰撞" type="StaticBody3D" parent="宗祠外石坪/石板铺面" unique_id=1034022093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="宗祠外石坪/石板铺面/地面碰撞" unique_id=67760591]
+shape = SubResource("BoxShape3D_ylis0")
+
+[node name="青石板" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1474198851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.564706, -0.048, -3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板2" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1421536013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.564706, -0.048, -2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板3" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1728079172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.564706, -0.048, -1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板4" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=619554151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.564706, -0.048, -0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板5" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1080755741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.564706, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板6" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=745402455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.564706, -0.048, 0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板7" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=2143242995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.564706, -0.048, 1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板8" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1426607244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.564706, -0.048, 2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板9" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=398463562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.564706, -0.048, 3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板10" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=884376868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4941177, -0.048, -3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板11" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1628144184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4941177, -0.048, -2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板12" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=2003548624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4941177, -0.048, -1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板13" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1986152198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4941177, -0.048, -0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板14" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1298044825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4941177, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板15" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1945939203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4941177, -0.048, 0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板16" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=3361362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4941177, -0.048, 1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板17" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1798062091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4941177, -0.048, 2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板18" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=637849851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4941177, -0.048, 3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板19" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=2003786452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4235296, -0.048, -3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板20" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1425808313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4235296, -0.048, -2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板21" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1738105886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4235296, -0.048, -1.5377778)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板22" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=2111044565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4235296, -0.048, -0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板23" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=548224342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4235296, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板24" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=738485433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4235296, -0.048, 0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板25" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1359735751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4235296, -0.048, 1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板26" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=564696855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4235296, -0.048, 2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板27" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1536997750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4235296, -0.048, 3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板28" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1290608198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.352941, -0.048, -3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板29" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1260469279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.352941, -0.048, -2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板30" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1618456506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.352941, -0.048, -1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板31" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1160427760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.352941, -0.048, -0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板32" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1711578622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.352941, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板33" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1965524567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.352941, -0.048, 0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板34" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=51049996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.352941, -0.048, 1.5377778)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板35" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=91103038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.352941, -0.048, 2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板36" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=894494908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.352941, -0.048, 3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板37" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1911575731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.282353, -0.048, -3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板38" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1654126178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.282353, -0.048, -2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板39" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1837996102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.282353, -0.048, -1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板40" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1111939926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.282353, -0.048, -0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板41" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1416963560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.282353, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板42" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=595725601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.282353, -0.048, 0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板43" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=484605179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.282353, -0.048, 1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板44" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1040436197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.282353, -0.048, 2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板45" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=608957193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.282353, -0.048, 3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板46" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1250621951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2117648, -0.048, -3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板47" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=559327049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2117648, -0.048, -2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板48" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1188687657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2117648, -0.048, -1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板49" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=873240292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2117648, -0.048, -0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板50" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=676164517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2117648, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板51" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1729072952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2117648, -0.048, 0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板52" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=537467325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2117648, -0.048, 1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板53" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=190959918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2117648, -0.048, 2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板54" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1392785412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2117648, -0.048, 3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板55" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=92768251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1411765, -0.048, -3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板56" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1886358554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1411765, -0.048, -2.3066666)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板57" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1720316303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1411765, -0.048, -1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板58" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1184849471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1411765, -0.048, -0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板59" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=2126821444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1411765, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板60" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1531962079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1411765, -0.048, 0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板61" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=509791263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1411765, -0.048, 1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板62" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=965627400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1411765, -0.048, 2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板63" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1754955288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1411765, -0.048, 3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板64" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1291330391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0705882, -0.048, -3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板65" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1810393847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0705882, -0.048, -2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板66" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=78212247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0705882, -0.048, -1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板67" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1086903413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0705882, -0.048, -0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板68" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=710994347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0705882, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板69" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=226560696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0705882, -0.048, 0.7688889)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板70" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1092665415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0705882, -0.048, 1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板71" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1971801748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0705882, -0.048, 2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板72" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1208753768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0705882, -0.048, 3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板73" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1038784977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, -3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板74" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1218746451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, -2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板75" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1414281584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, -1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板76" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1547599699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, -0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板77" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1437355777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板78" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1919333440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, 0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板79" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=452608822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, 1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板80" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1760635232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, 2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板81" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=333262508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.048, 3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板82" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=138356448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0705882, -0.048, -3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板83" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=994549445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0705882, -0.048, -2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板84" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=507517489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0705882, -0.048, -1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板85" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1420032081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0705882, -0.048, -0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板86" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=63497318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0705882, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板87" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=180584347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0705882, -0.048, 0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板88" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=706568955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0705882, -0.048, 1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板89" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=359629238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0705882, -0.048, 2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板90" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1339889551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0705882, -0.048, 3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板91" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=2116223867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1411765, -0.048, -3.0755556)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板92" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1444600369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1411765, -0.048, -2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板93" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=2062027918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1411765, -0.048, -1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板94" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=934853194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1411765, -0.048, -0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板95" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=15894116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1411765, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板96" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1394350269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1411765, -0.048, 0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板97" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=11129382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1411765, -0.048, 1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板98" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1202182305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1411765, -0.048, 2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板99" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1063641319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1411765, -0.048, 3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板100" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1594296950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2117648, -0.048, -3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板101" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=586620466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2117648, -0.048, -2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板102" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1291138275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2117648, -0.048, -1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板103" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=475909048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2117648, -0.048, -0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板104" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=971243000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2117648, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板105" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=220486191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2117648, -0.048, 0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板106" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1542659674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2117648, -0.048, 1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板107" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=840615868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2117648, -0.048, 2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板108" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1296564533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2117648, -0.048, 3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板109" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=764205939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.282353, -0.048, -3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板110" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1511544313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.282353, -0.048, -2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板111" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=391197091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.282353, -0.048, -1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板112" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1987161377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.282353, -0.048, -0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板113" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=30057674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.282353, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板114" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1762714989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.282353, -0.048, 0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板115" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=767692076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.282353, -0.048, 1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板116" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=645427571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.282353, -0.048, 2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板117" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1462896309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.282353, -0.048, 3.0755556)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板118" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1590356736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.352941, -0.048, -3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板119" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=628778733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.352941, -0.048, -2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板120" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=588228318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.352941, -0.048, -1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板121" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=268111917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.352941, -0.048, -0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板122" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1098900414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.352941, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板123" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=544121654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.352941, -0.048, 0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板124" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1955524531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.352941, -0.048, 1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板125" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=902960274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.352941, -0.048, 2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板126" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=35843788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.352941, -0.048, 3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板127" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1237392032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4235296, -0.048, -3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板128" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=913736755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4235296, -0.048, -2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板129" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=521910613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4235296, -0.048, -1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板130" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=626471803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4235296, -0.048, -0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板131" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=633282322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4235296, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板132" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1441757289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4235296, -0.048, 0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板133" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=375154672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4235296, -0.048, 1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板134" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1193399771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4235296, -0.048, 2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板135" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=2081936313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4235296, -0.048, 3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板136" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1481885685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4941177, -0.048, -3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板137" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=644106924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4941177, -0.048, -2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板138" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=195363714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4941177, -0.048, -1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板139" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=474721750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4941177, -0.048, -0.7688889)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板140" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1082518783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4941177, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板141" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=57462073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4941177, -0.048, 0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板142" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=478081130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4941177, -0.048, 1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板143" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=2075653350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4941177, -0.048, 2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板144" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1253898696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4941177, -0.048, 3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板145" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=733976051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.564706, -0.048, -3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板146" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=681289923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.564706, -0.048, -2.3066666)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板147" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1903235193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.564706, -0.048, -1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板148" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=25362668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.564706, -0.048, -0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板149" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=661196462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.564706, -0.048, 0)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板150" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=32028105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.564706, -0.048, 0.7688889)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板151" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=1486924353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.564706, -0.048, 1.5377778)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板152" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=579184112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.564706, -0.048, 2.3066666)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="青石板153" type="MeshInstance3D" parent="宗祠外石坪/石板铺面" unique_id=13199007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.564706, -0.048, 3.0755556)
+material_override = SubResource("StandardMaterial3D_c6nwv")
+mesh = SubResource("BoxMesh_nte4u")
+
+[node name="护岸直段" type="Node3D" parent="宗祠外石坪" unique_id=1555356106 instance=ExtResource("2_tsyce")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 3.15)
+
+[node name="护岸直段2" type="Node3D" parent="宗祠外石坪" unique_id=1212727984 instance=ExtResource("2_tsyce")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 3.15)
+
+[node name="护岸直段3" type="Node3D" parent="宗祠外石坪" unique_id=159527684 instance=ExtResource("2_tsyce")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 3.15)
+
+[node name="护岸直段4" type="Node3D" parent="宗祠外石坪" unique_id=1506570414 instance=ExtResource("2_tsyce")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 3.15)
+
+[node name="护岸直段5" type="Node3D" parent="宗祠外石坪" unique_id=300864135 instance=ExtResource("2_tsyce")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 3.15)
+
+[node name="护岸直段6" type="Node3D" parent="宗祠外石坪" unique_id=903005165 instance=ExtResource("2_tsyce")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 3.15)
+
+[node name="护岸直段7" type="Node3D" parent="宗祠外石坪" unique_id=104795998 instance=ExtResource("2_tsyce")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 3.15)
+
+[node name="护岸直段8" type="Node3D" parent="宗祠外石坪" unique_id=1697358285 instance=ExtResource("2_tsyce")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 3.15)
+
+[node name="栏柱" type="MeshInstance3D" parent="宗祠外石坪" unique_id=706055587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.82, 0.385, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_sfw6i")
+
+[node name="柱脚" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1443294370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.82, 0.028, 3.11)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱2" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1111666834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.72, 0.385, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_sfw6i")
+
+[node name="柱脚2" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1034719347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.72, 0.028, 3.11)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱3" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1186751759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.62, 0.385, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_sfw6i")
+
+[node name="柱脚3" type="MeshInstance3D" parent="宗祠外石坪" unique_id=2085726850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.62, 0.028, 3.11)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱4" type="MeshInstance3D" parent="宗祠外石坪" unique_id=186756202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.52, 0.385, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_sfw6i")
+
+[node name="柱脚4" type="MeshInstance3D" parent="宗祠外石坪" unique_id=859468815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.52, 0.028, 3.11)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱5" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1679965203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.42, 0.385, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_sfw6i")
+
+[node name="柱脚5" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1327881168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.42, 0.028, 3.11)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱6" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1625386970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3200002, 0.385, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_sfw6i")
+
+[node name="柱脚6" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1692531348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3200002, 0.028, 3.11)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱7" type="MeshInstance3D" parent="宗祠外石坪" unique_id=698089025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2200003, 0.385, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_sfw6i")
+
+[node name="柱脚7" type="MeshInstance3D" parent="宗祠外石坪" unique_id=179425883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2200003, 0.028, 3.11)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱8" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1213742306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1200004, 0.385, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_sfw6i")
+
+[node name="柱脚8" type="MeshInstance3D" parent="宗祠外石坪" unique_id=810672537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1200004, 0.028, 3.11)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱9" type="MeshInstance3D" parent="宗祠外石坪" unique_id=332358354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.020000458, 0.385, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_sfw6i")
+
+[node name="柱脚9" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1625499167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.020000458, 0.028, 3.11)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱10" type="MeshInstance3D" parent="宗祠外石坪" unique_id=132151176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0799999, 0.385, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_sfw6i")
+
+[node name="柱脚10" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1423856529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0799999, 0.028, 3.11)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱11" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1388198574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1799994, 0.385, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_sfw6i")
+
+[node name="柱脚11" type="MeshInstance3D" parent="宗祠外石坪" unique_id=955939055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1799994, 0.028, 3.11)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱12" type="MeshInstance3D" parent="宗祠外石坪" unique_id=502657903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2799988, 0.385, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_sfw6i")
+
+[node name="柱脚12" type="MeshInstance3D" parent="宗祠外石坪" unique_id=829650243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2799988, 0.028, 3.11)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱13" type="MeshInstance3D" parent="宗祠外石坪" unique_id=420268155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.379999, 0.385, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_sfw6i")
+
+[node name="柱脚13" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1228812047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.379999, 0.028, 3.11)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱14" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1548290306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4799995, 0.385, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_sfw6i")
+
+[node name="柱脚14" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1314797563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4799995, 0.028, 3.11)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱15" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1975797398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.579999, 0.385, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_sfw6i")
+
+[node name="柱脚15" type="MeshInstance3D" parent="宗祠外石坪" unique_id=358127910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.579999, 0.028, 3.11)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱16" type="MeshInstance3D" parent="宗祠外石坪" unique_id=15530241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6799984, 0.385, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_sfw6i")
+
+[node name="柱脚16" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1821792577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6799984, 0.028, 3.11)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="栏柱17" type="MeshInstance3D" parent="宗祠外石坪" unique_id=648571433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.779999, 0.385, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_sfw6i")
+
+[node name="柱脚17" type="MeshInstance3D" parent="宗祠外石坪" unique_id=139150989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.779999, 0.028, 3.11)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_f8cr3")
+
+[node name="扶手" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1032263671]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.01999998, 0.77, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_ex5in")
+
+[node name="横挡" type="MeshInstance3D" parent="宗祠外石坪" unique_id=23670335]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.01999998, 0.3542, 3.11)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_0gm5i")
+
+[node name="路沿碰撞" type="StaticBody3D" parent="宗祠外石坪" unique_id=393468541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01999998, 0.385, 3.11)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="宗祠外石坪/路沿碰撞" unique_id=671817408]
+shape = SubResource("BoxShape3D_1ow50")
+
+[node name="临宗祠水面" type="MeshInstance3D" parent="宗祠外石坪" unique_id=1662423783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.19, 4.23)
+material_override = SubResource("ShaderMaterial_w8q5o")
+mesh = SubResource("BoxMesh_a7eff")
+
+[node name="祠堂外部与街巷" type="Node3D" parent="." unique_id=287075958]
+
+[node name="祠前连贯台基" type="MeshInstance3D" parent="祠堂外部与街巷" unique_id=569875920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.52, -4.5)
+material_override = SubResource("StandardMaterial3D_c0ey6")
+mesh = SubResource("BoxMesh_fy1dy")
+
+[node name="王氏宗祠外部" type="Node3D" parent="祠堂外部与街巷" unique_id=1868244314 instance=ExtResource("4_6mc77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0.03, -3.68)
+
+[node name="街巷杂货铺" type="Node3D" parent="祠堂外部与街巷" unique_id=1549679023 instance=ExtResource("5_lhutk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.11, -0.02, -3.68)
+
+[node name="墙边花盆" type="Node3D" parent="祠堂外部与街巷" unique_id=1148195831 instance=ExtResource("6_or2j3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.81, 0, 2.16)
+
+[node name="墙边花盆2" type="Node3D" parent="祠堂外部与街巷" unique_id=1065428277 instance=ExtResource("6_or2j3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.83, 0, 2.39)
+
+[node name="竹筐与周转箱" type="Node3D" parent="祠堂外部与街巷" unique_id=1229538154 instance=ExtResource("7_n4k40")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -1.64)
+
+[node name="导向牌支柱" type="MeshInstance3D" parent="祠堂外部与街巷" unique_id=116098477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.56, 0.63, -0.94)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_a0cey")
+
+[node name="匾框" type="MeshInstance3D" parent="祠堂外部与街巷" unique_id=1488007538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.56, 1.2, -0.89)
+material_override = SubResource("StandardMaterial3D_17wdb")
+mesh = SubResource("BoxMesh_8jo76")
+
+[node name="匾面" type="MeshInstance3D" parent="祠堂外部与街巷" unique_id=401918553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.56, 1.2, -0.832)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_3jrej")
+
+[node name="标牌" type="Label3D" parent="祠堂外部与街巷" unique_id=1729302818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.56, 1.2, -0.819)
+pixel_size = 0.0030208332
+modulate = Color(0.9529412, 0.8980392, 0.8039216, 1)
+text = "路线 A / B"
+font_size = 48
+outline_size = 0
+
+[node name="导向牌支柱2" type="MeshInstance3D" parent="祠堂外部与街巷" unique_id=902030484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.82, 0.63, 2.34)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_a0cey")
+
+[node name="匾框2" type="MeshInstance3D" parent="祠堂外部与街巷" unique_id=1490307937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.82, 1.2, 2.3899999)
+material_override = SubResource("StandardMaterial3D_17wdb")
+mesh = SubResource("BoxMesh_8jo76")
+
+[node name="匾面2" type="MeshInstance3D" parent="祠堂外部与街巷" unique_id=2128678285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.82, 1.2, 2.448)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_3jrej")
+
+[node name="标牌2" type="Label3D" parent="祠堂外部与街巷" unique_id=692729484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.82, 1.2, 2.461)
+pixel_size = 0.0030208332
+modulate = Color(0.9529412, 0.8980392, 0.8039216, 1)
+text = "外巷出口"
+font_size = 48
+outline_size = 0
+
+[node name="可替换机关" type="Node3D" parent="." unique_id=1345521402]
+
+[node name="旧检修图" type="Node3D" parent="可替换机关" unique_id=917138004 node_paths=PackedStringArray("first_record", "final_record", "verification_marker", "poses", "interaction_marker") instance=ExtResource("8_73hpd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, -0.48)
+script = ExtResource("9_7fmge")
+first_record = NodePath("原图/标牌")
+final_record = NodePath("补记/标牌")
+verification_offset = Vector3(4, 0, 1.69)
+verification_marker = NodePath("查验点")
+title = "旧检修图"
+hint = "对照原图和补记，记下路线字母与门牌。"
+history_seconds = 270.0
+event_starts = PackedFloat32Array(0, 0.36, 0.73)
+event_names = PackedStringArray("雨前原图", "受潮之后", "雨后补记")
+event_evidence = PackedStringArray("原记录写着沿石埠的方向", "纸上的油墨已经散开", "维护人员在残图上另记了门牌")
+poses = [NodePath("原图"), NodePath("水渍"), NodePath("补记")]
+interaction_offset = Vector3(0, 0, 1.14)
+interaction_marker = NodePath("观察点")

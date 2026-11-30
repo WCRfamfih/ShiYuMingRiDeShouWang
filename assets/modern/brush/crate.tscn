@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/modern/exhibit/architectural_surface.gdshader" id="1_go7qr"]
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="2_wx2t6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mpbn2"]
+render_priority = 0
+shader = ExtResource("1_go7qr")
+shader_parameter/finish_color = Color(0.5529412, 0.40784314, 0.28235295, 1)
+shader_parameter/surface_roughness = 0.72
+shader_parameter/variation = 0.19
+shader_parameter/grain_scale = Vector3(50, 55, 1)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_wfygu"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("2_wx2t6")
+size = Vector3(1.41, 0.78, 0.77)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nu1nq"]
+size = Vector3(1.41, 0.78, 0.77)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u44cx"]
+albedo_color = Color(0.13333334, 0.18431373, 0.21176471, 1)
+metallic = 0.42
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="BoxMesh_0e002"]
+size = Vector3(1.44, 0.09, 0.81)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a3f78"]
+albedo_color = Color(0.45490196, 0.5176471, 0.5294118, 1)
+metallic = 0.56
+roughness = 0.46
+
+[sub_resource type="BoxMesh" id="BoxMesh_cycs3"]
+size = Vector3(0.083, 0.73, 0.043)
+
+[node name="展品木箱" type="Node3D" unique_id=112671619]
+
+[node name="MuseumShippingCrate" type="StaticBody3D" parent="." unique_id=413194862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="MuseumShippingCrate" unique_id=1254854856]
+material_override = SubResource("ShaderMaterial_mpbn2")
+mesh = SubResource("PrimitiveMesh_wfygu")
+
+[node name="Collision" type="CollisionShape3D" parent="MuseumShippingCrate" unique_id=788183235]
+shape = SubResource("BoxShape3D_nu1nq")
+
+[node name="CrateCap" type="Node3D" parent="." unique_id=213474594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="CrateCap" unique_id=1955147838]
+material_override = SubResource("StandardMaterial3D_u44cx")
+mesh = SubResource("BoxMesh_0e002")
+
+[node name="CrateSplice" type="Node3D" parent="." unique_id=352657769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4800005, 0.39, 0.39999998)
+
+[node name="Mesh" type="MeshInstance3D" parent="CrateSplice" unique_id=1441556782]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_cycs3")
+
+[node name="CrateSplice2" type="Node3D" parent="." unique_id=14358429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47999954, 0.39, 0.39999998)
+
+[node name="Mesh" type="MeshInstance3D" parent="CrateSplice2" unique_id=516600235]
+material_override = SubResource("StandardMaterial3D_a3f78")
+mesh = SubResource("BoxMesh_cycs3")
+
+[node name="Sign7" type="Label3D" parent="." unique_id=1051474752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0.42699993)
+pixel_size = 0.0027083333
+modulate = Color(0.95686275, 0.9019608, 0.78431374, 1)
+text = "FRAGILE"
+font_size = 48
+outline_size = 0

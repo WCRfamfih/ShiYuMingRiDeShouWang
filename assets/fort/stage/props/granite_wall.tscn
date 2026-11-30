@@ -1,0 +1,977 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/fort/materials/joint.tres" id="1_tslfl"]
+[ext_resource type="Material" path="res://assets/fort/stage/surfaces/granite.tres" id="2_6uv5n"]
+[ext_resource type="Material" path="res://assets/fort/materials/cut_stone.tres" id="3_p4i3g"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_lj3qa"]
+size = Vector3(4, 3.55, 1.33)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7bsy4"]
+size = Vector3(0.53842854, 0.24583334, 0.087)
+
+[sub_resource type="BoxMesh" id="BoxMesh_73p45"]
+size = Vector3(0.17842858, 0.24583334, 0.087)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yndk7"]
+size = Vector3(0.327, 0.24583334, 0.087)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f87bl"]
+size = Vector3(4, 0.13, 1.62)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7rl02"]
+size = Vector3(0.56, 0.43, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fcv1r"]
+size = Vector3(0.61, 0.075, 0.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wrog5"]
+size = Vector3(4, 3.64, 1.42)
+
+[node name="斜垒花岗岩墙段" type="Node3D" unique_id=82167312]
+
+[node name="墙芯" type="MeshInstance3D" parent="." unique_id=1529760243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.775, 0)
+material_override = ExtResource("1_tslfl")
+mesh = SubResource("BoxMesh_lj3qa")
+
+[node name="斜砌花岗岩" type="MeshInstance3D" parent="." unique_id=1753430998]
+transform = Transform3D(1.033961, 0.009832, 0, -0.008965, 1.133957, 0, 0, 0, 1, -1.7142857, 0.14791666, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩2" type="MeshInstance3D" parent="." unique_id=1672799796]
+transform = Transform3D(1.033961, -0.009832, 0, 0.008965, 1.133957, 0, 0, 0, 1, -1.7142857, 0.14791666, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩3" type="MeshInstance3D" parent="." unique_id=1287878096]
+transform = Transform3D(1.033911, 0.014915, 0, -0.0136, 1.133902, 0, 0, 0, 1, -1.1428572, 0.14791666, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩4" type="MeshInstance3D" parent="." unique_id=767703406]
+transform = Transform3D(1.033911, -0.014915, 0, 0.0136, 1.133902, 0, 0, 0, 1, -1.1428572, 0.14791666, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩5" type="MeshInstance3D" parent="." unique_id=1661366416]
+transform = Transform3D(1.033987, 0.005601, 0, -0.005107, 1.133986, 0, 0, 0, 1, -0.5714286, 0.14791666, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩6" type="MeshInstance3D" parent="." unique_id=1510407228]
+transform = Transform3D(1.033987, -0.005601, 0, 0.005107, 1.133986, 0, 0, 0, 1, -0.5714286, 0.14791666, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩7" type="MeshInstance3D" parent="." unique_id=1522477401]
+transform = Transform3D(1.033973, 0.00827, 0, -0.00754, 1.13397, 0, 0, 0, 1, 0, 0.14791666, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩8" type="MeshInstance3D" parent="." unique_id=1412807706]
+transform = Transform3D(1.033973, -0.00827, 0, 0.00754, 1.13397, 0, 0, 0, 1, 0, 0.14791666, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩9" type="MeshInstance3D" parent="." unique_id=578008982]
+transform = Transform3D(1.033905, 0.015362, 0, -0.014008, 1.133896, 0, 0, 0, 1, 0.5714286, 0.14791666, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩10" type="MeshInstance3D" parent="." unique_id=35538052]
+transform = Transform3D(1.033905, -0.015362, 0, 0.014008, 1.133896, 0, 0, 0, 1, 0.5714286, 0.14791666, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩11" type="MeshInstance3D" parent="." unique_id=643537286]
+transform = Transform3D(1.033981, 0.00679, 0, -0.006192, 1.13398, 0, 0, 0, 1, 1.1428572, 0.14791666, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩12" type="MeshInstance3D" parent="." unique_id=300072304]
+transform = Transform3D(1.033981, -0.00679, 0, 0.006192, 1.13398, 0, 0, 0, 1, 1.1428572, 0.14791666, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩13" type="MeshInstance3D" parent="." unique_id=1127965255]
+transform = Transform3D(1.033981, 0.006832, 0, -0.006229, 1.133979, 0, 0, 0, 1, 1.7142857, 0.14791666, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩14" type="MeshInstance3D" parent="." unique_id=1493578257]
+transform = Transform3D(1.033981, -0.006832, 0, 0.006229, 1.133979, 0, 0, 0, 1, 1.7142857, 0.14791666, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩15" type="MeshInstance3D" parent="." unique_id=1515939029]
+transform = Transform3D(1.033989, 0.005127, 0, -0.004675, 1.133988, 0, 0, 0, 1, -1.8942857, 0.44375, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_73p45")
+
+[node name="斜砌花岗岩16" type="MeshInstance3D" parent="." unique_id=91336788]
+transform = Transform3D(1.033989, -0.005127, 0, 0.004675, 1.133988, 0, 0, 0, 1, -1.8942857, 0.44375, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_73p45")
+
+[node name="斜砌花岗岩17" type="MeshInstance3D" parent="." unique_id=1912254864]
+transform = Transform3D(1.033915, 0.014536, 0, -0.013254, 1.133907, 0, 0, 0, 1, -1.5028571, 0.44375, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩18" type="MeshInstance3D" parent="." unique_id=108633218]
+transform = Transform3D(1.033915, -0.014536, 0, 0.013254, 1.133907, 0, 0, 0, 1, -1.5028571, 0.44375, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩19" type="MeshInstance3D" parent="." unique_id=1649051957]
+transform = Transform3D(1.033955, 0.010621, 0, -0.009684, 1.13395, 0, 0, 0, 1, -0.93142855, 0.44375, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩20" type="MeshInstance3D" parent="." unique_id=926306873]
+transform = Transform3D(1.033955, -0.010621, 0, 0.009684, 1.13395, 0, 0, 0, 1, -0.93142855, 0.44375, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩21" type="MeshInstance3D" parent="." unique_id=1034256841]
+transform = Transform3D(1.033992, 0.004471, 0, -0.004077, 1.133991, 0, 0, 0, 1, -0.36, 0.44375, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩22" type="MeshInstance3D" parent="." unique_id=2045829648]
+transform = Transform3D(1.033992, -0.004471, 0, 0.004077, 1.133991, 0, 0, 0, 1, -0.36, 0.44375, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩23" type="MeshInstance3D" parent="." unique_id=1899619218]
+transform = Transform3D(1.033927, 0.013504, 0, -0.012314, 1.13392, 0, 0, 0, 1, 0.21142857, 0.44375, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩24" type="MeshInstance3D" parent="." unique_id=1258074064]
+transform = Transform3D(1.033927, -0.013504, 0, 0.012314, 1.13392, 0, 0, 0, 1, 0.21142857, 0.44375, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩25" type="MeshInstance3D" parent="." unique_id=2005054746]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, 0.7828571, 0.44375, -0.696)
+material_override = ExtResource("3_p4i3g")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩26" type="MeshInstance3D" parent="." unique_id=1588308312]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, 0.7828571, 0.44375, 0.696)
+material_override = ExtResource("3_p4i3g")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩27" type="MeshInstance3D" parent="." unique_id=1876974999]
+transform = Transform3D(1.033993, 0.004241, 0, -0.003867, 1.133992, 0, 0, 0, 1, 1.3542857, 0.44375, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩28" type="MeshInstance3D" parent="." unique_id=1320809366]
+transform = Transform3D(1.033993, -0.004241, 0, 0.003867, 1.133992, 0, 0, 0, 1, 1.3542857, 0.44375, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩29" type="MeshInstance3D" parent="." unique_id=1298512107]
+transform = Transform3D(1.03394, 0.012181, 0, -0.011106, 1.133935, 0, 0, 0, 1, 1.82, 0.44375, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_yndk7")
+
+[node name="斜砌花岗岩30" type="MeshInstance3D" parent="." unique_id=1226646878]
+transform = Transform3D(1.03394, -0.012181, 0, 0.011106, 1.133935, 0, 0, 0, 1, 1.82, 0.44375, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_yndk7")
+
+[node name="斜砌花岗岩31" type="MeshInstance3D" parent="." unique_id=1509118278]
+transform = Transform3D(1.033911, 0.014915, 0, -0.0136, 1.133902, 0, 0, 0, 1, -1.7142857, 0.7395833, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩32" type="MeshInstance3D" parent="." unique_id=42059593]
+transform = Transform3D(1.033911, -0.014915, 0, 0.0136, 1.133902, 0, 0, 0, 1, -1.7142857, 0.7395833, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩33" type="MeshInstance3D" parent="." unique_id=1591943258]
+transform = Transform3D(1.033987, 0.005601, 0, -0.005107, 1.133986, 0, 0, 0, 1, -1.1428572, 0.7395833, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩34" type="MeshInstance3D" parent="." unique_id=1607093268]
+transform = Transform3D(1.033987, -0.005601, 0, 0.005107, 1.133986, 0, 0, 0, 1, -1.1428572, 0.7395833, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩35" type="MeshInstance3D" parent="." unique_id=1287506379]
+transform = Transform3D(1.033973, 0.00827, 0, -0.00754, 1.13397, 0, 0, 0, 1, -0.5714286, 0.7395833, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩36" type="MeshInstance3D" parent="." unique_id=1751727988]
+transform = Transform3D(1.033973, -0.00827, 0, 0.00754, 1.13397, 0, 0, 0, 1, -0.5714286, 0.7395833, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩37" type="MeshInstance3D" parent="." unique_id=455597923]
+transform = Transform3D(1.033905, 0.015362, 0, -0.014008, 1.133896, 0, 0, 0, 1, 0, 0.7395833, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩38" type="MeshInstance3D" parent="." unique_id=1103697852]
+transform = Transform3D(1.033905, -0.015362, 0, 0.014008, 1.133896, 0, 0, 0, 1, 0, 0.7395833, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩39" type="MeshInstance3D" parent="." unique_id=381719273]
+transform = Transform3D(1.033981, 0.00679, 0, -0.006192, 1.13398, 0, 0, 0, 1, 0.5714286, 0.7395833, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩40" type="MeshInstance3D" parent="." unique_id=1142078326]
+transform = Transform3D(1.033981, -0.00679, 0, 0.006192, 1.13398, 0, 0, 0, 1, 0.5714286, 0.7395833, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩41" type="MeshInstance3D" parent="." unique_id=219456884]
+transform = Transform3D(1.033981, 0.006832, 0, -0.006229, 1.133979, 0, 0, 0, 1, 1.1428572, 0.7395833, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩42" type="MeshInstance3D" parent="." unique_id=2037910335]
+transform = Transform3D(1.033981, -0.006832, 0, 0.006229, 1.133979, 0, 0, 0, 1, 1.1428572, 0.7395833, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩43" type="MeshInstance3D" parent="." unique_id=1894918414]
+transform = Transform3D(1.033905, 0.015369, 0, -0.014014, 1.133896, 0, 0, 0, 1, 1.7142857, 0.7395833, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩44" type="MeshInstance3D" parent="." unique_id=490194822]
+transform = Transform3D(1.033905, -0.015369, 0, 0.014014, 1.133896, 0, 0, 0, 1, 1.7142857, 0.7395833, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩45" type="MeshInstance3D" parent="." unique_id=1230553556]
+transform = Transform3D(1.033915, 0.014536, 0, -0.013254, 1.133907, 0, 0, 0, 1, -1.8942857, 1.0354167, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_73p45")
+
+[node name="斜砌花岗岩46" type="MeshInstance3D" parent="." unique_id=1555594186]
+transform = Transform3D(1.033915, -0.014536, 0, 0.013254, 1.133907, 0, 0, 0, 1, -1.8942857, 1.0354167, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_73p45")
+
+[node name="斜砌花岗岩47" type="MeshInstance3D" parent="." unique_id=570248871]
+transform = Transform3D(1.033955, 0.010621, 0, -0.009684, 1.13395, 0, 0, 0, 1, -1.5028571, 1.0354167, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩48" type="MeshInstance3D" parent="." unique_id=120586005]
+transform = Transform3D(1.033955, -0.010621, 0, 0.009684, 1.13395, 0, 0, 0, 1, -1.5028571, 1.0354167, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩49" type="MeshInstance3D" parent="." unique_id=2019732331]
+transform = Transform3D(1.033992, 0.004471, 0, -0.004077, 1.133991, 0, 0, 0, 1, -0.93142855, 1.0354167, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩50" type="MeshInstance3D" parent="." unique_id=133384735]
+transform = Transform3D(1.033992, -0.004471, 0, 0.004077, 1.133991, 0, 0, 0, 1, -0.93142855, 1.0354167, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩51" type="MeshInstance3D" parent="." unique_id=535422131]
+transform = Transform3D(1.033927, 0.013504, 0, -0.012314, 1.13392, 0, 0, 0, 1, -0.36, 1.0354167, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩52" type="MeshInstance3D" parent="." unique_id=1913663288]
+transform = Transform3D(1.033927, -0.013504, 0, 0.012314, 1.13392, 0, 0, 0, 1, -0.36, 1.0354167, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩53" type="MeshInstance3D" parent="." unique_id=1089090596]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, 0.21142857, 1.0354167, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩54" type="MeshInstance3D" parent="." unique_id=1608716860]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, 0.21142857, 1.0354167, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩55" type="MeshInstance3D" parent="." unique_id=1891421915]
+transform = Transform3D(1.033993, 0.004241, 0, -0.003867, 1.133992, 0, 0, 0, 1, 0.7828571, 1.0354167, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩56" type="MeshInstance3D" parent="." unique_id=1905715487]
+transform = Transform3D(1.033993, -0.004241, 0, 0.003867, 1.133992, 0, 0, 0, 1, 0.7828571, 1.0354167, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩57" type="MeshInstance3D" parent="." unique_id=1884605134]
+transform = Transform3D(1.03394, 0.012181, 0, -0.011106, 1.133935, 0, 0, 0, 1, 1.3542857, 1.0354167, -0.696)
+material_override = ExtResource("3_p4i3g")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩58" type="MeshInstance3D" parent="." unique_id=1237874789]
+transform = Transform3D(1.03394, -0.012181, 0, 0.011106, 1.133935, 0, 0, 0, 1, 1.3542857, 1.0354167, 0.696)
+material_override = ExtResource("3_p4i3g")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩59" type="MeshInstance3D" parent="." unique_id=1400170362]
+transform = Transform3D(1.033927, 0.013467, 0, -0.012279, 1.13392, 0, 0, 0, 1, 1.82, 1.0354167, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_yndk7")
+
+[node name="斜砌花岗岩60" type="MeshInstance3D" parent="." unique_id=1584522018]
+transform = Transform3D(1.033927, -0.013467, 0, 0.012279, 1.13392, 0, 0, 0, 1, 1.82, 1.0354167, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_yndk7")
+
+[node name="斜砌花岗岩61" type="MeshInstance3D" parent="." unique_id=587225966]
+transform = Transform3D(1.033987, 0.005601, 0, -0.005107, 1.133986, 0, 0, 0, 1, -1.7142857, 1.33125, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩62" type="MeshInstance3D" parent="." unique_id=711508452]
+transform = Transform3D(1.033987, -0.005601, 0, 0.005107, 1.133986, 0, 0, 0, 1, -1.7142857, 1.33125, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩63" type="MeshInstance3D" parent="." unique_id=907975510]
+transform = Transform3D(1.033973, 0.00827, 0, -0.00754, 1.13397, 0, 0, 0, 1, -1.1428572, 1.33125, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩64" type="MeshInstance3D" parent="." unique_id=1759301706]
+transform = Transform3D(1.033973, -0.00827, 0, 0.00754, 1.13397, 0, 0, 0, 1, -1.1428572, 1.33125, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩65" type="MeshInstance3D" parent="." unique_id=770320292]
+transform = Transform3D(1.033905, 0.015362, 0, -0.014008, 1.133896, 0, 0, 0, 1, -0.5714286, 1.33125, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩66" type="MeshInstance3D" parent="." unique_id=1633185500]
+transform = Transform3D(1.033905, -0.015362, 0, 0.014008, 1.133896, 0, 0, 0, 1, -0.5714286, 1.33125, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩67" type="MeshInstance3D" parent="." unique_id=874889867]
+transform = Transform3D(1.033981, 0.00679, 0, -0.006192, 1.13398, 0, 0, 0, 1, 0, 1.33125, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩68" type="MeshInstance3D" parent="." unique_id=561504255]
+transform = Transform3D(1.033981, -0.00679, 0, 0.006192, 1.13398, 0, 0, 0, 1, 0, 1.33125, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩69" type="MeshInstance3D" parent="." unique_id=2096620648]
+transform = Transform3D(1.033981, 0.006832, 0, -0.006229, 1.133979, 0, 0, 0, 1, 0.5714286, 1.33125, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩70" type="MeshInstance3D" parent="." unique_id=2003981201]
+transform = Transform3D(1.033981, -0.006832, 0, 0.006229, 1.133979, 0, 0, 0, 1, 0.5714286, 1.33125, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩71" type="MeshInstance3D" parent="." unique_id=121764520]
+transform = Transform3D(1.033905, 0.015369, 0, -0.014014, 1.133896, 0, 0, 0, 1, 1.1428572, 1.33125, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩72" type="MeshInstance3D" parent="." unique_id=1151086515]
+transform = Transform3D(1.033905, -0.015369, 0, 0.014014, 1.133896, 0, 0, 0, 1, 1.1428572, 1.33125, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩73" type="MeshInstance3D" parent="." unique_id=1222468319]
+transform = Transform3D(1.033973, 0.008222, 0, -0.007497, 1.13397, 0, 0, 0, 1, 1.7142857, 1.33125, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩74" type="MeshInstance3D" parent="." unique_id=1688773422]
+transform = Transform3D(1.033973, -0.008222, 0, 0.007497, 1.13397, 0, 0, 0, 1, 1.7142857, 1.33125, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩75" type="MeshInstance3D" parent="." unique_id=696793734]
+transform = Transform3D(1.033955, 0.010621, 0, -0.009684, 1.13395, 0, 0, 0, 1, -1.8942857, 1.6270833, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_73p45")
+
+[node name="斜砌花岗岩76" type="MeshInstance3D" parent="." unique_id=422251368]
+transform = Transform3D(1.033955, -0.010621, 0, 0.009684, 1.13395, 0, 0, 0, 1, -1.8942857, 1.6270833, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_73p45")
+
+[node name="斜砌花岗岩77" type="MeshInstance3D" parent="." unique_id=481171178]
+transform = Transform3D(1.033992, 0.004471, 0, -0.004077, 1.133991, 0, 0, 0, 1, -1.5028571, 1.6270833, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩78" type="MeshInstance3D" parent="." unique_id=1971779044]
+transform = Transform3D(1.033992, -0.004471, 0, 0.004077, 1.133991, 0, 0, 0, 1, -1.5028571, 1.6270833, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩79" type="MeshInstance3D" parent="." unique_id=890552891]
+transform = Transform3D(1.033927, 0.013504, 0, -0.012314, 1.13392, 0, 0, 0, 1, -0.93142855, 1.6270833, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩80" type="MeshInstance3D" parent="." unique_id=84969529]
+transform = Transform3D(1.033927, -0.013504, 0, 0.012314, 1.13392, 0, 0, 0, 1, -0.93142855, 1.6270833, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩81" type="MeshInstance3D" parent="." unique_id=1436009156]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, -0.36, 1.6270833, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩82" type="MeshInstance3D" parent="." unique_id=2046410373]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, -0.36, 1.6270833, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩83" type="MeshInstance3D" parent="." unique_id=798457280]
+transform = Transform3D(1.033993, 0.004241, 0, -0.003867, 1.133992, 0, 0, 0, 1, 0.21142857, 1.6270833, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩84" type="MeshInstance3D" parent="." unique_id=1561855048]
+transform = Transform3D(1.033993, -0.004241, 0, 0.003867, 1.133992, 0, 0, 0, 1, 0.21142857, 1.6270833, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩85" type="MeshInstance3D" parent="." unique_id=1150356955]
+transform = Transform3D(1.03394, 0.012181, 0, -0.011106, 1.133935, 0, 0, 0, 1, 0.7828571, 1.6270833, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩86" type="MeshInstance3D" parent="." unique_id=264210525]
+transform = Transform3D(1.03394, -0.012181, 0, 0.011106, 1.133935, 0, 0, 0, 1, 0.7828571, 1.6270833, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩87" type="MeshInstance3D" parent="." unique_id=47435096]
+transform = Transform3D(1.033927, 0.013467, 0, -0.012279, 1.13392, 0, 0, 0, 1, 1.3542857, 1.6270833, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩88" type="MeshInstance3D" parent="." unique_id=755000619]
+transform = Transform3D(1.033927, -0.013467, 0, 0.012279, 1.13392, 0, 0, 0, 1, 1.3542857, 1.6270833, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩89" type="MeshInstance3D" parent="." unique_id=1482434609]
+transform = Transform3D(1.033992, 0.004457, 0, -0.004064, 1.133991, 0, 0, 0, 1, 1.82, 1.6270833, -0.696)
+material_override = ExtResource("3_p4i3g")
+mesh = SubResource("BoxMesh_yndk7")
+
+[node name="斜砌花岗岩90" type="MeshInstance3D" parent="." unique_id=1713305222]
+transform = Transform3D(1.033992, -0.004457, 0, 0.004064, 1.133991, 0, 0, 0, 1, 1.82, 1.6270833, 0.696)
+material_override = ExtResource("3_p4i3g")
+mesh = SubResource("BoxMesh_yndk7")
+
+[node name="斜砌花岗岩91" type="MeshInstance3D" parent="." unique_id=1959411133]
+transform = Transform3D(1.033973, 0.00827, 0, -0.00754, 1.13397, 0, 0, 0, 1, -1.7142857, 1.9229167, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩92" type="MeshInstance3D" parent="." unique_id=1193266437]
+transform = Transform3D(1.033973, -0.00827, 0, 0.00754, 1.13397, 0, 0, 0, 1, -1.7142857, 1.9229167, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩93" type="MeshInstance3D" parent="." unique_id=1433792952]
+transform = Transform3D(1.033905, 0.015362, 0, -0.014008, 1.133896, 0, 0, 0, 1, -1.1428572, 1.9229167, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩94" type="MeshInstance3D" parent="." unique_id=1908368939]
+transform = Transform3D(1.033905, -0.015362, 0, 0.014008, 1.133896, 0, 0, 0, 1, -1.1428572, 1.9229167, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩95" type="MeshInstance3D" parent="." unique_id=1081515930]
+transform = Transform3D(1.033981, 0.00679, 0, -0.006192, 1.13398, 0, 0, 0, 1, -0.5714286, 1.9229167, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩96" type="MeshInstance3D" parent="." unique_id=1388648113]
+transform = Transform3D(1.033981, -0.00679, 0, 0.006192, 1.13398, 0, 0, 0, 1, -0.5714286, 1.9229167, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩97" type="MeshInstance3D" parent="." unique_id=63759512]
+transform = Transform3D(1.033981, 0.006832, 0, -0.006229, 1.133979, 0, 0, 0, 1, 0, 1.9229167, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩98" type="MeshInstance3D" parent="." unique_id=1645690162]
+transform = Transform3D(1.033981, -0.006832, 0, 0.006229, 1.133979, 0, 0, 0, 1, 0, 1.9229167, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩99" type="MeshInstance3D" parent="." unique_id=1413001758]
+transform = Transform3D(1.033905, 0.015369, 0, -0.014014, 1.133896, 0, 0, 0, 1, 0.5714286, 1.9229167, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩100" type="MeshInstance3D" parent="." unique_id=896352825]
+transform = Transform3D(1.033905, -0.015369, 0, 0.014014, 1.133896, 0, 0, 0, 1, 0.5714286, 1.9229167, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩101" type="MeshInstance3D" parent="." unique_id=1479128434]
+transform = Transform3D(1.033973, 0.008222, 0, -0.007497, 1.13397, 0, 0, 0, 1, 1.1428572, 1.9229167, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩102" type="MeshInstance3D" parent="." unique_id=69520185]
+transform = Transform3D(1.033973, -0.008222, 0, 0.007497, 1.13397, 0, 0, 0, 1, 1.1428572, 1.9229167, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩103" type="MeshInstance3D" parent="." unique_id=191799922]
+transform = Transform3D(1.033987, 0.005633, 0, -0.005137, 1.133986, 0, 0, 0, 1, 1.7142857, 1.9229167, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩104" type="MeshInstance3D" parent="." unique_id=2068873163]
+transform = Transform3D(1.033987, -0.005633, 0, 0.005137, 1.133986, 0, 0, 0, 1, 1.7142857, 1.9229167, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩105" type="MeshInstance3D" parent="." unique_id=2055189458]
+transform = Transform3D(1.033992, 0.004471, 0, -0.004077, 1.133991, 0, 0, 0, 1, -1.8942857, 2.21875, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_73p45")
+
+[node name="斜砌花岗岩106" type="MeshInstance3D" parent="." unique_id=125524059]
+transform = Transform3D(1.033992, -0.004471, 0, 0.004077, 1.133991, 0, 0, 0, 1, -1.8942857, 2.21875, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_73p45")
+
+[node name="斜砌花岗岩107" type="MeshInstance3D" parent="." unique_id=158810081]
+transform = Transform3D(1.033927, 0.013504, 0, -0.012314, 1.13392, 0, 0, 0, 1, -1.5028571, 2.21875, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩108" type="MeshInstance3D" parent="." unique_id=1805178919]
+transform = Transform3D(1.033927, -0.013504, 0, 0.012314, 1.13392, 0, 0, 0, 1, -1.5028571, 2.21875, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩109" type="MeshInstance3D" parent="." unique_id=947475582]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, -0.93142855, 2.21875, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩110" type="MeshInstance3D" parent="." unique_id=1383931886]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, -0.93142855, 2.21875, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩111" type="MeshInstance3D" parent="." unique_id=1942819273]
+transform = Transform3D(1.033993, 0.004241, 0, -0.003867, 1.133992, 0, 0, 0, 1, -0.36, 2.21875, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩112" type="MeshInstance3D" parent="." unique_id=1811657366]
+transform = Transform3D(1.033993, -0.004241, 0, 0.003867, 1.133992, 0, 0, 0, 1, -0.36, 2.21875, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩113" type="MeshInstance3D" parent="." unique_id=993080111]
+transform = Transform3D(1.03394, 0.012181, 0, -0.011106, 1.133935, 0, 0, 0, 1, 0.21142857, 2.21875, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩114" type="MeshInstance3D" parent="." unique_id=1069400590]
+transform = Transform3D(1.03394, -0.012181, 0, 0.011106, 1.133935, 0, 0, 0, 1, 0.21142857, 2.21875, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩115" type="MeshInstance3D" parent="." unique_id=537496033]
+transform = Transform3D(1.033927, 0.013467, 0, -0.012279, 1.13392, 0, 0, 0, 1, 0.7828571, 2.21875, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩116" type="MeshInstance3D" parent="." unique_id=814917178]
+transform = Transform3D(1.033927, -0.013467, 0, 0.012279, 1.13392, 0, 0, 0, 1, 0.7828571, 2.21875, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩117" type="MeshInstance3D" parent="." unique_id=2001700354]
+transform = Transform3D(1.033992, 0.004457, 0, -0.004064, 1.133991, 0, 0, 0, 1, 1.3542857, 2.21875, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩118" type="MeshInstance3D" parent="." unique_id=2003235090]
+transform = Transform3D(1.033992, -0.004457, 0, 0.004064, 1.133991, 0, 0, 0, 1, 1.3542857, 2.21875, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩119" type="MeshInstance3D" parent="." unique_id=1519843895]
+transform = Transform3D(1.033954, 0.01067, 0, -0.009729, 1.13395, 0, 0, 0, 1, 1.82, 2.21875, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_yndk7")
+
+[node name="斜砌花岗岩120" type="MeshInstance3D" parent="." unique_id=552899873]
+transform = Transform3D(1.033954, -0.01067, 0, 0.009729, 1.13395, 0, 0, 0, 1, 1.82, 2.21875, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_yndk7")
+
+[node name="斜砌花岗岩121" type="MeshInstance3D" parent="." unique_id=696327169]
+transform = Transform3D(1.033905, 0.015362, 0, -0.014008, 1.133896, 0, 0, 0, 1, -1.7142857, 2.5145833, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩122" type="MeshInstance3D" parent="." unique_id=251418549]
+transform = Transform3D(1.033905, -0.015362, 0, 0.014008, 1.133896, 0, 0, 0, 1, -1.7142857, 2.5145833, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩123" type="MeshInstance3D" parent="." unique_id=818153222]
+transform = Transform3D(1.033981, 0.00679, 0, -0.006192, 1.13398, 0, 0, 0, 1, -1.1428572, 2.5145833, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩124" type="MeshInstance3D" parent="." unique_id=169792502]
+transform = Transform3D(1.033981, -0.00679, 0, 0.006192, 1.13398, 0, 0, 0, 1, -1.1428572, 2.5145833, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩125" type="MeshInstance3D" parent="." unique_id=1295597981]
+transform = Transform3D(1.033981, 0.006832, 0, -0.006229, 1.133979, 0, 0, 0, 1, -0.5714286, 2.5145833, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩126" type="MeshInstance3D" parent="." unique_id=537449424]
+transform = Transform3D(1.033981, -0.006832, 0, 0.006229, 1.133979, 0, 0, 0, 1, -0.5714286, 2.5145833, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩127" type="MeshInstance3D" parent="." unique_id=1197679005]
+transform = Transform3D(1.033905, 0.015369, 0, -0.014014, 1.133896, 0, 0, 0, 1, 0, 2.5145833, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩128" type="MeshInstance3D" parent="." unique_id=824113452]
+transform = Transform3D(1.033905, -0.015369, 0, 0.014014, 1.133896, 0, 0, 0, 1, 0, 2.5145833, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩129" type="MeshInstance3D" parent="." unique_id=1430910773]
+transform = Transform3D(1.033973, 0.008222, 0, -0.007497, 1.13397, 0, 0, 0, 1, 0.5714286, 2.5145833, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩130" type="MeshInstance3D" parent="." unique_id=1582290566]
+transform = Transform3D(1.033973, -0.008222, 0, 0.007497, 1.13397, 0, 0, 0, 1, 0.5714286, 2.5145833, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩131" type="MeshInstance3D" parent="." unique_id=134605643]
+transform = Transform3D(1.033987, 0.005633, 0, -0.005137, 1.133986, 0, 0, 0, 1, 1.1428572, 2.5145833, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩132" type="MeshInstance3D" parent="." unique_id=1438897693]
+transform = Transform3D(1.033987, -0.005633, 0, 0.005137, 1.133986, 0, 0, 0, 1, 1.1428572, 2.5145833, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩133" type="MeshInstance3D" parent="." unique_id=937232359]
+transform = Transform3D(1.03391, 0.014935, 0, -0.013618, 1.133902, 0, 0, 0, 1, 1.7142857, 2.5145833, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩134" type="MeshInstance3D" parent="." unique_id=1100906176]
+transform = Transform3D(1.03391, -0.014935, 0, 0.013618, 1.133902, 0, 0, 0, 1, 1.7142857, 2.5145833, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩135" type="MeshInstance3D" parent="." unique_id=1310785643]
+transform = Transform3D(1.033927, 0.013504, 0, -0.012314, 1.13392, 0, 0, 0, 1, -1.8942857, 2.8104167, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_73p45")
+
+[node name="斜砌花岗岩136" type="MeshInstance3D" parent="." unique_id=735740047]
+transform = Transform3D(1.033927, -0.013504, 0, 0.012314, 1.13392, 0, 0, 0, 1, -1.8942857, 2.8104167, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_73p45")
+
+[node name="斜砌花岗岩137" type="MeshInstance3D" parent="." unique_id=1438570959]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, -1.5028571, 2.8104167, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩138" type="MeshInstance3D" parent="." unique_id=1983559611]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, -1.5028571, 2.8104167, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩139" type="MeshInstance3D" parent="." unique_id=1478432439]
+transform = Transform3D(1.033993, 0.004241, 0, -0.003867, 1.133992, 0, 0, 0, 1, -0.93142855, 2.8104167, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩140" type="MeshInstance3D" parent="." unique_id=1084447055]
+transform = Transform3D(1.033993, -0.004241, 0, 0.003867, 1.133992, 0, 0, 0, 1, -0.93142855, 2.8104167, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩141" type="MeshInstance3D" parent="." unique_id=1406264128]
+transform = Transform3D(1.03394, 0.012181, 0, -0.011106, 1.133935, 0, 0, 0, 1, -0.36, 2.8104167, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩142" type="MeshInstance3D" parent="." unique_id=154679967]
+transform = Transform3D(1.03394, -0.012181, 0, 0.011106, 1.133935, 0, 0, 0, 1, -0.36, 2.8104167, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩143" type="MeshInstance3D" parent="." unique_id=1307596161]
+transform = Transform3D(1.033927, 0.013467, 0, -0.012279, 1.13392, 0, 0, 0, 1, 0.21142857, 2.8104167, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩144" type="MeshInstance3D" parent="." unique_id=1916741003]
+transform = Transform3D(1.033927, -0.013467, 0, 0.012279, 1.13392, 0, 0, 0, 1, 0.21142857, 2.8104167, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩145" type="MeshInstance3D" parent="." unique_id=1472577520]
+transform = Transform3D(1.033992, 0.004457, 0, -0.004064, 1.133991, 0, 0, 0, 1, 0.7828571, 2.8104167, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩146" type="MeshInstance3D" parent="." unique_id=1393786117]
+transform = Transform3D(1.033992, -0.004457, 0, 0.004064, 1.133991, 0, 0, 0, 1, 0.7828571, 2.8104167, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩147" type="MeshInstance3D" parent="." unique_id=62664055]
+transform = Transform3D(1.033954, 0.01067, 0, -0.009729, 1.13395, 0, 0, 0, 1, 1.3542857, 2.8104167, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩148" type="MeshInstance3D" parent="." unique_id=44923884]
+transform = Transform3D(1.033954, -0.01067, 0, 0.009729, 1.13395, 0, 0, 0, 1, 1.3542857, 2.8104167, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩149" type="MeshInstance3D" parent="." unique_id=1990700842]
+transform = Transform3D(1.033915, 0.014509, 0, -0.013229, 1.133907, 0, 0, 0, 1, 1.82, 2.8104167, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_yndk7")
+
+[node name="斜砌花岗岩150" type="MeshInstance3D" parent="." unique_id=2080370537]
+transform = Transform3D(1.033915, -0.014509, 0, 0.013229, 1.133907, 0, 0, 0, 1, 1.82, 2.8104167, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_yndk7")
+
+[node name="斜砌花岗岩151" type="MeshInstance3D" parent="." unique_id=829342010]
+transform = Transform3D(1.033981, 0.00679, 0, -0.006192, 1.13398, 0, 0, 0, 1, -1.7142857, 3.10625, -0.702)
+material_override = ExtResource("3_p4i3g")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩152" type="MeshInstance3D" parent="." unique_id=103624829]
+transform = Transform3D(1.033981, -0.00679, 0, 0.006192, 1.13398, 0, 0, 0, 1, -1.7142857, 3.10625, 0.702)
+material_override = ExtResource("3_p4i3g")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩153" type="MeshInstance3D" parent="." unique_id=560318900]
+transform = Transform3D(1.033981, 0.006832, 0, -0.006229, 1.133979, 0, 0, 0, 1, -1.1428572, 3.10625, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩154" type="MeshInstance3D" parent="." unique_id=854316676]
+transform = Transform3D(1.033981, -0.006832, 0, 0.006229, 1.133979, 0, 0, 0, 1, -1.1428572, 3.10625, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩155" type="MeshInstance3D" parent="." unique_id=857474396]
+transform = Transform3D(1.033905, 0.015369, 0, -0.014014, 1.133896, 0, 0, 0, 1, -0.5714286, 3.10625, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩156" type="MeshInstance3D" parent="." unique_id=55311343]
+transform = Transform3D(1.033905, -0.015369, 0, 0.014014, 1.133896, 0, 0, 0, 1, -0.5714286, 3.10625, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩157" type="MeshInstance3D" parent="." unique_id=880818287]
+transform = Transform3D(1.033973, 0.008222, 0, -0.007497, 1.13397, 0, 0, 0, 1, 0, 3.10625, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩158" type="MeshInstance3D" parent="." unique_id=1293887813]
+transform = Transform3D(1.033973, -0.008222, 0, 0.007497, 1.13397, 0, 0, 0, 1, 0, 3.10625, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩159" type="MeshInstance3D" parent="." unique_id=927979102]
+transform = Transform3D(1.033987, 0.005633, 0, -0.005137, 1.133986, 0, 0, 0, 1, 0.5714286, 3.10625, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩160" type="MeshInstance3D" parent="." unique_id=1891871770]
+transform = Transform3D(1.033987, -0.005633, 0, 0.005137, 1.133986, 0, 0, 0, 1, 0.5714286, 3.10625, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩161" type="MeshInstance3D" parent="." unique_id=1936582374]
+transform = Transform3D(1.03391, 0.014935, 0, -0.013618, 1.133902, 0, 0, 0, 1, 1.1428572, 3.10625, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩162" type="MeshInstance3D" parent="." unique_id=1520428484]
+transform = Transform3D(1.03391, -0.014935, 0, 0.013618, 1.133902, 0, 0, 0, 1, 1.1428572, 3.10625, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩163" type="MeshInstance3D" parent="." unique_id=1778896065]
+transform = Transform3D(1.033962, 0.009782, 0, -0.00892, 1.133958, 0, 0, 0, 1, 1.7142857, 3.10625, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩164" type="MeshInstance3D" parent="." unique_id=79417115]
+transform = Transform3D(1.033962, -0.009782, 0, 0.00892, 1.133958, 0, 0, 0, 1, 1.7142857, 3.10625, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩165" type="MeshInstance3D" parent="." unique_id=494208306]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, -1.8942857, 3.4020834, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_73p45")
+
+[node name="斜砌花岗岩166" type="MeshInstance3D" parent="." unique_id=714675621]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, -1.8942857, 3.4020834, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_73p45")
+
+[node name="斜砌花岗岩167" type="MeshInstance3D" parent="." unique_id=2105294908]
+transform = Transform3D(1.033993, 0.004241, 0, -0.003867, 1.133992, 0, 0, 0, 1, -1.5028571, 3.4020834, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩168" type="MeshInstance3D" parent="." unique_id=788602972]
+transform = Transform3D(1.033993, -0.004241, 0, 0.003867, 1.133992, 0, 0, 0, 1, -1.5028571, 3.4020834, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩169" type="MeshInstance3D" parent="." unique_id=1614184673]
+transform = Transform3D(1.03394, 0.012181, 0, -0.011106, 1.133935, 0, 0, 0, 1, -0.93142855, 3.4020834, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩170" type="MeshInstance3D" parent="." unique_id=566172888]
+transform = Transform3D(1.03394, -0.012181, 0, 0.011106, 1.133935, 0, 0, 0, 1, -0.93142855, 3.4020834, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩171" type="MeshInstance3D" parent="." unique_id=1328970684]
+transform = Transform3D(1.033927, 0.013467, 0, -0.012279, 1.13392, 0, 0, 0, 1, -0.36, 3.4020834, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩172" type="MeshInstance3D" parent="." unique_id=1744249607]
+transform = Transform3D(1.033927, -0.013467, 0, 0.012279, 1.13392, 0, 0, 0, 1, -0.36, 3.4020834, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩173" type="MeshInstance3D" parent="." unique_id=1124367368]
+transform = Transform3D(1.033992, 0.004457, 0, -0.004064, 1.133991, 0, 0, 0, 1, 0.21142857, 3.4020834, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩174" type="MeshInstance3D" parent="." unique_id=476149807]
+transform = Transform3D(1.033992, -0.004457, 0, 0.004064, 1.133991, 0, 0, 0, 1, 0.21142857, 3.4020834, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩175" type="MeshInstance3D" parent="." unique_id=1311389093]
+transform = Transform3D(1.033954, 0.01067, 0, -0.009729, 1.13395, 0, 0, 0, 1, 0.7828571, 3.4020834, -0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩176" type="MeshInstance3D" parent="." unique_id=1655421811]
+transform = Transform3D(1.033954, -0.01067, 0, 0.009729, 1.13395, 0, 0, 0, 1, 0.7828571, 3.4020834, 0.69)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩177" type="MeshInstance3D" parent="." unique_id=1528944045]
+transform = Transform3D(1.033915, 0.014509, 0, -0.013229, 1.133907, 0, 0, 0, 1, 1.3542857, 3.4020834, -0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩178" type="MeshInstance3D" parent="." unique_id=558600189]
+transform = Transform3D(1.033915, -0.014509, 0, 0.013229, 1.133907, 0, 0, 0, 1, 1.3542857, 3.4020834, 0.702)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7bsy4")
+
+[node name="斜砌花岗岩179" type="MeshInstance3D" parent="." unique_id=2120350552]
+transform = Transform3D(1.03399, 0.005101, 0, -0.004651, 1.133989, 0, 0, 0, 1, 1.82, 3.4020834, -0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_yndk7")
+
+[node name="斜砌花岗岩180" type="MeshInstance3D" parent="." unique_id=1939449538]
+transform = Transform3D(1.03399, -0.005101, 0, 0.004651, 1.133989, 0, 0, 0, 1, 1.82, 3.4020834, 0.696)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_yndk7")
+
+[node name="条石压顶" type="MeshInstance3D" parent="." unique_id=1081166194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.61, 0)
+material_override = ExtResource("3_p4i3g")
+mesh = SubResource("BoxMesh_f87bl")
+
+[node name="城垛" type="MeshInstance3D" parent="." unique_id=160269549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.86, 0.58)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7rl02")
+
+[node name="垛帽" type="MeshInstance3D" parent="." unique_id=2138025162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 4.099, 0.58)
+material_override = ExtResource("3_p4i3g")
+mesh = SubResource("BoxMesh_fcv1r")
+
+[node name="城垛2" type="MeshInstance3D" parent="." unique_id=580479003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.86, 0.58)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7rl02")
+
+[node name="垛帽2" type="MeshInstance3D" parent="." unique_id=1966852977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.099, 0.58)
+material_override = ExtResource("3_p4i3g")
+mesh = SubResource("BoxMesh_fcv1r")
+
+[node name="城垛3" type="MeshInstance3D" parent="." unique_id=1669577271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.86, 0.58)
+material_override = ExtResource("2_6uv5n")
+mesh = SubResource("BoxMesh_7rl02")
+
+[node name="垛帽3" type="MeshInstance3D" parent="." unique_id=411860943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 4.099, 0.58)
+material_override = ExtResource("3_p4i3g")
+mesh = SubResource("BoxMesh_fcv1r")
+
+[node name="墙体碰撞" type="StaticBody3D" parent="." unique_id=1710850218]
+
+[node name="碰撞形状" type="CollisionShape3D" parent="墙体碰撞" unique_id=1521266586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, 0)
+shape = SubResource("BoxShape3D_wrog5")

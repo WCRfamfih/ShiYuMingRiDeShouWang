@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/flame_prop.gd" id="1_rhdaq"]
+[ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="2_jidjn"]
+[ext_resource type="Material" path="res://assets/fort/materials/metal.tres" id="3_02qxi"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lwqkx"]
+top_radius = 0.031
+bottom_radius = 0.045
+height = 1.0
+radial_segments = 9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lktgt"]
+top_radius = 0.118
+bottom_radius = 0.073
+height = 0.21
+radial_segments = 10
+
+[sub_resource type="Gradient" id="Gradient_54vl1"]
+colors = PackedColorArray(0.7176471, 0.47058824, 0.15686275, 1, 0.8509804, 0.6, 0.21176471, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ayua2"]
+seed = 466005475
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_rpscc"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_ayua2")
+color_ramp = SubResource("Gradient_54vl1")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ii2x"]
+resource_local_to_scene = true
+resource_name = "signal"
+albedo_texture = SubResource("NoiseTexture2D_rpscc")
+roughness = 0.68
+emission_enabled = true
+uv1_scale = Vector3(1.2, 1.2, 1.2)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_jjugu"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ygsc"]
+albedo_color = Color(0.6784314, 0.46666667, 0.24705882, 1)
+roughness = 0.84
+
+[sub_resource type="SphereMesh" id="SphereMesh_nr3ed"]
+radial_segments = 16
+rings = 8
+
+[node name="城头火把" type="Node3D" unique_id=2004556311 node_paths=PackedStringArray("glowing_mesh", "light")]
+script = ExtResource("1_rhdaq")
+glowing_mesh = NodePath("火焰外层")
+light = NodePath("火光")
+glow_color = Color(1, 0.654902, 0.3372549, 1)
+intensity = 2.7
+
+[node name="木柄" type="MeshInstance3D" parent="." unique_id=631890136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+material_override = ExtResource("2_jidjn")
+mesh = SubResource("CylinderMesh_lwqkx")
+
+[node name="铁箍" type="MeshInstance3D" parent="." unique_id=44429023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("3_02qxi")
+mesh = SubResource("CylinderMesh_lktgt")
+
+[node name="火焰外层" type="MeshInstance3D" parent="." unique_id=1379272279]
+transform = Transform3D(0.21855104, 0.111720234, 0, -0.053483088, 0.45652884, 0, 0, 0, 0.22, 0, 1.23, 0)
+material_override = SubResource("StandardMaterial3D_1ii2x")
+mesh = SubResource("SphereMesh_jjugu")
+
+[node name="火苗" type="MeshInstance3D" parent="." unique_id=395652721]
+transform = Transform3D(0.101316705, 0.089566216, 0, -0.042836018, 0.21184403, 0, 0, 0, 0.11, 0.08, 1.39, 0.016)
+material_override = SubResource("StandardMaterial3D_1ygsc")
+mesh = SubResource("SphereMesh_nr3ed")
+
+[node name="火光" type="OmniLight3D" parent="." unique_id=479946893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 1.26, 0)
+light_color = Color(1, 0.654902, 0.3372549, 1)
+light_energy = 2.7
+omni_range = 5.4
+omni_attenuation = 1.6

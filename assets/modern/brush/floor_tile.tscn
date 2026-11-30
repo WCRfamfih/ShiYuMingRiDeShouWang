@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/modern/exhibit/architectural_surface.gdshader" id="1_rfk03"]
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="2_16alp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0x334"]
+render_priority = 0
+shader = ExtResource("1_rfk03")
+shader_parameter/finish_color = Color(0.5254902, 0.5058824, 0.45882353, 1)
+shader_parameter/surface_roughness = 0.72
+shader_parameter/variation = 0.12
+shader_parameter/grain_scale = Vector3(34, 34, 34)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_mtmdr"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("2_16alp")
+size = Vector3(2, 0.26, 2)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1w68l"]
+size = Vector3(2, 0.26, 2)
+
+[node name="地面板 2米" type="Node3D" unique_id=1814725134]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=88608581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=700639849]
+material_override = SubResource("ShaderMaterial_0x334")
+mesh = SubResource("PrimitiveMesh_mtmdr")
+
+[node name="Collision" type="CollisionShape3D" parent="Ground" unique_id=2055513994]
+shape = SubResource("BoxShape3D_1w68l")

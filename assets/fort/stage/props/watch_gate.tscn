@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/fort/landmarks/east_gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/watch_roof.tscn" id="roof"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/gate_vault.tscn" id="arch"]
+
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/lattice_window.tscn" id="window"]
+[ext_resource type="Material" path="res://assets/fort/stage/surfaces/lacquer.tres" id="wood"]
+
+[sub_resource type="BoxMesh" id="tie"]
+size = Vector3(5.82, 0.095, 0.12)
+material = ExtResource("wood")
+
+[sub_resource type="StandardMaterial3D" id="bronze"]
+albedo_color = Color(0.29, 0.19, 0.088, 1)
+metallic = 0.32
+roughness = 0.68
+
+[sub_resource type="CylinderMesh" id="tether"]
+height = 1.0
+top_radius = 0.014
+bottom_radius = 0.014
+radial_segments = 8
+material = SubResource("bronze")
+
+[node name="东门环海楼" instance=ExtResource("gate")]
+
+[node name="青瓦屋面" parent="."]
+visible = false
+
+[node name="匾框2" parent="."]
+position = Vector3(0, 3.115, 1.52)
+
+[node name="匾面2" parent="."]
+position = Vector3(0, 3.115, 1.578)
+
+[node name="标牌2" parent="."]
+position = Vector3(0, 3.115, 1.591)
+
+[node name="石券门洞" parent="." instance=ExtResource("arch")]
+
+[node name="筒瓦正脊" parent="." instance=ExtResource("roof")]
+position = Vector3(0, 5.17, 0)
+
+[node name="槛窗1" parent="." instance=ExtResource("window")]
+position = Vector3(-1.88, 4.42, 0.785)
+
+[node name="槛窗2" parent="." instance=ExtResource("window")]
+position = Vector3(0, 4.42, 0.785)
+
+[node name="槛窗3" parent="." instance=ExtResource("window")]
+position = Vector3(1.88, 4.42, 0.785)
+
+[node name="木檐柱" parent="."]
+material_override = ExtResource("wood")
+
+[node name="木檐柱2" parent="."]
+material_override = ExtResource("wood")
+
+[node name="木檐柱3" parent="."]
+material_override = ExtResource("wood")
+
+[node name="木檐柱4" parent="."]
+material_override = ExtResource("wood")
+
+[node name="灯笼挂梁" type="MeshInstance3D" parent="."]
+position = Vector3(0, 5.49, 1.70)
+mesh = SubResource("tie")
+
+[node name="悬灯铜索1" type="MeshInstance3D" parent="."]
+position = Vector3(-2.16, 5.300000000000001, 1.7)
+scale = Vector3(1, 0.380, 1)
+mesh = SubResource("tether")
+
+[node name="悬灯铜索2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.71, 5.220000000000001, 1.72)
+scale = Vector3(1, 0.540, 1)
+mesh = SubResource("tether")
+
+[node name="悬灯铜索3" type="MeshInstance3D" parent="."]
+position = Vector3(0.71, 5.220000000000001, 1.72)
+scale = Vector3(1, 0.540, 1)
+mesh = SubResource("tether")
+
+[node name="悬灯铜索4" type="MeshInstance3D" parent="."]
+position = Vector3(2.16, 5.300000000000001, 1.7)
+scale = Vector3(1, 0.380, 1)
+mesh = SubResource("tether")

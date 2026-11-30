@@ -115,16 +115,19 @@ async function gameReferences(gameRoot) {
   return refs;
 }
 
-async function list(root, gameRoot) {
+const noStoryLinks = async () => new Set();
+
+async function list(root, gameRoot, storyLinks = noStoryLinks) {
   const files = [];
   await filesIn(root, root, files);
-  const [references, registered] = await Promise.all([gameReferences(gameRoot), registeredChapters(root)]);
+  const [references, registered, stories] = await Promise.all([gameReferences(gameRoot), registeredChapters(root), storyLinks()]);
   const chapters = new Set(registered);
   const dialogues = [];
   for (const path of files) {
     const key = relative(root, path).split(sep).join("/");
+    const linkSource = references.has(comparablePath(key)) ? "game" : stories.has(comparablePath(key)) ? "story" : "";
     const item = { path: key, title: basename(path, suffix), catalog: model.metadataOf({}), lines: [], issues: [],
-      linked: references.has(comparablePath(key)) };
+      linked: Boolean(linkSource), linkSource };
     try {
       const actual = await existing(path);
       if (!actual) continue;
@@ -236,13 +239,16 @@ async function write(root, key, bytes, expected) {
   return { revision: revision(bytes) };
 }
 
-async function assertUnlinked(gameRoot, key) {
+async function assertUnlinked(gameRoot, storyLinks, key) {
   if ((await gameReferences(gameRoot)).has(comparablePath(key))) {
     throw new RequestError(409, "Godot 正在引用这个文件路径。请先调整游戏引用，再改文件名或移入回收站。");
   }
+  if ((await storyLinks()).has(comparablePath(key))) {
+    throw new RequestError(409, "有剧本正在引用这份对白。请先在剧本中移除引用。");
+  }
 }
 
-async function update(root, gameRoot, key, change, expected) {
+async function update(root, gameRoot, storyLinks, key, change, expected) {
   const { actual, bytes } = await checkedFile(root, key, expected);
   const document = parse(bytes);
   const editingTitle = typeof change?.title === "string";
@@ -267,7 +273,7 @@ async function update(root, gameRoot, key, change, expected) {
   const nextBytes = documentBytes(document);
   if (nextKey === key) return { path: key, document, ...await write(root, key, nextBytes, expected) };
   const destination = requestedPath(root, nextKey);
-  await assertUnlinked(gameRoot, key);
+  await assertUnlinked(gameRoot, storyLinks, key);
   if (comparablePath(nextKey) === comparablePath(key)) {
     throw new RequestError(409, "文件名只改了大小写。可先改成一个不同的名称。");
   }
@@ -337,9 +343,9 @@ async function listTrash(root) {
   return { entries: entries.sort((a, b) => b.deletedAt.localeCompare(a.deletedAt)) };
 }
 
-async function moveToTrash(root, gameRoot, key, expected) {
+async function moveToTrash(root, gameRoot, storyLinks, key, expected) {
   const { actual, bytes } = await checkedFile(root, key, expected);
-  await assertUnlinked(gameRoot, key);
+  await assertUnlinked(gameRoot, storyLinks, key);
   const id = randomUUID();
   const directory = join(await trashRoot(root, true), id);
   let title = basename(key, suffix);
@@ -394,12 +400,12 @@ function expectRevision(request, create = false) {
   return create ? null : header.slice(1, -1);
 }
 
-function projectApi(projectDirectory, gameRoot) {
+function projectApi(projectDirectory, gameRoot, storyLinks = noStoryLinks) {
   return async function handleProject(request, url, reply) {
     const root = await realpath(projectDirectory);
     const path = url.searchParams.get("path");
     if (url.pathname === "/api/dialogues" && request.method === "GET") {
-      reply(200, await locked(root, () => list(root, gameRoot)));
+      reply(200, await locked(root, () => list(root, gameRoot, storyLinks)));
       return;
     }
     if (url.pathname === "/api/dialogues/file" && request.method === "GET") {
@@ -426,12 +432,12 @@ function projectApi(projectDirectory, gameRoot) {
     if (url.pathname === "/api/dialogues/file" && request.method === "PATCH") {
       const expected = expectRevision(request);
       const change = await requestBody(request);
-      reply(200, await locked(root, () => update(root, gameRoot, path, change, expected)));
+      reply(200, await locked(root, () => update(root, gameRoot, storyLinks, path, change, expected)));
       return;
     }
     if (url.pathname === "/api/dialogues/file" && request.method === "DELETE") {
       const expected = expectRevision(request);
-      reply(200, await locked(root, () => moveToTrash(root, gameRoot, path, expected)));
+      reply(200, await locked(root, () => moveToTrash(root, gameRoot, storyLinks, path, expected)));
       return;
     }
     if (url.pathname === "/api/dialogues/chapters" && request.method === "POST") {
@@ -447,4 +453,4 @@ function projectApi(projectDirectory, gameRoot) {
   };
 }
 
-module.exports = { projectApi };
+module.exports = { projectApi, RequestError, comparablePath, encode, parse, revision, filesIn, requestBody, locked, withTemp, linkNew, expectRevision };

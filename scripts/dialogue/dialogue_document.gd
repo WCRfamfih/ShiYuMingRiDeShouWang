@@ -25,11 +25,9 @@ static func validate(document: Variant) -> Dictionary:
 			return {"error": "缺少说话人名称 %s。" % role}
 	if not document.palette.has("text"):
 		return {"error": "主题色板缺少 text。"}
+	if not _valid_palette(document.palette):
+		return {"error": "主题色使用 #RRGGBB。"}
 	var id_pattern := RegEx.create_from_string("^[A-Za-z0-9_-]+$")
-	for key in document.palette:
-		var hex: Variant = document.palette[key]
-		if id_pattern.search(key) == null or not hex is String or hex.length() != 7 or not hex.begins_with("#") or not Color.html_is_valid(hex):
-			return {"error": "主题色使用 #RRGGBB。"}
 	if not _valid_style(document.get("defaults", {}), document.palette):
 		return {"error": "默认文字样式无效。"}
 	if not document.get("nodes") is Array:
@@ -87,6 +85,19 @@ static func validate(document: Variant) -> Dictionary:
 		if not can_end.has(id):
 			return {"error": "%s 所在的分支没有结束出口。" % id}
 	return {"document": document, "lines": lines}
+
+
+static func validate_spoken_text(line: Dictionary, palette: Dictionary, defaults: Variant) -> bool:
+	return palette.has("text") and _valid_palette(palette) and _valid_style(defaults, palette) and _valid_paragraphs(line, palette)
+
+
+static func _valid_palette(palette: Dictionary) -> bool:
+	var pattern := RegEx.create_from_string("^[A-Za-z0-9_-]+$")
+	for key in palette:
+		var hex: Variant = palette[key]
+		if not key is String or pattern.search(key) == null or not hex is String or hex.length() != 7 or not hex.begins_with("#") or not Color.html_is_valid(hex):
+			return false
+	return true
 
 
 static func prepare(document: Dictionary, line: Dictionary) -> Dictionary:

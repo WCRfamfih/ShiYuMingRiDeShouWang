@@ -1,0 +1,133 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_ysgwo"]
+
+[sub_resource type="Gradient" id="Gradient_l5hry"]
+colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_odonp"]
+frequency = 0.16
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lw3yy"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_odonp")
+color_ramp = SubResource("Gradient_l5hry")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2qvn1"]
+albedo_color = Color(0.19607843, 0.4627451, 0.45490196, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.34
+roughness = 0.63
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_glj87"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_ysgwo")
+size = Vector3(1.12, 1.48, 0.62)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c1uhy"]
+size = Vector3(1.12, 1.48, 0.62)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n8sqt"]
+albedo_color = Color(0.45490196, 0.5176471, 0.5294118, 1)
+metallic = 0.56
+roughness = 0.46
+
+[sub_resource type="BoxMesh" id="BoxMesh_wa3b2"]
+size = Vector3(0.94, 1.34, 0.042)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0njlb"]
+albedo_color = Color(0.101960786, 0.14117648, 0.15294118, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.93
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_2uf8h"]
+size = Vector3(0.07, 0.23, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1c6jq"]
+albedo_color = Color(0.13333334, 0.18431373, 0.21176471, 1)
+metallic = 0.42
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="BoxMesh_x6c8s"]
+size = Vector3(0.5, 0.02, 0.011)
+
+[node name="设备柜" type="Node3D" unique_id=1640898518]
+
+[node name="EquipmentLocker" type="StaticBody3D" parent="." unique_id=1218306228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="EquipmentLocker" unique_id=1544231062]
+material_override = SubResource("StandardMaterial3D_2qvn1")
+mesh = SubResource("PrimitiveMesh_glj87")
+
+[node name="Collision" type="CollisionShape3D" parent="EquipmentLocker" unique_id=2132272682]
+shape = SubResource("BoxShape3D_c1uhy")
+
+[node name="LockerDoor" type="Node3D" parent="." unique_id=1125779246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0.3329997)
+
+[node name="Mesh" type="MeshInstance3D" parent="LockerDoor" unique_id=868651654]
+material_override = SubResource("StandardMaterial3D_n8sqt")
+mesh = SubResource("BoxMesh_wa3b2")
+
+[node name="LockerPull" type="Node3D" parent="." unique_id=880469727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34500003, 0.8, 0.38199997)
+
+[node name="Mesh" type="MeshInstance3D" parent="LockerPull" unique_id=1027290183]
+material_override = SubResource("StandardMaterial3D_0njlb")
+mesh = SubResource("BoxMesh_2uf8h")
+
+[node name="LockerVent" type="Node3D" parent="." unique_id=849926960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034999967, 0.39, 0.36299992)
+
+[node name="Mesh" type="MeshInstance3D" parent="LockerVent" unique_id=141558747]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_x6c8s")
+
+[node name="LockerVent2" type="Node3D" parent="." unique_id=767351774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034999967, 0.442, 0.36299992)
+
+[node name="Mesh" type="MeshInstance3D" parent="LockerVent2" unique_id=750205608]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_x6c8s")
+
+[node name="LockerVent3" type="Node3D" parent="." unique_id=1184535991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034999967, 0.494, 0.36299992)
+
+[node name="Mesh" type="MeshInstance3D" parent="LockerVent3" unique_id=926886645]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_x6c8s")
+
+[node name="LockerVent4" type="Node3D" parent="." unique_id=357338716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034999967, 0.546, 0.36299992)
+
+[node name="Mesh" type="MeshInstance3D" parent="LockerVent4" unique_id=659090732]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_x6c8s")
+
+[node name="LockerVent5" type="Node3D" parent="." unique_id=2048183161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034999967, 0.598, 0.36299992)
+
+[node name="Mesh" type="MeshInstance3D" parent="LockerVent5" unique_id=1175702430]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_x6c8s")
+
+[node name="LockerVent6" type="Node3D" parent="." unique_id=1560879064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034999967, 0.65, 0.36299992)
+
+[node name="Mesh" type="MeshInstance3D" parent="LockerVent6" unique_id=1914988157]
+material_override = SubResource("StandardMaterial3D_1c6jq")
+mesh = SubResource("BoxMesh_x6c8s")

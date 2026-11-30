@@ -1,0 +1,2764 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/fort_atmosphere.gd" id="1_48yt0"]
+[ext_resource type="Shader" path="res://assets/fort/stage/horizon.gdshader" id="2_ukrb2"]
+[ext_resource type="Material" path="res://assets/fort/stage/surfaces/bank.tres" id="3_g2yjk"]
+[ext_resource type="Material" path="res://assets/fort/stage/surfaces/moat.tres" id="4_6bo2r"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/granite_wall.tscn" id="5_phr2e"]
+[ext_resource type="Material" path="res://assets/fort/materials/paving.tres" id="6_g58e5"]
+[ext_resource type="Material" path="res://assets/fort/materials/cut_stone.tres" id="7_4j812"]
+[ext_resource type="PackedScene" path="res://assets/fort/landmarks/stone_bridge.tscn" id="8_olhi3"]
+[ext_resource type="Material" path="res://assets/fort/materials/joint.tres" id="9_teyfs"]
+[ext_resource type="Material" path="res://assets/fort/stage/surfaces/granite.tres" id="10_pou5s"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/past_house.tscn" id="11_h02pu"]
+[ext_resource type="Material" path="res://assets/fort/materials/leaf.tres" id="12_gbx7m"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/watch_gate.tscn" id="13_qstuv"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/roof_dragon.tscn" id="14_dydqq"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/red_lantern.tscn" id="15_olk16"]
+[ext_resource type="Script" path="res://scripts/stage/flame_prop.gd" id="16_u8qcr"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/watch_drum.tscn" id="17_vm7ff"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/guard_banner.tscn" id="18_kc7eo"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/torch.tscn" id="19_7fosr"]
+[ext_resource type="PackedScene" path="res://assets/fort/brush/street_sign.tscn" id="20_aixks"]
+[ext_resource type="PackedScene" path="res://assets/fort/brush/planter.tscn" id="21_fr0ho"]
+[ext_resource type="PackedScene" path="res://assets/fort/brush/waterfront_rail.tscn" id="22_c13gg"]
+
+[sub_resource type="Environment" id="Environment_heuc2"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0.20784314, 0.2627451, 0.3254902, 1)
+ambient_light_source = 2
+reflected_light_source = 2
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 1.1
+ssao_intensity = 1.35
+glow_enabled = true
+glow_strength = 0.43
+glow_hdr_threshold = 1.22
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_d8cne"]
+seed = 379
+frequency = 0.019
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2i5em"]
+noise = SubResource("FastNoiseLite_d8cne")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fq56v"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ukrb2")
+shader_parameter/night = null
+shader_parameter/sun_position = null
+shader_parameter/cloud_map = SubResource("NoiseTexture2D_2i5em")
+
+[sub_resource type="QuadMesh" id="QuadMesh_6rjci"]
+size = Vector2(140, 49)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mfcls"]
+size = Vector3(47, 0.49, 37.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wib6c"]
+size = Vector3(46.5, 0.48, 4.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1vkvr"]
+size = Vector3(55, 0.15, 10.2)
+
+[sub_resource type="BoxMesh" id="Revetment"]
+size = Vector3(46.5, 0.84, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_23cxc"]
+size = Vector3(1.204, 0.107, 0.914)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xdora"]
+size = Vector3(1.214, 0.107, 1.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oma61"]
+size = Vector3(5.74, 1.72, 0.91)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lkuww"]
+size = Vector3(0.60477775, 0.23666666, 0.087)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mcu2q"]
+size = Vector3(0.20297778, 0.23666666, 0.087)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i46cx"]
+size = Vector3(0.3688, 0.23666666, 0.087)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0cm7y"]
+size = Vector3(5.82, 0.16, 1.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mrch5"]
+size = Vector3(0.55, 0.32, 0.42)
+
+[sub_resource type="SphereMesh" id="SphereMesh_yh5rw"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_dmsxg"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_5d36d"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_expfh"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_7lccp"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_yh41h"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_vgpj2"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_wcc7u"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_g1ls0"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_xqgio"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_dlya4"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_rnrmt"]
+radial_segments = 16
+rings = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_fs2ei"]
+size = Vector3(2.45, 3.46, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5a1kc"]
+size = Vector3(0.5795, 0.23833333, 0.087)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fxrn6"]
+size = Vector3(0.193625, 0.23833333, 0.087)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qg1bu"]
+size = Vector3(0.352875, 0.23833333, 0.087)
+
+[node name="环海楼演出布景" type="Node3D" unique_id=160172540 node_paths=PackedStringArray("environment_node", "key_light", "backdrop", "present_details", "past_details")]
+script = ExtResource("1_48yt0")
+environment_node = NodePath("环境")
+key_light = NodePath("斜照")
+backdrop = NodePath("云海与落日")
+present_details = NodePath("现代陈设")
+past_details = NodePath("过去陈设")
+
+[node name="环境" type="WorldEnvironment" parent="." unique_id=1919376742]
+environment = SubResource("Environment_heuc2")
+
+[node name="斜照" type="DirectionalLight3D" parent="." unique_id=1712941577]
+transform = Transform3D(0.5150381, 0.37575743, -0.77041686, 0, 0.89879405, 0.43837115, 0.8571673, -0.22577783, 0.46291316, 0, 0, 0)
+light_angular_distance = 0.15
+shadow_enabled = true
+shadow_bias = 0.035
+shadow_normal_bias = 0.55
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 49.0
+
+[node name="云海与落日" type="MeshInstance3D" parent="." unique_id=1779860634]
+transform = Transform3D(0.9827518, -0.03401712, 0.1817738, 0, 0.98293626, 0.18394653, -0.18492939, -0.18077378, 0.9659824, -16, -7.3, -100)
+material_override = SubResource("ShaderMaterial_fq56v")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_6rjci")
+
+[node name="城墙屋顶与护城河" type="Node3D" parent="." unique_id=364469798]
+
+[node name="堡内底座" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=57963156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, -15.4)
+material_override = ExtResource("3_g2yjk")
+mesh = SubResource("BoxMesh_mfcls")
+
+[node name="门外坡地" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=2072304927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27, 12.4)
+material_override = ExtResource("3_g2yjk")
+mesh = SubResource("BoxMesh_wib6c")
+
+[node name="护城河" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=491709237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.77, 7.74)
+material_override = ExtResource("4_6bo2r")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_1vkvr")
+
+[node name="城岸驳石" type="MeshInstance3D" parent="城墙屋顶与护城河"]
+position = Vector3(0, -0.46, 3.11)
+mesh = SubResource("Revetment")
+material_override = ExtResource("10_pou5s")
+
+[node name="桥头驳石" type="MeshInstance3D" parent="城墙屋顶与护城河"]
+position = Vector3(0, -0.46, 9.98)
+mesh = SubResource("Revetment")
+material_override = ExtResource("10_pou5s")
+
+[node name="斜垒花岗岩墙段" type="Node3D" parent="城墙屋顶与护城河" unique_id=82167312 instance=ExtResource("5_phr2e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.13, 0, -0.23)
+
+[node name="斜垒花岗岩墙段2" type="Node3D" parent="城墙屋顶与护城河" unique_id=1595058753 instance=ExtResource("5_phr2e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.13, 0, -0.23)
+
+[node name="斜垒花岗岩墙段3" type="Node3D" parent="城墙屋顶与护城河" unique_id=866436224 instance=ExtResource("5_phr2e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.13, 0, -0.23)
+
+[node name="斜垒花岗岩墙段4" type="Node3D" parent="城墙屋顶与护城河" unique_id=1368545224 instance=ExtResource("5_phr2e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.13, 0, -0.23)
+
+[node name="斜垒花岗岩墙段5" type="Node3D" parent="城墙屋顶与护城河" unique_id=995233653 instance=ExtResource("5_phr2e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.13, 0, -0.23)
+
+[node name="斜垒花岗岩墙段6" type="Node3D" parent="城墙屋顶与护城河" unique_id=712059507 instance=ExtResource("5_phr2e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.13, 0, -0.23)
+
+[node name="斜垒花岗岩墙段7" type="Node3D" parent="城墙屋顶与护城河" unique_id=828329045 instance=ExtResource("5_phr2e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.13, 0, -0.23)
+
+[node name="斜垒花岗岩墙段8" type="Node3D" parent="城墙屋顶与护城河" unique_id=1155443185 instance=ExtResource("5_phr2e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.13, 0, -0.23)
+
+[node name="斜垒花岗岩墙段9" type="Node3D" parent="城墙屋顶与护城河" unique_id=494531991 instance=ExtResource("5_phr2e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.13, 0, -0.23)
+
+[node name="斜垒花岗岩墙段10" type="Node3D" parent="城墙屋顶与护城河" unique_id=373090511 instance=ExtResource("5_phr2e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.13, 0, -0.23)
+
+[node name="地面石板" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1640760633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.38, -0.054, 1.45)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板2" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1092329218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.38, -0.054, 2.3899999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板3" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1646803519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.38, -0.054, 3.33)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板4" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=641347115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.38, -0.054, 4.27)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板5" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=362844541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.38, -0.054, 5.21)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板6" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=764926496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.38, -0.054, 6.1499996)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板7" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1121102883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.15, -0.054, 1.45)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板8" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=219497471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.15, -0.054, 2.3899999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板9" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1259449494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.15, -0.054, 3.33)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板10" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=193593811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.15, -0.054, 4.27)
+material_override = ExtResource("7_4j812")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板11" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=389641649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.15, -0.054, 5.21)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板12" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1656215971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.15, -0.054, 6.1499996)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板13" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1663849826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.92, -0.054, 1.45)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板14" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=384021977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.92, -0.054, 2.3899999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板15" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=200924733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.92, -0.054, 3.33)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板16" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=218473760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.92, -0.054, 4.27)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板17" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=847325038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.92, -0.054, 5.21)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板18" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1288051939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.92, -0.054, 6.1499996)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板19" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=816727145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.69, -0.054, 1.45)
+material_override = ExtResource("7_4j812")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板20" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=43174078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.69, -0.054, 2.3899999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板21" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1494638223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.69, -0.054, 3.33)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板22" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=2107237444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.69, -0.054, 4.27)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板23" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=603708086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.69, -0.054, 5.21)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板24" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=245999950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.69, -0.054, 6.1499996)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板25" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=68254860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.46, -0.054, 1.45)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板26" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1816504338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.46, -0.054, 2.3899999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板27" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=901337855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.46, -0.054, 3.33)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板28" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=2100735190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.46, -0.054, 4.27)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板29" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1279363104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.46, -0.054, 5.21)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板30" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=762967674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.46, -0.054, 6.1499996)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板31" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=41303329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.23, -0.054, 1.45)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板32" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1102819914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.23, -0.054, 2.3899999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板33" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=281120201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.23, -0.054, 3.33)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板34" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1905690479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.23, -0.054, 4.27)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板35" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=979035189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.23, -0.054, 5.21)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板36" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=681806819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.23, -0.054, 6.1499996)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板37" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=123688813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.054, 1.45)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板38" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=654385195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.054, 2.3899999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板39" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=2015695293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.054, 3.33)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板40" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1550561700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.054, 4.27)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板41" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=283266609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.054, 5.21)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板42" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1117760963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.054, 6.1499996)
+material_override = ExtResource("7_4j812")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板43" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=889207251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.23, -0.054, 1.45)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板44" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=2020633782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.23, -0.054, 2.3899999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板45" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=346166136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.23, -0.054, 3.33)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板46" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1449613177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.23, -0.054, 4.27)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板47" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=854541719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.23, -0.054, 5.21)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板48" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=2043872060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.23, -0.054, 6.1499996)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板49" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=285232289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.46, -0.054, 1.45)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板50" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=329112687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.46, -0.054, 2.3899999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板51" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1347727534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.46, -0.054, 3.33)
+material_override = ExtResource("7_4j812")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板52" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1671082097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.46, -0.054, 4.27)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板53" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=812004548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.46, -0.054, 5.21)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板54" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=543985722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.46, -0.054, 6.1499996)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板55" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1754202068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.69, -0.054, 1.45)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板56" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1730777187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.69, -0.054, 2.3899999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板57" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1966796514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.69, -0.054, 3.33)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板58" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1620471451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.69, -0.054, 4.27)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板59" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1882615326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.69, -0.054, 5.21)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板60" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1704022934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.69, -0.054, 6.1499996)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板61" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=67401117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, -0.054, 1.45)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板62" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=144281850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, -0.054, 2.3899999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板63" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=39677458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, -0.054, 3.33)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板64" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1438826021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, -0.054, 4.27)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板65" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=687775684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, -0.054, 5.21)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板66" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1658550533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, -0.054, 6.1499996)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板67" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=467558474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.15, -0.054, 1.45)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板68" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1643362029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.15, -0.054, 2.3899999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板69" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1548026878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.15, -0.054, 3.33)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板70" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1411259524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.15, -0.054, 4.27)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板71" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1334816605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.15, -0.054, 5.21)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板72" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1200182742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.15, -0.054, 6.1499996)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板73" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1752622553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.38, -0.054, 1.45)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板74" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=338200630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.38, -0.054, 2.3899999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板75" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1298274988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.38, -0.054, 3.33)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板76" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=2046149941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.38, -0.054, 4.27)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板77" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1628995224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.38, -0.054, 5.21)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板78" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=447959306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.38, -0.054, 6.1499996)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_23cxc")
+
+[node name="地面石板79" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1887428235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.34, -0.054, 11.155)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板80" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=650318697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.34, -0.054, 12.184999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板81" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1766656850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.34, -0.054, 13.215)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板82" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=395773283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.34, -0.054, 14.245)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板83" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1034484906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, -0.054, 11.155)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板84" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1732007062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, -0.054, 12.184999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板85" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=206499757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, -0.054, 13.215)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板86" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=744905099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, -0.054, 14.245)
+material_override = ExtResource("7_4j812")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板87" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1781381374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.86, -0.054, 11.155)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板88" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=387599287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.86, -0.054, 12.184999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板89" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=616854821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.86, -0.054, 13.215)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板90" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=599889122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.86, -0.054, 14.245)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板91" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1019988448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, -0.054, 11.155)
+material_override = ExtResource("7_4j812")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板92" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=327867066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, -0.054, 12.184999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板93" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=572259328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, -0.054, 13.215)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板94" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=861880517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, -0.054, 14.245)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板95" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=431156007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.054, 11.155)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板96" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=633899918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.054, 12.184999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板97" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=508889918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.054, 13.215)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板98" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=377862099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, -0.054, 14.245)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板99" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=333036808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.86, -0.054, 11.155)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板100" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1395571063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.86, -0.054, 12.184999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板101" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=964851380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.86, -0.054, 13.215)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板102" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=600384116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.86, -0.054, 14.245)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板103" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=192956321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, -0.054, 11.155)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板104" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1978644416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, -0.054, 12.184999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板105" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1746707532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, -0.054, 13.215)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板106" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1416579469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, -0.054, 14.245)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板107" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=715246963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.34, -0.054, 11.155)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板108" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1109779264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.34, -0.054, 12.184999)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板109" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1953843185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.34, -0.054, 13.215)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="地面石板110" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=200131231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.34, -0.054, 14.245)
+material_override = ExtResource("6_g58e5")
+mesh = SubResource("BoxMesh_xdora")
+
+[node name="堡内石桥" type="Node3D" parent="城墙屋顶与护城河" unique_id=1063298356 instance=ExtResource("8_olhi3")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.13, -0.86, 8.1)
+
+[node name="瓮城短翼" type="Node3D" parent="城墙屋顶与护城河" unique_id=36583930]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.29, -0.19, 3.24)
+
+[node name="墙芯" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=820322845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+material_override = ExtResource("9_teyfs")
+mesh = SubResource("BoxMesh_oma61")
+
+[node name="斜砌花岗岩" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1201519695]
+transform = Transform3D(1.033961, 0.009832, 0, -0.008965, 1.133957, 0, 0, 0, 1, -2.5511112, 0.14333333, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩2" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1278443395]
+transform = Transform3D(1.033961, -0.009832, 0, 0.008965, 1.133957, 0, 0, 0, 1, -2.5511112, 0.14333333, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩3" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1906648313]
+transform = Transform3D(1.033911, 0.014915, 0, -0.0136, 1.133902, 0, 0, 0, 1, -1.9133333, 0.14333333, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩4" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=702036198]
+transform = Transform3D(1.033911, -0.014915, 0, 0.0136, 1.133902, 0, 0, 0, 1, -1.9133333, 0.14333333, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩5" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1792014892]
+transform = Transform3D(1.033987, 0.005601, 0, -0.005107, 1.133986, 0, 0, 0, 1, -1.2755556, 0.14333333, -0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩6" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=146440792]
+transform = Transform3D(1.033987, -0.005601, 0, 0.005107, 1.133986, 0, 0, 0, 1, -1.2755556, 0.14333333, 0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩7" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1858466402]
+transform = Transform3D(1.033973, 0.00827, 0, -0.00754, 1.13397, 0, 0, 0, 1, -0.6377778, 0.14333333, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩8" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=693528664]
+transform = Transform3D(1.033973, -0.00827, 0, 0.00754, 1.13397, 0, 0, 0, 1, -0.6377778, 0.14333333, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩9" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1069356807]
+transform = Transform3D(1.033905, 0.015362, 0, -0.014008, 1.133896, 0, 0, 0, 1, 0, 0.14333333, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩10" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1028362402]
+transform = Transform3D(1.033905, -0.015362, 0, 0.014008, 1.133896, 0, 0, 0, 1, 0, 0.14333333, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩11" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1124370480]
+transform = Transform3D(1.033981, 0.00679, 0, -0.006192, 1.13398, 0, 0, 0, 1, 0.6377778, 0.14333333, -0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩12" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=232764526]
+transform = Transform3D(1.033981, -0.00679, 0, 0.006192, 1.13398, 0, 0, 0, 1, 0.6377778, 0.14333333, 0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩13" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1120271098]
+transform = Transform3D(1.033981, 0.006832, 0, -0.006229, 1.133979, 0, 0, 0, 1, 1.2755556, 0.14333333, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩14" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1526003473]
+transform = Transform3D(1.033981, -0.006832, 0, 0.006229, 1.133979, 0, 0, 0, 1, 1.2755556, 0.14333333, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩15" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1412336929]
+transform = Transform3D(1.033905, 0.015369, 0, -0.014014, 1.133896, 0, 0, 0, 1, 1.9133333, 0.14333333, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩16" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1562702593]
+transform = Transform3D(1.033905, -0.015369, 0, 0.014014, 1.133896, 0, 0, 0, 1, 1.9133333, 0.14333333, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩17" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1015855733]
+transform = Transform3D(1.033973, 0.008222, 0, -0.007497, 1.13397, 0, 0, 0, 1, 2.5511112, 0.14333333, -0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩18" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1871368569]
+transform = Transform3D(1.033973, -0.008222, 0, 0.007497, 1.13397, 0, 0, 0, 1, 2.5511112, 0.14333333, 0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩19" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=981947735]
+transform = Transform3D(1.033989, 0.005127, 0, -0.004675, 1.133988, 0, 0, 0, 1, -2.752011, 0.43, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_mcu2q")
+
+[node name="斜砌花岗岩20" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=969067420]
+transform = Transform3D(1.033989, -0.005127, 0, 0.004675, 1.133988, 0, 0, 0, 1, -2.752011, 0.43, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_mcu2q")
+
+[node name="斜砌花岗岩21" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1024335296]
+transform = Transform3D(1.033915, 0.014536, 0, -0.013254, 1.133907, 0, 0, 0, 1, -2.3151333, 0.43, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩22" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1061747973]
+transform = Transform3D(1.033915, -0.014536, 0, 0.013254, 1.133907, 0, 0, 0, 1, -2.3151333, 0.43, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩23" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=187288547]
+transform = Transform3D(1.033955, 0.010621, 0, -0.009684, 1.13395, 0, 0, 0, 1, -1.6773555, 0.43, -0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩24" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1087261755]
+transform = Transform3D(1.033955, -0.010621, 0, 0.009684, 1.13395, 0, 0, 0, 1, -1.6773555, 0.43, 0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩25" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1272042708]
+transform = Transform3D(1.033992, 0.004471, 0, -0.004077, 1.133991, 0, 0, 0, 1, -1.0395777, 0.43, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩26" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=446513194]
+transform = Transform3D(1.033992, -0.004471, 0, 0.004077, 1.133991, 0, 0, 0, 1, -1.0395777, 0.43, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩27" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=536546590]
+transform = Transform3D(1.033927, 0.013504, 0, -0.012314, 1.13392, 0, 0, 0, 1, -0.4018, 0.43, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩28" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=726640824]
+transform = Transform3D(1.033927, -0.013504, 0, 0.012314, 1.13392, 0, 0, 0, 1, -0.4018, 0.43, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩29" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=469183743]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, 0.23597778, 0.43, -0.486)
+material_override = ExtResource("7_4j812")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩30" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=173837811]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, 0.23597778, 0.43, 0.486)
+material_override = ExtResource("7_4j812")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩31" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1583183370]
+transform = Transform3D(1.033993, 0.004241, 0, -0.003867, 1.133992, 0, 0, 0, 1, 0.8737556, 0.43, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩32" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1374431928]
+transform = Transform3D(1.033993, -0.004241, 0, 0.003867, 1.133992, 0, 0, 0, 1, 0.8737556, 0.43, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩33" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=944075973]
+transform = Transform3D(1.03394, 0.012181, 0, -0.011106, 1.133935, 0, 0, 0, 1, 1.5115334, 0.43, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩34" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=295918172]
+transform = Transform3D(1.03394, -0.012181, 0, 0.011106, 1.133935, 0, 0, 0, 1, 1.5115334, 0.43, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩35" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1613534081]
+transform = Transform3D(1.033927, 0.013467, 0, -0.012279, 1.13392, 0, 0, 0, 1, 2.149311, 0.43, -0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩36" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1267061242]
+transform = Transform3D(1.033927, -0.013467, 0, 0.012279, 1.13392, 0, 0, 0, 1, 2.149311, 0.43, 0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩37" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=378684962]
+transform = Transform3D(1.033992, 0.004457, 0, -0.004064, 1.133991, 0, 0, 0, 1, 2.6691, 0.43, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_i46cx")
+
+[node name="斜砌花岗岩38" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1531636247]
+transform = Transform3D(1.033992, -0.004457, 0, 0.004064, 1.133991, 0, 0, 0, 1, 2.6691, 0.43, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_i46cx")
+
+[node name="斜砌花岗岩39" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=337860650]
+transform = Transform3D(1.033911, 0.014915, 0, -0.0136, 1.133902, 0, 0, 0, 1, -2.5511112, 0.71666664, -0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩40" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=946839506]
+transform = Transform3D(1.033911, -0.014915, 0, 0.0136, 1.133902, 0, 0, 0, 1, -2.5511112, 0.71666664, 0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩41" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=986117525]
+transform = Transform3D(1.033987, 0.005601, 0, -0.005107, 1.133986, 0, 0, 0, 1, -1.9133333, 0.71666664, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩42" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=171520905]
+transform = Transform3D(1.033987, -0.005601, 0, 0.005107, 1.133986, 0, 0, 0, 1, -1.9133333, 0.71666664, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩43" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1778554890]
+transform = Transform3D(1.033973, 0.00827, 0, -0.00754, 1.13397, 0, 0, 0, 1, -1.2755556, 0.71666664, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩44" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1183381496]
+transform = Transform3D(1.033973, -0.00827, 0, 0.00754, 1.13397, 0, 0, 0, 1, -1.2755556, 0.71666664, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩45" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=774469689]
+transform = Transform3D(1.033905, 0.015362, 0, -0.014008, 1.133896, 0, 0, 0, 1, -0.6377778, 0.71666664, -0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩46" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1010576919]
+transform = Transform3D(1.033905, -0.015362, 0, 0.014008, 1.133896, 0, 0, 0, 1, -0.6377778, 0.71666664, 0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩47" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=705543522]
+transform = Transform3D(1.033981, 0.00679, 0, -0.006192, 1.13398, 0, 0, 0, 1, 0, 0.71666664, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩48" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1655881987]
+transform = Transform3D(1.033981, -0.00679, 0, 0.006192, 1.13398, 0, 0, 0, 1, 0, 0.71666664, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩49" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=292183228]
+transform = Transform3D(1.033981, 0.006832, 0, -0.006229, 1.133979, 0, 0, 0, 1, 0.6377778, 0.71666664, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩50" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1372284573]
+transform = Transform3D(1.033981, -0.006832, 0, 0.006229, 1.133979, 0, 0, 0, 1, 0.6377778, 0.71666664, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩51" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=378895089]
+transform = Transform3D(1.033905, 0.015369, 0, -0.014014, 1.133896, 0, 0, 0, 1, 1.2755556, 0.71666664, -0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩52" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1665691248]
+transform = Transform3D(1.033905, -0.015369, 0, 0.014014, 1.133896, 0, 0, 0, 1, 1.2755556, 0.71666664, 0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩53" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=799545967]
+transform = Transform3D(1.033973, 0.008222, 0, -0.007497, 1.13397, 0, 0, 0, 1, 1.9133333, 0.71666664, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩54" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1573545379]
+transform = Transform3D(1.033973, -0.008222, 0, 0.007497, 1.13397, 0, 0, 0, 1, 1.9133333, 0.71666664, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩55" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1402032991]
+transform = Transform3D(1.033987, 0.005633, 0, -0.005137, 1.133986, 0, 0, 0, 1, 2.5511112, 0.71666664, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩56" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=2104442943]
+transform = Transform3D(1.033987, -0.005633, 0, 0.005137, 1.133986, 0, 0, 0, 1, 2.5511112, 0.71666664, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩57" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=586759251]
+transform = Transform3D(1.033915, 0.014536, 0, -0.013254, 1.133907, 0, 0, 0, 1, -2.752011, 1.0033333, -0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_mcu2q")
+
+[node name="斜砌花岗岩58" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=781692762]
+transform = Transform3D(1.033915, -0.014536, 0, 0.013254, 1.133907, 0, 0, 0, 1, -2.752011, 1.0033333, 0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_mcu2q")
+
+[node name="斜砌花岗岩59" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=206508934]
+transform = Transform3D(1.033955, 0.010621, 0, -0.009684, 1.13395, 0, 0, 0, 1, -2.3151333, 1.0033333, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩60" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=2023507287]
+transform = Transform3D(1.033955, -0.010621, 0, 0.009684, 1.13395, 0, 0, 0, 1, -2.3151333, 1.0033333, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩61" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1821510822]
+transform = Transform3D(1.033992, 0.004471, 0, -0.004077, 1.133991, 0, 0, 0, 1, -1.6773555, 1.0033333, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩62" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=206338007]
+transform = Transform3D(1.033992, -0.004471, 0, 0.004077, 1.133991, 0, 0, 0, 1, -1.6773555, 1.0033333, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩63" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=600135077]
+transform = Transform3D(1.033927, 0.013504, 0, -0.012314, 1.13392, 0, 0, 0, 1, -1.0395777, 1.0033333, -0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩64" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=230672690]
+transform = Transform3D(1.033927, -0.013504, 0, 0.012314, 1.13392, 0, 0, 0, 1, -1.0395777, 1.0033333, 0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩65" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=416790975]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, -0.4018, 1.0033333, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩66" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=670946455]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, -0.4018, 1.0033333, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩67" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=69976944]
+transform = Transform3D(1.033993, 0.004241, 0, -0.003867, 1.133992, 0, 0, 0, 1, 0.23597778, 1.0033333, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩68" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=269767362]
+transform = Transform3D(1.033993, -0.004241, 0, 0.003867, 1.133992, 0, 0, 0, 1, 0.23597778, 1.0033333, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩69" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1131253477]
+transform = Transform3D(1.03394, 0.012181, 0, -0.011106, 1.133935, 0, 0, 0, 1, 0.8737556, 1.0033333, -0.486)
+material_override = ExtResource("7_4j812")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩70" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1530662465]
+transform = Transform3D(1.03394, -0.012181, 0, 0.011106, 1.133935, 0, 0, 0, 1, 0.8737556, 1.0033333, 0.486)
+material_override = ExtResource("7_4j812")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩71" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1742065323]
+transform = Transform3D(1.033927, 0.013467, 0, -0.012279, 1.13392, 0, 0, 0, 1, 1.5115334, 1.0033333, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩72" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=229856011]
+transform = Transform3D(1.033927, -0.013467, 0, 0.012279, 1.13392, 0, 0, 0, 1, 1.5115334, 1.0033333, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩73" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1484793736]
+transform = Transform3D(1.033992, 0.004457, 0, -0.004064, 1.133991, 0, 0, 0, 1, 2.149311, 1.0033333, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩74" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=493957874]
+transform = Transform3D(1.033992, -0.004457, 0, 0.004064, 1.133991, 0, 0, 0, 1, 2.149311, 1.0033333, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩75" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=333831461]
+transform = Transform3D(1.033954, 0.01067, 0, -0.009729, 1.13395, 0, 0, 0, 1, 2.6691, 1.0033333, -0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_i46cx")
+
+[node name="斜砌花岗岩76" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=289512113]
+transform = Transform3D(1.033954, -0.01067, 0, 0.009729, 1.13395, 0, 0, 0, 1, 2.6691, 1.0033333, 0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_i46cx")
+
+[node name="斜砌花岗岩77" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1359524082]
+transform = Transform3D(1.033987, 0.005601, 0, -0.005107, 1.133986, 0, 0, 0, 1, -2.5511112, 1.29, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩78" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1917606075]
+transform = Transform3D(1.033987, -0.005601, 0, 0.005107, 1.133986, 0, 0, 0, 1, -2.5511112, 1.29, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩79" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1140381190]
+transform = Transform3D(1.033973, 0.00827, 0, -0.00754, 1.13397, 0, 0, 0, 1, -1.9133333, 1.29, -0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩80" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1500436115]
+transform = Transform3D(1.033973, -0.00827, 0, 0.00754, 1.13397, 0, 0, 0, 1, -1.9133333, 1.29, 0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩81" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=2066552472]
+transform = Transform3D(1.033905, 0.015362, 0, -0.014008, 1.133896, 0, 0, 0, 1, -1.2755556, 1.29, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩82" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=704042129]
+transform = Transform3D(1.033905, -0.015362, 0, 0.014008, 1.133896, 0, 0, 0, 1, -1.2755556, 1.29, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩83" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=2140443302]
+transform = Transform3D(1.033981, 0.00679, 0, -0.006192, 1.13398, 0, 0, 0, 1, -0.6377778, 1.29, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩84" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=705842867]
+transform = Transform3D(1.033981, -0.00679, 0, 0.006192, 1.13398, 0, 0, 0, 1, -0.6377778, 1.29, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩85" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=102412881]
+transform = Transform3D(1.033981, 0.006832, 0, -0.006229, 1.133979, 0, 0, 0, 1, 0, 1.29, -0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩86" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1216770186]
+transform = Transform3D(1.033981, -0.006832, 0, 0.006229, 1.133979, 0, 0, 0, 1, 0, 1.29, 0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩87" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=897255656]
+transform = Transform3D(1.033905, 0.015369, 0, -0.014014, 1.133896, 0, 0, 0, 1, 0.6377778, 1.29, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩88" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1304660938]
+transform = Transform3D(1.033905, -0.015369, 0, 0.014014, 1.133896, 0, 0, 0, 1, 0.6377778, 1.29, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩89" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=555348507]
+transform = Transform3D(1.033973, 0.008222, 0, -0.007497, 1.13397, 0, 0, 0, 1, 1.2755556, 1.29, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩90" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1667697674]
+transform = Transform3D(1.033973, -0.008222, 0, 0.007497, 1.13397, 0, 0, 0, 1, 1.2755556, 1.29, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩91" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1717445028]
+transform = Transform3D(1.033987, 0.005633, 0, -0.005137, 1.133986, 0, 0, 0, 1, 1.9133333, 1.29, -0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩92" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=922642039]
+transform = Transform3D(1.033987, -0.005633, 0, 0.005137, 1.133986, 0, 0, 0, 1, 1.9133333, 1.29, 0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩93" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=886271684]
+transform = Transform3D(1.03391, 0.014935, 0, -0.013618, 1.133902, 0, 0, 0, 1, 2.5511112, 1.29, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩94" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=984762586]
+transform = Transform3D(1.03391, -0.014935, 0, 0.013618, 1.133902, 0, 0, 0, 1, 2.5511112, 1.29, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩95" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1197059192]
+transform = Transform3D(1.033955, 0.010621, 0, -0.009684, 1.13395, 0, 0, 0, 1, -2.752011, 1.5766667, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_mcu2q")
+
+[node name="斜砌花岗岩96" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1958569363]
+transform = Transform3D(1.033955, -0.010621, 0, 0.009684, 1.13395, 0, 0, 0, 1, -2.752011, 1.5766667, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_mcu2q")
+
+[node name="斜砌花岗岩97" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=2138270713]
+transform = Transform3D(1.033992, 0.004471, 0, -0.004077, 1.133991, 0, 0, 0, 1, -2.3151333, 1.5766667, -0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩98" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=789370169]
+transform = Transform3D(1.033992, -0.004471, 0, 0.004077, 1.133991, 0, 0, 0, 1, -2.3151333, 1.5766667, 0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩99" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=2053758370]
+transform = Transform3D(1.033927, 0.013504, 0, -0.012314, 1.13392, 0, 0, 0, 1, -1.6773555, 1.5766667, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩100" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=365815900]
+transform = Transform3D(1.033927, -0.013504, 0, 0.012314, 1.13392, 0, 0, 0, 1, -1.6773555, 1.5766667, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩101" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1217766981]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, -1.0395777, 1.5766667, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩102" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=360787501]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, -1.0395777, 1.5766667, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩103" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1101326623]
+transform = Transform3D(1.033993, 0.004241, 0, -0.003867, 1.133992, 0, 0, 0, 1, -0.4018, 1.5766667, -0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩104" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=121392873]
+transform = Transform3D(1.033993, -0.004241, 0, 0.003867, 1.133992, 0, 0, 0, 1, -0.4018, 1.5766667, 0.486)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩105" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=344845001]
+transform = Transform3D(1.03394, 0.012181, 0, -0.011106, 1.133935, 0, 0, 0, 1, 0.23597778, 1.5766667, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩106" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1375413268]
+transform = Transform3D(1.03394, -0.012181, 0, 0.011106, 1.133935, 0, 0, 0, 1, 0.23597778, 1.5766667, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩107" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1917764341]
+transform = Transform3D(1.033927, 0.013467, 0, -0.012279, 1.13392, 0, 0, 0, 1, 0.8737556, 1.5766667, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩108" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=355301360]
+transform = Transform3D(1.033927, -0.013467, 0, 0.012279, 1.13392, 0, 0, 0, 1, 0.8737556, 1.5766667, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩109" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1212212859]
+transform = Transform3D(1.033992, 0.004457, 0, -0.004064, 1.133991, 0, 0, 0, 1, 1.5115334, 1.5766667, -0.486)
+material_override = ExtResource("7_4j812")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩110" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1011515843]
+transform = Transform3D(1.033992, -0.004457, 0, 0.004064, 1.133991, 0, 0, 0, 1, 1.5115334, 1.5766667, 0.486)
+material_override = ExtResource("7_4j812")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩111" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=806911823]
+transform = Transform3D(1.033954, 0.01067, 0, -0.009729, 1.13395, 0, 0, 0, 1, 2.149311, 1.5766667, -0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩112" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1947770513]
+transform = Transform3D(1.033954, -0.01067, 0, 0.009729, 1.13395, 0, 0, 0, 1, 2.149311, 1.5766667, 0.48)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_lkuww")
+
+[node name="斜砌花岗岩113" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1908998912]
+transform = Transform3D(1.033915, 0.014509, 0, -0.013229, 1.133907, 0, 0, 0, 1, 2.6691, 1.5766667, -0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_i46cx")
+
+[node name="斜砌花岗岩114" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1107135426]
+transform = Transform3D(1.033915, -0.014509, 0, 0.013229, 1.133907, 0, 0, 0, 1, 2.6691, 1.5766667, 0.492)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_i46cx")
+
+[node name="短翼压顶" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=457571041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.77, 0)
+material_override = ExtResource("7_4j812")
+mesh = SubResource("BoxMesh_0cm7y")
+
+[node name="短翼墙垛" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1367919687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.36, 2, 0.33)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_mrch5")
+
+[node name="短翼墙垛2" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1117180069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.18, 2, 0.33)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_mrch5")
+
+[node name="短翼墙垛3" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1097955902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.33)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_mrch5")
+
+[node name="短翼墙垛4" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=1044931731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.18, 2, 0.33)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_mrch5")
+
+[node name="短翼墙垛5" type="MeshInstance3D" parent="城墙屋顶与护城河/瓮城短翼" unique_id=122864070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.36, 2, 0.33)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_mrch5")
+
+[node name="古民居叠瓦屋" type="Node3D" parent="城墙屋顶与护城河" unique_id=276675056 instance=ExtResource("11_h02pu")]
+transform = Transform3D(-3.4969112e-08, 0, 0.8, 0, 0.54099, 0, -0.8, 0, -3.4969112e-08, -16.05, 0, -6.45)
+
+[node name="古民居叠瓦屋2" type="Node3D" parent="城墙屋顶与护城河" unique_id=960028684 instance=ExtResource("11_h02pu")]
+transform = Transform3D(1.1529216, 0, 0.06925842, 0, 0.92945, 0, -0.06925842, 0, 1.1529216, -10.186703, 0, -6.45)
+
+[node name="古民居叠瓦屋3" type="Node3D" parent="城墙屋顶与护城河" unique_id=1389695872 instance=ExtResource("11_h02pu")]
+transform = Transform3D(1.0820494, 0, 0.06500098, 0, 0.69229, 0, -0.06500098, 0, 1.0820494, -4.7953286, 0, -6.45)
+
+[node name="古民居叠瓦屋4" type="Node3D" parent="城墙屋顶与护城河" unique_id=291860742 instance=ExtResource("11_h02pu")]
+transform = Transform3D(0.9403049, 0, 0.056486093, 0, 0.74807, 0, -0.056486093, 0, 0.9403049, 4.8883505, 0, -6.45)
+
+[node name="古民居叠瓦屋5" type="Node3D" parent="城墙屋顶与护城河" unique_id=1537930069 instance=ExtResource("11_h02pu")]
+transform = Transform3D(0.8694327, 0, 0.05222865, 0, 0.55062, 0, -0.05222865, 0, 0.8694327, 10.115056, 0, -6.45)
+
+[node name="古民居叠瓦屋6" type="Node3D" parent="城墙屋顶与护城河" unique_id=186963224 instance=ExtResource("11_h02pu")]
+transform = Transform3D(-3.4969112e-08, 0, 0.8, 0, 0.62778, 0, -0.8, 0, -3.4969112e-08, 15.879557, 0, -6.45)
+
+[node name="古民居叠瓦屋7" type="Node3D" parent="城墙屋顶与护城河" unique_id=733533244 instance=ExtResource("11_h02pu")]
+transform = Transform3D(0.8694327, 0, 0.05222865, 0, 0.54963, 0, -0.05222865, 0, 0.8694327, -15.523442, 0, -11.55)
+
+[node name="古民居叠瓦屋8" type="Node3D" parent="城墙屋顶与护城河" unique_id=214351186 instance=ExtResource("11_h02pu")]
+transform = Transform3D(0.79856044, 0, 0.047971204, 0, 0.60287, 0, -0.047971204, 0, 0.79856044, -10.674636, 0, -11.55)
+
+[node name="古民居叠瓦屋9" type="Node3D" parent="城墙屋顶与护城河" unique_id=1934404684 instance=ExtResource("11_h02pu")]
+transform = Transform3D(-5.048665e-08, 0, 1.155, 0, 0.89811, 0, -1.155, 0, -5.048665e-08, -5.849149, 0, -11.55)
+
+[node name="古民居叠瓦屋10" type="Node3D" parent="城墙屋顶与护城河" unique_id=181122015 instance=ExtResource("11_h02pu")]
+transform = Transform3D(1.0820494, 0, 0.06500098, 0, 0.69962, 0, -0.06500098, 0, 1.0820494, -0.564747, 0, -11.55)
+
+[node name="古民居叠瓦屋11" type="Node3D" parent="城墙屋顶与护城河" unique_id=1566575740 instance=ExtResource("11_h02pu")]
+transform = Transform3D(1.0111772, 0, 0.060743537, 0, 0.76161, 0, -0.060743537, 0, 1.0111772, 5.2388806, 0, -11.55)
+
+[node name="古民居叠瓦屋12" type="Node3D" parent="城墙屋顶与护城河" unique_id=1378572146 instance=ExtResource("11_h02pu")]
+transform = Transform3D(-4.1176126e-08, 0, 0.942, 0, 0.71364, 0, -0.942, 0, -4.1176126e-08, 11.144671, 0, -11.55)
+
+[node name="古民居叠瓦屋13" type="Node3D" parent="城墙屋顶与护城河" unique_id=112723451 instance=ExtResource("11_h02pu")]
+transform = Transform3D(0.8694327, 0, 0.05222865, 0, 0.58846, 0, -0.05222865, 0, 0.8694327, 16.641632, 0, -11.55)
+
+[node name="古民居叠瓦屋14" type="Node3D" parent="城墙屋顶与护城河" unique_id=479219343 instance=ExtResource("11_h02pu")]
+transform = Transform3D(0.9403049, 0, 0.056486093, 0, 0.71218, 0, -0.056486093, 0, 0.9403049, -16.581661, 0, -16.65)
+
+[node name="古民居叠瓦屋15" type="Node3D" parent="城墙屋顶与护城河" unique_id=675131577 instance=ExtResource("11_h02pu")]
+transform = Transform3D(-3.807262e-08, 0, 0.871, 0, 0.58326, 0, -0.871, 0, -3.807262e-08, -11.238908, 0, -16.65)
+
+[node name="古民居叠瓦屋16" type="Node3D" parent="城墙屋顶与护城河" unique_id=256774382 instance=ExtResource("11_h02pu")]
+transform = Transform3D(0.79856044, 0, 0.047971204, 0, 0.57013, 0, -0.047971204, 0, 0.79856044, -5.4006844, 0, -16.65)
+
+[node name="古民居叠瓦屋17" type="Node3D" parent="城墙屋顶与护城河" unique_id=1999353108 instance=ExtResource("11_h02pu")]
+transform = Transform3D(1.1529216, 0, 0.06925842, 0, 0.90884, 0, -0.06925842, 0, 1.1529216, 0.4841374, 0, -16.65)
+
+[node name="古民居叠瓦屋18" type="Node3D" parent="城墙屋顶与护城河" unique_id=13570385 instance=ExtResource("11_h02pu")]
+transform = Transform3D(-4.7383146e-08, 0, 1.084, 0, 0.70892, 0, -1.084, 0, -4.7383146e-08, 5.923846, 0, -16.65)
+
+[node name="古民居叠瓦屋19" type="Node3D" parent="城墙屋顶与护城河" unique_id=516032216 instance=ExtResource("11_h02pu")]
+transform = Transform3D(1.0111772, 0, 0.060743537, 0, 0.71996, 0, -0.060743537, 0, 1.0111772, 10.835963, 0, -16.65)
+
+[node name="古民居叠瓦屋20" type="Node3D" parent="城墙屋顶与护城河" unique_id=311339296 instance=ExtResource("11_h02pu")]
+transform = Transform3D(0.9403049, 0, 0.056486093, 0, 0.7586, 0, -0.056486093, 0, 0.9403049, 15.623076, 0, -16.65)
+
+[node name="古民居叠瓦屋21" type="Node3D" parent="城墙屋顶与护城河" unique_id=216751806 instance=ExtResource("11_h02pu")]
+transform = Transform3D(-4.4279638e-08, 0, 1.013, 0, 0.68362, 0, -1.013, 0, -4.4279638e-08, -16.039743, 0, -21.75)
+
+[node name="古民居叠瓦屋22" type="Node3D" parent="城墙屋顶与护城河" unique_id=1030580661 instance=ExtResource("11_h02pu")]
+transform = Transform3D(0.9403049, 0, 0.056486093, 0, 0.75831, 0, -0.056486093, 0, 0.9403049, -10.181233, 0, -21.75)
+
+[node name="古民居叠瓦屋23" type="Node3D" parent="城墙屋顶与护城河" unique_id=550238581 instance=ExtResource("11_h02pu")]
+transform = Transform3D(0.8694327, 0, 0.05222865, 0, 0.55652, 0, -0.05222865, 0, 0.8694327, -4.799675, 0, -21.75)
+
+[node name="古民居叠瓦屋24" type="Node3D" parent="城墙屋顶与护城河" unique_id=1327604844 instance=ExtResource("11_h02pu")]
+transform = Transform3D(-3.4969112e-08, 0, 0.8, 0, 0.58543, 0, -0.8, 0, -3.4969112e-08, 0.0759172, 0, -21.75)
+
+[node name="古民居叠瓦屋25" type="Node3D" parent="城墙屋顶与护城河" unique_id=1630385810 instance=ExtResource("11_h02pu")]
+transform = Transform3D(1.1529216, 0, 0.06925842, 0, 0.9179, 0, -0.06925842, 0, 1.1529216, 4.8817115, 0, -21.75)
+
+[node name="古民居叠瓦屋26" type="Node3D" parent="城墙屋顶与护城河" unique_id=1058574830 instance=ExtResource("11_h02pu")]
+transform = Transform3D(1.0820494, 0, 0.06500098, 0, 0.68539, 0, -0.06500098, 0, 1.0820494, 10.118049, 0, -21.75)
+
+[node name="古民居叠瓦屋27" type="Node3D" parent="城墙屋顶与护城河" unique_id=1600041231 instance=ExtResource("11_h02pu")]
+transform = Transform3D(-4.4279638e-08, 0, 1.013, 0, 0.79384, 0, -1.013, 0, -4.4279638e-08, 15.889428, 0, -21.75)
+
+[node name="古民居叠瓦屋28" type="Node3D" parent="城墙屋顶与护城河" unique_id=654884755 instance=ExtResource("11_h02pu")]
+transform = Transform3D(1.0820494, 0, 0.06500098, 0, 0.68418, 0, -0.06500098, 0, 1.0820494, -15.528695, 0, -26.85)
+
+[node name="古民居叠瓦屋29" type="Node3D" parent="城墙屋顶与护城河" unique_id=1209707894 instance=ExtResource("11_h02pu")]
+transform = Transform3D(1.0111772, 0, 0.060743537, 0, 0.76188, 0, -0.060743537, 0, 1.0111772, -10.684887, 0, -26.85)
+
+[node name="古民居叠瓦屋30" type="Node3D" parent="城墙屋顶与护城河" unique_id=2068703994 instance=ExtResource("11_h02pu")]
+transform = Transform3D(-4.1176126e-08, 0, 0.942, 0, 0.73314, 0, -0.942, 0, -4.1176126e-08, -5.8549743, 0, -26.85)
+
+[node name="古民居叠瓦屋31" type="Node3D" parent="城墙屋顶与护城河" unique_id=138540452 instance=ExtResource("11_h02pu")]
+transform = Transform3D(0.8694327, 0, 0.05222865, 0, 0.56245, 0, -0.05222865, 0, 0.8694327, -0.5607904, 0, -26.85)
+
+[node name="古民居叠瓦屋32" type="Node3D" parent="城墙屋顶与护城河" unique_id=1363267193 instance=ExtResource("11_h02pu")]
+transform = Transform3D(0.79856044, 0, 0.047971204, 0, 0.60029, 0, -0.047971204, 0, 0.79856044, 5.2489815, 0, -26.85)
+
+[node name="古民居叠瓦屋33" type="Node3D" parent="城墙屋顶与护城河" unique_id=38269951 instance=ExtResource("11_h02pu")]
+transform = Transform3D(-5.048665e-08, 0, 1.155, 0, 0.87614, 0, -1.155, 0, -5.048665e-08, 11.151629, 0, -26.85)
+
+[node name="古民居叠瓦屋34" type="Node3D" parent="城墙屋顶与护城河" unique_id=2034090787 instance=ExtResource("11_h02pu")]
+transform = Transform3D(1.0820494, 0, 0.06500098, 0, 0.73275, 0, -0.06500098, 0, 1.0820494, 16.639051, 0, -26.85)
+
+[node name="远树" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1968574344]
+transform = Transform3D(1.94, 0, 0, 0, 1.48, 0, 0, 0, 1.64, -28.32, 0.407, -26.8)
+material_override = ExtResource("12_gbx7m")
+mesh = SubResource("SphereMesh_yh5rw")
+
+[node name="远树2" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=219513268]
+transform = Transform3D(2.13, 0, 0, 0, 1.86, 0, 0, 0, 1.83, -23.6, 0.5115, -30.582401)
+material_override = ExtResource("12_gbx7m")
+mesh = SubResource("SphereMesh_dmsxg")
+
+[node name="远树3" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=730913628]
+transform = Transform3D(2.32, 0, 0, 0, 2.24, 0, 0, 0, 2.02, -18.88, 0.616, -28.30431)
+material_override = ExtResource("12_gbx7m")
+mesh = SubResource("SphereMesh_5d36d")
+
+[node name="远树4" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1826836583]
+transform = Transform3D(1.94, 0, 0, 0, 1.48, 0, 0, 0, 1.64, -14.16, 0.407, -28.172066)
+material_override = ExtResource("12_gbx7m")
+mesh = SubResource("SphereMesh_expfh")
+
+[node name="远树5" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=935417333]
+transform = Transform3D(2.13, 0, 0, 0, 1.86, 0, 0, 0, 1.83, -9.44, 0.5115, -30.66205)
+material_override = ExtResource("12_gbx7m")
+mesh = SubResource("SphereMesh_7lccp")
+
+[node name="远树6" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1547410186]
+transform = Transform3D(2.32, 0, 0, 0, 2.24, 0, 0, 0, 2.02, -4.72, 0.616, -26.804625)
+material_override = ExtResource("12_gbx7m")
+mesh = SubResource("SphereMesh_yh41h")
+
+[node name="远树7" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=627812305]
+transform = Transform3D(1.94, 0, 0, 0, 1.48, 0, 0, 0, 1.64, 0, 0.407, -30.495344)
+material_override = ExtResource("12_gbx7m")
+mesh = SubResource("SphereMesh_vgpj2")
+
+[node name="远树8" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1679383881]
+transform = Transform3D(2.13, 0, 0, 0, 1.86, 0, 0, 0, 1.83, 4.72, 0.5115, -28.439177)
+material_override = ExtResource("12_gbx7m")
+mesh = SubResource("SphereMesh_wcc7u")
+
+[node name="远树9" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=112404091]
+transform = Transform3D(2.32, 0, 0, 0, 2.24, 0, 0, 0, 2.02, 9.44, 0.616, -28.043028)
+material_override = ExtResource("12_gbx7m")
+mesh = SubResource("SphereMesh_g1ls0")
+
+[node name="远树10" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=2118943719]
+transform = Transform3D(1.94, 0, 0, 0, 1.48, 0, 0, 0, 1.64, 14.16, 0.407, -30.73394)
+material_override = ExtResource("12_gbx7m")
+mesh = SubResource("SphereMesh_xqgio")
+
+[node name="远树11" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=107757541]
+transform = Transform3D(2.13, 0, 0, 0, 1.86, 0, 0, 0, 1.83, 18.88, 0.5115, -26.818474)
+material_override = ExtResource("12_gbx7m")
+mesh = SubResource("SphereMesh_dlya4")
+
+[node name="远树12" type="MeshInstance3D" parent="城墙屋顶与护城河" unique_id=1771078877]
+transform = Transform3D(2.32, 0, 0, 0, 2.24, 0, 0, 0, 2.02, 23.6, 0.616, -30.401262)
+material_override = ExtResource("12_gbx7m")
+mesh = SubResource("SphereMesh_rnrmt")
+
+[node name="环海楼主体" type="Node3D" parent="." unique_id=950615204]
+
+[node name="东门环海楼" type="Node3D" parent="环海楼主体" unique_id=1866047823 instance=ExtResource("13_qstuv")]
+
+[node name="门墩外壁花岗岩" type="Node3D" parent="环海楼主体" unique_id=248746544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 0, 1.34)
+
+[node name="墙芯" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=672970715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.73, 0)
+material_override = ExtResource("9_teyfs")
+mesh = SubResource("BoxMesh_fs2ei")
+
+[node name="斜砌花岗岩" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=2137430852]
+transform = Transform3D(1.033961, 0.009832, 0, -0.008965, 1.133957, 0, 0, 0, 1, -0.91875, 0.14416666, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩2" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=762671935]
+transform = Transform3D(1.033961, -0.009832, 0, 0.008965, 1.133957, 0, 0, 0, 1, -0.91875, 0.14416666, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩3" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1760205523]
+transform = Transform3D(1.033911, 0.014915, 0, -0.0136, 1.133902, 0, 0, 0, 1, -0.30625, 0.14416666, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩4" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1525596232]
+transform = Transform3D(1.033911, -0.014915, 0, 0.0136, 1.133902, 0, 0, 0, 1, -0.30625, 0.14416666, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩5" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1594207340]
+transform = Transform3D(1.033987, 0.005601, 0, -0.005107, 1.133986, 0, 0, 0, 1, 0.30625, 0.14416666, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩6" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=966949261]
+transform = Transform3D(1.033987, -0.005601, 0, 0.005107, 1.133986, 0, 0, 0, 1, 0.30625, 0.14416666, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩7" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1575987456]
+transform = Transform3D(1.033973, 0.00827, 0, -0.00754, 1.13397, 0, 0, 0, 1, 0.91875, 0.14416666, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩8" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1921109224]
+transform = Transform3D(1.033973, -0.00827, 0, 0.00754, 1.13397, 0, 0, 0, 1, 0.91875, 0.14416666, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩9" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1532032662]
+transform = Transform3D(1.033989, 0.005127, 0, -0.004675, 1.133988, 0, 0, 0, 1, -1.1116875, 0.4325, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩10" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1103492474]
+transform = Transform3D(1.033989, -0.005127, 0, 0.004675, 1.133988, 0, 0, 0, 1, -1.1116875, 0.4325, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩11" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1612494236]
+transform = Transform3D(1.033915, 0.014536, 0, -0.013254, 1.133907, 0, 0, 0, 1, -0.692125, 0.4325, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩12" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=921902661]
+transform = Transform3D(1.033915, -0.014536, 0, 0.013254, 1.133907, 0, 0, 0, 1, -0.692125, 0.4325, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩13" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1957098377]
+transform = Transform3D(1.033955, 0.010621, 0, -0.009684, 1.13395, 0, 0, 0, 1, -0.079625, 0.4325, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩14" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1214918851]
+transform = Transform3D(1.033955, -0.010621, 0, 0.009684, 1.13395, 0, 0, 0, 1, -0.079625, 0.4325, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩15" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=795816437]
+transform = Transform3D(1.033992, 0.004471, 0, -0.004077, 1.133991, 0, 0, 0, 1, 0.532875, 0.4325, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩16" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=103119611]
+transform = Transform3D(1.033992, -0.004471, 0, 0.004077, 1.133991, 0, 0, 0, 1, 0.532875, 0.4325, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩17" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1312218]
+transform = Transform3D(1.033927, 0.013504, 0, -0.012314, 1.13392, 0, 0, 0, 1, 1.0320625, 0.4325, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩18" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1339575632]
+transform = Transform3D(1.033927, -0.013504, 0, 0.012314, 1.13392, 0, 0, 0, 1, 1.0320625, 0.4325, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩19" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1605327885]
+transform = Transform3D(1.033911, 0.014915, 0, -0.0136, 1.133902, 0, 0, 0, 1, -0.91875, 0.72083336, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩20" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=2133222420]
+transform = Transform3D(1.033911, -0.014915, 0, 0.0136, 1.133902, 0, 0, 0, 1, -0.91875, 0.72083336, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩21" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=623559293]
+transform = Transform3D(1.033987, 0.005601, 0, -0.005107, 1.133986, 0, 0, 0, 1, -0.30625, 0.72083336, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩22" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1142766827]
+transform = Transform3D(1.033987, -0.005601, 0, 0.005107, 1.133986, 0, 0, 0, 1, -0.30625, 0.72083336, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩23" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1534436208]
+transform = Transform3D(1.033973, 0.00827, 0, -0.00754, 1.13397, 0, 0, 0, 1, 0.30625, 0.72083336, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩24" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=214572852]
+transform = Transform3D(1.033973, -0.00827, 0, 0.00754, 1.13397, 0, 0, 0, 1, 0.30625, 0.72083336, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩25" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1042411051]
+transform = Transform3D(1.033905, 0.015362, 0, -0.014008, 1.133896, 0, 0, 0, 1, 0.91875, 0.72083336, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩26" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1328476163]
+transform = Transform3D(1.033905, -0.015362, 0, 0.014008, 1.133896, 0, 0, 0, 1, 0.91875, 0.72083336, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩27" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=2015230468]
+transform = Transform3D(1.033915, 0.014536, 0, -0.013254, 1.133907, 0, 0, 0, 1, -1.1116875, 1.0091667, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩28" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=125483898]
+transform = Transform3D(1.033915, -0.014536, 0, 0.013254, 1.133907, 0, 0, 0, 1, -1.1116875, 1.0091667, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩29" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1201607720]
+transform = Transform3D(1.033955, 0.010621, 0, -0.009684, 1.13395, 0, 0, 0, 1, -0.692125, 1.0091667, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩30" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1735482681]
+transform = Transform3D(1.033955, -0.010621, 0, 0.009684, 1.13395, 0, 0, 0, 1, -0.692125, 1.0091667, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩31" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=147152013]
+transform = Transform3D(1.033992, 0.004471, 0, -0.004077, 1.133991, 0, 0, 0, 1, -0.079625, 1.0091667, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩32" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=435551936]
+transform = Transform3D(1.033992, -0.004471, 0, 0.004077, 1.133991, 0, 0, 0, 1, -0.079625, 1.0091667, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩33" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1060252536]
+transform = Transform3D(1.033927, 0.013504, 0, -0.012314, 1.13392, 0, 0, 0, 1, 0.532875, 1.0091667, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩34" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=628305340]
+transform = Transform3D(1.033927, -0.013504, 0, 0.012314, 1.13392, 0, 0, 0, 1, 0.532875, 1.0091667, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩35" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1234040942]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, 1.0320625, 1.0091667, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩36" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=48949201]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, 1.0320625, 1.0091667, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩37" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1297767416]
+transform = Transform3D(1.033987, 0.005601, 0, -0.005107, 1.133986, 0, 0, 0, 1, -0.91875, 1.2975, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩38" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=70055785]
+transform = Transform3D(1.033987, -0.005601, 0, 0.005107, 1.133986, 0, 0, 0, 1, -0.91875, 1.2975, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩39" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=584175464]
+transform = Transform3D(1.033973, 0.00827, 0, -0.00754, 1.13397, 0, 0, 0, 1, -0.30625, 1.2975, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩40" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1882195106]
+transform = Transform3D(1.033973, -0.00827, 0, 0.00754, 1.13397, 0, 0, 0, 1, -0.30625, 1.2975, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩41" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=542353434]
+transform = Transform3D(1.033905, 0.015362, 0, -0.014008, 1.133896, 0, 0, 0, 1, 0.30625, 1.2975, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩42" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=790022332]
+transform = Transform3D(1.033905, -0.015362, 0, 0.014008, 1.133896, 0, 0, 0, 1, 0.30625, 1.2975, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩43" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1290967726]
+transform = Transform3D(1.033981, 0.00679, 0, -0.006192, 1.13398, 0, 0, 0, 1, 0.91875, 1.2975, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩44" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=2007338745]
+transform = Transform3D(1.033981, -0.00679, 0, 0.006192, 1.13398, 0, 0, 0, 1, 0.91875, 1.2975, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩45" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=256929350]
+transform = Transform3D(1.033955, 0.010621, 0, -0.009684, 1.13395, 0, 0, 0, 1, -1.1116875, 1.5858333, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩46" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1198304416]
+transform = Transform3D(1.033955, -0.010621, 0, 0.009684, 1.13395, 0, 0, 0, 1, -1.1116875, 1.5858333, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩47" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1439597694]
+transform = Transform3D(1.033992, 0.004471, 0, -0.004077, 1.133991, 0, 0, 0, 1, -0.692125, 1.5858333, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩48" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=697365313]
+transform = Transform3D(1.033992, -0.004471, 0, 0.004077, 1.133991, 0, 0, 0, 1, -0.692125, 1.5858333, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩49" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=372463236]
+transform = Transform3D(1.033927, 0.013504, 0, -0.012314, 1.13392, 0, 0, 0, 1, -0.079625, 1.5858333, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩50" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=2077993571]
+transform = Transform3D(1.033927, -0.013504, 0, 0.012314, 1.13392, 0, 0, 0, 1, -0.079625, 1.5858333, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩51" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=644865211]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, 0.532875, 1.5858333, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩52" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1382749319]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, 0.532875, 1.5858333, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩53" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1090606741]
+transform = Transform3D(1.033993, 0.004241, 0, -0.003867, 1.133992, 0, 0, 0, 1, 1.0320625, 1.5858333, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩54" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=2075851802]
+transform = Transform3D(1.033993, -0.004241, 0, 0.003867, 1.133992, 0, 0, 0, 1, 1.0320625, 1.5858333, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩55" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=867459670]
+transform = Transform3D(1.033973, 0.00827, 0, -0.00754, 1.13397, 0, 0, 0, 1, -0.91875, 1.8741666, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩56" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1225396642]
+transform = Transform3D(1.033973, -0.00827, 0, 0.00754, 1.13397, 0, 0, 0, 1, -0.91875, 1.8741666, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩57" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1897266441]
+transform = Transform3D(1.033905, 0.015362, 0, -0.014008, 1.133896, 0, 0, 0, 1, -0.30625, 1.8741666, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩58" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1799251243]
+transform = Transform3D(1.033905, -0.015362, 0, 0.014008, 1.133896, 0, 0, 0, 1, -0.30625, 1.8741666, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩59" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=580937886]
+transform = Transform3D(1.033981, 0.00679, 0, -0.006192, 1.13398, 0, 0, 0, 1, 0.30625, 1.8741666, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩60" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=152252547]
+transform = Transform3D(1.033981, -0.00679, 0, 0.006192, 1.13398, 0, 0, 0, 1, 0.30625, 1.8741666, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩61" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=59302707]
+transform = Transform3D(1.033981, 0.006832, 0, -0.006229, 1.133979, 0, 0, 0, 1, 0.91875, 1.8741666, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩62" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=904473766]
+transform = Transform3D(1.033981, -0.006832, 0, 0.006229, 1.133979, 0, 0, 0, 1, 0.91875, 1.8741666, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩63" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1382954577]
+transform = Transform3D(1.033992, 0.004471, 0, -0.004077, 1.133991, 0, 0, 0, 1, -1.1116875, 2.1625, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩64" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1245248792]
+transform = Transform3D(1.033992, -0.004471, 0, 0.004077, 1.133991, 0, 0, 0, 1, -1.1116875, 2.1625, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩65" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=498993128]
+transform = Transform3D(1.033927, 0.013504, 0, -0.012314, 1.13392, 0, 0, 0, 1, -0.692125, 2.1625, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩66" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1671495204]
+transform = Transform3D(1.033927, -0.013504, 0, 0.012314, 1.13392, 0, 0, 0, 1, -0.692125, 2.1625, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩67" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=830130589]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, -0.079625, 2.1625, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩68" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=433188188]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, -0.079625, 2.1625, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩69" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1431430280]
+transform = Transform3D(1.033993, 0.004241, 0, -0.003867, 1.133992, 0, 0, 0, 1, 0.532875, 2.1625, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩70" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=48430743]
+transform = Transform3D(1.033993, -0.004241, 0, 0.003867, 1.133992, 0, 0, 0, 1, 0.532875, 2.1625, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩71" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1386154135]
+transform = Transform3D(1.03394, 0.012181, 0, -0.011106, 1.133935, 0, 0, 0, 1, 1.0320625, 2.1625, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩72" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=548155187]
+transform = Transform3D(1.03394, -0.012181, 0, 0.011106, 1.133935, 0, 0, 0, 1, 1.0320625, 2.1625, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩73" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=862051318]
+transform = Transform3D(1.033905, 0.015362, 0, -0.014008, 1.133896, 0, 0, 0, 1, -0.91875, 2.4508333, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩74" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=2130260038]
+transform = Transform3D(1.033905, -0.015362, 0, 0.014008, 1.133896, 0, 0, 0, 1, -0.91875, 2.4508333, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩75" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1916019119]
+transform = Transform3D(1.033981, 0.00679, 0, -0.006192, 1.13398, 0, 0, 0, 1, -0.30625, 2.4508333, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩76" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=2051775937]
+transform = Transform3D(1.033981, -0.00679, 0, 0.006192, 1.13398, 0, 0, 0, 1, -0.30625, 2.4508333, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩77" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=743136970]
+transform = Transform3D(1.033981, 0.006832, 0, -0.006229, 1.133979, 0, 0, 0, 1, 0.30625, 2.4508333, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩78" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1388940560]
+transform = Transform3D(1.033981, -0.006832, 0, 0.006229, 1.133979, 0, 0, 0, 1, 0.30625, 2.4508333, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩79" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1011438443]
+transform = Transform3D(1.033905, 0.015369, 0, -0.014014, 1.133896, 0, 0, 0, 1, 0.91875, 2.4508333, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩80" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1774377363]
+transform = Transform3D(1.033905, -0.015369, 0, 0.014014, 1.133896, 0, 0, 0, 1, 0.91875, 2.4508333, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩81" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1255339029]
+transform = Transform3D(1.033927, 0.013504, 0, -0.012314, 1.13392, 0, 0, 0, 1, -1.1116875, 2.7391667, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩82" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1638488282]
+transform = Transform3D(1.033927, -0.013504, 0, 0.012314, 1.13392, 0, 0, 0, 1, -1.1116875, 2.7391667, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩83" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1048502389]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, -0.692125, 2.7391667, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩84" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=697838914]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, -0.692125, 2.7391667, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩85" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=556213523]
+transform = Transform3D(1.033993, 0.004241, 0, -0.003867, 1.133992, 0, 0, 0, 1, -0.079625, 2.7391667, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩86" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1919013973]
+transform = Transform3D(1.033993, -0.004241, 0, 0.003867, 1.133992, 0, 0, 0, 1, -0.079625, 2.7391667, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩87" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1100939562]
+transform = Transform3D(1.03394, 0.012181, 0, -0.011106, 1.133935, 0, 0, 0, 1, 0.532875, 2.7391667, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩88" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=567486254]
+transform = Transform3D(1.03394, -0.012181, 0, 0.011106, 1.133935, 0, 0, 0, 1, 0.532875, 2.7391667, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩89" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=999022430]
+transform = Transform3D(1.033927, 0.013467, 0, -0.012279, 1.13392, 0, 0, 0, 1, 1.0320625, 2.7391667, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩90" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=420592874]
+transform = Transform3D(1.033927, -0.013467, 0, 0.012279, 1.13392, 0, 0, 0, 1, 1.0320625, 2.7391667, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩91" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1641663207]
+transform = Transform3D(1.033981, 0.00679, 0, -0.006192, 1.13398, 0, 0, 0, 1, -0.91875, 3.0275, -0.067)
+material_override = ExtResource("7_4j812")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩92" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=2134503393]
+transform = Transform3D(1.033981, -0.00679, 0, 0.006192, 1.13398, 0, 0, 0, 1, -0.91875, 3.0275, 0.067)
+material_override = ExtResource("7_4j812")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩93" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=198855671]
+transform = Transform3D(1.033981, 0.006832, 0, -0.006229, 1.133979, 0, 0, 0, 1, -0.30625, 3.0275, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩94" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1285221906]
+transform = Transform3D(1.033981, -0.006832, 0, 0.006229, 1.133979, 0, 0, 0, 1, -0.30625, 3.0275, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩95" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=613157798]
+transform = Transform3D(1.033905, 0.015369, 0, -0.014014, 1.133896, 0, 0, 0, 1, 0.30625, 3.0275, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩96" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=2033746903]
+transform = Transform3D(1.033905, -0.015369, 0, 0.014014, 1.133896, 0, 0, 0, 1, 0.30625, 3.0275, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩97" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1829466058]
+transform = Transform3D(1.033973, 0.008222, 0, -0.007497, 1.13397, 0, 0, 0, 1, 0.91875, 3.0275, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩98" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=2082569824]
+transform = Transform3D(1.033973, -0.008222, 0, 0.007497, 1.13397, 0, 0, 0, 1, 0.91875, 3.0275, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩99" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=2102130629]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, -1.1116875, 3.3158333, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩100" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=742909759]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, -1.1116875, 3.3158333, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩101" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1854794169]
+transform = Transform3D(1.033993, 0.004241, 0, -0.003867, 1.133992, 0, 0, 0, 1, -0.692125, 3.3158333, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩102" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=364721382]
+transform = Transform3D(1.033993, -0.004241, 0, 0.003867, 1.133992, 0, 0, 0, 1, -0.692125, 3.3158333, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩103" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1888519292]
+transform = Transform3D(1.03394, 0.012181, 0, -0.011106, 1.133935, 0, 0, 0, 1, -0.079625, 3.3158333, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩104" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=721584803]
+transform = Transform3D(1.03394, -0.012181, 0, 0.011106, 1.133935, 0, 0, 0, 1, -0.079625, 3.3158333, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩105" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=2129120678]
+transform = Transform3D(1.033927, 0.013467, 0, -0.012279, 1.13392, 0, 0, 0, 1, 0.532875, 3.3158333, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩106" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1293091626]
+transform = Transform3D(1.033927, -0.013467, 0, 0.012279, 1.13392, 0, 0, 0, 1, 0.532875, 3.3158333, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩107" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=1280460418]
+transform = Transform3D(1.033992, 0.004457, 0, -0.004064, 1.133991, 0, 0, 0, 1, 1.0320625, 3.3158333, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩108" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩" unique_id=491807216]
+transform = Transform3D(1.033992, -0.004457, 0, 0.004064, 1.133991, 0, 0, 0, 1, 1.0320625, 3.3158333, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="东脊腾龙" type="Node3D" parent="环海楼主体" unique_id=13321021 instance=ExtResource("14_dydqq")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, 0, 0, 0.94, -2.12, 6.64, 0)
+
+[node name="红纱灯笼" type="Node3D" parent="环海楼主体" unique_id=44155220 node_paths=PackedStringArray("glowing_mesh", "light") instance=ExtResource("15_olk16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.16, 5.11, 1.7)
+script = ExtResource("16_u8qcr")
+glowing_mesh = NodePath("红绸灯身")
+light = NodePath("火光")
+glow_color = Color(1, 0.3372549, 0.18431373, 1)
+intensity = 1.08
+emission_strength = 0.84
+
+[node name="红纱灯笼2" type="Node3D" parent="环海楼主体" unique_id=1310547450 node_paths=PackedStringArray("glowing_mesh", "light") instance=ExtResource("15_olk16")]
+transform = Transform3D(0.68, 0, 0, 0, 0.68, 0, 0, 0, 0.68, -0.71, 4.95, 1.72)
+script = ExtResource("16_u8qcr")
+glowing_mesh = NodePath("红绸灯身")
+light = NodePath("火光")
+glow_color = Color(1, 0.3372549, 0.18431373, 1)
+intensity = 1.08
+emission_strength = 0.84
+
+[node name="门墩外壁花岗岩2" type="Node3D" parent="环海楼主体" unique_id=33261038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 0, 1.34)
+
+[node name="墙芯" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1837527201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.73, 0)
+material_override = ExtResource("9_teyfs")
+mesh = SubResource("BoxMesh_fs2ei")
+
+[node name="斜砌花岗岩" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1092090943]
+transform = Transform3D(1.033961, 0.009832, 0, -0.008965, 1.133957, 0, 0, 0, 1, -0.91875, 0.14416666, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩2" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=522241839]
+transform = Transform3D(1.033961, -0.009832, 0, 0.008965, 1.133957, 0, 0, 0, 1, -0.91875, 0.14416666, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩3" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=576940057]
+transform = Transform3D(1.033911, 0.014915, 0, -0.0136, 1.133902, 0, 0, 0, 1, -0.30625, 0.14416666, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩4" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=396900538]
+transform = Transform3D(1.033911, -0.014915, 0, 0.0136, 1.133902, 0, 0, 0, 1, -0.30625, 0.14416666, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩5" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1626207459]
+transform = Transform3D(1.033987, 0.005601, 0, -0.005107, 1.133986, 0, 0, 0, 1, 0.30625, 0.14416666, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩6" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1259412763]
+transform = Transform3D(1.033987, -0.005601, 0, 0.005107, 1.133986, 0, 0, 0, 1, 0.30625, 0.14416666, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩7" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1556088591]
+transform = Transform3D(1.033973, 0.00827, 0, -0.00754, 1.13397, 0, 0, 0, 1, 0.91875, 0.14416666, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩8" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1864675879]
+transform = Transform3D(1.033973, -0.00827, 0, 0.00754, 1.13397, 0, 0, 0, 1, 0.91875, 0.14416666, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩9" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1254941608]
+transform = Transform3D(1.033989, 0.005127, 0, -0.004675, 1.133988, 0, 0, 0, 1, -1.1116875, 0.4325, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩10" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1160424856]
+transform = Transform3D(1.033989, -0.005127, 0, 0.004675, 1.133988, 0, 0, 0, 1, -1.1116875, 0.4325, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩11" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1003557636]
+transform = Transform3D(1.033915, 0.014536, 0, -0.013254, 1.133907, 0, 0, 0, 1, -0.692125, 0.4325, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩12" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1794290852]
+transform = Transform3D(1.033915, -0.014536, 0, 0.013254, 1.133907, 0, 0, 0, 1, -0.692125, 0.4325, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩13" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1631347162]
+transform = Transform3D(1.033955, 0.010621, 0, -0.009684, 1.13395, 0, 0, 0, 1, -0.079625, 0.4325, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩14" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=719899224]
+transform = Transform3D(1.033955, -0.010621, 0, 0.009684, 1.13395, 0, 0, 0, 1, -0.079625, 0.4325, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩15" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1826688775]
+transform = Transform3D(1.033992, 0.004471, 0, -0.004077, 1.133991, 0, 0, 0, 1, 0.532875, 0.4325, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩16" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1905164585]
+transform = Transform3D(1.033992, -0.004471, 0, 0.004077, 1.133991, 0, 0, 0, 1, 0.532875, 0.4325, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩17" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1507903841]
+transform = Transform3D(1.033927, 0.013504, 0, -0.012314, 1.13392, 0, 0, 0, 1, 1.0320625, 0.4325, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩18" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=488766990]
+transform = Transform3D(1.033927, -0.013504, 0, 0.012314, 1.13392, 0, 0, 0, 1, 1.0320625, 0.4325, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩19" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1420275221]
+transform = Transform3D(1.033911, 0.014915, 0, -0.0136, 1.133902, 0, 0, 0, 1, -0.91875, 0.72083336, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩20" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=802651787]
+transform = Transform3D(1.033911, -0.014915, 0, 0.0136, 1.133902, 0, 0, 0, 1, -0.91875, 0.72083336, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩21" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=361252081]
+transform = Transform3D(1.033987, 0.005601, 0, -0.005107, 1.133986, 0, 0, 0, 1, -0.30625, 0.72083336, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩22" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=815835680]
+transform = Transform3D(1.033987, -0.005601, 0, 0.005107, 1.133986, 0, 0, 0, 1, -0.30625, 0.72083336, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩23" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1988232040]
+transform = Transform3D(1.033973, 0.00827, 0, -0.00754, 1.13397, 0, 0, 0, 1, 0.30625, 0.72083336, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩24" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1828746106]
+transform = Transform3D(1.033973, -0.00827, 0, 0.00754, 1.13397, 0, 0, 0, 1, 0.30625, 0.72083336, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩25" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1242933911]
+transform = Transform3D(1.033905, 0.015362, 0, -0.014008, 1.133896, 0, 0, 0, 1, 0.91875, 0.72083336, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩26" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=580700339]
+transform = Transform3D(1.033905, -0.015362, 0, 0.014008, 1.133896, 0, 0, 0, 1, 0.91875, 0.72083336, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩27" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=300751077]
+transform = Transform3D(1.033915, 0.014536, 0, -0.013254, 1.133907, 0, 0, 0, 1, -1.1116875, 1.0091667, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩28" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=909930917]
+transform = Transform3D(1.033915, -0.014536, 0, 0.013254, 1.133907, 0, 0, 0, 1, -1.1116875, 1.0091667, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩29" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=879999609]
+transform = Transform3D(1.033955, 0.010621, 0, -0.009684, 1.13395, 0, 0, 0, 1, -0.692125, 1.0091667, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩30" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1341384170]
+transform = Transform3D(1.033955, -0.010621, 0, 0.009684, 1.13395, 0, 0, 0, 1, -0.692125, 1.0091667, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩31" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=734488452]
+transform = Transform3D(1.033992, 0.004471, 0, -0.004077, 1.133991, 0, 0, 0, 1, -0.079625, 1.0091667, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩32" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=664271610]
+transform = Transform3D(1.033992, -0.004471, 0, 0.004077, 1.133991, 0, 0, 0, 1, -0.079625, 1.0091667, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩33" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1966082864]
+transform = Transform3D(1.033927, 0.013504, 0, -0.012314, 1.13392, 0, 0, 0, 1, 0.532875, 1.0091667, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩34" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=319789523]
+transform = Transform3D(1.033927, -0.013504, 0, 0.012314, 1.13392, 0, 0, 0, 1, 0.532875, 1.0091667, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩35" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1886988854]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, 1.0320625, 1.0091667, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩36" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1526642477]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, 1.0320625, 1.0091667, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩37" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=571109434]
+transform = Transform3D(1.033987, 0.005601, 0, -0.005107, 1.133986, 0, 0, 0, 1, -0.91875, 1.2975, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩38" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=664463892]
+transform = Transform3D(1.033987, -0.005601, 0, 0.005107, 1.133986, 0, 0, 0, 1, -0.91875, 1.2975, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩39" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=769730408]
+transform = Transform3D(1.033973, 0.00827, 0, -0.00754, 1.13397, 0, 0, 0, 1, -0.30625, 1.2975, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩40" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1024885101]
+transform = Transform3D(1.033973, -0.00827, 0, 0.00754, 1.13397, 0, 0, 0, 1, -0.30625, 1.2975, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩41" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=20162322]
+transform = Transform3D(1.033905, 0.015362, 0, -0.014008, 1.133896, 0, 0, 0, 1, 0.30625, 1.2975, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩42" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1497991115]
+transform = Transform3D(1.033905, -0.015362, 0, 0.014008, 1.133896, 0, 0, 0, 1, 0.30625, 1.2975, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩43" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1961070148]
+transform = Transform3D(1.033981, 0.00679, 0, -0.006192, 1.13398, 0, 0, 0, 1, 0.91875, 1.2975, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩44" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=470535793]
+transform = Transform3D(1.033981, -0.00679, 0, 0.006192, 1.13398, 0, 0, 0, 1, 0.91875, 1.2975, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩45" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1433357118]
+transform = Transform3D(1.033955, 0.010621, 0, -0.009684, 1.13395, 0, 0, 0, 1, -1.1116875, 1.5858333, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩46" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1882638198]
+transform = Transform3D(1.033955, -0.010621, 0, 0.009684, 1.13395, 0, 0, 0, 1, -1.1116875, 1.5858333, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩47" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=970852185]
+transform = Transform3D(1.033992, 0.004471, 0, -0.004077, 1.133991, 0, 0, 0, 1, -0.692125, 1.5858333, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩48" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=239276594]
+transform = Transform3D(1.033992, -0.004471, 0, 0.004077, 1.133991, 0, 0, 0, 1, -0.692125, 1.5858333, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩49" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=701235026]
+transform = Transform3D(1.033927, 0.013504, 0, -0.012314, 1.13392, 0, 0, 0, 1, -0.079625, 1.5858333, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩50" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=231303020]
+transform = Transform3D(1.033927, -0.013504, 0, 0.012314, 1.13392, 0, 0, 0, 1, -0.079625, 1.5858333, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩51" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1396658841]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, 0.532875, 1.5858333, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩52" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=173417964]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, 0.532875, 1.5858333, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩53" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=552973293]
+transform = Transform3D(1.033993, 0.004241, 0, -0.003867, 1.133992, 0, 0, 0, 1, 1.0320625, 1.5858333, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩54" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1843609751]
+transform = Transform3D(1.033993, -0.004241, 0, 0.003867, 1.133992, 0, 0, 0, 1, 1.0320625, 1.5858333, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩55" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1322033970]
+transform = Transform3D(1.033973, 0.00827, 0, -0.00754, 1.13397, 0, 0, 0, 1, -0.91875, 1.8741666, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩56" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=450189403]
+transform = Transform3D(1.033973, -0.00827, 0, 0.00754, 1.13397, 0, 0, 0, 1, -0.91875, 1.8741666, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩57" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1300078726]
+transform = Transform3D(1.033905, 0.015362, 0, -0.014008, 1.133896, 0, 0, 0, 1, -0.30625, 1.8741666, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩58" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=831501954]
+transform = Transform3D(1.033905, -0.015362, 0, 0.014008, 1.133896, 0, 0, 0, 1, -0.30625, 1.8741666, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩59" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1937819597]
+transform = Transform3D(1.033981, 0.00679, 0, -0.006192, 1.13398, 0, 0, 0, 1, 0.30625, 1.8741666, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩60" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=166968744]
+transform = Transform3D(1.033981, -0.00679, 0, 0.006192, 1.13398, 0, 0, 0, 1, 0.30625, 1.8741666, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩61" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=204678019]
+transform = Transform3D(1.033981, 0.006832, 0, -0.006229, 1.133979, 0, 0, 0, 1, 0.91875, 1.8741666, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩62" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1171803436]
+transform = Transform3D(1.033981, -0.006832, 0, 0.006229, 1.133979, 0, 0, 0, 1, 0.91875, 1.8741666, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩63" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=685898345]
+transform = Transform3D(1.033992, 0.004471, 0, -0.004077, 1.133991, 0, 0, 0, 1, -1.1116875, 2.1625, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩64" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1118628490]
+transform = Transform3D(1.033992, -0.004471, 0, 0.004077, 1.133991, 0, 0, 0, 1, -1.1116875, 2.1625, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩65" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=286720456]
+transform = Transform3D(1.033927, 0.013504, 0, -0.012314, 1.13392, 0, 0, 0, 1, -0.692125, 2.1625, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩66" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1013017831]
+transform = Transform3D(1.033927, -0.013504, 0, 0.012314, 1.13392, 0, 0, 0, 1, -0.692125, 2.1625, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩67" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=615465892]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, -0.079625, 2.1625, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩68" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=786342837]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, -0.079625, 2.1625, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩69" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1589760512]
+transform = Transform3D(1.033993, 0.004241, 0, -0.003867, 1.133992, 0, 0, 0, 1, 0.532875, 2.1625, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩70" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1088822063]
+transform = Transform3D(1.033993, -0.004241, 0, 0.003867, 1.133992, 0, 0, 0, 1, 0.532875, 2.1625, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩71" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1476329078]
+transform = Transform3D(1.03394, 0.012181, 0, -0.011106, 1.133935, 0, 0, 0, 1, 1.0320625, 2.1625, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩72" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=31073971]
+transform = Transform3D(1.03394, -0.012181, 0, 0.011106, 1.133935, 0, 0, 0, 1, 1.0320625, 2.1625, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩73" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=539085165]
+transform = Transform3D(1.033905, 0.015362, 0, -0.014008, 1.133896, 0, 0, 0, 1, -0.91875, 2.4508333, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩74" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=229837864]
+transform = Transform3D(1.033905, -0.015362, 0, 0.014008, 1.133896, 0, 0, 0, 1, -0.91875, 2.4508333, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩75" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1156691922]
+transform = Transform3D(1.033981, 0.00679, 0, -0.006192, 1.13398, 0, 0, 0, 1, -0.30625, 2.4508333, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩76" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=2077961698]
+transform = Transform3D(1.033981, -0.00679, 0, 0.006192, 1.13398, 0, 0, 0, 1, -0.30625, 2.4508333, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩77" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=2114341532]
+transform = Transform3D(1.033981, 0.006832, 0, -0.006229, 1.133979, 0, 0, 0, 1, 0.30625, 2.4508333, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩78" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1229091450]
+transform = Transform3D(1.033981, -0.006832, 0, 0.006229, 1.133979, 0, 0, 0, 1, 0.30625, 2.4508333, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩79" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=430920524]
+transform = Transform3D(1.033905, 0.015369, 0, -0.014014, 1.133896, 0, 0, 0, 1, 0.91875, 2.4508333, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩80" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=3238572]
+transform = Transform3D(1.033905, -0.015369, 0, 0.014014, 1.133896, 0, 0, 0, 1, 0.91875, 2.4508333, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩81" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1107993833]
+transform = Transform3D(1.033927, 0.013504, 0, -0.012314, 1.13392, 0, 0, 0, 1, -1.1116875, 2.7391667, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩82" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1209483504]
+transform = Transform3D(1.033927, -0.013504, 0, 0.012314, 1.13392, 0, 0, 0, 1, -1.1116875, 2.7391667, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩83" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1382560391]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, -0.692125, 2.7391667, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩84" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1442560150]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, -0.692125, 2.7391667, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩85" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=389227686]
+transform = Transform3D(1.033993, 0.004241, 0, -0.003867, 1.133992, 0, 0, 0, 1, -0.079625, 2.7391667, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩86" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=451701380]
+transform = Transform3D(1.033993, -0.004241, 0, 0.003867, 1.133992, 0, 0, 0, 1, -0.079625, 2.7391667, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩87" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=468596266]
+transform = Transform3D(1.03394, 0.012181, 0, -0.011106, 1.133935, 0, 0, 0, 1, 0.532875, 2.7391667, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩88" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=477293379]
+transform = Transform3D(1.03394, -0.012181, 0, 0.011106, 1.133935, 0, 0, 0, 1, 0.532875, 2.7391667, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩89" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=216197518]
+transform = Transform3D(1.033927, 0.013467, 0, -0.012279, 1.13392, 0, 0, 0, 1, 1.0320625, 2.7391667, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩90" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1501953384]
+transform = Transform3D(1.033927, -0.013467, 0, 0.012279, 1.13392, 0, 0, 0, 1, 1.0320625, 2.7391667, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩91" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1530630429]
+transform = Transform3D(1.033981, 0.00679, 0, -0.006192, 1.13398, 0, 0, 0, 1, -0.91875, 3.0275, -0.067)
+material_override = ExtResource("7_4j812")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩92" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1999146684]
+transform = Transform3D(1.033981, -0.00679, 0, 0.006192, 1.13398, 0, 0, 0, 1, -0.91875, 3.0275, 0.067)
+material_override = ExtResource("7_4j812")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩93" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=432268455]
+transform = Transform3D(1.033981, 0.006832, 0, -0.006229, 1.133979, 0, 0, 0, 1, -0.30625, 3.0275, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩94" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=560351544]
+transform = Transform3D(1.033981, -0.006832, 0, 0.006229, 1.133979, 0, 0, 0, 1, -0.30625, 3.0275, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩95" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=798332267]
+transform = Transform3D(1.033905, 0.015369, 0, -0.014014, 1.133896, 0, 0, 0, 1, 0.30625, 3.0275, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩96" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=749779126]
+transform = Transform3D(1.033905, -0.015369, 0, 0.014014, 1.133896, 0, 0, 0, 1, 0.30625, 3.0275, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩97" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1352144217]
+transform = Transform3D(1.033973, 0.008222, 0, -0.007497, 1.13397, 0, 0, 0, 1, 0.91875, 3.0275, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩98" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1797482449]
+transform = Transform3D(1.033973, -0.008222, 0, 0.007497, 1.13397, 0, 0, 0, 1, 0.91875, 3.0275, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩99" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1432923937]
+transform = Transform3D(1.033941, 0.012136, 0, -0.011065, 1.133935, 0, 0, 0, 1, -1.1116875, 3.3158333, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩100" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1435684927]
+transform = Transform3D(1.033941, -0.012136, 0, 0.011065, 1.133935, 0, 0, 0, 1, -1.1116875, 3.3158333, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_fxrn6")
+
+[node name="斜砌花岗岩101" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1889061602]
+transform = Transform3D(1.033993, 0.004241, 0, -0.003867, 1.133992, 0, 0, 0, 1, -0.692125, 3.3158333, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩102" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=905031823]
+transform = Transform3D(1.033993, -0.004241, 0, 0.003867, 1.133992, 0, 0, 0, 1, -0.692125, 3.3158333, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩103" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=593479505]
+transform = Transform3D(1.03394, 0.012181, 0, -0.011106, 1.133935, 0, 0, 0, 1, -0.079625, 3.3158333, -0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩104" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=2138670650]
+transform = Transform3D(1.03394, -0.012181, 0, 0.011106, 1.133935, 0, 0, 0, 1, -0.079625, 3.3158333, 0.055)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩105" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=271163389]
+transform = Transform3D(1.033927, 0.013467, 0, -0.012279, 1.13392, 0, 0, 0, 1, 0.532875, 3.3158333, -0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩106" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=2121557234]
+transform = Transform3D(1.033927, -0.013467, 0, 0.012279, 1.13392, 0, 0, 0, 1, 0.532875, 3.3158333, 0.067)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_5a1kc")
+
+[node name="斜砌花岗岩107" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=1895003536]
+transform = Transform3D(1.033992, 0.004457, 0, -0.004064, 1.133991, 0, 0, 0, 1, 1.0320625, 3.3158333, -0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="斜砌花岗岩108" type="MeshInstance3D" parent="环海楼主体/门墩外壁花岗岩2" unique_id=665501888]
+transform = Transform3D(1.033992, -0.004457, 0, 0.004064, 1.133991, 0, 0, 0, 1, 1.0320625, 3.3158333, 0.061)
+material_override = ExtResource("10_pou5s")
+mesh = SubResource("BoxMesh_qg1bu")
+
+[node name="西脊腾龙" type="Node3D" parent="环海楼主体" unique_id=1049317357 instance=ExtResource("14_dydqq")]
+transform = Transform3D(-0.94, 0, -8.217741e-08, 0, 0.94, 0, 8.217741e-08, 0, -0.94, 2.12, 6.64, 0)
+
+[node name="红纱灯笼3" type="Node3D" parent="环海楼主体" unique_id=779693224 node_paths=PackedStringArray("glowing_mesh", "light") instance=ExtResource("15_olk16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.16, 5.11, 1.7)
+script = ExtResource("16_u8qcr")
+glowing_mesh = NodePath("红绸灯身")
+light = NodePath("火光")
+glow_color = Color(1, 0.3372549, 0.18431373, 1)
+intensity = 1.08
+emission_strength = 0.84
+
+[node name="红纱灯笼4" type="Node3D" parent="环海楼主体" unique_id=296959351 node_paths=PackedStringArray("glowing_mesh", "light") instance=ExtResource("15_olk16")]
+transform = Transform3D(0.68, 0, 0, 0, 0.68, 0, 0, 0, 0.68, 0.71, 4.95, 1.72)
+script = ExtResource("16_u8qcr")
+glowing_mesh = NodePath("红绸灯身")
+light = NodePath("火光")
+glow_color = Color(1, 0.3372549, 0.18431373, 1)
+intensity = 1.08
+emission_strength = 0.84
+
+[node name="过去陈设" type="Node3D" parent="." unique_id=986818662]
+visible = false
+
+[node name="城楼战鼓" type="Node3D" parent="过去陈设" unique_id=1668704396 instance=ExtResource("17_vm7ff")]
+transform = Transform3D(0.7168631, 0, -0.137867, 0, 0.73, 0, 0.137867, 0, 0.7168631, 1.39, 3.71, 1.3)
+
+[node name="守城旌旗" type="Node3D" parent="过去陈设" unique_id=1702796328 instance=ExtResource("18_kc7eo")]
+transform = Transform3D(0.55284727, 0, -0.0892182, 0, 0.56, 0, 0.0892182, 0, 0.55284727, 2.45, 3.71, 1.15)
+
+[node name="城头火把" type="Node3D" parent="过去陈设" unique_id=2004556311 node_paths=PackedStringArray("glowing_mesh", "light") instance=ExtResource("19_7fosr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3, 3.62, 0.46)
+script = ExtResource("16_u8qcr")
+glowing_mesh = NodePath("火焰外层")
+light = NodePath("火光")
+glow_color = Color(1, 0.654902, 0.3372549, 1)
+intensity = 2.7
+
+[node name="城头火把2" type="Node3D" parent="过去陈设" unique_id=857545841 node_paths=PackedStringArray("glowing_mesh", "light") instance=ExtResource("19_7fosr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.85, 3.62, 0.46)
+script = ExtResource("16_u8qcr")
+glowing_mesh = NodePath("火焰外层")
+light = NodePath("火光")
+glow_color = Color(1, 0.654902, 0.3372549, 1)
+intensity = 2.7
+
+[node name="城头火把3" type="Node3D" parent="过去陈设" unique_id=1558047963 node_paths=PackedStringArray("glowing_mesh", "light") instance=ExtResource("19_7fosr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.85, 3.62, 0.46)
+script = ExtResource("16_u8qcr")
+glowing_mesh = NodePath("火焰外层")
+light = NodePath("火光")
+glow_color = Color(1, 0.654902, 0.3372549, 1)
+intensity = 2.7
+
+[node name="城头火把4" type="Node3D" parent="过去陈设" unique_id=725605527 node_paths=PackedStringArray("glowing_mesh", "light") instance=ExtResource("19_7fosr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.3, 3.62, 0.46)
+script = ExtResource("16_u8qcr")
+glowing_mesh = NodePath("火焰外层")
+light = NodePath("火光")
+glow_color = Color(1, 0.654902, 0.3372549, 1)
+intensity = 2.7
+
+[node name="守城旌旗2" type="Node3D" parent="过去陈设" unique_id=1220740424 instance=ExtResource("18_kc7eo")]
+transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, -5.66, 3.62, -0.33)
+
+[node name="守城旌旗3" type="Node3D" parent="过去陈设" unique_id=2010622718 instance=ExtResource("18_kc7eo")]
+transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, 4.03, 3.62, -0.33)
+
+[node name="守城旌旗4" type="Node3D" parent="过去陈设" unique_id=1436963540 instance=ExtResource("18_kc7eo")]
+transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, 8.91, 3.62, -0.33)
+
+[node name="现代陈设" type="Node3D" parent="." unique_id=1174940493]
+
+[node name="旧城导向牌" type="Node3D" parent="现代陈设" unique_id=705447585 instance=ExtResource("20_aixks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.14, 0, 3.56)
+
+[node name="墙边花盆" type="Node3D" parent="现代陈设" unique_id=1148195831 instance=ExtResource("21_fr0ho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.12, 0, 2.93)
+
+[node name="临水栏杆" type="Node3D" parent="现代陈设" unique_id=1164054075 instance=ExtResource("22_c13gg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.66, 0, 5.71)

@@ -1,0 +1,172 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fort/era_legacy_landing.gd" id="landing"]
+[ext_resource type="Material" path="res://assets/fort/materials/cut_stone.tres" id="cut_stone"]
+[ext_resource type="Material" path="res://assets/fort/materials/paving.tres" id="paving"]
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="bevel"]
+
+[sub_resource type="StandardMaterial3D" id="SurveyLine"]
+albedo_color = Color(0.57, 0.68, 0.48, 1)
+roughness = 0.86
+
+[sub_resource type="PrimitiveMesh" id="Box_320_460_280"]
+script = ExtResource("bevel")
+size = Vector3(0.32, 0.46, 0.28)
+bevel = 0.029
+
+[sub_resource type="PrimitiveMesh" id="Box_61_28_470"]
+script = ExtResource("bevel")
+size = Vector3(0.061, 0.028, 0.47)
+bevel = 0.00504
+
+[sub_resource type="PrimitiveMesh" id="Box_1450_28_69"]
+script = ExtResource("bevel")
+size = Vector3(1.45, 0.028, 0.069)
+bevel = 0.00504
+
+[sub_resource type="PrimitiveMesh" id="Box_2160_320_1230"]
+script = ExtResource("bevel")
+size = Vector3(2.16, 0.32, 1.23)
+bevel = 0.029
+
+[sub_resource type="BoxShape3D" id="Solid_2160_320_1230"]
+size = Vector3(2.16, 0.32, 1.23)
+
+[sub_resource type="PrimitiveMesh" id="Box_2160_320_1180"]
+script = ExtResource("bevel")
+size = Vector3(2.16, 0.32, 1.18)
+bevel = 0.029
+
+[sub_resource type="BoxShape3D" id="Solid_2160_320_1180"]
+size = Vector3(2.16, 0.32, 1.18)
+
+[sub_resource type="PrimitiveMesh" id="Box_1650_2370_940"]
+script = ExtResource("bevel")
+size = Vector3(1.65, 2.37, 0.94)
+bevel = 0.029
+
+[sub_resource type="PrimitiveMesh" id="Box_1620_1120_910"]
+script = ExtResource("bevel")
+size = Vector3(1.62, 1.12, 0.91)
+bevel = 0.029
+
+[sub_resource type="ConvexPolygonShape3D" id="LandingRamp"]
+points = PackedVector3Array(-1.08, -0.31, 0.82, -1.08, -0.1, 0.82, -1.08, 1.1, -1.12, -1.08, 1.1, -1.28, -1.08, 0.9, -1.28, 1.08, -0.31, 0.82, 1.08, -0.1, 0.82, 1.08, 1.1, -1.12, 1.08, 1.1, -1.28, 1.08, 0.9, -1.28)
+
+[sub_resource type="PrimitiveMesh" id="Box_2140_105_238"]
+script = ExtResource("bevel")
+size = Vector3(2.14, 0.105, 0.238)
+bevel = 0.0189
+
+[node name="传世落脚台" type="Node3D" node_paths=PackedStringArray("build_point", "masonry", "outline")]
+script = ExtResource("landing")
+build_point = NodePath("BuildPoint")
+masonry = NodePath("Masonry")
+outline = NodePath("Outline")
+
+[node name="BuildPoint" type="Marker3D" parent="."]
+position = Vector3(0, 0, -2.72)
+
+[node name="Outline" type="Node3D" parent="."]
+
+[node name="FoundationKey-0.69" type="MeshInstance3D" parent="Outline"]
+position = Vector3(-0.69, -0.14, -1.81)
+mesh = SubResource("Box_320_460_280")
+material_override = ExtResource("cut_stone")
+
+[node name="Marker-0.69" type="MeshInstance3D" parent="Outline"]
+position = Vector3(-0.69, 0.013, -2.4)
+mesh = SubResource("Box_61_28_470")
+material_override = SubResource("SurveyLine")
+
+[node name="FoundationKey0.69" type="MeshInstance3D" parent="Outline"]
+position = Vector3(0.69, -0.14, -1.81)
+mesh = SubResource("Box_320_460_280")
+material_override = ExtResource("cut_stone")
+
+[node name="Marker0.69" type="MeshInstance3D" parent="Outline"]
+position = Vector3(0.69, 0.013, -2.4)
+mesh = SubResource("Box_61_28_470")
+material_override = SubResource("SurveyLine")
+
+[node name="CrossMarker" type="MeshInstance3D" parent="Outline"]
+position = Vector3(0, 0.013, -2.223)
+mesh = SubResource("Box_1450_28_69")
+material_override = SubResource("SurveyLine")
+
+[node name="Masonry" type="Node3D" parent="."]
+
+[node name="Lower" type="StaticBody3D" parent="Masonry"]
+position = Vector3(0, -0.16, 1.06)
+
+[node name="Collision" type="CollisionShape3D" parent="Masonry/Lower"]
+shape = SubResource("Solid_2160_320_1230")
+
+[node name="Mesh" type="MeshInstance3D" parent="Masonry/Lower"]
+mesh = SubResource("Box_2160_320_1230")
+material_override = ExtResource("cut_stone")
+
+[node name="Upper" type="StaticBody3D" parent="Masonry"]
+position = Vector3(0, 0.94, -1.71)
+
+[node name="Collision" type="CollisionShape3D" parent="Masonry/Upper"]
+shape = SubResource("Solid_2160_320_1180")
+
+[node name="Mesh" type="MeshInstance3D" parent="Masonry/Upper"]
+mesh = SubResource("Box_2160_320_1180")
+material_override = ExtResource("paving")
+
+[node name="NorthPier" type="MeshInstance3D" parent="Masonry"]
+position = Vector3(0, -0.39, -1.71)
+mesh = SubResource("Box_1650_2370_940")
+material_override = ExtResource("cut_stone")
+
+[node name="SouthPier" type="MeshInstance3D" parent="Masonry"]
+position = Vector3(0, -0.71, 1.06)
+mesh = SubResource("Box_1620_1120_910")
+material_override = ExtResource("cut_stone")
+
+[node name="Slope" type="StaticBody3D" parent="Masonry"]
+
+[node name="Collision" type="CollisionShape3D" parent="Masonry/Slope"]
+shape = SubResource("LandingRamp")
+
+[node name="RampStone0" type="MeshInstance3D" parent="Masonry"]
+position = Vector3(0, -0.04985, 0.65)
+mesh = SubResource("Box_2140_105_238")
+material_override = ExtResource("paving")
+
+[node name="RampStone1" type="MeshInstance3D" parent="Masonry"]
+position = Vector3(0, 0.09613, 0.414)
+mesh = SubResource("Box_2140_105_238")
+material_override = ExtResource("paving")
+
+[node name="RampStone2" type="MeshInstance3D" parent="Masonry"]
+position = Vector3(0, 0.24211, 0.178)
+mesh = SubResource("Box_2140_105_238")
+material_override = ExtResource("paving")
+
+[node name="RampStone3" type="MeshInstance3D" parent="Masonry"]
+position = Vector3(0, 0.38809, -0.058)
+mesh = SubResource("Box_2140_105_238")
+material_override = ExtResource("paving")
+
+[node name="RampStone4" type="MeshInstance3D" parent="Masonry"]
+position = Vector3(0, 0.53407, -0.294)
+mesh = SubResource("Box_2140_105_238")
+material_override = ExtResource("paving")
+
+[node name="RampStone5" type="MeshInstance3D" parent="Masonry"]
+position = Vector3(0, 0.68005, -0.53)
+mesh = SubResource("Box_2140_105_238")
+material_override = ExtResource("paving")
+
+[node name="RampStone6" type="MeshInstance3D" parent="Masonry"]
+position = Vector3(0, 0.82603, -0.766)
+mesh = SubResource("Box_2140_105_238")
+material_override = ExtResource("paving")
+
+[node name="RampStone7" type="MeshInstance3D" parent="Masonry"]
+position = Vector3(0, 0.97201, -1.002)
+mesh = SubResource("Box_2140_105_238")
+material_override = ExtResource("paving")

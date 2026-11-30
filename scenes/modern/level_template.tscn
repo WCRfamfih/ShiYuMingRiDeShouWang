@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/modern/level_base.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/modern/modules/blank.tscn" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="FloorMaterial"]
+albedo_color = Color(0.55, 0.53, 0.48, 1)
+roughness = 0.82
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+material = SubResource("FloorMaterial")
+size = Vector3(8, 0.32, 8)
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(8, 0.32, 8)
+
+[node name="自制现代关卡" instance=ExtResource("1")]
+
+[node name="自制模块" parent="Rooms" index="0" instance=ExtResource("2")]
+
+[node name="起始地面" type="StaticBody3D" parent="Rooms/自制模块" index="1"]
+position = Vector3(0, -0.16, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Rooms/自制模块/起始地面"]
+mesh = SubResource("FloorMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Rooms/自制模块/起始地面"]
+shape = SubResource("FloorShape")
+
+[editable path="Rooms/自制模块"]

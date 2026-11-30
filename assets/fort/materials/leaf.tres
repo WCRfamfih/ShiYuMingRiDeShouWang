@@ -1,0 +1,24 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[sub_resource type="Gradient" id="Gradient_bn3mo"]
+colors = PackedColorArray(0.22745098, 0.35686275, 0.27450982, 1, 0.39607844, 0.5019608, 0.40784314, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kb0kf"]
+seed = 2090468093
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bm2vb"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_kb0kf")
+color_ramp = SubResource("Gradient_bn3mo")
+seamless = true
+
+[resource]
+resource_name = "leaf"
+albedo_texture = SubResource("NoiseTexture2D_bm2vb")
+roughness = 0.89
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+uv1_world_triplanar = true

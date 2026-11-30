@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/fort/stage/props/gate_vault.res" id="arch"]
+
+[node name="花岗岩券洞" type="MeshInstance3D"]
+mesh = ExtResource("arch")

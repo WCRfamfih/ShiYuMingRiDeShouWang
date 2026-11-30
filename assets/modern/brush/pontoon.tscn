@@ -1,0 +1,544 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_dkxsj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hye8h"]
+albedo_color = Color(0.22745098, 0.4117647, 0.45490196, 1)
+metallic = 0.45
+roughness = 0.49
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_b0x4y"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_dkxsj")
+size = Vector3(3.96, 0.32, 2.77)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vhxm3"]
+size = Vector3(3.96, 0.32, 2.77)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_177xc"]
+albedo_color = Color(0.5294118, 0.6156863, 0.627451, 1)
+metallic = 0.58
+roughness = 0.42
+
+[sub_resource type="BoxMesh" id="BoxMesh_05m33"]
+size = Vector3(0.245, 0.011, 2.6)
+
+[sub_resource type="Gradient" id="Gradient_l5hry"]
+colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_odonp"]
+frequency = 0.16
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lw3yy"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_odonp")
+color_ramp = SubResource("Gradient_l5hry")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hwd8r"]
+albedo_color = Color(0.57254905, 0.30980393, 0.20784314, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.32
+roughness = 0.74
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fo7pf"]
+top_radius = 0.19
+bottom_radius = 0.19
+height = 3.73
+radial_segments = 14
+rings = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3ifxe"]
+size = Vector3(3.8, 0.96, 0.11)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_te8e0"]
+top_radius = 0.039
+bottom_radius = 0.039
+height = 3.855
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dpux2"]
+top_radius = 0.039
+bottom_radius = 0.039
+height = 3.855
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_s7csg"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_wst71"]
+size = Vector3(0.15, 0.05, 0.15)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qm4i1"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4603d"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3ok3r"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tox2j"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_xxl4t"]
+size = Vector3(0.12, 0.37, 0.38)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_87ytb"]
+albedo_color = Color(0.85882354, 0.6509804, 0.30588236, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.16
+roughness = 0.7
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_mu5m2"]
+size = Vector3(0.7, 0.114, 0.025)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lc3tj"]
+top_radius = 0.19
+bottom_radius = 0.19
+height = 3.73
+radial_segments = 14
+rings = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kakes"]
+size = Vector3(3.8, 0.96, 0.11)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pn8bl"]
+top_radius = 0.039
+bottom_radius = 0.039
+height = 3.855
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_i12gf"]
+top_radius = 0.039
+bottom_radius = 0.039
+height = 3.855
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lbwvw"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7ewbv"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cmw67"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_b8dsj"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7k88f"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[node name="浮桥" type="Node3D" unique_id=1852773306]
+
+[node name="FloatingInletPontoon" type="Node3D" parent="." unique_id=2141857601]
+
+[node name="PontoonFrame" type="StaticBody3D" parent="FloatingInletPontoon" unique_id=1174396095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/PontoonFrame" unique_id=966847880]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("PrimitiveMesh_b0x4y")
+
+[node name="Collision" type="CollisionShape3D" parent="FloatingInletPontoon/PontoonFrame" unique_id=986893057]
+shape = SubResource("BoxShape3D_vhxm3")
+
+[node name="TreadPlank" type="Node3D" parent="FloatingInletPontoon" unique_id=313379819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.84, -0.004, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/TreadPlank" unique_id=671910421]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_05m33")
+
+[node name="TreadPlank2" type="Node3D" parent="FloatingInletPontoon" unique_id=1017888812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.577, -0.004, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/TreadPlank2" unique_id=1122059551]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_05m33")
+
+[node name="TreadPlank3" type="Node3D" parent="FloatingInletPontoon" unique_id=1355274984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.314, -0.004, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/TreadPlank3" unique_id=2017418669]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_05m33")
+
+[node name="TreadPlank4" type="Node3D" parent="FloatingInletPontoon" unique_id=1918787051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.051, -0.004, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/TreadPlank4" unique_id=1687980515]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_05m33")
+
+[node name="TreadPlank5" type="Node3D" parent="FloatingInletPontoon" unique_id=472663402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.788, -0.004, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/TreadPlank5" unique_id=1781587589]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_05m33")
+
+[node name="TreadPlank6" type="Node3D" parent="FloatingInletPontoon" unique_id=2035908448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.525, -0.004, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/TreadPlank6" unique_id=1080893258]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_05m33")
+
+[node name="TreadPlank7" type="Node3D" parent="FloatingInletPontoon" unique_id=797162069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.262, -0.004, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/TreadPlank7" unique_id=2078514848]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_05m33")
+
+[node name="TreadPlank8" type="Node3D" parent="FloatingInletPontoon" unique_id=1698505433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001, -0.004, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/TreadPlank8" unique_id=713498659]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_05m33")
+
+[node name="TreadPlank9" type="Node3D" parent="FloatingInletPontoon" unique_id=1639744788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.264, -0.004, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/TreadPlank9" unique_id=974456948]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_05m33")
+
+[node name="TreadPlank10" type="Node3D" parent="FloatingInletPontoon" unique_id=129579017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.527, -0.004, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/TreadPlank10" unique_id=1433522026]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_05m33")
+
+[node name="TreadPlank11" type="Node3D" parent="FloatingInletPontoon" unique_id=790526713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79, -0.004, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/TreadPlank11" unique_id=426556653]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_05m33")
+
+[node name="TreadPlank12" type="Node3D" parent="FloatingInletPontoon" unique_id=15908547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.053, -0.004, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/TreadPlank12" unique_id=1114155645]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_05m33")
+
+[node name="TreadPlank13" type="Node3D" parent="FloatingInletPontoon" unique_id=1799298131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.316, -0.004, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/TreadPlank13" unique_id=1305020713]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_05m33")
+
+[node name="TreadPlank14" type="Node3D" parent="FloatingInletPontoon" unique_id=750474625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.579, -0.004, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/TreadPlank14" unique_id=347571342]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_05m33")
+
+[node name="TreadPlank15" type="Node3D" parent="FloatingInletPontoon" unique_id=1506063203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.842, -0.004, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/TreadPlank15" unique_id=602641651]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_05m33")
+
+[node name="BuoyancyTube" type="MeshInstance3D" parent="FloatingInletPontoon" unique_id=1092052882]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, -0.27, -1.24)
+material_override = SubResource("StandardMaterial3D_hwd8r")
+mesh = SubResource("CylinderMesh_fo7pf")
+
+[node name="PipeGuardrail" type="Node3D" parent="FloatingInletPontoon" unique_id=1476067989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.24)
+
+[node name="_StaticBody3D_211" type="StaticBody3D" parent="FloatingInletPontoon/PipeGuardrail" unique_id=704453100]
+
+[node name="_CollisionShape3D_210" type="CollisionShape3D" parent="FloatingInletPontoon/PipeGuardrail/_StaticBody3D_211" unique_id=1188866413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+shape = SubResource("BoxShape3D_3ifxe")
+
+[node name="Handrail" type="MeshInstance3D" parent="FloatingInletPontoon/PipeGuardrail" unique_id=1931060438]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.49, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_te8e0")
+
+[node name="_MeshInstance3D_212" type="MeshInstance3D" parent="FloatingInletPontoon/PipeGuardrail" unique_id=758711981]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.92, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_dpux2")
+
+[node name="Upright" type="MeshInstance3D" parent="FloatingInletPontoon/PipeGuardrail" unique_id=1286654653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_s7csg")
+
+[node name="AnchorPlate" type="Node3D" parent="FloatingInletPontoon/PipeGuardrail" unique_id=1515631049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/PipeGuardrail/AnchorPlate" unique_id=1085526900]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="_MeshInstance3D_213" type="MeshInstance3D" parent="FloatingInletPontoon/PipeGuardrail" unique_id=229810309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_qm4i1")
+
+[node name="AnchorPlate2" type="Node3D" parent="FloatingInletPontoon/PipeGuardrail" unique_id=264064947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/PipeGuardrail/AnchorPlate2" unique_id=796134348]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="_MeshInstance3D_214" type="MeshInstance3D" parent="FloatingInletPontoon/PipeGuardrail" unique_id=848792506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_4603d")
+
+[node name="AnchorPlate3" type="Node3D" parent="FloatingInletPontoon/PipeGuardrail" unique_id=633618315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/PipeGuardrail/AnchorPlate3" unique_id=1736863190]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="_MeshInstance3D_215" type="MeshInstance3D" parent="FloatingInletPontoon/PipeGuardrail" unique_id=1620263715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_3ok3r")
+
+[node name="AnchorPlate4" type="Node3D" parent="FloatingInletPontoon/PipeGuardrail" unique_id=1555543043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/PipeGuardrail/AnchorPlate4" unique_id=1486848125]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="_MeshInstance3D_216" type="MeshInstance3D" parent="FloatingInletPontoon/PipeGuardrail" unique_id=1737377779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_tox2j")
+
+[node name="AnchorPlate5" type="Node3D" parent="FloatingInletPontoon/PipeGuardrail" unique_id=1434680944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/PipeGuardrail/AnchorPlate5" unique_id=1451392304]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="BuoyancyClamp" type="Node3D" parent="FloatingInletPontoon" unique_id=539123945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.28, -1.24)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/BuoyancyClamp" unique_id=659580872]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_xxl4t")
+
+[node name="BuoyancyClamp2" type="Node3D" parent="FloatingInletPontoon" unique_id=1762920122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.28, -1.24)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/BuoyancyClamp2" unique_id=782074323]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_xxl4t")
+
+[node name="BuoyancyClamp3" type="Node3D" parent="FloatingInletPontoon" unique_id=195801386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.28, -1.24)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/BuoyancyClamp3" unique_id=1645247167]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_xxl4t")
+
+[node name="BuoyancyClamp4" type="Node3D" parent="FloatingInletPontoon" unique_id=912646568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.28, -1.24)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/BuoyancyClamp4" unique_id=893610118]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_xxl4t")
+
+[node name="Reflector" type="Node3D" parent="FloatingInletPontoon" unique_id=994145161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.034, -1.388)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/Reflector" unique_id=1047411896]
+material_override = SubResource("StandardMaterial3D_87ytb")
+mesh = SubResource("BoxMesh_mu5m2")
+
+[node name="_MeshInstance3D_217" type="MeshInstance3D" parent="FloatingInletPontoon" unique_id=772959857]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, -0.27, 1.24)
+material_override = SubResource("StandardMaterial3D_hwd8r")
+mesh = SubResource("CylinderMesh_lc3tj")
+
+[node name="_Node3D_218" type="Node3D" parent="FloatingInletPontoon" unique_id=625483328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.24)
+
+[node name="_StaticBody3D_220" type="StaticBody3D" parent="FloatingInletPontoon/_Node3D_218" unique_id=753998748]
+
+[node name="_CollisionShape3D_219" type="CollisionShape3D" parent="FloatingInletPontoon/_Node3D_218/_StaticBody3D_220" unique_id=1639397081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+shape = SubResource("BoxShape3D_kakes")
+
+[node name="Handrail" type="MeshInstance3D" parent="FloatingInletPontoon/_Node3D_218" unique_id=1177100829]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.49, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_pn8bl")
+
+[node name="_MeshInstance3D_221" type="MeshInstance3D" parent="FloatingInletPontoon/_Node3D_218" unique_id=936045771]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.92, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_i12gf")
+
+[node name="Upright" type="MeshInstance3D" parent="FloatingInletPontoon/_Node3D_218" unique_id=773840438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_lbwvw")
+
+[node name="AnchorPlate" type="Node3D" parent="FloatingInletPontoon/_Node3D_218" unique_id=1055646101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/_Node3D_218/AnchorPlate" unique_id=178668705]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="_MeshInstance3D_222" type="MeshInstance3D" parent="FloatingInletPontoon/_Node3D_218" unique_id=1716136064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_7ewbv")
+
+[node name="AnchorPlate2" type="Node3D" parent="FloatingInletPontoon/_Node3D_218" unique_id=1430974604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/_Node3D_218/AnchorPlate2" unique_id=1782717266]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="_MeshInstance3D_223" type="MeshInstance3D" parent="FloatingInletPontoon/_Node3D_218" unique_id=1240615400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_cmw67")
+
+[node name="AnchorPlate3" type="Node3D" parent="FloatingInletPontoon/_Node3D_218" unique_id=1497337540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/_Node3D_218/AnchorPlate3" unique_id=1310527510]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="_MeshInstance3D_224" type="MeshInstance3D" parent="FloatingInletPontoon/_Node3D_218" unique_id=276594847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_b8dsj")
+
+[node name="AnchorPlate4" type="Node3D" parent="FloatingInletPontoon/_Node3D_218" unique_id=1992338671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/_Node3D_218/AnchorPlate4" unique_id=147113736]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="_MeshInstance3D_225" type="MeshInstance3D" parent="FloatingInletPontoon/_Node3D_218" unique_id=1985339247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_7k88f")
+
+[node name="AnchorPlate5" type="Node3D" parent="FloatingInletPontoon/_Node3D_218" unique_id=840324246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/_Node3D_218/AnchorPlate5" unique_id=9490387]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="BuoyancyClamp5" type="Node3D" parent="FloatingInletPontoon" unique_id=1597445333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.28, 1.24)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/BuoyancyClamp5" unique_id=313597829]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_xxl4t")
+
+[node name="BuoyancyClamp6" type="Node3D" parent="FloatingInletPontoon" unique_id=6045016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.28, 1.24)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/BuoyancyClamp6" unique_id=561771953]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_xxl4t")
+
+[node name="BuoyancyClamp7" type="Node3D" parent="FloatingInletPontoon" unique_id=79369135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.28, 1.24)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/BuoyancyClamp7" unique_id=843983082]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_xxl4t")
+
+[node name="BuoyancyClamp8" type="Node3D" parent="FloatingInletPontoon" unique_id=1929731605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.28, 1.24)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/BuoyancyClamp8" unique_id=1547600433]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_xxl4t")
+
+[node name="Reflector2" type="Node3D" parent="FloatingInletPontoon" unique_id=1314723384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.034, 1.388)
+
+[node name="Mesh" type="MeshInstance3D" parent="FloatingInletPontoon/Reflector2" unique_id=1889341815]
+material_override = SubResource("StandardMaterial3D_87ytb")
+mesh = SubResource("BoxMesh_mu5m2")

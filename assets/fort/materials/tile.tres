@@ -1,0 +1,36 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[sub_resource type="Gradient" id="Gradient_biovf"]
+colors = PackedColorArray(0.14117648, 0.18431373, 0.19607843, 1, 0.22745098, 0.29411766, 0.29803923, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_v0gqd"]
+seed = 2090760307
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_iov4n"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_v0gqd")
+color_ramp = SubResource("Gradient_biovf")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_25xv1"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_v0gqd")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[resource]
+resource_name = "tile"
+cull_mode = 2
+albedo_texture = SubResource("NoiseTexture2D_iov4n")
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.65
+normal_texture = SubResource("NoiseTexture2D_25xv1")
+uv1_scale = Vector3(2.1, 2.1, 2.1)
+uv1_triplanar = true
+uv1_world_triplanar = true

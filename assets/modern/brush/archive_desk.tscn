@@ -1,0 +1,304 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_3njgl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ydyj3"]
+albedo_color = Color(0.30980393, 0.3882353, 0.3529412, 1)
+metallic = 0.23
+roughness = 0.48
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_hkjon"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_3njgl")
+size = Vector3(1.85, 0.86, 0.83)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_63d5y"]
+size = Vector3(1.85, 0.86, 0.83)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hbkig"]
+albedo_color = Color(0.16078432, 0.21960784, 0.19215687, 1)
+metallic = 0.32
+roughness = 0.51
+
+[sub_resource type="BoxMesh" id="BoxMesh_d7v2o"]
+size = Vector3(2.01, 0.11, 0.96)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_47j6c"]
+albedo_color = Color(0.67058825, 0.5803922, 0.42352942, 1)
+metallic = 0.53
+roughness = 0.38
+
+[sub_resource type="BoxMesh" id="BoxMesh_ox15f"]
+size = Vector3(1.16, 0.046, 0.69)
+
+[sub_resource type="Gradient" id="Gradient_l5hry"]
+colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_odonp"]
+frequency = 0.16
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lw3yy"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_odonp")
+color_ramp = SubResource("Gradient_l5hry")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ahbxc"]
+albedo_color = Color(0.15294118, 0.16862746, 0.16078432, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.85
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_d8ra1"]
+size = Vector3(1.08, 0.012, 0.61)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t412h"]
+albedo_color = Color(0.8745098, 0.8352941, 0.6784314, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.8
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_4uq1g"]
+size = Vector3(0.83, 0.023, 0.48)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s6aw8"]
+albedo_color = Color(0.52156866, 0.3764706, 0.2784314, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+roughness = 0.73
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_0k5jg"]
+size = Vector3(0.7, 0.005, 0.012)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h0kyl"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.24, 0.32, 0.22, 0.72)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0t3yb"]
+top_radius = 0.096
+bottom_radius = 0.096
+height = 0.003
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_g4vmm"]
+top_radius = 0.112
+bottom_radius = 0.112
+height = 0.003
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2hdso"]
+top_radius = 0.128
+bottom_radius = 0.128
+height = 0.003
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ehicw"]
+top_radius = 0.144
+bottom_radius = 0.144
+height = 0.003
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_e2t2j"]
+top_radius = 0.16
+bottom_radius = 0.16
+height = 0.003
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="BoxMesh_mlmed"]
+size = Vector3(0.08, 0.6, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6hety"]
+size = Vector3(0.38, 0.12, 0.21)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ge6og"]
+albedo_color = Color(1, 0.8901961, 0.65882355, 1)
+roughness = 0.51
+emission_enabled = true
+emission = Color(1, 0.8901961, 0.65882355, 1)
+emission_energy_multiplier = 0.66
+
+[sub_resource type="BoxMesh" id="BoxMesh_4b3lb"]
+size = Vector3(0.31, 0.03, 0.15)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_ox415"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_3njgl")
+size = Vector3(0.25, 0.18, 0.24)
+bevel = 0.032
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rnvqo"]
+albedo_color = Color(0.6156863, 0.9019608, 0.77254903, 1)
+roughness = 0.55
+emission_enabled = true
+emission = Color(0.6156863, 0.9019608, 0.77254903, 1)
+emission_energy_multiplier = 0.57
+
+[sub_resource type="BoxMesh" id="BoxMesh_rxcws"]
+size = Vector3(0.17, 0.014, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xayqr"]
+size = Vector3(1.78, 0.032, 0.018)
+
+[node name="档案整理台" type="Node3D" unique_id=2110216282]
+
+[node name="ArchiveConservationDesk" type="Node3D" parent="." unique_id=330031378]
+
+[node name="DeskBody" type="StaticBody3D" parent="ArchiveConservationDesk" unique_id=1621145032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="ArchiveConservationDesk/DeskBody" unique_id=1086563624]
+material_override = SubResource("StandardMaterial3D_ydyj3")
+mesh = SubResource("PrimitiveMesh_hkjon")
+
+[node name="Collision" type="CollisionShape3D" parent="ArchiveConservationDesk/DeskBody" unique_id=1647436323]
+shape = SubResource("BoxShape3D_63d5y")
+
+[node name="RaisedWorktop" type="Node3D" parent="ArchiveConservationDesk" unique_id=484110051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="ArchiveConservationDesk/RaisedWorktop" unique_id=1711041841]
+material_override = SubResource("StandardMaterial3D_hbkig")
+mesh = SubResource("BoxMesh_d7v2o")
+
+[node name="DryingTray" type="Node3D" parent="ArchiveConservationDesk" unique_id=402859124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.969, 0.085)
+
+[node name="Mesh" type="MeshInstance3D" parent="ArchiveConservationDesk/DryingTray" unique_id=479558435]
+material_override = SubResource("StandardMaterial3D_47j6c")
+mesh = SubResource("BoxMesh_ox15f")
+
+[node name="TrayMat" type="Node3D" parent="ArchiveConservationDesk" unique_id=1302112645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.996, 0.085)
+
+[node name="Mesh" type="MeshInstance3D" parent="ArchiveConservationDesk/TrayMat" unique_id=1694198060]
+material_override = SubResource("StandardMaterial3D_ahbxc")
+mesh = SubResource("BoxMesh_d8ra1")
+
+[node name="LoanCard" type="Node3D" parent="ArchiveConservationDesk" unique_id=1517552742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 1.008, 0.05)
+
+[node name="Mesh" type="MeshInstance3D" parent="ArchiveConservationDesk/LoanCard" unique_id=303217462]
+material_override = SubResource("StandardMaterial3D_t412h")
+mesh = SubResource("BoxMesh_4uq1g")
+
+[node name="LoanCardRule" type="Node3D" parent="ArchiveConservationDesk" unique_id=523763695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 1.024, -0.074)
+
+[node name="Mesh" type="MeshInstance3D" parent="ArchiveConservationDesk/LoanCardRule" unique_id=507425590]
+material_override = SubResource("StandardMaterial3D_s6aw8")
+mesh = SubResource("BoxMesh_0k5jg")
+
+[node name="Sign" type="Label3D" parent="ArchiveConservationDesk" unique_id=513326260]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.13, 1.027, -0.113)
+pixel_size = 0.0009791667
+modulate = Color(0.21568628, 0.16862746, 0.12941177, 1)
+text = "永昌堡 · 地方志借阅卡"
+font_size = 48
+outline_size = 0
+
+[node name="Sign2" type="Label3D" parent="ArchiveConservationDesk" unique_id=1594926230]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.13, 1.033, 0.103)
+visible = false
+pixel_size = 0.0015625
+modulate = Color(0.14509805, 0.24705882, 0.21176471, 1)
+text = "卷 407 / 页 128"
+font_size = 48
+outline_size = 0
+
+[node name="MoistureMark" type="MeshInstance3D" parent="ArchiveConservationDesk" unique_id=582481769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.68, -0.1, 1.026, -0.015)
+material_override = SubResource("StandardMaterial3D_h0kyl")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_0t3yb")
+
+[node name="_MeshInstance3D_58" type="MeshInstance3D" parent="ArchiveConservationDesk" unique_id=1512093550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.68, 0.001, 1.026, 0.065)
+material_override = SubResource("StandardMaterial3D_h0kyl")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_g4vmm")
+
+[node name="_MeshInstance3D_59" type="MeshInstance3D" parent="ArchiveConservationDesk" unique_id=779229399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.68, 0.102, 1.026, -0.015)
+material_override = SubResource("StandardMaterial3D_h0kyl")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_2hdso")
+
+[node name="_MeshInstance3D_60" type="MeshInstance3D" parent="ArchiveConservationDesk" unique_id=1869848190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.68, 0.203, 1.026, 0.065)
+material_override = SubResource("StandardMaterial3D_h0kyl")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_ehicw")
+
+[node name="_MeshInstance3D_61" type="MeshInstance3D" parent="ArchiveConservationDesk" unique_id=1045302520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.68, 0.304, 1.026, -0.015)
+material_override = SubResource("StandardMaterial3D_h0kyl")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_e2t2j")
+
+[node name="TaskLampPost" type="Node3D" parent="ArchiveConservationDesk" unique_id=490264067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.71, 1.2, -0.22)
+
+[node name="Mesh" type="MeshInstance3D" parent="ArchiveConservationDesk/TaskLampPost" unique_id=754842553]
+material_override = SubResource("StandardMaterial3D_47j6c")
+mesh = SubResource("BoxMesh_mlmed")
+
+[node name="TaskLampHood" type="Node3D" parent="ArchiveConservationDesk" unique_id=2113298717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 1.52, -0.22)
+
+[node name="Mesh" type="MeshInstance3D" parent="ArchiveConservationDesk/TaskLampHood" unique_id=22428861]
+material_override = SubResource("StandardMaterial3D_hbkig")
+mesh = SubResource("BoxMesh_6hety")
+
+[node name="TaskLampGlow" type="Node3D" parent="ArchiveConservationDesk" unique_id=133832142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 1.45, -0.22)
+
+[node name="Mesh" type="MeshInstance3D" parent="ArchiveConservationDesk/TaskLampGlow" unique_id=164844636]
+material_override = SubResource("StandardMaterial3D_ge6og")
+mesh = SubResource("BoxMesh_4b3lb")
+
+[node name="Instrument" type="Node3D" parent="ArchiveConservationDesk" unique_id=798460579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 1.04, -0.23)
+
+[node name="Mesh" type="MeshInstance3D" parent="ArchiveConservationDesk/Instrument" unique_id=1483703374]
+material_override = SubResource("StandardMaterial3D_ahbxc")
+mesh = SubResource("PrimitiveMesh_ox415")
+
+[node name="InstrumentIndicator" type="Node3D" parent="ArchiveConservationDesk" unique_id=443954192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 1.139, -0.23)
+
+[node name="Mesh" type="MeshInstance3D" parent="ArchiveConservationDesk/InstrumentIndicator" unique_id=1267990243]
+material_override = SubResource("StandardMaterial3D_rnvqo")
+mesh = SubResource("BoxMesh_rxcws")
+
+[node name="TrayLight" type="Node3D" parent="ArchiveConservationDesk" unique_id=1902218946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.89, 0.486)
+
+[node name="Mesh" type="MeshInstance3D" parent="ArchiveConservationDesk/TrayLight" unique_id=1249525248]
+material_override = SubResource("StandardMaterial3D_rnvqo")
+mesh = SubResource("BoxMesh_xayqr")
+
+[node name="Sign3" type="Label3D" parent="ArchiveConservationDesk" unique_id=1406183872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.433)
+pixel_size = 0.00375
+modulate = Color(0.90588236, 0.93333334, 0.9098039, 1)
+text = "整 理 台"
+font_size = 48
+outline_size = 0

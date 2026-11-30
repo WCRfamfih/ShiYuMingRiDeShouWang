@@ -1,0 +1,519 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fort/timeline_object.gd" id="1_rgoy8"]
+[ext_resource type="Shader" path="res://assets/fort/stream.gdshader" id="2_jo215"]
+
+[sub_resource type="Gradient" id="Gradient_wkyym"]
+colors = PackedColorArray(0.24313726, 0.6392157, 0.6039216, 1, 0.41568628, 0.83137256, 0.7529412, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gueel"]
+seed = 2090166448
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2bfyf"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_gueel")
+color_ramp = SubResource("Gradient_wkyym")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uypfx"]
+resource_name = "cyan"
+albedo_texture = SubResource("NoiseTexture2D_2bfyf")
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.41568628, 0.83137256, 0.7529412, 1)
+emission_energy_multiplier = 0.25
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="TorusMesh" id="TorusMesh_f7cgx"]
+inner_radius = 0.235
+outer_radius = 0.282
+rings = 20
+ring_segments = 8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w8q5o"]
+render_priority = 0
+shader = ExtResource("2_jo215")
+
+[sub_resource type="BoxMesh" id="BoxMesh_bc88i"]
+size = Vector3(8.08, 0.15, 6.34)
+
+[sub_resource type="Gradient" id="Gradient_wydyy"]
+colors = PackedColorArray(0.5411765, 0.3529412, 0.21176471, 1, 0.77254903, 0.5882353, 0.38039216, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kolor"]
+seed = 505343560
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_r464g"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_kolor")
+color_ramp = SubResource("Gradient_wydyy")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dxshd"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_kolor")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xcjrc"]
+resource_name = "timber"
+albedo_texture = SubResource("NoiseTexture2D_r464g")
+roughness = 0.81
+normal_enabled = true
+normal_scale = 0.65
+normal_texture = SubResource("NoiseTexture2D_dxshd")
+uv1_scale = Vector3(1.8, 1.8, 1.8)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_rgoy8"]
+size = Vector3(0.26683822, 0.164, 2.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jo215"]
+size = Vector3(0.26683822, 0.164, 2.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f7cgx"]
+size = Vector3(0.26683822, 0.164, 2.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w8q5o"]
+size = Vector3(0.26683822, 0.164, 2.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kaeny"]
+size = Vector3(0.26683822, 0.164, 2.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7hra1"]
+size = Vector3(0.26683822, 0.164, 2.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o0vrf"]
+size = Vector3(0.26683822, 0.164, 2.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7u8rw"]
+size = Vector3(0.26683822, 0.164, 2.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j363s"]
+size = Vector3(0.26683822, 0.164, 2.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sam4b"]
+size = Vector3(0.26683822, 0.164, 2.07)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wmnh5"]
+size = Vector3(2.88, 0.272, 2.07)
+
+[sub_resource type="Gradient" id="Gradient_kfv7u"]
+colors = PackedColorArray(0.2627451, 0.34117648, 0.3529412, 1, 0.34901962, 0.44313726, 0.45882353, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fxj8t"]
+seed = 267176888
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_b7acs"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_fxj8t")
+color_ramp = SubResource("Gradient_kfv7u")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rcl4t"]
+resource_name = "metal"
+albedo_texture = SubResource("NoiseTexture2D_b7acs")
+metallic = 0.35
+roughness = 0.45
+uv1_scale = Vector3(1.7, 1.7, 1.7)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_yl2jd"]
+size = Vector3(2.6683822, 0.35, 0.36)
+
+[sub_resource type="Gradient" id="Gradient_54vl1"]
+colors = PackedColorArray(0.7176471, 0.47058824, 0.15686275, 1, 0.8509804, 0.6, 0.21176471, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ayua2"]
+seed = 466005475
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_rpscc"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_ayua2")
+color_ramp = SubResource("Gradient_54vl1")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7u8rw"]
+resource_name = "signal"
+albedo_texture = SubResource("NoiseTexture2D_rpscc")
+roughness = 0.68
+uv1_scale = Vector3(1.2, 1.2, 1.2)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_h4fx3"]
+size = Vector3(0.14044118, 0.36, 0.36)
+
+[sub_resource type="Gradient" id="Gradient_aewro"]
+colors = PackedColorArray(0.5411765, 0.4627451, 0.28235295, 1, 0.7490196, 0.64705884, 0.44313726, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_nxrhy"]
+seed = 2090695099
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_k3idx"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_nxrhy")
+color_ramp = SubResource("Gradient_aewro")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ftsqh"]
+resource_name = "rope"
+albedo_texture = SubResource("NoiseTexture2D_k3idx")
+roughness = 0.94
+uv1_scale = Vector3(3.5, 3.5, 3.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_3832x"]
+size = Vector3(0.037, 2.4717648, 0.037)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fu60g"]
+size = Vector3(2.6683822, 0.35, 0.36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ieifc"]
+size = Vector3(0.14044118, 0.36, 0.36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eg2oq"]
+size = Vector3(0.037, 2.4717648, 0.037)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h4fx3"]
+size = Vector3(0.62, 1, 2.36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wmnh5"]
+size = Vector3(0.28, 2.95, 0.12)
+
+[sub_resource type="Gradient" id="Gradient_nuurw"]
+colors = PackedColorArray(0.6156863, 0.60784316, 0.54509807, 1, 0.74509805, 0.7294118, 0.63529414, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_sr615"]
+seed = -1078810439
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0lenk"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_sr615")
+color_ramp = SubResource("Gradient_nuurw")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_u37jo"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_sr615")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yh0t0"]
+resource_name = "cut_stone"
+albedo_color = Color(0.86, 0.88, 0.86, 1)
+albedo_texture = SubResource("NoiseTexture2D_0lenk")
+roughness = 0.88
+normal_enabled = true
+normal_scale = 0.65
+normal_texture = SubResource("NoiseTexture2D_u37jo")
+uv1_scale = Vector3(2.5, 2.5, 2.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_d3a4h"]
+size = Vector3(0.175, 0.028, 0.013)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eb6pu"]
+size = Vector3(0.245, 0.044, 0.02)
+
+[sub_resource type="Animation" id="Animation_rgoy8"]
+resource_name = "history"
+length = 420.0
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("连续历史/水面:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 71.4, 98.7, 138.6, 222.6, 262.5, 306.6, 420),
+"transitions": PackedFloat32Array(1, -1.42, 1, 1, -1.42, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.52, -2.395, 0.7), Vector3(0.52, -2.395, 0.7), Vector3(0.52, -1.65, 0.7), Vector3(0.52, -0.495, 0.7), Vector3(0.52, -0.495, 0.7), Vector3(0.52, -1.22, 0.7), Vector3(0.52, -2.315, 0.7), Vector3(0.52, -2.315, 0.7)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("连续历史/浮台:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 71.4, 98.7, 138.6, 222.6, 262.5, 306.6, 420),
+"transitions": PackedFloat32Array(1, -1.42, 1, 1, -1.42, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-2.0175, -1.9, -1.45), Vector3(-2.0175, -1.9, -1.45), Vector3(-2.0175, -1.155, -1.45), Vector3(-2.0175, 0, -1.45), Vector3(-2.0175, 0, -1.45), Vector3(-2.0175, -0.725, -1.45), Vector3(-2.0175, -1.82, -1.45), Vector3(-2.0175, -1.82, -1.45)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("连续历史/淹没的下层通路:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 71.4, 98.7, 138.6, 222.6, 262.5, 306.6, 420),
+"transitions": PackedFloat32Array(1, -1.42, 1, 1, -1.42, 1, 1, 1),
+"update": 0,
+"values": [Vector3(2.05, -2.74, 1.56), Vector3(2.05, -2.74, 1.56), Vector3(2.05, -1.9949999, 1.56), Vector3(2.05, -0.84, 1.56), Vector3(2.05, -0.84, 1.56), Vector3(2.05, -1.565, 1.56), Vector3(2.05, -2.66, 1.56), Vector3(2.05, -2.66, 1.56)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("连续历史/实录水痕:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 71.4, 140.7, 420),
+"transitions": PackedFloat32Array(1, -1.6, 1, 1),
+"update": 0,
+"values": [Vector3(3.67, -1.8000001, 2.765), Vector3(3.67, -1.8000001, 2.765), Vector3(3.67, -0.2, 2.765), Vector3(3.67, -0.2, 2.765)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jo215"]
+_data = {
+&"history": SubResource("Animation_rgoy8")
+}
+
+[node name="水位与浮台" type="Node3D" unique_id=1931531902 node_paths=PackedStringArray("poses", "history_animation", "interaction_marker")]
+script = ExtResource("1_rgoy8")
+title = "水位与浮台"
+hint = "看水尺和两层石岸。浮台随历史水位一同变化。"
+history_seconds = 420.0
+event_starts = PackedFloat32Array(0, 0.33, 0.7)
+event_names = PackedStringArray("雨前低水", "暴雨涨水", "雨后回落")
+event_evidence = PackedStringArray("石阶露出，浮台处在下方", "水淹过下层，浮台与上层对齐", "退水露出石阶，墙脚仍有高水痕")
+poses = [NodePath("雨前的支渠"), NodePath("暴雨的支渠"), NodePath("退水后的水痕")]
+history_animation = NodePath("历史动画")
+preview_offset = Vector3(0.52, -0.84, 0.62)
+interaction_offset = Vector3(0.48, 0, -3.62)
+interaction_marker = NodePath("观察点")
+
+[node name="观察点" type="Marker3D" parent="." unique_id=1982277730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0, -3.62)
+gizmo_extents = 0.55
+
+[node name="观察位置" type="MeshInstance3D" parent="观察点" unique_id=70794179]
+transform = Transform3D(1, 0, 0, 0, 0.3, 0, 0, 0, 1, 0, 0.047, 0)
+material_override = SubResource("StandardMaterial3D_uypfx")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_f7cgx")
+
+[node name="标牌" type="Label3D" parent="观察点" unique_id=1050627687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0)
+pixel_size = 0.0030208332
+billboard = 1
+modulate = Color(0.70980394, 0.9411765, 0.85882354, 1)
+text = "时序"
+font_size = 48
+outline_size = 0
+
+[node name="雨前的支渠" type="Node3D" parent="." unique_id=912349672]
+process_mode = 4
+
+[node name="暴雨的支渠" type="Node3D" parent="." unique_id=26477651]
+process_mode = 4
+
+[node name="退水后的水痕" type="Node3D" parent="." unique_id=774772812]
+
+[node name="连续历史" type="Node3D" parent="." unique_id=552858475]
+
+[node name="水面" type="MeshInstance3D" parent="连续历史" unique_id=1816076172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, -2.315, 0.7)
+material_override = SubResource("ShaderMaterial_w8q5o")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_bc88i")
+
+[node name="浮台" type="Node3D" parent="连续历史" unique_id=1752152687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0175, -1.82, -1.45)
+
+[node name="浮台木板" type="MeshInstance3D" parent="连续历史/浮台" unique_id=2099512005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.28925, -0.082, 0)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_rgoy8")
+
+[node name="浮台木板2" type="MeshInstance3D" parent="连续历史/浮台" unique_id=1060877600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.00275, -0.082, 0)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_jo215")
+
+[node name="浮台木板3" type="MeshInstance3D" parent="连续历史/浮台" unique_id=1023225071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.71625, -0.082, 0)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_f7cgx")
+
+[node name="浮台木板4" type="MeshInstance3D" parent="连续历史/浮台" unique_id=2104099018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42975, -0.082, 0)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_w8q5o")
+
+[node name="浮台木板5" type="MeshInstance3D" parent="连续历史/浮台" unique_id=1359015008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14325, -0.082, 0)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_kaeny")
+
+[node name="浮台木板6" type="MeshInstance3D" parent="连续历史/浮台" unique_id=361996800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14325, -0.082, 0)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_7hra1")
+
+[node name="浮台木板7" type="MeshInstance3D" parent="连续历史/浮台" unique_id=71246062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42975, -0.082, 0)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_o0vrf")
+
+[node name="浮台木板8" type="MeshInstance3D" parent="连续历史/浮台" unique_id=268666506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.71625, -0.082, 0)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_7u8rw")
+
+[node name="浮台木板9" type="MeshInstance3D" parent="连续历史/浮台" unique_id=1939082747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.00275, -0.082, 0)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_j363s")
+
+[node name="浮台木板10" type="MeshInstance3D" parent="连续历史/浮台" unique_id=1070444192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28925, -0.082, 0)
+material_override = SubResource("StandardMaterial3D_xcjrc")
+mesh = SubResource("BoxMesh_sam4b")
+
+[node name="浮台承重面" type="StaticBody3D" parent="连续历史/浮台" unique_id=1561600460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.136, 0)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="连续历史/浮台/浮台承重面" unique_id=774725611]
+shape = SubResource("BoxShape3D_wmnh5")
+
+[node name="浮筒" type="MeshInstance3D" parent="连续历史/浮台" unique_id=63561860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, -0.66)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_yl2jd")
+
+[node name="黄色浮筒端" type="MeshInstance3D" parent="连续历史/浮台" unique_id=610532867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2920588, -0.24, -0.67)
+material_override = SubResource("StandardMaterial3D_7u8rw")
+mesh = SubResource("BoxMesh_h4fx3")
+
+[node name="牵绳" type="MeshInstance3D" parent="连续历史/浮台" unique_id=2109746853]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.12, -0.9)
+material_override = SubResource("StandardMaterial3D_ftsqh")
+mesh = SubResource("BoxMesh_3832x")
+
+[node name="浮筒2" type="MeshInstance3D" parent="连续历史/浮台" unique_id=1051818011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0.66)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_fu60g")
+
+[node name="黄色浮筒端2" type="MeshInstance3D" parent="连续历史/浮台" unique_id=1671957134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2920588, -0.24, 0.67)
+material_override = SubResource("StandardMaterial3D_7u8rw")
+mesh = SubResource("BoxMesh_ieifc")
+
+[node name="牵绳2" type="MeshInstance3D" parent="连续历史/浮台" unique_id=1987720597]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.12, 0.9)
+material_override = SubResource("StandardMaterial3D_ftsqh")
+mesh = SubResource("BoxMesh_eg2oq")
+
+[node name="淹没的下层通路" type="StaticBody3D" parent="连续历史" unique_id=1211912990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, -2.66, 1.56)
+
+[node name="碰撞形状" type="CollisionShape3D" parent="连续历史/淹没的下层通路" unique_id=1050970451]
+shape = SubResource("BoxShape3D_h4fx3")
+
+[node name="标尺本体" type="MeshInstance3D" parent="连续历史" unique_id=1662047782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.68, -0.73, 2.68)
+material_override = SubResource("StandardMaterial3D_rcl4t")
+mesh = SubResource("BoxMesh_wmnh5")
+
+[node name="水尺刻度" type="MeshInstance3D" parent="连续历史" unique_id=1148041579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.67, -2.01, 2.753)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_d3a4h")
+
+[node name="水尺刻度2" type="MeshInstance3D" parent="连续历史" unique_id=998584673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.67, -1.787, 2.753)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_d3a4h")
+
+[node name="水尺刻度3" type="MeshInstance3D" parent="连续历史" unique_id=550060025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.67, -1.564, 2.753)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_d3a4h")
+
+[node name="水尺刻度4" type="MeshInstance3D" parent="连续历史" unique_id=447488536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.67, -1.341, 2.753)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_d3a4h")
+
+[node name="水尺刻度5" type="MeshInstance3D" parent="连续历史" unique_id=1736975844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.67, -1.118, 2.753)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_d3a4h")
+
+[node name="水尺刻度6" type="MeshInstance3D" parent="连续历史" unique_id=462205772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.67, -0.895, 2.753)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_d3a4h")
+
+[node name="水尺刻度7" type="MeshInstance3D" parent="连续历史" unique_id=487398127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.67, -0.672, 2.753)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_d3a4h")
+
+[node name="水尺刻度8" type="MeshInstance3D" parent="连续历史" unique_id=1540134591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.67, -0.449, 2.753)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_d3a4h")
+
+[node name="水尺刻度9" type="MeshInstance3D" parent="连续历史" unique_id=1868887205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.67, -0.226, 2.753)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_d3a4h")
+
+[node name="水尺刻度10" type="MeshInstance3D" parent="连续历史" unique_id=337209820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.67, -0.003, 2.753)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_d3a4h")
+
+[node name="水尺刻度11" type="MeshInstance3D" parent="连续历史" unique_id=910614460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.67, 0.22, 2.753)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_d3a4h")
+
+[node name="水尺刻度12" type="MeshInstance3D" parent="连续历史" unique_id=2113171509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.67, 0.443, 2.753)
+material_override = SubResource("StandardMaterial3D_yh0t0")
+mesh = SubResource("BoxMesh_d3a4h")
+
+[node name="实录水痕" type="MeshInstance3D" parent="连续历史" unique_id=190492518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.67, -0.2, 2.765)
+material_override = SubResource("StandardMaterial3D_7u8rw")
+mesh = SubResource("BoxMesh_eb6pu")
+
+[node name="历史动画" type="AnimationPlayer" parent="." unique_id=256403842]
+libraries/ = SubResource("AnimationLibrary_jo215")

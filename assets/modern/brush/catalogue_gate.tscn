@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_fqnrm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hbkig"]
+albedo_color = Color(0.16078432, 0.21960784, 0.19215687, 1)
+metallic = 0.32
+roughness = 0.51
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_kcha5"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_fqnrm")
+size = Vector3(1.68, 1.96, 0.2)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oaya7"]
+size = Vector3(1.68, 1.96, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ydyj3"]
+albedo_color = Color(0.30980393, 0.3882353, 0.3529412, 1)
+metallic = 0.23
+roughness = 0.48
+
+[sub_resource type="BoxMesh" id="BoxMesh_nfs6k"]
+size = Vector3(1.61, 0.15, 0.028)
+
+[node name="阅档门" type="Node3D" unique_id=897099940]
+
+[node name="CatalogueGate" type="StaticBody3D" parent="." unique_id=1079120895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="CatalogueGate" unique_id=582697351]
+material_override = SubResource("StandardMaterial3D_hbkig")
+mesh = SubResource("PrimitiveMesh_kcha5")
+
+[node name="Collision" type="CollisionShape3D" parent="CatalogueGate" unique_id=804548192]
+shape = SubResource("BoxShape3D_oaya7")
+
+[node name="ShutterSlat" type="Node3D" parent="CatalogueGate" unique_id=1035952652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.842, 0.106)
+
+[node name="Mesh" type="MeshInstance3D" parent="CatalogueGate/ShutterSlat" unique_id=1595369818]
+material_override = SubResource("StandardMaterial3D_ydyj3")
+mesh = SubResource("BoxMesh_nfs6k")
+
+[node name="ShutterSlat2" type="Node3D" parent="CatalogueGate" unique_id=366973122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.602, 0.106)
+
+[node name="Mesh" type="MeshInstance3D" parent="CatalogueGate/ShutterSlat2" unique_id=1082305600]
+material_override = SubResource("StandardMaterial3D_ydyj3")
+mesh = SubResource("BoxMesh_nfs6k")
+
+[node name="ShutterSlat3" type="Node3D" parent="CatalogueGate" unique_id=1329623685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.362, 0.106)
+
+[node name="Mesh" type="MeshInstance3D" parent="CatalogueGate/ShutterSlat3" unique_id=1060609394]
+material_override = SubResource("StandardMaterial3D_ydyj3")
+mesh = SubResource("BoxMesh_nfs6k")
+
+[node name="ShutterSlat4" type="Node3D" parent="CatalogueGate" unique_id=848755754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.122, 0.106)
+
+[node name="Mesh" type="MeshInstance3D" parent="CatalogueGate/ShutterSlat4" unique_id=162598146]
+material_override = SubResource("StandardMaterial3D_ydyj3")
+mesh = SubResource("BoxMesh_nfs6k")
+
+[node name="ShutterSlat5" type="Node3D" parent="CatalogueGate" unique_id=366380012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.118, 0.106)
+
+[node name="Mesh" type="MeshInstance3D" parent="CatalogueGate/ShutterSlat5" unique_id=1075123195]
+material_override = SubResource("StandardMaterial3D_ydyj3")
+mesh = SubResource("BoxMesh_nfs6k")
+
+[node name="ShutterSlat6" type="Node3D" parent="CatalogueGate" unique_id=1771235470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.358, 0.106)
+
+[node name="Mesh" type="MeshInstance3D" parent="CatalogueGate/ShutterSlat6" unique_id=1664943724]
+material_override = SubResource("StandardMaterial3D_ydyj3")
+mesh = SubResource("BoxMesh_nfs6k")
+
+[node name="ShutterSlat7" type="Node3D" parent="CatalogueGate" unique_id=1928719356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.598, 0.106)
+
+[node name="Mesh" type="MeshInstance3D" parent="CatalogueGate/ShutterSlat7" unique_id=1419887014]
+material_override = SubResource("StandardMaterial3D_ydyj3")
+mesh = SubResource("BoxMesh_nfs6k")
+
+[node name="ShutterSlat8" type="Node3D" parent="CatalogueGate" unique_id=1133161937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.838, 0.106)
+
+[node name="Mesh" type="MeshInstance3D" parent="CatalogueGate/ShutterSlat8" unique_id=494420129]
+material_override = SubResource("StandardMaterial3D_ydyj3")
+mesh = SubResource("BoxMesh_nfs6k")

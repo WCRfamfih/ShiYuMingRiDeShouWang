@@ -54,6 +54,30 @@ custom_minimum_size = Vector2(112, 34)
 layout_mode = 2
 text = "断桥检修站"
 
+[node name="ModernTimeLab" type="Button" parent="Rows/EraRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(112, 34)
+layout_mode = 2
+text = "现代永昌堡"
+
+[node name="FortPrologue" type="Button" parent="Rows/EraRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 34)
+layout_mode = 2
+text = "环海楼序幕"
+
+[node name="DualEraCourtyard" type="Button" parent="Rows/EraRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(134, 34)
+layout_mode = 2
+text = "双时代院落"
+
+[node name="FortCampaign" type="Button" parent="Rows/EraRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "36 关试玩"
+
 [node name="ActionRow" type="HBoxContainer" parent="Rows"]
 layout_mode = 2
 theme_override_constants/separation = 9

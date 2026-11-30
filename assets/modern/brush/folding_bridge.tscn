@@ -1,0 +1,446 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_tf1dl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hye8h"]
+albedo_color = Color(0.22745098, 0.4117647, 0.45490196, 1)
+metallic = 0.45
+roughness = 0.49
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_p7d7o"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_tf1dl")
+size = Vector3(3.34, 0.2, 2.81)
+bevel = 0.032
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xxw7l"]
+size = Vector3(3.34, 0.2, 2.81)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_177xc"]
+albedo_color = Color(0.5294118, 0.6156863, 0.627451, 1)
+metallic = 0.58
+roughness = 0.42
+
+[sub_resource type="BoxMesh" id="BoxMesh_w3y2u"]
+size = Vector3(0.073, 0.025, 2.63)
+
+[sub_resource type="Gradient" id="Gradient_l5hry"]
+colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_odonp"]
+frequency = 0.16
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lw3yy"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_odonp")
+color_ramp = SubResource("Gradient_l5hry")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hwd8r"]
+albedo_color = Color(0.57254905, 0.30980393, 0.20784314, 1)
+albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+metallic = 0.32
+roughness = 0.74
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_bhqqn"]
+size = Vector3(3.34, 0.28, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lx5pw"]
+size = Vector3(3.21, 0.96, 0.11)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ubd6q"]
+top_radius = 0.039
+bottom_radius = 0.039
+height = 3.265
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3ppx1"]
+top_radius = 0.039
+bottom_radius = 0.039
+height = 3.265
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4fpdp"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_wst71"]
+size = Vector3(0.15, 0.05, 0.15)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_s1oeq"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_eha6m"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bis4w"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fpg53"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v2d8x"]
+size = Vector3(3.21, 0.96, 0.11)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0ru3r"]
+top_radius = 0.039
+bottom_radius = 0.039
+height = 3.265
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_elrfc"]
+top_radius = 0.039
+bottom_radius = 0.039
+height = 3.265
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lauur"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qt0ho"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4yter"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3wlnd"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bncad"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.92
+radial_segments = 14
+rings = 1
+
+[node name="折叠栈桥" type="Node3D" unique_id=264364461]
+
+[node name="BridgeHinge" type="Node3D" parent="." unique_id=472986881]
+
+[node name="FoldoutCatwalk" type="StaticBody3D" parent="BridgeHinge" unique_id=1922311902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.66, -0.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/FoldoutCatwalk" unique_id=396433715]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("PrimitiveMesh_p7d7o")
+
+[node name="Collision" type="CollisionShape3D" parent="BridgeHinge/FoldoutCatwalk" unique_id=1537895071]
+shape = SubResource("BoxShape3D_xxw7l")
+
+[node name="NonSlipCrossbar" type="Node3D" parent="BridgeHinge" unique_id=265434351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/NonSlipCrossbar" unique_id=1853871915]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_w3y2u")
+
+[node name="NonSlipCrossbar2" type="Node3D" parent="BridgeHinge" unique_id=1053266890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.347, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/NonSlipCrossbar2" unique_id=1991395773]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_w3y2u")
+
+[node name="NonSlipCrossbar3" type="Node3D" parent="BridgeHinge" unique_id=285679189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.584, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/NonSlipCrossbar3" unique_id=186068060]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_w3y2u")
+
+[node name="NonSlipCrossbar4" type="Node3D" parent="BridgeHinge" unique_id=1134481107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.821, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/NonSlipCrossbar4" unique_id=1326216670]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_w3y2u")
+
+[node name="NonSlipCrossbar5" type="Node3D" parent="BridgeHinge" unique_id=1487555375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.058, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/NonSlipCrossbar5" unique_id=626161964]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_w3y2u")
+
+[node name="NonSlipCrossbar6" type="Node3D" parent="BridgeHinge" unique_id=233353932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.295, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/NonSlipCrossbar6" unique_id=89313605]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_w3y2u")
+
+[node name="NonSlipCrossbar7" type="Node3D" parent="BridgeHinge" unique_id=1600717094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.532, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/NonSlipCrossbar7" unique_id=185202716]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_w3y2u")
+
+[node name="NonSlipCrossbar8" type="Node3D" parent="BridgeHinge" unique_id=2045866441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.769, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/NonSlipCrossbar8" unique_id=1068131936]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_w3y2u")
+
+[node name="NonSlipCrossbar9" type="Node3D" parent="BridgeHinge" unique_id=393918727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.006, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/NonSlipCrossbar9" unique_id=1492542747]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_w3y2u")
+
+[node name="NonSlipCrossbar10" type="Node3D" parent="BridgeHinge" unique_id=1351354542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.243, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/NonSlipCrossbar10" unique_id=73576459]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_w3y2u")
+
+[node name="NonSlipCrossbar11" type="Node3D" parent="BridgeHinge" unique_id=1144810278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.48, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/NonSlipCrossbar11" unique_id=231705099]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_w3y2u")
+
+[node name="NonSlipCrossbar12" type="Node3D" parent="BridgeHinge" unique_id=49274941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.717, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/NonSlipCrossbar12" unique_id=898825060]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_w3y2u")
+
+[node name="NonSlipCrossbar13" type="Node3D" parent="BridgeHinge" unique_id=153168409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.954, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/NonSlipCrossbar13" unique_id=992332784]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_w3y2u")
+
+[node name="NonSlipCrossbar14" type="Node3D" parent="BridgeHinge" unique_id=188268059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.191, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/NonSlipCrossbar14" unique_id=353290172]
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("BoxMesh_w3y2u")
+
+[node name="EdgeBeam" type="Node3D" parent="BridgeHinge" unique_id=1129324674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.66, -0.15, -1.37)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/EdgeBeam" unique_id=929551193]
+material_override = SubResource("StandardMaterial3D_hwd8r")
+mesh = SubResource("BoxMesh_bhqqn")
+
+[node name="PipeGuardrail" type="Node3D" parent="BridgeHinge" unique_id=1057505083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.675, 0, -1.37)
+
+[node name="_StaticBody3D_234" type="StaticBody3D" parent="BridgeHinge/PipeGuardrail" unique_id=1447188226]
+
+[node name="_CollisionShape3D_233" type="CollisionShape3D" parent="BridgeHinge/PipeGuardrail/_StaticBody3D_234" unique_id=93871067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+shape = SubResource("BoxShape3D_lx5pw")
+
+[node name="Handrail" type="MeshInstance3D" parent="BridgeHinge/PipeGuardrail" unique_id=210271666]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.49, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_ubd6q")
+
+[node name="_MeshInstance3D_235" type="MeshInstance3D" parent="BridgeHinge/PipeGuardrail" unique_id=1698888795]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.92, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_3ppx1")
+
+[node name="Upright" type="MeshInstance3D" parent="BridgeHinge/PipeGuardrail" unique_id=480406252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.605, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_4fpdp")
+
+[node name="AnchorPlate" type="Node3D" parent="BridgeHinge/PipeGuardrail" unique_id=1297399773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.605, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/PipeGuardrail/AnchorPlate" unique_id=1821258553]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="_MeshInstance3D_236" type="MeshInstance3D" parent="BridgeHinge/PipeGuardrail" unique_id=1988631883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8025, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_s1oeq")
+
+[node name="AnchorPlate2" type="Node3D" parent="BridgeHinge/PipeGuardrail" unique_id=1498173402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8025, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/PipeGuardrail/AnchorPlate2" unique_id=1182470221]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="_MeshInstance3D_237" type="MeshInstance3D" parent="BridgeHinge/PipeGuardrail" unique_id=667066570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_eha6m")
+
+[node name="AnchorPlate3" type="Node3D" parent="BridgeHinge/PipeGuardrail" unique_id=1038285191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/PipeGuardrail/AnchorPlate3" unique_id=2057619244]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="_MeshInstance3D_238" type="MeshInstance3D" parent="BridgeHinge/PipeGuardrail" unique_id=1104435504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8025, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_bis4w")
+
+[node name="AnchorPlate4" type="Node3D" parent="BridgeHinge/PipeGuardrail" unique_id=107204579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8025, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/PipeGuardrail/AnchorPlate4" unique_id=493472692]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="_MeshInstance3D_239" type="MeshInstance3D" parent="BridgeHinge/PipeGuardrail" unique_id=1827289139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.605, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_fpg53")
+
+[node name="AnchorPlate5" type="Node3D" parent="BridgeHinge/PipeGuardrail" unique_id=1825610779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.605, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/PipeGuardrail/AnchorPlate5" unique_id=655510540]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="EdgeBeam2" type="Node3D" parent="BridgeHinge" unique_id=1437251364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.66, -0.15, 1.37)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/EdgeBeam2" unique_id=1618360353]
+material_override = SubResource("StandardMaterial3D_hwd8r")
+mesh = SubResource("BoxMesh_bhqqn")
+
+[node name="_Node3D_240" type="Node3D" parent="BridgeHinge" unique_id=1295309950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.675, 0, 1.37)
+
+[node name="_StaticBody3D_242" type="StaticBody3D" parent="BridgeHinge/_Node3D_240" unique_id=257133764]
+
+[node name="_CollisionShape3D_241" type="CollisionShape3D" parent="BridgeHinge/_Node3D_240/_StaticBody3D_242" unique_id=11508549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+shape = SubResource("BoxShape3D_v2d8x")
+
+[node name="Handrail" type="MeshInstance3D" parent="BridgeHinge/_Node3D_240" unique_id=796425460]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.49, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_0ru3r")
+
+[node name="_MeshInstance3D_243" type="MeshInstance3D" parent="BridgeHinge/_Node3D_240" unique_id=558981302]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.92, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_elrfc")
+
+[node name="Upright" type="MeshInstance3D" parent="BridgeHinge/_Node3D_240" unique_id=1755445035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.605, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_lauur")
+
+[node name="AnchorPlate" type="Node3D" parent="BridgeHinge/_Node3D_240" unique_id=694388748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.605, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/_Node3D_240/AnchorPlate" unique_id=2020428558]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="_MeshInstance3D_244" type="MeshInstance3D" parent="BridgeHinge/_Node3D_240" unique_id=984455465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8025, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_qt0ho")
+
+[node name="AnchorPlate2" type="Node3D" parent="BridgeHinge/_Node3D_240" unique_id=293028008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8025, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/_Node3D_240/AnchorPlate2" unique_id=950892386]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="_MeshInstance3D_245" type="MeshInstance3D" parent="BridgeHinge/_Node3D_240" unique_id=1554045824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_4yter")
+
+[node name="AnchorPlate3" type="Node3D" parent="BridgeHinge/_Node3D_240" unique_id=303985854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/_Node3D_240/AnchorPlate3" unique_id=787600510]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="_MeshInstance3D_246" type="MeshInstance3D" parent="BridgeHinge/_Node3D_240" unique_id=858284358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8025, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_3wlnd")
+
+[node name="AnchorPlate4" type="Node3D" parent="BridgeHinge/_Node3D_240" unique_id=763536790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8025, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/_Node3D_240/AnchorPlate4" unique_id=1586148521]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")
+
+[node name="_MeshInstance3D_247" type="MeshInstance3D" parent="BridgeHinge/_Node3D_240" unique_id=304673858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.605, 0.46, 0)
+material_override = SubResource("StandardMaterial3D_177xc")
+mesh = SubResource("CylinderMesh_bncad")
+
+[node name="AnchorPlate5" type="Node3D" parent="BridgeHinge/_Node3D_240" unique_id=1540569249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.605, 0.027, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BridgeHinge/_Node3D_240/AnchorPlate5" unique_id=292174370]
+material_override = SubResource("StandardMaterial3D_hye8h")
+mesh = SubResource("BoxMesh_wst71")

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/stage/east_gate_set.tscn" id="1"]
+
+[node name="现代黄昏" instance=ExtResource("1")]
+
+[node name="取景镜头" type="Camera3D" parent="."]
+position = Vector3(6.55, 10.93, 31.0)
+rotation = Vector3(-0.185, 0.186, 0)
+projection = 1
+size = 16.3
+far = 220.0
+current = true

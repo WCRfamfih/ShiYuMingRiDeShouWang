@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "title": "环海楼序幕 · 现代",
+  "catalog": {"chapter": "第一章", "scene": "环海楼", "era": "future", "stage": "draft"},
+  "speakers": {"player": "女主 · 心声", "npc": "城楼内"},
+  "palette": {"text": "#F0E6D8", "memory": "#F3BE84"},
+  "defaults": {"cps": 25},
+  "entry": "arrival",
+  "nodes": [
+    {"id": "arrival", "speaker": "player", "paragraphs": [{"runs": [{"text": "我回来，是想弄清那天在这里发生了什么。"}]}], "next": "lantern"},
+    {"id": "lantern", "speaker": "player", "paragraphs": [{"runs": [{"text": "他当时抬头看见的……"}, {"text": "也是这盏灯吗？", "style": {"theme": "memory", "cps": 17}}]}], "next": null}
+  ]
+}
