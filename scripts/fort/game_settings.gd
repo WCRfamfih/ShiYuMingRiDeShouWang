@@ -47,8 +47,13 @@ func _environment(node: WorldEnvironment) -> void:
 
 func _view(view: Viewport) -> void:
 	view.texture_mipmap_bias = [1.5,0.6,0.0][value("texture",2)]
-	var aa := value("aa",2)
-	view.use_taa = aa == 0
+	var embedded := OS.has_feature("dora")
+	var aa := value("aa",0 if embedded else 2)
+	view.use_taa = aa == 0 and not embedded
+	if embedded:
+		if not view.has_meta("authored_msaa_3d"):
+			view.set_meta("authored_msaa_3d", view.msaa_3d)
+		view.msaa_3d = Viewport.MSAA_4X if aa == 0 else view.get_meta("authored_msaa_3d")
 	view.screen_space_aa = Viewport.SCREEN_SPACE_AA_SMAA if aa == 1 else Viewport.SCREEN_SPACE_AA_DISABLED
 
 func _apply_quality() -> void:
@@ -106,7 +111,8 @@ func graphics(rows: VBoxContainer) -> void:
 		["预设画质","preset",["自动","低","中","高","自定义"],0],
 		["阴影","shadow",LEVELS,1],["贴图质量","texture",LEVELS,2],
 		["环境光遮蔽","ao",LEVELS,1],["反射","reflection",LEVELS,1],
-		["辉光","glow",LEVELS,2],["抗锯齿","aa",["TAA","SMAA","无"],2]]:
+		["辉光","glow",LEVELS,2],
+		["抗锯齿","aa",["MSAA 4×" if OS.has_feature("dora") else "TAA","SMAA","无"],0 if OS.has_feature("dora") else 2]]:
 		var row := _row(rows,spec[0])
 		if (Engine.is_embedded_in_editor() or OS.has_feature("dora")) and spec[1] in ["mode","size"]:
 			if spec[1] == "size":

@@ -10,7 +10,7 @@
 
 ### Dora SSR 评审版
 
-在 Windows x64 上使用带有 Godot 运行库的 Dora SSR 1.10.2 桌面版，推荐 Windows x64 WGL（OpenGL）构建。将游戏 ZIP 解压到单独目录，保留 `init.lua` 和 `game.pck` 在同一层。在 Dora 中运行这个目录即可进入标题画面。也可以先启动 Dora，再运行下列命令，将项目路径换为解压后的目录。
+在 Windows x64 上使用带有 Godot 运行库的 Dora SSR 1.10.2 桌面版。D3D12 构建的场景色调接近 Windows 独立版，也支持 WGL（OpenGL）构建。将游戏 ZIP 解压到单独目录，保留 `init.lua` 和 `game.pck` 在同一层。在 Dora 中运行这个目录即可进入标题画面。也可以先启动 Dora，再运行下列命令，将项目路径换为解压后的目录。
 
 ```powershell
 .\Dora.exe cli run -p "D:/Games/时间守望-Dora"

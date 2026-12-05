@@ -1,11 +1,15 @@
 shader_type spatial;
 render_mode depth_draw_always;
+#ifndef DORA_WATER
+#define DORA_WATER 0
+#endif
+#define WATER_SCREEN_REFLECTIONS (CURRENT_RENDERER == RENDERER_FORWARD_PLUS || DORA_WATER)
 #include "res://assets/fort/stage/surfaces/shore_wave.gdshaderinc"
 #include "res://assets/fort/stage/surfaces/skiff_wave.gdshaderinc"
 
 // Red and blue store independent, tileable flow fields. Green stores distance
 // to the warped cell edges that form the open lace inside broken foam.
-#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
+#if WATER_SCREEN_REFLECTIONS
 uniform sampler2D scene_color : hint_screen_texture, repeat_disable, filter_linear_mipmap;
 uniform sampler2D scene_depth : hint_depth_texture, repeat_disable, filter_nearest;
 #endif
@@ -50,7 +54,7 @@ varying float box_height;
 
 // Trace the orthographic reflection ray against opaque scene depth. Confidence
 // fades at screen edges; the blue pigment stays continuous outside the frame.
-#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
+#if WATER_SCREEN_REFLECTIONS
 vec4 reflected_scene(vec3 start, vec3 direction, mat4 projection, mat4 inverse_projection) {
 	vec2 uv = vec2(0.0);
 	vec4 clip_start = projection * vec4(start, 1.0);
@@ -63,6 +67,9 @@ vec4 reflected_scene(vec3 start, vec3 direction, mat4 projection, mat4 inverse_p
 		uv = projected.xy/projected.w*.5 + .5;
 		if (min(uv.x,uv.y)<.002 || max(uv.x,uv.y)>.998) { break; }
 		float depth = textureLod(scene_depth,uv,0.0).r;
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+		depth = depth * 2.0 - 1.0;
+#endif
 		vec2 hit_zw = inverse_projection[2].zw * depth + inverse_projection[3].zw;
 		float gap = hit_zw.x / hit_zw.y - (start.z + direction.z * travel);
 		if (gap >= 0.0 && previous < .1 && gap < step_length*1.8+.13) {
@@ -146,6 +153,15 @@ void fragment() {
 	// Beyond 1.55 m the shore no longer changes paint, foam or opacity.
 	// Keep the exact nearest contour in the open-sea seabed treatment as its
 	// direction also drives the wash over submerged headlands.
+#if DORA_WATER && CURRENT_RENDERER == RENDERER_MOBILE
+	// The embedded D3D12 driver rejects the lit pipeline when both indexed
+	// shore arrays are accessed. Test each footprint directly on this backend.
+	for (int i = 0; i < shore_count; i++) {
+		vec4 footprint = shores[i];
+		float d = contour_distance(local_metres, footprint);
+		if (d < shore) { shore = d; nearest = footprint; }
+	}
+#else
 	for (int first = 0; first < shore_count; first += 8) {
 		if (shore_group_count > 0 && seabed_wash == 0.0) {
 			vec4 bounds = shore_bounds[first / 8];
@@ -158,6 +174,7 @@ void fragment() {
 			if (d < shore) { shore = d; nearest = shores[i]; }
 		}
 	}
+#endif
 	if (float_a.z > 0.) {
 		float d = contour_distance(local_metres,float_a);
 		if (d < shore) { shore = d; nearest = float_a; }
@@ -177,9 +194,13 @@ void fragment() {
 	}
 	shore = max(shore, 0.0);
 
-#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
+#if WATER_SCREEN_REFLECTIONS
 	float bottom_depth = textureLod(scene_depth,SCREEN_UV,0.0).r;
-	vec4 bottom = INV_PROJECTION_MATRIX * vec4(SCREEN_UV*2.-1.,bottom_depth,1.);
+	float bottom_ndc = bottom_depth;
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	bottom_ndc = bottom_depth * 2.0 - 1.0;
+#endif
+	vec4 bottom = INV_PROJECTION_MATRIX * vec4(SCREEN_UV*2.-1.,bottom_ndc,1.);
 	float water_path = max(0.,VERTEX.z-bottom.z/bottom.w);
 	// In the coastal set only, waves also break where the submerged hillside rises
 	// into the displaced surface. Skip the empty far plane.
@@ -213,7 +234,7 @@ void fragment() {
 	vec3 normal_world = normalize(vec3(.054*crossing+.07*bend.x,1.,.069*wave+.09*bend.y));
 	vec3 ray = reflect(-VIEW,mat3(VIEW_MATRIX)*normal_world);
 	vec4 reflected = vec4(0.0);
-#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
+#if WATER_SCREEN_REFLECTIONS
 	reflected = reflected_scene(VERTEX,ray,PROJECTION_MATRIX,INV_PROJECTION_MATRIX);
 #endif
 	float value = dot(reflected.rgb,vec3(.22,.64,.14));
@@ -271,7 +292,7 @@ void fragment() {
 	SPECULAR = .17;
 	// Under a shallow edge the actual submerged silt or stone remains visible.
 	// Use scene depth so this follows the mesh silhouette, including its small notches.
-#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
+#if WATER_SCREEN_REFLECTIONS
 	float near_bank = 1.-smoothstep(.12,.50,shore);
 	float translucent_edge = near_bank*(1.-smoothstep(.018,.21+.065*shear,water_path));
 	ALPHA = 1.-top_face*translucent_edge*(.74-.39*foam);

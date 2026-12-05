@@ -32,11 +32,11 @@ def build(godot: str, output: Path) -> None:
         surfaces = project / "assets/fort/stage/surfaces"
         water = surfaces / "painted_current.gdshader"
         header, body = water.read_text(encoding="utf-8").split("\n", 1)
-        water.write_text(header + '\n#if CURRENT_RENDERER == RENDERER_MOBILE\n'
-                         '#include "dora_mobile_water.gdshaderinc"\n#else\n' + body + '\n#endif\n',
-                         encoding="utf-8")
+        water.write_text(header + "\n#define DORA_WATER 1\n" + body, encoding="utf-8")
 
         settings = (ROOT / "project.godot").read_text(encoding="utf-8")
+        settings = settings.replace('[autoload]', '[autoload]\nDoraContactAO="*res://scripts/stage/dora_contact_ao.gd"', 1)
+        settings = settings.replace("anti_aliasing/quality/use_taa=true", "anti_aliasing/quality/use_taa=false")
         settings = settings.replace('enabled=PackedStringArray("res://addons/modern_scene_brush/plugin.cfg")',
                                     'enabled=PackedStringArray()')
         # Embedded D3D12 runs Godot's Mobile renderer and manages its own device.
@@ -48,8 +48,9 @@ def build(godot: str, output: Path) -> None:
         (project / "export_presets.cfg").write_text(preset, encoding="utf-8")
 
         pack = work / "game.pck"
-        for action in (["--import"], ["--export-pack", "Windows Desktop", str(pack)]):
-            subprocess.run([godot, "--headless", "--path", str(project), *action], check=True)
+        for action in (["--import"], ["--script", str(ROOT / "tools/dora/prepare_vertex_colors.gd")],
+                       ["--export-pack", "Windows Desktop", str(pack)]):
+            subprocess.run([godot, "--headless", "--audio-driver", "Dummy", "--path", str(project), *action], check=True)
         with zipfile.ZipFile(work / "game.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=5) as bundle:
             bundle.write(pack, "game.pck")
             bundle.write(ROOT / "dora/init.lua", "init.lua")
