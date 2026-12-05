@@ -22,7 +22,7 @@ func value(key: String, fallback: int) -> int:
 
 func _apply_display() -> void:
 	Engine.max_fps = [30,60,120][value("fps",1)]
-	if DisplayServer.get_name() == "headless" or Engine.is_embedded_in_editor():
+	if DisplayServer.get_name() == "headless" or Engine.is_embedded_in_editor() or OS.has_feature("dora"):
 		return
 	var win := get_window()
 	var mode := value("mode",2)
@@ -108,12 +108,12 @@ func graphics(rows: VBoxContainer) -> void:
 		["环境光遮蔽","ao",LEVELS,1],["反射","reflection",LEVELS,1],
 		["辉光","glow",LEVELS,2],["抗锯齿","aa",["TAA","SMAA","无"],2]]:
 		var row := _row(rows,spec[0])
-		if Engine.is_embedded_in_editor() and spec[1] in ["mode","size"]:
+		if (Engine.is_embedded_in_editor() or OS.has_feature("dora")) and spec[1] in ["mode","size"]:
 			if spec[1] == "size":
 				row.add_child(EmbeddedSizeLabel.new())
 			else:
 				var host := Label.new()
-				host.text = "编辑器嵌入窗口"
+				host.text = "Dora 游戏窗口" if OS.has_feature("dora") else "编辑器嵌入窗口"
 				row.add_child(host)
 			continue
 		row.set_meta("setting",spec[1])

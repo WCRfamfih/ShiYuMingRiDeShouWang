@@ -6,7 +6,25 @@
 
 - Windows x64 试玩版见 [GitHub Releases](https://github.com/WCRfamfih/ShiYuMingRiDeShouWang/releases/latest)。解压到同一目录，双击「时间守望.exe」。运行时需要同目录下的 `时间守望.pck` 和 `rigby_godot.dll`。
 - 从源码运行时，使用 [Godot 4.7.2 Standard](https://github.com/godotengine/godot/releases/tag/4.7.2-stable) 在 Windows x64 上导入根目录的 `project.godot`，等待资源导入后按 F5。主入口为 [主菜单场景](scenes/main_menu.tscn)。
-- 从源码导出时，安装同版本的 Godot 导出模板，使用项目自带的 `Windows Desktop` 导出预设。项目包含 Rigby2D 的 Windows x64 GDExtension 及许可。其他平台需要相应平台的 Rigby2D 库。Windows 发行包通过独立 Godot 运行，Dora 内嵌播放器目前不支持这个原生依赖。[Dora GodotNode 文档](https://dora-ssr.net/docs/tutorial/Using%20Nodes/using-godot-node/)
+- 从源码导出 Windows 独立版时，安装同版本的 Godot 导出模板，使用项目自带的 `Windows Desktop` 导出预设。此版使用随包提供的 Rigby2D Windows x64 原生库播放角色骨骼动画。
+
+### Dora SSR 评审版
+
+在 Windows x64 上使用带有 Godot 运行库的 Dora SSR 1.10.2 桌面版，推荐 Windows x64 WGL（OpenGL）构建。将游戏 ZIP 解压到单独目录，保留 `init.lua` 和 `game.pck` 在同一层。在 Dora 中运行这个目录即可进入标题画面。也可以先启动 Dora，再运行下列命令，将项目路径换为解压后的目录。
+
+```powershell
+.\Dora.exe cli run -p "D:/Games/时间守望-Dora"
+```
+
+键鼠和 Xbox 手柄操作见下表。[Dora SSR 发布页](https://github.com/IppClub/Dora-SSR/releases) · [GodotNode 官方说明](https://dora-ssr.net/zh-Hans/docs/tutorial/Using%20Nodes/using-godot-node/)
+
+从本仓库重新打包需要 Python 3.9 及以上、Godot 4.7.2 Standard 和同版本 Windows 导出模板。在仓库根目录执行以下命令，按本机安装位置替换编辑器路径。
+
+```powershell
+python tools/dora/build.py --godot "D:/Godot/Godot_v4.7.2-stable_win64_console.exe" "../时间守望-Dora.zip"
+```
+
+构建脚本在临时目录导入游戏资源。Dora 版读取从原骨骼动画烘焙的角色帧与材质遮罩，剧情、对话、机关和关卡沿用同一份工程数据。
 
 ## 操作
 

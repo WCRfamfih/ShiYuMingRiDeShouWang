@@ -103,7 +103,7 @@ func reset() -> bool:
 func caption(action: String, pad: bool) -> String:
 	for event in InputMap.action_get_events(action):
 		if not pad and event is InputEventKey:
-			if DisplayServer.get_name() == "headless":
+			if DisplayServer.get_name() == "headless" or OS.has_feature("dora"):
 				return OS.get_keycode_string(event.physical_keycode)
 			return OS.get_keycode_string(DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode))
 		if pad and event is InputEventJoypadButton:

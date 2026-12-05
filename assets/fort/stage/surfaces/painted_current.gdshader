@@ -5,8 +5,10 @@ render_mode depth_draw_always;
 
 // Red and blue store independent, tileable flow fields. Green stores distance
 // to the warped cell edges that form the open lace inside broken foam.
+#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
 uniform sampler2D scene_color : hint_screen_texture, repeat_disable, filter_linear_mipmap;
 uniform sampler2D scene_depth : hint_depth_texture, repeat_disable, filter_nearest;
+#endif
 uniform sampler2D pigment : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D patterns : repeat_enable, filter_linear_mipmap;
 uniform vec4 channel : source_color = vec4(0.105, 0.30, 0.39, 1.0);
@@ -48,6 +50,7 @@ varying float box_height;
 
 // Trace the orthographic reflection ray against opaque scene depth. Confidence
 // fades at screen edges; the blue pigment stays continuous outside the frame.
+#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
 vec4 reflected_scene(vec3 start, vec3 direction, mat4 projection, mat4 inverse_projection) {
 	vec2 uv = vec2(0.0);
 	vec4 clip_start = projection * vec4(start, 1.0);
@@ -72,6 +75,7 @@ vec4 reflected_scene(vec3 start, vec3 direction, mat4 projection, mat4 inverse_p
 	}
 	return vec4(0.0);
 }
+#endif
 
 float contour_distance(vec2 p, vec4 footprint) {
 	vec2 h = abs(footprint.zw);
@@ -173,6 +177,7 @@ void fragment() {
 	}
 	shore = max(shore, 0.0);
 
+#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
 	float bottom_depth = textureLod(scene_depth,SCREEN_UV,0.0).r;
 	vec4 bottom = INV_PROJECTION_MATRIX * vec4(SCREEN_UV*2.-1.,bottom_depth,1.);
 	float water_path = max(0.,VERTEX.z-bottom.z/bottom.w);
@@ -182,6 +187,7 @@ void fragment() {
 		float water_column = water_path * abs((INV_VIEW_MATRIX * vec4(VIEW, 0.0)).y);
 		shore = min(shore, water_column * 2.8 / seabed_wash);
 	}
+#endif
 	float shallows = 1.0 - smoothstep(0.06, 1.55, shore);
 	vec2 paint_uv = p*vec2(.146,.157) - vec2(t*.048,t*.009) + .083*bend;
 	vec2 brush_flow = vec2(.23,.046) + .35*bend;
@@ -206,7 +212,10 @@ void fragment() {
 	float crossing = sin(current.x*1.8-current.y*3.1+sweep.y*4.0+t*.29);
 	vec3 normal_world = normalize(vec3(.054*crossing+.07*bend.x,1.,.069*wave+.09*bend.y));
 	vec3 ray = reflect(-VIEW,mat3(VIEW_MATRIX)*normal_world);
-	vec4 reflected = reflected_scene(VERTEX,ray,PROJECTION_MATRIX,INV_PROJECTION_MATRIX);
+	vec4 reflected = vec4(0.0);
+#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
+	reflected = reflected_scene(VERTEX,ray,PROJECTION_MATRIX,INV_PROJECTION_MATRIX);
+#endif
 	float value = dot(reflected.rgb,vec3(.22,.64,.14));
 	vec3 ink = mix(channel.rgb*.24,reflected.rgb*vec3(.37,.52,.64),smoothstep(.02,.47,value));
 	water = mix(water,ink,reflected.a*(.57-.36*open_light)*top_face);
@@ -262,7 +271,9 @@ void fragment() {
 	SPECULAR = .17;
 	// Under a shallow edge the actual submerged silt or stone remains visible.
 	// Use scene depth so this follows the mesh silhouette, including its small notches.
+#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
 	float near_bank = 1.-smoothstep(.12,.50,shore);
 	float translucent_edge = near_bank*(1.-smoothstep(.018,.21+.065*shear,water_path));
 	ALPHA = 1.-top_face*translucent_edge*(.74-.39*foam);
+#endif
 }

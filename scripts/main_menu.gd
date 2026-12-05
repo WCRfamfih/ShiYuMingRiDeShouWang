@@ -67,6 +67,10 @@ func _reveal_after_credits() -> void:
 
 
 func _update_intro_prompt() -> void:
+	# Dora forwards controller input even when Godot cannot enumerate the device.
+	if OS.has_feature("dora") and Input.get_connected_joypads().is_empty():
+		$Intro/Prompt.text = "点击或按 A 继续"
+		return
 	$Intro/Prompt.text = "按 A 继续" if not Input.get_connected_joypads().is_empty() else "点　击　任　意　处"
 
 
