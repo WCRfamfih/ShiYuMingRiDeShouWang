@@ -17,17 +17,18 @@ var _headroom := 0
 
 
 func _ready() -> void:
-	if RenderingServer.get_current_rendering_method() != "forward_plus" or DisplayServer.get_name() == "headless":
+	if DisplayServer.get_name() == "headless":
 		set_process(false)
 		return
 	_views.append(get_window())
 	get_window().size_changed.connect(_resize)
+	GameSettings.render_budget_changed.connect(_resize)
 	_resize()
 
 
 func _resize() -> void:
 	var window := get_window()
-	_large = window.size.x * window.size.y >= LARGE_VIEW_PIXELS and mini(window.size.x, window.size.y) >= 1080
+	_large = RenderingServer.get_current_rendering_method() == "forward_plus" and window.size.x * window.size.y >= LARGE_VIEW_PIXELS and mini(window.size.x, window.size.y) >= 1080
 	if not _large:
 		_reconstruct = false
 	for view in _views:
@@ -43,14 +44,17 @@ func register_world_view(view: SubViewport) -> void:
 		return
 	_views.append(view)
 	view.tree_exiting.connect(_views.erase.bind(view), CONNECT_ONE_SHOT)
-	if _large:
-		_configure(view, true, _reconstruct)
+	_configure(view, _large, _reconstruct)
 
 
 func _configure(view: Viewport, measure: bool, reconstruct: bool) -> void:
 	RenderingServer.viewport_set_measure_render_time(view.get_viewport_rid(), measure)
 	view.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if reconstruct else Viewport.SCALING_3D_MODE_BILINEAR
 	view.scaling_3d_scale = 0.8 if reconstruct else 1.0
+	if GameSettings.value("preset", 0) == 0 and (not OS.has_feature("dora") or GameSettings.value("dora_render_size", 0) == 0):
+		var pixels := get_window().size.x * get_window().size.y
+		var scale_for_device := sqrt(float(GameSettings.automatic_pixel_budget()) / maxi(pixels, 1))
+		view.scaling_3d_scale = minf(view.scaling_3d_scale, clampf(scale_for_device, 0.25, 1.0))
 	if reconstruct:
 		view.fsr_sharpness = 1.0
 

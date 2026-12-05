@@ -52,6 +52,26 @@ varying flat vec2 half_span;
 varying flat float top_face;
 varying float box_height;
 
+// The hosted GL renderer supplies display-space colors. Mix paint and scene
+// reflections in linear light, then return to the renderer's output space.
+vec3 water_linear(vec3 rgb) {
+#if DORA_WATER && CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	return mix(pow((rgb + 0.055) / 1.055, vec3(2.4)), rgb / 12.92,
+		lessThanEqual(rgb, vec3(0.04045)));
+#else
+	return rgb;
+#endif
+}
+
+vec3 water_display(vec3 rgb) {
+#if DORA_WATER && CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	return mix(1.055 * pow(max(rgb, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055,
+		rgb * 12.92, lessThanEqual(rgb, vec3(0.0031308)));
+#else
+	return rgb;
+#endif
+}
+
 // Trace the orthographic reflection ray against opaque scene depth. Confidence
 // fades at screen edges; the blue pigment stays continuous outside the frame.
 #if WATER_SCREEN_REFLECTIONS
@@ -74,7 +94,7 @@ vec4 reflected_scene(vec3 start, vec3 direction, mat4 projection, mat4 inverse_p
 		float gap = hit_zw.x / hit_zw.y - (start.z + direction.z * travel);
 		if (gap >= 0.0 && previous < .1 && gap < step_length*1.8+.13) {
 			float edge = min(min(uv.x,uv.y),min(1.0-uv.x,1.0-uv.y));
-			return vec4(textureLod(scene_color,uv,1.1).rgb, smoothstep(.008,.065,edge));
+			return vec4(water_linear(textureLod(scene_color,uv,1.1).rgb), smoothstep(.008,.065,edge));
 		}
 		previous = gap;
 		step_length *= 1.11;
@@ -100,8 +120,8 @@ float contour_distance(vec2 p, vec4 footprint) {
 vec3 flowing_paint(vec2 uv, vec2 velocity, float cycle) {
 	float phase = fract(cycle);
 	vec2 drift = velocity * (phase-.5);
-	vec3 first = texture(pigment,uv-drift).rgb;
-	vec3 second = texture(pigment,uv-velocity*(fract(phase+.5)-.5)).rgb;
+	vec3 first = water_linear(texture(pigment,uv-drift).rgb);
+	vec3 second = water_linear(texture(pigment,uv-velocity*(fract(phase+.5)-.5)).rgb);
 	return mix(second,first,1.-abs(2.*phase-1.));
 }
 
@@ -220,14 +240,14 @@ void fragment() {
 	vec3 brush = flowing_paint(paint_uv,brush_flow,t*.22 + .29*sweep.y);
 	float pigment_value = dot(brush,vec3(.21,.62,.17));
 	float open_light = smoothstep(.021,.29,pigment_value);
-	vec3 water = pigment_tint.rgb * brush * mix(vec3(.86,1.04,1.08),vec3(1.02,1.06,.98),open_light);
+	vec3 water = water_linear(pigment_tint.rgb) * brush * mix(vec3(.86,1.04,1.08),vec3(1.02,1.06,.98),open_light);
 	// Three moving washes retain some of the painted source within each band.
 	float body = smoothstep(0.048, 0.077, pigment_value);
 	float reflected_band = smoothstep(0.155, 0.205, pigment_value);
-	vec3 washes = mix(channel.rgb * 0.68, shoal.rgb * 0.60, body);
-	washes = mix(washes, reflected_sky.rgb * 0.88, reflected_band);
-	water = mix(water, pigment_tint.rgb * washes, 0.48);
-	water = mix(water,shoal.rgb*.45,shallows*(.15+.18*sweep.x)*(1.-open_light));
+	vec3 washes = mix(water_linear(channel.rgb) * 0.68, water_linear(shoal.rgb) * 0.60, body);
+	washes = mix(washes, water_linear(reflected_sky.rgb) * 0.88, reflected_band);
+	water = mix(water, water_linear(pigment_tint.rgb) * washes, 0.48);
+	water = mix(water,water_linear(shoal.rgb)*.45,shallows*(.15+.18*sweep.x)*(1.-open_light));
 
 	float wave = sin(current.y*4.5 + sweep.x*6.2 + current.x*.67);
 	float crossing = sin(current.x*1.8-current.y*3.1+sweep.y*4.0+t*.29);
@@ -238,7 +258,7 @@ void fragment() {
 	reflected = reflected_scene(VERTEX,ray,PROJECTION_MATRIX,INV_PROJECTION_MATRIX);
 #endif
 	float value = dot(reflected.rgb,vec3(.22,.64,.14));
-	vec3 ink = mix(channel.rgb*.24,reflected.rgb*vec3(.37,.52,.64),smoothstep(.02,.47,value));
+	vec3 ink = mix(water_linear(channel.rgb)*.24,reflected.rgb*vec3(.37,.52,.64),smoothstep(.02,.47,value));
 	water = mix(water,ink,reflected.a*(.57-.36*open_light)*top_face);
 
 	float shear = texture(patterns,current*.24+bend*.17).b;
@@ -251,7 +271,7 @@ void fragment() {
 	float contact = 1.-smoothstep(.012,.055+.13*eddy+.067*drift,shore);
 	float tail = 1.-smoothstep(.036,.22+.59*eddy,shore);
 	float foam = tail*soft_brush*(.30+.65*eddy) + contact*(.10+.23*eddy);
-	water = mix(water,reflected_sky.rgb*.47,tail*(.11+.13*soft_brush));
+	water = mix(water,water_linear(reflected_sky.rgb)*.47,tail*(.11+.13*soft_brush));
 	if (discharge.z>0.) {
 		vec2 delta = local_metres-discharge.xy;
 		vec2 plunge = vec2(delta.x/discharge.z,(delta.y-.29)/.74);
@@ -262,7 +282,7 @@ void fragment() {
 		vec3 churn = flowing_paint(plunge*.48+.21*bend-vec2(t*.048,t*.17),
 			vec2(-.18*plunge.y,.22*plunge.x),t*.55);
 		float fleeces = smoothstep(.023,.34,dot(churn,vec3(.22,.63,.15))+.085*air);
-		water = mix(water,shoal.rgb*.62,drift_tail*(.24+.38*air));
+		water = mix(water,water_linear(shoal.rgb)*.62,drift_tail*(.24+.38*air));
 		foam = max(foam, fleeces*(.43*drift_tail+.55*air) + .27*air*air);
 	}
 	// Break the wash into a translucent base, a calligraphic crest and
@@ -271,7 +291,7 @@ void fragment() {
 	float crest = smoothstep(0.32, 0.43, foam);
 	float fleck = smoothstep(0.58, 0.70, foam);
 	foam = foam * 0.38 + crest * 0.38 + fleck * 0.24;
-	water = mix(water,mix(reflected_sky.rgb*.84,wash.rgb*.72,foam),foam);
+	water = mix(water,mix(water_linear(reflected_sky.rgb)*.84,water_linear(wash.rgb)*.72,foam),foam);
 	if (sun_glitter.y > 0.0) {
 		vec2 horizon = normalize(sun_glitter.xz);
 		vec2 reflected_xz = (mat3(INV_VIEW_MATRIX) * ray).xz;
@@ -285,8 +305,8 @@ void fragment() {
 		water += sun_glitter.y * path * (.047 + .95*strokes) * vec3(1.0,.52,.19)
 			* (1.0 - reflected.a*.65) * (1.0 - foam);
 	}
-	vec3 side = mix(channel.rgb*.60, shoal.rgb*.72, smoothstep(-1.1,.8,box_height));
-	ALBEDO = mix(side, water, top_face);
+	vec3 side = mix(water_linear(channel.rgb)*.60, water_linear(shoal.rgb)*.72, smoothstep(-1.1,.8,box_height));
+	ALBEDO = water_display(mix(side, water, top_face));
 	NORMAL_MAP = vec3(.5+.037*(sweep.x-.5), .5+.04*wave, 1.0);
 	ROUGHNESS = mix(.43,.80,foam);
 	SPECULAR = .17;

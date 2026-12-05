@@ -1,5 +1,7 @@
 extends Node
 
+signal render_budget_changed
+
 const PATH := "user://menu_settings.cfg"
 const SIZES := [Vector2i(1280, 800), Vector2i(1600, 900), Vector2i(1920, 1080), Vector2i(2560, 1440)]
 const LEVELS := ["低", "中", "高"]
@@ -8,7 +10,7 @@ var config := ConfigFile.new()
 func _ready() -> void:
 	config.load(PATH)
 	if not config.has_section_key("video","mode"):
-		config.set_value("video","mode", 0 if config.get_value("display","fullscreen",false) else 2)
+		config.set_value("video","mode", 0 if config.get_value("display","fullscreen",true) else 2)
 	if value("preset",0) == 0:
 		_set_preset(0)
 	_apply_display()
@@ -68,8 +70,21 @@ func _apply_quality() -> void:
 	RenderingServer.environment_set_ssao_quality(ao + 1,ao == 0,0.5,2,50,300)
 	RenderingServer.environment_set_ssr_roughness_quality(value("reflection",1))
 
+func automatic_pixel_budget() -> int:
+	match RenderingServer.get_video_adapter_type():
+		RenderingDevice.DEVICE_TYPE_DISCRETE_GPU:
+			return 2560 * 1440
+		RenderingDevice.DEVICE_TYPE_CPU, RenderingDevice.DEVICE_TYPE_VIRTUAL_GPU:
+			return 1280 * 720
+		RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU:
+			return 1600 * 900
+	return 1920 * 1080
+
 func _set_preset(index: int) -> void:
-	var quality := index - 1 if index > 0 else (2 if DisplayServer.screen_get_size().x <= 1920 else 1)
+	var budget := automatic_pixel_budget()
+	var quality := 2 if budget >= 2560 * 1440 else (0 if budget <= 1280 * 720 else 1)
+	if index > 0:
+		quality = index - 1
 	for option in ["shadow","texture","ao","reflection","glow"]:
 		config.set_value("video",option,quality)
 
@@ -82,9 +97,11 @@ func _select(index: int,key: String,rows: VBoxContainer) -> void:
 		config.set_value("video","preset",4)
 	if key in ["mode","size","fps"]:
 		_apply_display()
-	else:
+	elif key != "dora_render_size":
 		_apply_quality()
 	_save()
+	if key in ["preset","dora_render_size","shadow","texture","ao","reflection","glow"]:
+		render_budget_changed.emit()
 	for child in rows.get_children():
 		if child.has_meta("setting"):
 			var option: OptionButton = child.get_child(1)
@@ -113,6 +130,10 @@ func graphics(rows: VBoxContainer) -> void:
 		["环境光遮蔽","ao",LEVELS,1],["反射","reflection",LEVELS,1],
 		["辉光","glow",LEVELS,2],
 		["抗锯齿","aa",["MSAA 4×" if OS.has_feature("dora") else "TAA","SMAA","无"],0 if OS.has_feature("dora") else 2]]:
+		if OS.has_feature("dora") and spec[1] == "size":
+			spec = ["渲染分辨率","dora_render_size",["自动（跟随窗口）"] + spec[2],0]
+		elif OS.has_feature("dora") and spec[1] == "mode":
+			spec = ["显示模式","dora_mode",["全屏","窗口"],0]
 		var row := _row(rows,spec[0])
 		if (Engine.is_embedded_in_editor() or OS.has_feature("dora")) and spec[1] in ["mode","size"]:
 			if spec[1] == "size":
@@ -144,7 +165,7 @@ func _row(rows: VBoxContainer, caption: String) -> HBoxContainer:
 	return row
 
 func audio_value(bus: String) -> float:
-	return config.get_value("audio","volume" if bus == "Master" else bus,100.0)
+	return config.get_value("audio","volume" if bus == "Master" else bus,60.0 if bus == "Music" else 100.0)
 
 func audio(rows: VBoxContainer) -> void:
 	for bus: String in ["Master","Music","SFX"]:

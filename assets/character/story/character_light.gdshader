@@ -37,6 +37,19 @@ vec3 shadow_pigment(vec4 weights) {
 		vec3(0.69, 0.70, 0.76), vec3(0.46, 0.56, 0.64));
 }
 
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+// OpenGL delivers the 2D portrait in sRGB and expects sRGB ALBEDO and EMISSION.
+// Do pigment multiplication in the same linear space as the Forward+ portrait.
+vec3 decode_paint(vec3 color) {
+	return mix(color / 12.92, pow((color + 0.055) / 1.055, vec3(2.4)),
+		greaterThan(color, vec3(0.04045)));
+}
+vec3 encode_paint(vec3 color) {
+	return mix(color * 12.92, 1.055 * pow(max(color, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055,
+		greaterThan(color, vec3(0.0031308)));
+}
+#endif
+
 void fragment() {
 	float mirror = sign(dFdx(UV.x));
 	vec4 paint = texture(character_texture, UV);
@@ -58,12 +71,20 @@ void fragment() {
 	float side = clamp(from_feet.x * mirror / form_width, -1.0, 1.0) * 0.43;
 	float crown = mix(0.04, 0.44, smoothstep(0.50, 1.0, height));
 	NORMAL = normalize(body_forward_view + body_right_view * side + body_up_view * crown);
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	vec3 ink = decode_paint(paint.rgb) * COLOR.rgb;
+#else
 	vec3 ink = paint.rgb * COLOR.rgb;
+#endif
 	ALBEDO = ink * shadow_pigment(material_weights);
 	// Retain the local paint colour in graded shade. Broad light bands still
 	// pick up the hue and occlusion of sun, sky and lanterns.
 	EMISSION = ink * palette(material_weights, vec3(0.19, 0.17, 0.16),
 		vec3(0.32, 0.26, 0.23), vec3(0.17, 0.16, 0.18), vec3(0.17, 0.19, 0.20));
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	ALBEDO = encode_paint(ALBEDO);
+	EMISSION = encode_paint(EMISSION);
+#endif
 	AO = dot(material_weights, vec4(0.92, 0.91, 0.90, 0.84));
 	ROUGHNESS = 1.0;
 }

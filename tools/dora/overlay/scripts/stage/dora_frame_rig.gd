@@ -18,6 +18,7 @@ const IDLE := "呼吸待机"
 var speed := 1.0
 var playing := true
 var _clips: Dictionary
+var _sheets: Dictionary[String, Texture2D] = {}
 var _times := [0.0, 0.0, 0.0]
 var _look := ""
 var _look_weight := 0.0
@@ -38,6 +39,13 @@ func _load_clips() -> void:
 	var path := DIRECTORY + key + ".json"
 	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
 	_clips = data if data is Dictionary else {}
+	_sheets.clear()
+	_current_file = ""
+	var channel := "mask" if atlas_file.ends_with("_material.atlas") else "paint"
+	for clip: Dictionary in _clips.values():
+		var file := String(clip[channel].file)
+		if not _sheets.has(file):
+			_sheets[file] = load(DIRECTORY + file) as Texture2D
 	if _clips.is_empty():
 		push_error("No baked character frames at " + path)
 
@@ -114,7 +122,7 @@ func _update_frame() -> void:
 	var item: Dictionary = _clips[clip]["mask" if atlas_file.ends_with("_material.atlas") else "paint"]
 	var file := String(item.file)
 	if file != _current_file:
-		_texture = load(DIRECTORY + file) as Texture2D
+		_texture = _sheets[file]
 		_current_file = file
 	var count := int(item.count)
 	var index := floori(fposmod(time, float(item.duration)) * count / float(item.duration))

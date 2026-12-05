@@ -10,11 +10,10 @@
 
 ### Dora SSR 评审版
 
-在 Windows x64 上使用带有 Godot 运行库的 Dora SSR 1.10.2 桌面版。D3D12 构建的场景色调接近 Windows 独立版，也支持 WGL（OpenGL）构建。将游戏 ZIP 解压到单独目录，保留 `init.lua` 和 `game.pck` 在同一层。在 Dora 中运行这个目录即可进入标题画面。也可以先启动 Dora，再运行下列命令，将项目路径换为解压后的目录。
+在 [Dora 评审版发布页](https://github.com/WCRfamfih/ShiYuMingRiDeShouWang/releases/tag/v1.0-dora) 选择所需的 ZIP。
 
-```powershell
-.\Dora.exe cli run -p "D:/Games/时间守望-Dora"
-```
+- `windows-x64.zip` 已包含 Dora SSR 1.10.2 D3D12 宿主。完整解压后双击目录中的 `Dora.exe`，在标题画面点击任意位置或按手柄 A 进入菜单。
+- `project.zip` 用于已有 Dora SSR 1.10.2 Windows x64 宿主的环境。解压后保留 `init.lua` 和 `game.pck` 在同一层，从 Dora 中打开这个项目目录。宿主需要带 Godot 运行库，支持 D3D12 或 WGL（OpenGL）。
 
 键鼠和 Xbox 手柄操作见下表。[Dora SSR 发布页](https://github.com/IppClub/Dora-SSR/releases) · [GodotNode 官方说明](https://dora-ssr.net/zh-Hans/docs/tutorial/Using%20Nodes/using-godot-node/)
 

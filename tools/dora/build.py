@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import uuid
 import zipfile
 from prepare_characters import prepare
 
@@ -51,14 +52,20 @@ def build(godot: str, output: Path) -> None:
         for action in (["--import"], ["--script", str(ROOT / "tools/dora/prepare_vertex_colors.gd")],
                        ["--export-pack", "Windows Desktop", str(pack)]):
             subprocess.run([godot, "--headless", "--audio-driver", "Dummy", "--path", str(project), *action], check=True)
-        with zipfile.ZipFile(work / "game.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=5) as bundle:
-            bundle.write(pack, "game.pck")
-            bundle.write(ROOT / "dora/init.lua", "init.lua")
-            bundle.write(ROOT / "README.md", "README.md")
-            bundle.write(ROOT / "LICENSE", "LICENSE")
-            notice = "assets/fort/stage/surfaces/old_vilage_house_LICENSE.txt"
-            bundle.write(ROOT / notice, notice)
-        (work / "game.zip").replace(output)
+        # Create the ZIP beside the destination so Windows inherits its public
+        # folder permissions. Moving it out of TemporaryDirectory retains its private ACL.
+        pending = output.with_name(f".{output.name}.{uuid.uuid4().hex}.tmp")
+        try:
+            with zipfile.ZipFile(pending, "x", zipfile.ZIP_DEFLATED, compresslevel=5) as bundle:
+                bundle.write(pack, "game.pck")
+                bundle.write(ROOT / "dora/init.lua", "init.lua")
+                bundle.write(ROOT / "README.md", "README.md")
+                bundle.write(ROOT / "LICENSE", "LICENSE")
+                notice = "assets/fort/stage/surfaces/old_vilage_house_LICENSE.txt"
+                bundle.write(ROOT / notice, notice)
+            pending.replace(output)
+        finally:
+            pending.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":
