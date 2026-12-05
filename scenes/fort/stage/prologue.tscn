@@ -493,6 +493,7 @@ _data = {
 }
 
 [node name="第一幕_环海楼" type="Node3D" unique_id=1355965127 node_paths=PackedStringArray("camera", "playback", "caption_layer", "ending")]
+metadata/past_era = false
 script = ExtResource("1_ax527")
 cues = Array[ExtResource("2_8nmoe")]([SubResource("Resource_ninl4"), SubResource("Resource_8jwuf"), SubResource("Resource_jakh5")])
 camera = NodePath("固定角度镜头")

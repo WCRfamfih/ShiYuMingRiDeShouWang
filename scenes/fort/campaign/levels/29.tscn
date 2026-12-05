@@ -418,6 +418,8 @@ mesh = SubResource("Resource12")
 shape = SubResource("Resource13")
 
 [node name="水位与浮台" parent="Present" instance=ExtResource("water")]
+followup_caption = "在对岸调低水位，露出石阶"
+followup_phase = 0
 position = Vector3(5.6, 0, 1.45)
 hint = "看浮台与岸边搭板的高度，再看坡脚的石路是否露出。"
 event_evidence = PackedStringArray("浮台沉在岸下，下层石路露出", "浮台接上高岸，下层石路被淹", "浮台回落，坡脚的积水已退")

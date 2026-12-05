@@ -9,7 +9,8 @@ func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
 	alignment = BoxContainer.ALIGNMENT_END
 	add_theme_constant_override("separation", 4)
-	set_anchors_and_offsets_preset(PRESET_BOTTOM_RIGHT)
+	if not get_parent() is Container:
+		set_anchors_and_offsets_preset(PRESET_BOTTOM_RIGHT)
 	offset_right = -24
 	offset_bottom = -18
 	grow_horizontal = GROW_DIRECTION_BEGIN
@@ -21,6 +22,8 @@ func _ready() -> void:
 	_refresh_device()
 
 func _fit_corner() -> void:
+	if get_parent() is Container:
+		return
 	var content := get_combined_minimum_size()
 	offset_right = -24
 	offset_bottom = -18

@@ -88,6 +88,7 @@ func _is_final_stage() -> bool:
 
 func _show_completion() -> void:
 	var level := room as Level
+	hud.set_checklist(level.task_progress(true))
 	if _last_stage < 0:
 		hud.show_result(level.title, _is_final_stage(), level.departure_prompt)
 		return
@@ -136,12 +137,12 @@ func _stage_labels() -> Array:
 	return level_titles(levels)
 
 
-static func level_titles(scenes: Array[PackedScene]) -> Array[String]:
+static func level_titles(scenes: Array) -> Array[String]:
 	var labels: Array[String] = []
 	for scene in scenes:
 		var title := "未命名关卡"
 		if scene:
-			var state := scene.get_state()
+			var state: SceneState = scene.get_state()
 			for property in state.get_node_property_count(0):
 				if state.get_node_property_name(0, property) == &"title":
 					title = str(state.get_node_property_value(0, property))
@@ -162,6 +163,7 @@ func _make_stage(index: int) -> Module:
 
 
 func _before_stage_load() -> void:
+	hud.set_stair_guide("", "")
 	_leaving_with_dialogue = false
 	player.close_readable_note()
 	player.close_monologue()
@@ -174,6 +176,7 @@ func _before_stage_load() -> void:
 
 
 func _after_stage_load() -> void:
+	get_node("/root/EraBanner").clear()
 	_score.enter_puzzle(stage_index + 1 >= THEME_START_LEVEL)
 	var level := room as Level
 	_place_collectible()
@@ -228,7 +231,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _at_exit() -> bool:
-	return super._at_exit() and (room as Level).exit_point.is_visible_in_tree()
+	return player == present_player and not in_past and super._at_exit() and (room as Level).exit_point.is_visible_in_tree()
 
 
 func _refresh_prompt() -> void:
@@ -239,6 +242,26 @@ func _refresh_prompt() -> void:
 			hud.set_nearby("林知微需要先取到%s，才能离开。" % book.object_name)
 			return
 	super._refresh_prompt()
+	if stage_index == 3:
+		_update_stair_guide()
+
+
+func _update_stair_guide() -> void:
+	var stair = (room as Level).stairs[0]
+	var socket: String = stair.socket_names[stair.weak_socket]
+	if not stair.observed:
+		if in_past:
+			hud.set_stair_guide("先查清哪边松了，再动木撑。", "回现代看倒塌经过")
+		else:
+			hud.set_stair_guide("靠近倒梯，回放到踏板刚歪的那一刻，记下松脱处。", "")
+	elif in_past and not stair.is_preserved():
+		hud.set_stair_guide("走到木梯底部的%s支点，装上木撑。" % socket, "")
+	elif in_past:
+		hud.set_stair_guide("木撑已经就位，回现代看看梯子。", "回现代查看木梯")
+	elif not stair.is_preserved():
+		hud.set_stair_guide("%s榫口先松了。回到过去加固它。" % socket, "切到过去加固")
+	else:
+		hud.set_stair_guide("木梯修好了。沿梯上二层，从巡查道离开。", "")
 
 
 func _dual() -> bool:
@@ -315,6 +338,8 @@ func _set_atmosphere(setting: Level.Setting) -> void:
 
 
 func _refresh_era() -> void:
+	if _dual():
+		get_node("/root/EraBanner").enter(in_past)
 	_score.set_past(in_past)
 	(room as Level).set_era(in_past)
 	sunlight.rotation_degrees = past_sun_rotation_degrees if in_past else _present_sun_rotation
@@ -336,6 +361,7 @@ func _set_actor(actor: CharacterBody3D, active: bool) -> void:
 
 func _refresh_actions() -> void:
 	var level := room as Level
+	hud.set_checklist(level.task_progress(false))
 	interactions.clear()
 	if in_past:
 		for door in level.doors:
@@ -355,7 +381,10 @@ func _refresh_actions() -> void:
 				add_action("回放" + stair.title, stair.observation.global_position, _open_era_history.bind(stair), 1.2, [stair])
 	for item in level.era_modules:
 		for action in item.interactions(in_past):
-			add_action(action.label, action.marker.global_position, action.action, 1.2, action.targets)
+			add_action(action.label, action.get("center", action.marker.global_position), action.action,
+				action.get("radius", 1.2), action.targets)
+			if action.has("radius"):
+				interactions.back().horizontal_radius = true
 
 
 func _interact() -> void:
@@ -369,7 +398,7 @@ func _open_door(door: Node3D) -> void:
 		set_status("先回现代读修缮便笺，确认侧门的位置。")
 		return
 	door.open_door()
-	set_status("侧门已经打开。")
+	set_status("侧门已经打开。切回现代，让林知微从侧门前往出口。" if door.persist_opening else "侧门已经打开。")
 
 
 func _support_stair(stair: Node3D, index: int) -> void:
@@ -450,6 +479,7 @@ func _open_rewind() -> void:
 func _rewind_committed() -> void:
 	var level := room as Level
 	level.register_rewind(_rewind_origin, player.global_position)
+	hud.set_checklist(level.task_progress(false))
 
 
 func _respawn() -> void:

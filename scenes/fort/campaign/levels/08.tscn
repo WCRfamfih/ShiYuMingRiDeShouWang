@@ -150,15 +150,14 @@ size = Vector3(1.65, 30, 0.12)
 script = ExtResource("level")
 setting = 2
 title = "旧侧门"
-description = "读修缮便笺，去过去打开旧侧门。"
+description = "读修缮便笺，到过去打开旧侧门，再切回现代穿过门洞。"
 departure_prompt = "回现代看夹院"
 spawn_point = NodePath("Markers/起点")
 camera_focus = NodePath("Markers/起点")
-exit_point = NodePath("Past/出口")
+exit_point = NodePath("Present/出口")
 past_start = NodePath("Markers/过去起点")
 future_set = NodePath("Present")
 past_set = NodePath("Past")
-exit_in_past = true
 
 [node name="Terrain" type="Node3D" parent="."]
 
@@ -258,32 +257,23 @@ mesh = SubResource("Resource8")
 [node name="碰撞" type="CollisionShape3D" parent="Terrain/夹院内墙"]
 shape = SubResource("Resource9")
 
-[node name="侧门隔墙左" type="StaticBody3D" parent="Past"]
+[node name="侧门隔墙左" type="StaticBody3D" parent="Terrain"]
 position = Vector3(3.2, 1, -1.9)
 
-[node name="铺面" type="MeshInstance3D" parent="Past/侧门隔墙左"]
+[node name="铺面" type="MeshInstance3D" parent="Terrain/侧门隔墙左"]
 mesh = SubResource("Resource10")
 
-[node name="碰撞" type="CollisionShape3D" parent="Past/侧门隔墙左"]
+[node name="碰撞" type="CollisionShape3D" parent="Terrain/侧门隔墙左"]
 shape = SubResource("Resource11")
 
-[node name="侧门隔墙右" type="StaticBody3D" parent="Past"]
+[node name="侧门隔墙右" type="StaticBody3D" parent="Terrain"]
 position = Vector3(3.2, 1, 1.9)
 
-[node name="铺面" type="MeshInstance3D" parent="Past/侧门隔墙右"]
+[node name="铺面" type="MeshInstance3D" parent="Terrain/侧门隔墙右"]
 mesh = SubResource("Resource10")
 
-[node name="碰撞" type="CollisionShape3D" parent="Past/侧门隔墙右"]
+[node name="碰撞" type="CollisionShape3D" parent="Terrain/侧门隔墙右"]
 shape = SubResource("Resource11")
-
-[node name="现代封墙" type="StaticBody3D" parent="Present"]
-position = Vector3(3.2, 0.96, 0)
-
-[node name="铺面" type="MeshInstance3D" parent="Present/现代封墙"]
-mesh = SubResource("Resource12")
-
-[node name="碰撞" type="CollisionShape3D" parent="Present/现代封墙"]
-shape = SubResource("Resource13")
 
 [node name="修缮便笺" parent="Present" instance=ExtResource("note")]
 position = Vector3(1.35, 0, 1.77)
@@ -295,6 +285,7 @@ position = Vector3(0.47, 0, 1.36)
 [node name="旧侧门" parent="Mechanisms" instance=ExtResource("door") node_paths=PackedStringArray("evidence_note", "approach")]
 position = Vector3(3.2, 0, 0)
 rotation_degrees = Vector3(0, 90, 0)
+persist_opening = true
 evidence_note = NodePath("../../Present/修缮便笺")
 approach = NodePath("../../Past/开门位置")
 
@@ -340,10 +331,10 @@ position = Vector3(0, 1.7, 0)
 shape = SubResource("place_boundary_home")
 
 
-[node name="出口" type="Marker3D" parent="Past"]
+[node name="出口" type="Marker3D" parent="Present"]
 position = Vector3(9.9, 0, 0)
 
-[node name="地标" parent="Past/出口" instance=ExtResource("exit_landmark")]
+[node name="地标" parent="Present/出口" instance=ExtResource("exit_landmark")]
 rotation_degrees = Vector3(0, 180, 0)
 
 [node name="Background" parent="." instance=ExtResource("background")]

@@ -33,6 +33,7 @@ var anchor: Vector3
 var leaving := false
 
 func _ready() -> void:
+	get_node("/root/EraBanner").clear()
 	get_node("/root/CampaignScore").enter_menu()
 	add_child(camera)
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL

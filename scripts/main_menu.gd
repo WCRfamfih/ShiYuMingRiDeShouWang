@@ -25,6 +25,7 @@ var _wallpaper_time := 0.0
 
 
 func _ready() -> void:
+	get_node("/root/EraBanner").clear()
 	get_node("/root/GameSfx").add_ambience(self)
 	add_child(drawer)
 	move_child(drawer, $Navigation.get_index())

@@ -8,6 +8,11 @@ const HISTORY_CLIP := &"history"
 @export_range(1.0, 600.0, 1.0) var history_seconds := 60.0
 @export_range(0.0, 1.0, 0.01) var initial_time := 1.0
 @export var event_starts := PackedFloat32Array([0.0, 0.33, 0.67])
+@export var task_caption := ""
+@export var task_phase := -1
+@export var followup_caption := ""
+@export var followup_phase := -1
+@export var confirm_phase := -1
 @export var event_names := PackedStringArray()
 @export var event_evidence := PackedStringArray()
 @export var poses: Array[Node3D]
@@ -27,6 +32,7 @@ const HISTORY_CLIP := &"history"
 var lab: Node3D
 var time := 1.0
 var phase := -1
+var confirmed_phases := {}
 
 
 func _ready() -> void:
@@ -48,6 +54,10 @@ func bind(host: Node3D, at: Vector3, reach: float, control_visual: Node3D = null
 	lab.add_timeline(title, at, initial_time, seek, read_evidence, hint, reach, history_seconds, current_time,
 		observation.global_position if observation else to_global(preview_offset), targets,
 		[self, observation] if observation else [self], inspection_size)
+	if not task_caption.is_empty():
+		lab.interactions.back().commit = func(): confirmed_phases[phase] = true
+	if confirm_phase >= 0:
+		lab.interactions.back().can_commit = func() -> bool: return phase == confirm_phase
 
 
 func current_time() -> float:

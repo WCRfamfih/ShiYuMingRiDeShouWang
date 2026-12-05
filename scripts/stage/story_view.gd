@@ -134,6 +134,13 @@ func stage(left: String, right: String = "", frame := "", second_frame := "", zo
 	var right_changed := _show(1, right)
 	_panels[1].visible = not right.is_empty()
 	_update_rain()
+	if _sets[0] and _sets[0].has_meta("past_era"):
+		var past := bool(_sets[0].get_meta("past_era"))
+		var banner := get_node("/root/EraBanner")
+		if _sets[1] and _sets[1].get_meta("past_era", past) != past:
+			banner.clear()
+		else:
+			banner.enter(past)
 	focus_side(-1)
 	if left_changed or not frame.is_empty() or zoom != 1.0:
 		_frame(0, frame, zoom, left_changed)

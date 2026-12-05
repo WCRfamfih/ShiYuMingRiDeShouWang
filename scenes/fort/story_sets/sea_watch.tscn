@@ -158,6 +158,7 @@ script = ExtResource("tongues")
 material = SubResource("BeaconFire")
 
 [node name="SeaWatch" type="Node3D"]
+metadata/past_era = true
 
 
 [node name="Environment" type="WorldEnvironment" parent="."]

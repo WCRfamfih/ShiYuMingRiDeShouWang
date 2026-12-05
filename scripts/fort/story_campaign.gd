@@ -74,7 +74,6 @@ func _advance() -> void:
 		story.in_campaign = true
 		story.final_story = _story_index == story_scenes.size() - 1
 		story.next_is_story = not story.final_story and _story_after_puzzles[_story_index + 1] <= _puzzles_completed
-		story.debug_jump_menu = _make_jump_menu()
 		story.finished.connect(_finish_story.bind(story), CONNECT_ONE_SHOT | CONNECT_DEFERRED)
 		_replace(story)
 		_checkpoint("story", _story_index, _story_titles[_story_index])

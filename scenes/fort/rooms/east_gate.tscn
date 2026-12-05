@@ -3303,6 +3303,7 @@ title = "临时便道"
 hint = "观察支撑与板面的施工顺序。"
 history_seconds = 154.0
 event_starts = PackedFloat32Array(0, 0.32, 0.73)
+confirm_phase = 1
 event_names = PackedStringArray("铺设中", "竣工后", "暴雨冲损")
 event_evidence = PackedStringArray("木板还没接到对岸", "横梁和支脚均已卡进石槽", "冲松的支脚撑不起断板")
 poses = [NodePath("铺设未完"), NodePath("竣工承重"), NodePath("暴雨冲损")]

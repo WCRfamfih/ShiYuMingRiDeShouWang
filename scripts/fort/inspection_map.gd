@@ -20,11 +20,22 @@ const DOOR_LEGIBLE_FROM := 0.80
 var route_rubbing := ""
 var door_rubbing := ""
 var verified := false
+var guide_mark: Label3D
 
 
 func _ready() -> void:
 	super._ready()
 	_place_verification()
+	if not Engine.is_editor_hint():
+		guide_mark = Label3D.new()
+		guide_mark.text = "▼"
+		guide_mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		guide_mark.modulate = Color("#ffe1ac")
+		guide_mark.outline_modulate = Color("#572b28")
+		guide_mark.font_size = 40
+		guide_mark.pixel_size = 0.007
+		guide_mark.hide()
+		add_child(guide_mark)
 	if first_record:
 		first_record.text = "沿石埠走 / 线路 " + route_symbol
 		var plate := first_record.get_viewport() as SubViewport
@@ -44,11 +55,33 @@ func register(host: Node3D) -> void:
 	super.register(host)
 	host.add_action("核对路线与门牌", to_global(verification_offset), inspect_exit, 1.45,
 		[verification_highlight if verification_highlight else self])
+	host.interactions.back().prompt = verification_prompt
 
 
 func bind(host: Node3D, at: Vector3, reach: float, control_visual: Node3D = null, observation: Node3D = null) -> void:
 	super.bind(host, at, reach, control_visual, observation)
 	host.interactions.back()["rubbing_map"] = self
+	host.interactions.back().prompt = map_prompt
+
+
+func map_prompt() -> String:
+	if has_both_rubbings():
+		return "查看已拓的图"
+	return "回放旧图，拓下路线" if not door_rubbing.is_empty() else "回放旧图，拓下门牌"
+
+
+func verification_prompt() -> String:
+	if verified:
+		return "查看已核对的路线"
+	return "交验两张拓片" if has_both_rubbings() else "查看小牌的通行要求"
+
+
+func point_to_next() -> void:
+	if verified:
+		guide_mark.hide()
+		return
+	guide_mark.global_position = verification_marker.global_position + Vector3.UP * 1.1 if has_both_rubbings() else to_global(preview_offset) + Vector3.UP * 0.95
+	guide_mark.show()
 
 
 func rubbing_caption() -> String:
@@ -70,6 +103,8 @@ func take_rubbing() -> void:
 		route_rubbing = route_symbol
 	else:
 		door_rubbing = current_door
+	if has_both_rubbings():
+		point_to_next()
 
 
 func has_both_rubbings() -> bool:
@@ -78,22 +113,23 @@ func has_both_rubbings() -> bool:
 
 func read_evidence(_value: float) -> String:
 	var caption := event_names[phase] if phase >= 0 and phase < event_names.size() else ""
-	if phase == 1:
-		caption += "\n" + event_evidence[phase]
-	var marks := PackedStringArray()
-	if not route_rubbing.is_empty():
-		marks.append("路线 " + route_rubbing)
+	if has_both_rubbings():
+		return "两张拓片已齐，去小牌前交验。"
+	if can_take_rubbing():
+		return caption + ("\n沿字迹拓下路线字母。" if time <= ROUTE_LEGIBLE_UNTIL else "\n沿字迹拓下补写的门牌号。")
+	if door_rubbing.is_empty() and not route_rubbing.is_empty():
+		return "路线已拓　" + route_rubbing + "\n向右拨到雨后，找补写的门牌号。"
 	if not door_rubbing.is_empty():
-		marks.append("门牌 " + door_rubbing)
-	if not marks.is_empty():
-		caption += "\n已拓：" + " · ".join(marks)
-	return caption
+		return "门牌已拓　" + door_rubbing + "\n向左拨到雨前，找路线字母。"
+	return "墨迹模糊。向左拨回雨前找路线，或向右拨到雨后找门牌。"
 
 
 func inspect_exit() -> void:
+	point_to_next()
 	if has_both_rubbings():
 		if not verified:
 			verified = true
+			guide_mark.hide()
 			route_verified.emit()
 		lab.set_status("拓片吻合 · %s%s，可以通行。" % [route_rubbing, door_rubbing])
 	elif not route_rubbing.is_empty():
@@ -101,7 +137,7 @@ func inspect_exit() -> void:
 	elif not door_rubbing.is_empty():
 		lab.set_status("还缺路线。回到旧图淋雨之前看看。")
 	else:
-		lab.set_status("要凭拓片通行。去旧检修图拓下路线和门牌。")
+		lab.set_status("先去箭头下的大图板。拨动旧图的时间，拓下路线和门牌，再回来交验。")
 
 
 func is_satisfied() -> bool:

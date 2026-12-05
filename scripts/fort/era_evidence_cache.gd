@@ -53,7 +53,10 @@ func interactions(past: bool) -> Array[Dictionary]:
 	if retrieved:
 		return actions
 	if past and not carrying and selected < 0:
-		actions.append(action_at(pickup, "拿起" + object_name, _take, [original]))
+		var take := action_at(pickup, "拿起" + object_name, _take, [original])
+		take.center = Vector3(original.global_position.x, pickup.global_position.y, original.global_position.z)
+		take.radius = 1.65
+		actions.append(take)
 	for index in slots.size():
 		var label := ""
 		var action: Callable

@@ -21,6 +21,7 @@ config/windows_native_icon="res://assets/fort/game_icon.ico"
 
 [autoload]
 
+EraBanner="*res://scripts/fort/era_banner.gd"
 ControlBindings="*res://scripts/fort/control_bindings.gd"
 GameSfx="*res://scripts/fort/game_sfx.gd"
 CampaignScore="*res://scenes/fort/campaign/score.tscn"

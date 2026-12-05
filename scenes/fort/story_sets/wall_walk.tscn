@@ -118,6 +118,7 @@ size = Vector3(66, 0.14, 7.9)
 material = ExtResource("water")
 
 [node name="WallWalk" type="Node3D"]
+metadata/past_era = false
 script = ExtResource("preserved_site")
 
 

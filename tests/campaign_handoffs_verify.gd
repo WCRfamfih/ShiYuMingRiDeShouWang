@@ -81,7 +81,12 @@ func run() -> void:
 			lab._freeze_player()
 			lab._show_completion()
 		else:
-			if level.exit_in_past:
+			if puzzles == 8:
+				lab._switch_era()
+				lab.player.restore_timeline_pose(lab._exit, "down", false)
+				for frame in 12:
+					await physics_frame
+				check(not lab._at_exit() and lab.mode == lab.Mode.WALK, "past actor cannot finish at the exit")
 				lab._switch_era()
 			lab.player.restore_timeline_pose(lab._exit + Vector3.UP * 0.02, "down", false)
 			for frame in 24:

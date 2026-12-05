@@ -86,6 +86,7 @@ size = Vector3(0.38, 0.036, 0.29)
 material = SubResource("LetterPaper")
 
 [node name="遗址石阶" type="Node3D"]
+metadata/past_era = false
 script = ExtResource("preserved_site")
 
 [node name="Gate" parent="." instance=ExtResource("gate")]

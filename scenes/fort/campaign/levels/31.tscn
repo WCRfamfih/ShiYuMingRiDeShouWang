@@ -497,6 +497,8 @@ mesh = SubResource("Resource16")
 shape = SubResource("Resource17")
 
 [node name="水位与浮台" parent="Present" instance=ExtResource("water")]
+followup_caption = "在对岸调低水位，露出石阶"
+followup_phase = 0
 rotation_degrees = Vector3(0, 90, 0)
 position = Vector3(1.45, 0, -12.15)
 interaction_offset = Vector3(-4.35, 0, -1.45)

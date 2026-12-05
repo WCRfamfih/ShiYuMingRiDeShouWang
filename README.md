@@ -4,7 +4,7 @@
 
 ## 下载与运行
 
-- Windows x64 试玩版见 [GitHub Releases](https://github.com/WCRfamfih/ShiYuMingRiDeShouWang/releases/tag/v1.0)。解压到同一目录，双击「时间守望.exe」。运行时需要同目录下的 `时间守望.pck` 和 `rigby_godot.dll`。
+- Windows x64 试玩版见 [GitHub Releases](https://github.com/WCRfamfih/ShiYuMingRiDeShouWang/releases/latest)。解压到同一目录，双击「时间守望.exe」。运行时需要同目录下的 `时间守望.pck` 和 `rigby_godot.dll`。
 - 从源码运行时，使用 [Godot 4.7.2 Standard](https://github.com/godotengine/godot/releases/tag/4.7.2-stable) 在 Windows x64 上导入根目录的 `project.godot`，等待资源导入后按 F5。主入口为 [主菜单场景](scenes/main_menu.tscn)。
 - 从源码导出时，安装同版本的 Godot 导出模板，使用项目自带的 `Windows Desktop` 导出预设。项目包含 Rigby2D 的 Windows x64 GDExtension 及许可。其他平台需要相应平台的 Rigby2D 库。Windows 发行包通过独立 Godot 运行，Dora 内嵌播放器目前不支持这个原生依赖。[Dora GodotNode 文档](https://dora-ssr.net/docs/tutorial/Using%20Nodes/using-godot-node/)
 

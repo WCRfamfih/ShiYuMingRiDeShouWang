@@ -113,6 +113,7 @@ footprint = Vector2(22, 16)
 pattern_seed = 56
 
 [node name="PatrolStore" type="Node3D"]
+metadata/past_era = true
 
 
 [node name="Environment" type="WorldEnvironment" parent="."]

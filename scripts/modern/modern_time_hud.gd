@@ -49,6 +49,7 @@ var _walk_hints: ActionHints
 var _time_hints: ActionHints
 var _move_hint: Button
 var _interact_hint: Button
+var _switch_guide: Button
 var _era_hint: Button
 var _rewind_hint: Button
 var _caption_fade: Tween
@@ -63,6 +64,7 @@ var _muted := MUTED
 var _paper := PAPER
 var _warning := Color("#ffcb8d")
 
+var _checklist: Label
 var _objective: VBoxContainer
 var _stage_counter: Label
 var _title: Label
@@ -151,6 +153,13 @@ func set_stage(index: int, cleared: Array[bool], title: String, goal: String) ->
 		var control := stage_buttons[i]
 		control.disabled = i == index
 		control.modulate = _accent if i == index or cleared[i] else Color.WHITE
+
+
+func set_stair_guide(goal: String, switch_caption: String) -> void:
+	if not goal.is_empty():
+		_goal.text = goal
+	_switch_guide.text = switch_caption
+	_switch_guide.visible = not switch_caption.is_empty()
 
 
 func set_era(dual: bool, past: bool, rewind: bool) -> void:
@@ -248,7 +257,7 @@ func place_exit_guide(camera: Camera3D, anchor: Node3D) -> void:
 
 func place_contextual_field(anchor: Vector2, active: bool) -> void:
 	_walk_hints.visible = active
-	_field.visible = active and (_nearby.visible or _status.visible)
+	_field.visible = active and (_interact_hint.visible or _switch_guide.visible or _nearby.visible or _status.visible)
 	if _field.visible:
 		_place_caption(_field, anchor)
 
@@ -440,7 +449,8 @@ func _build_side_objective(root: Control) -> void:
 
 	_title = _label("", 21, _accent)
 	_goal = _label("", 16, _paper)
-	for line in [_title, _goal]:
+	_checklist = _label("", 15, _paper)
+	for line in [_title, _goal, _checklist]:
 		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		line.add_theme_color_override("font_outline_color", FortHUD.SHADOW)
@@ -449,6 +459,11 @@ func _build_side_objective(root: Control) -> void:
 		_objective.add_child(line)
 	root.resized.connect(_resize_objective.bind(root))
 	_resize_objective(root)
+
+
+func set_checklist(value: String) -> void:
+	if _checklist:
+		_checklist.text = value
 
 
 func _resize_objective(root: Control) -> void:
@@ -460,8 +475,6 @@ func _build_field(root: Control) -> void:
 	_walk_hints = ActionHints.new()
 	root.add_child(_walk_hints)
 	_move_hint = _walk_hints.add_action("WASD", "左摇杆", "移动", Callable(), ["move_up", "move_left", "move_down", "move_right"])
-	_interact_hint = _walk_hints.add_action("E", "A", "", func() -> void: interact_requested.emit(), ["dialogue_interact"])
-	_interact_hint.hide()
 	_rewind_hint = _walk_hints.add_action("R", "X", "回溯位置", func() -> void: rewind_requested.emit(), ["rewind"])
 	_era_hint = _walk_hints.add_action("Tab", "Y", "", func() -> void: era_requested.emit(), ["switch_era"])
 	_era_hint.hide()
@@ -470,6 +483,12 @@ func _build_field(root: Control) -> void:
 	_field.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	root.add_child(_field)
 	var rows := _stack(_field, 3)
+	var local_actions := ActionHints.new()
+	rows.add_child(local_actions)
+	_interact_hint = local_actions.add_action("E", "A", "", func() -> void: interact_requested.emit(), ["dialogue_interact"])
+	_interact_hint.hide()
+	_switch_guide = local_actions.add_action("Tab", "Y", "", func() -> void: era_requested.emit(), ["switch_era"])
+	_switch_guide.hide()
 	_nearby = _floating_label(rows, 16, FortHUD.PAPER)
 	_status = _floating_label(rows, 16, FortHUD.PAPER)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

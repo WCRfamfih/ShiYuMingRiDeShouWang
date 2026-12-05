@@ -124,6 +124,7 @@ func set_dialogue_active(active: bool) -> void:
 
 
 func _refresh_world() -> void:
+	get_node("/root/EraBanner").enter(era == Era.PAST)
 	var in_past := era == Era.PAST
 	var gate_closed := not in_past and not road_reinforced
 	if gate_closed:

@@ -27,7 +27,6 @@ enum Phase { SHOT, INTERACT, LINE, END }
 @export var retry_event := ""
 @export var departure_prompt := ""
 
-var debug_jump_menu: MenuButton
 var findings: Dictionary = {}
 var in_campaign := false
 var final_story := false
@@ -71,7 +70,8 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	_build_hud()
 	var script := _read_json(screenplay_path)
-	_title.text = _screenplay_title(script)
+	if _title:
+		_title.text = _screenplay_title(script)
 	if not script.get("scenes") is Array or script.scenes.is_empty():
 		push_error("无法播放剧情剧本：" + screenplay_path)
 		_caption.text = "剧本资源未找到"
@@ -94,28 +94,26 @@ func _build_hud() -> void:
 	_view.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	_view.attach_effects(self)
 
-	var top := HBoxContainer.new()
-	top.add_theme_constant_override("separation", 16)
-	add_child(top)
-	top.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
-	top.offset_left = 24
-	top.offset_right = -24
-	top.offset_top = 17
-	var headings := VBoxContainer.new()
-	headings.size_flags_horizontal = SIZE_EXPAND_FILL
-	top.add_child(headings)
-	_title = _label(headings, 24)
-	_title.add_theme_color_override("font_color", FortHUD.ACCENT)
-	_scene_title = _label(headings, 15)
-	_scene_title.add_theme_color_override("font_color", FortHUD.MUTED)
-	if debug_jump_menu:
-		debug_jump_menu.get_popup().theme = FortHUD.shared()
-		top.add_child(debug_jump_menu)
-	var quit := Button.new()
-	quit.text = "主菜单" if in_campaign else "返回白盒"
-	quit.focus_mode = FOCUS_NONE
-	quit.pressed.connect(_exit_story)
-	top.add_child(quit)
+	if not in_campaign:
+		var top := HBoxContainer.new()
+		top.add_theme_constant_override("separation", 16)
+		add_child(top)
+		top.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
+		top.offset_left = 24
+		top.offset_right = -24
+		top.offset_top = 17
+		var headings := VBoxContainer.new()
+		headings.size_flags_horizontal = SIZE_EXPAND_FILL
+		top.add_child(headings)
+		_title = _label(headings, 24)
+		_title.add_theme_color_override("font_color", FortHUD.ACCENT)
+		_scene_title = _label(headings, 15)
+		_scene_title.add_theme_color_override("font_color", FortHUD.MUTED)
+		var quit := Button.new()
+		quit.text = "主菜单" if in_campaign else "返回白盒"
+		quit.focus_mode = FOCUS_NONE
+		quit.pressed.connect(_exit_story)
+		top.add_child(quit)
 
 	_caption = _label(self, 22)
 	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -185,7 +183,8 @@ func _next_scene() -> void:
 		_finish()
 		return
 	var scene: Dictionary = _scenes[_index]
-	_scene_title.text = scene.get("title", "")
+	if _scene_title:
+		_scene_title.text = scene.get("title", "")
 	_graph = scene.get("blueprint", {})
 	_nodes = {}
 	_edges = {}

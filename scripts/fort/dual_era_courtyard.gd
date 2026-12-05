@@ -188,7 +188,13 @@ func _nearby_interaction(player: CharacterBody3D) -> Dictionary:
 				best = _prefer(best, player, stair.observation, "回放" + stair.title + "的历史", _open_replay.bind(stair))
 	for module in modules:
 		for action in module.interactions(in_past):
-			best = _prefer(best, player, action.marker, action.label, action.action)
+			if action.has("radius"):
+				var offset := player.global_position - Vector3(action.center)
+				var distance := Vector2(offset.x, offset.z).length_squared()
+				if absf(offset.y) <= 0.85 and distance <= action.radius * action.radius and distance < best.get("distance", INF):
+					best = {"label": action.label, "action": action.action, "distance": distance}
+			else:
+				best = _prefer(best, player, action.marker, action.label, action.action)
 	return best
 
 
@@ -295,6 +301,7 @@ func _switch_era() -> void:
 
 
 func _refresh_era() -> void:
+	get_node("/root/EraBanner").enter(in_past)
 	_set_present(past_set, in_past)
 	_set_present(future_set, not in_past)
 	_set_present(past_player, in_past)

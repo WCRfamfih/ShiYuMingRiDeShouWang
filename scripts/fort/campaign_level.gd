@@ -5,6 +5,7 @@ const SideDoor := preload("res://scripts/fort/era_side_door.gd")
 const TimberStair := preload("res://scripts/fort/era_timber_stair.gd")
 const EraModule := preload("res://scripts/fort/dual_era_module.gd")
 const EvidenceCache := preload("res://scripts/fort/era_evidence_cache.gd")
+const Landing := preload("res://scripts/fort/era_legacy_landing.gd")
 const WaterCrossing := preload("res://scripts/fort/era_water_crossing.gd")
 const InspectionMap := preload("res://scripts/fort/inspection_map.gd")
 const InteractionSign := preload("res://assets/fort/brush/street_sign.tscn")
@@ -15,7 +16,6 @@ enum Setting { STREET, QUAY, COURTYARD }
 @export var past_start: Marker3D
 @export var past_set: Node3D
 @export var future_set: Node3D
-@export var exit_in_past := false
 @export var allow_rewind := false
 @export var requires_rewind := false
 @export_range(0.0, 5.0, 0.05) var rewind_minimum_rise := 0.0
@@ -30,6 +30,8 @@ enum Setting { STREET, QUAY, COURTYARD }
 
 var _site_art := preload("res://scripts/fort/site_era_art.gd").new()
 
+var task_objects: Array[TimelineObject] = []
+var clue_title := ""
 var doors: Array[SideDoor] = []
 var stairs: Array[TimberStair] = []
 var era_modules: Array[EraModule] = []
@@ -40,8 +42,12 @@ var in_past := false
 
 func _prepare() -> void:
 	_site_art.bind(self)
+	if required_clue:
+		clue_title = required_clue.read_content().title
 	for item in find_children("*", "Node3D", true, false):
-		if item is SideDoor:
+		if item is TimelineObject:
+			task_objects.append(item)
+		elif item is SideDoor:
 			doors.append(item)
 		elif item is TimberStair:
 			stairs.append(item)
@@ -95,7 +101,7 @@ func set_era(past: bool) -> void:
 	_set_active(past_set, past)
 	_set_active(future_set, not past)
 	if exit_point:
-		exit_point.visible = in_past == exit_in_past
+		exit_point.visible = not in_past
 	for door in doors:
 		door.set_past(past)
 	for stair in stairs:
@@ -114,6 +120,49 @@ func register_rewind(origin: Vector3, destination: Vector3) -> void:
 	if displacement.length() >= 0.75 and displacement.y >= rewind_minimum_rise:
 		rewound = true
 		lab.set_status("已回到先前的位置。")
+
+
+func task_progress(at_exit: bool) -> String:
+	var rows := PackedStringArray()
+	for door in doors:
+		if door.evidence_note and door.evidence_note != required_clue:
+			rows.append(_task("读修缮便笺，确认门的位置", door.identified))
+		rows.append(_task("在过去打开旧侧门", door.opened))
+	for stair in stairs:
+		rows.append(_task("在现代记下松脱的榫口", stair.observed))
+		rows.append(_task("在过去加固木梯支点", stair.is_preserved()))
+	for obj in task_objects:
+		if obj is InspectionMap:
+			rows.append(_task("拓下雨前的路线字母", not obj.route_rubbing.is_empty()))
+			rows.append(_task("拓下雨后的门牌号", not obj.door_rubbing.is_empty()))
+			rows.append(_task("到小牌前交验拓片", obj.verified))
+		elif not obj.task_caption.is_empty():
+			var confirmed := obj.confirmed_phases.has(obj.task_phase)
+			if obj.followup_caption.is_empty():
+				confirmed = confirmed and obj.phase == obj.task_phase
+			rows.append(_task(obj.task_caption, confirmed))
+			if not obj.followup_caption.is_empty():
+				rows.append(_task(obj.followup_caption, obj.confirmed_phases.has(obj.followup_phase) and obj.phase == obj.followup_phase))
+	for item in era_modules:
+		if item is WaterCrossing:
+			rows.append(_task("在岸边定住低水位", item.chose_low))
+			rows.append(_task("在石台上定住高水位", item.chose_high_at_relay))
+		elif item is Landing and not item.starts_built:
+			rows.append(_task("在过去砌好落脚台", item.built))
+		elif item is EvidenceCache:
+			rows.append(_task("在过去拿起" + item.object_name, item.carrying or item.selected >= 0 or item.retrieved))
+			rows.append(_task("把账册存进能保存它的柜格", item.selected == item.safe_slot or item.retrieved))
+			rows.append(_task("在现代取回" + item.object_name, item.retrieved))
+	if required_clue:
+		rows.append(_task("阅读《%s》" % clue_title, clue_read))
+	if requires_rewind:
+		rows.append(_task("回溯到先前的落脚处", rewound))
+	rows.append(_task("林知微抵达出口", at_exit))
+	return "\n".join(rows)
+
+
+func _task(caption: String, done: bool) -> String:
+	return "%s (%d/1)" % [caption, int(done)]
 
 
 func missing_book() -> EvidenceCache:

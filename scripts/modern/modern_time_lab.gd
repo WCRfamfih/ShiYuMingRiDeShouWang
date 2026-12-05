@@ -351,7 +351,7 @@ func continue_timeline() -> void:
 				map.take_rubbing()
 				if map.has_both_rubbings():
 					_resume_walk()
-					set_status("两份拓片已收好，去核对通行路线。")
+					set_status("两张拓片齐了。去箭头下的小牌前交验。")
 				else:
 					_show_object_value()
 			elif _confirm_object():
@@ -432,7 +432,12 @@ func _nearest_interaction() -> int:
 	var closest := INF
 	for index in interactions.size():
 		var interaction := interactions[index]
-		var distance := player.global_position.distance_to(interaction.position)
+		var offset := player.global_position - Vector3(interaction.position)
+		if interaction.get("horizontal_radius", false):
+			if absf(offset.y) > 0.85:
+				continue
+			offset.y = 0.0
+		var distance := offset.length()
 		if distance <= interaction.reach and distance < closest:
 			closest = distance
 			candidate = index
@@ -461,7 +466,9 @@ func _refresh_prompt() -> void:
 	if note:
 		_show_interaction("收集纸条" if note.has_meta("collection_id") else "阅读纸条", [note])
 	elif index >= 0:
-		_show_interaction(interactions[index].label, interactions[index].targets)
+		var interaction := interactions[index]
+		var caption: String = interaction.prompt.call() if interaction.has("prompt") else interaction.label
+		_show_interaction(caption, interaction.targets)
 	else:
 		_clear_interaction_highlight()
 		hud.set_nearby("出口尚未就绪" if _at_exit() else "")
