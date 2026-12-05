@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/eras/quay_trace_0.res" id="1_tx8xc"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/eras/quay_trace_1.res" id="2_6e3p7"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/eras/quay_trace_2.res" id="3_vslka"]
+
+[node name="quay_trace" type="Node3D" unique_id=1086608524]
+
+[node name="Quay stones" type="MeshInstance3D" parent="." unique_id=1023980920]
+mesh = ExtResource("1_tx8xc")
+
+[node name="Replacement rail" type="MeshInstance3D" parent="." unique_id=346115021]
+mesh = ExtResource("2_6e3p7")
+
+[node name="Creeping groundcover" type="MeshInstance3D" parent="." unique_id=122977855]
+mesh = ExtResource("3_vslka")

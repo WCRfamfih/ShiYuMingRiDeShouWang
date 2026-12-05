@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fort/story_campaign.gd" id="route"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/playtest.tscn" id="puzzles"]
+[ext_resource type="PackedScene" path="res://scenes/fort/story_levels/01_gate.tscn" id="story_0"]
+[ext_resource type="PackedScene" path="res://scenes/fort/story_levels/02_rampart.tscn" id="story_1"]
+[ext_resource type="PackedScene" path="res://scenes/fort/story_levels/03_horn.tscn" id="story_2"]
+[ext_resource type="PackedScene" path="res://scenes/fort/story_levels/04_patrol.tscn" id="story_3"]
+[ext_resource type="PackedScene" path="res://scenes/fort/story_levels/05_fire_signals.tscn" id="story_4"]
+[ext_resource type="PackedScene" path="res://scenes/fort/story_levels/06_gong.tscn" id="story_5"]
+[ext_resource type="PackedScene" path="res://scenes/fort/story_levels/07_farewell.tscn" id="story_6"]
+[ext_resource type="PackedScene" path="res://scenes/fort/story_levels/08_letter.tscn" id="story_7"]
+
+[node name="FortStoryCampaign" type="Node"]
+script = ExtResource("route")
+puzzle_scene = ExtResource("puzzles")
+story_scenes = Array[PackedScene]([ExtResource("story_0"), ExtResource("story_1"), ExtResource("story_2"), ExtResource("story_3"), ExtResource("story_4"), ExtResource("story_5"), ExtResource("story_6"), ExtResource("story_7")])

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/story_sets/route/stair_cheek_0.res" id="1_l6jyh"]
+
+[node name="stair_cheek" type="Node3D" unique_id=479272633]
+
+[node name="Quay stones" type="MeshInstance3D" parent="." unique_id=1140182648]
+mesh = ExtResource("1_l6jyh")

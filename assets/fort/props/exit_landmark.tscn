@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/fort/props/landmark_meshes/exit_0.res" id="1_0710n"]
+[ext_resource type="ArrayMesh" path="res://assets/fort/props/landmark_meshes/exit_1.res" id="2_wnmb0"]
+[ext_resource type="ArrayMesh" path="res://assets/fort/props/landmark_meshes/exit_2.res" id="3_bq05r"]
+
+[node name="石门限与引路灯" type="Node3D" unique_id=590289670]
+
+[node name="HudAnchor" type="Marker3D" parent="."]
+position = Vector3(-0.023, 1.26, 0.72)
+
+[node name="石门墩与磨圆门槛" type="MeshInstance3D" parent="." unique_id=513904269]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("1_0710n")
+
+[node name="侧收木扉与合页" type="MeshInstance3D" parent="." unique_id=1509473277]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("2_wnmb0")
+
+[node name="六角纱灯" type="MeshInstance3D" parent="." unique_id=1599308159]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("3_bq05r")

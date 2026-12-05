@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "b1309514-8ddf-47a1-8e52-3dbef25f2d58",
+  "title": "【解谜关】第18关 · 河中石台",
+  "notes": "《时间守望》第三幕\n第16–27关 · 建立全村传信链\n本关类型 · 双时间线",
+  "scenes": [
+    {
+      "id": "87eaf8b9-803c-5195-aa0b-4e14047626ec",
+      "title": "第18关 · 河中石台",
+      "direction": "",
+      "location": "",
+      "music": "",
+      "cast": [],
+      "blueprint": {
+        "nodes": [],
+        "edges": []
+      }
+    }
+  ],
+  "level": "第18关"
+}

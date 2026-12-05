@@ -7,8 +7,11 @@
 [ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/current_patterns.png" id="contact_grain"]
 [ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/river_pigment.png" id="contact_pigment"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/drybrush.png" id="brush"]
+
 [resource]
 shader = ExtResource("shader")
+shader_parameter/drybrush = ExtResource("brush")
 shader_parameter/granite = ExtResource("granite")
 shader_parameter/relief = ExtResource("relief")
 shader_parameter/shore_grain = ExtResource("contact_grain")

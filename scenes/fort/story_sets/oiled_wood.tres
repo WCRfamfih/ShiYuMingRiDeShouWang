@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/WoodPlanks_baseColor.jpeg" id="grain"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="fibre"]
+
+[resource]
+albedo_color = Color(0.62, 0.44, 0.32, 1)
+albedo_texture = ExtResource("grain")
+normal_enabled = true
+normal_texture = ExtResource("fibre")
+normal_scale = 0.48
+roughness = 0.64
+uv1_triplanar = true
+uv1_scale = Vector3(0.6, 1.15, 1.4)
+texture_filter = 5

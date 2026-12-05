@@ -1,0 +1,306 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/bq_Rock_Granite_Diffuse.jpg" id="mineral"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="brushed_metal"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/weathered_planks_normal.png" id="weathered_planks"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/WoodPlanks_baseColor.jpeg" id="woodgrain"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="timber_fibre"]
+[sub_resource type="StandardMaterial3D" id="Mat_patina"]
+normal_enabled = true
+normal_scale = 0.31
+normal_texture = ExtResource("brushed_metal")
+uv1_triplanar = true
+uv1_scale = Vector3(2.7, 2.7, 2.7)
+texture_filter = 5
+albedo_texture = ExtResource("mineral")
+albedo_color = Color(0.48, 0.62, 0.50, 1)
+roughness = 0.47
+metallic = 0.49
+
+[sub_resource type="CylinderMesh" id="Mesh_BellSection0"]
+material = SubResource("Mat_patina")
+top_radius = 0.035
+bottom_radius = 0.028
+height = 0.1392838827718412
+radial_segments = 24
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="StandardMaterial3D" id="Mat_brass"]
+normal_enabled = true
+normal_scale = 0.2
+normal_texture = ExtResource("brushed_metal")
+uv1_triplanar = true
+uv1_scale = Vector3(2.8, 2.8, 2.8)
+texture_filter = 5
+albedo_color = Color(0.63, 0.43, 0.21, 1)
+roughness = 0.47
+metallic = 0.49
+
+[sub_resource type="CylinderMesh" id="Mesh_BoundRim0"]
+material = SubResource("Mat_brass")
+top_radius = 0.042
+bottom_radius = 0.042
+height = 0.014
+radial_segments = 24
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="Mesh_BellSection1"]
+material = SubResource("Mat_patina")
+top_radius = 0.051
+bottom_radius = 0.035
+height = 0.2039607805437114
+radial_segments = 24
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="Mesh_BoundRim1"]
+material = SubResource("Mat_brass")
+top_radius = 0.057999999999999996
+bottom_radius = 0.057999999999999996
+height = 0.014
+radial_segments = 24
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="Mesh_BellSection2"]
+material = SubResource("Mat_patina")
+top_radius = 0.078
+bottom_radius = 0.051
+height = 0.2220360331117452
+radial_segments = 24
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="Mesh_BoundRim2"]
+material = SubResource("Mat_brass")
+top_radius = 0.085
+bottom_radius = 0.085
+height = 0.014
+radial_segments = 24
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="Mesh_BellSection3"]
+material = SubResource("Mat_patina")
+top_radius = 0.125
+bottom_radius = 0.078
+height = 0.21023796041628637
+radial_segments = 24
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="Mesh_BoundRim3"]
+material = SubResource("Mat_brass")
+top_radius = 0.132
+bottom_radius = 0.132
+height = 0.014
+radial_segments = 24
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="Mesh_BellSection4"]
+material = SubResource("Mat_patina")
+top_radius = 0.205
+bottom_radius = 0.125
+height = 0.19209372712298547
+radial_segments = 24
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="Mesh_BoundRim4"]
+material = SubResource("Mat_brass")
+top_radius = 0.212
+bottom_radius = 0.212
+height = 0.014
+radial_segments = 24
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="StandardMaterial3D" id="Mat_dark"]
+normal_enabled = true
+normal_scale = 0.43
+normal_texture = ExtResource("weathered_planks")
+uv1_triplanar = true
+uv1_scale = Vector3(1.4, 1.4, 1.4)
+texture_filter = 5
+albedo_texture = ExtResource("woodgrain")
+albedo_color = Color(0.51, 0.44, 0.37, 1)
+roughness = 0.83
+
+[sub_resource type="CylinderMesh" id="Mesh_BellInterior"]
+material = SubResource("Mat_dark")
+top_radius = 0.119
+bottom_radius = 0.119
+height = 0.003
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_BrokenCloud0"]
+material = SubResource("Mat_brass")
+top_radius = 0.007
+bottom_radius = 0.007
+height = 0.03355592347112503
+radial_segments = 24
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_glow"]
+albedo_color = Color(0.55, 0.75, 0.58, 1)
+roughness = 0.83
+emission_enabled = true
+emission = Color(0.46, 0.72, 0.53, 1)
+emission_energy_multiplier = 0.48
+
+[sub_resource type="CylinderMesh" id="Mesh_BrokenCloud1"]
+material = SubResource("Mat_glow")
+top_radius = 0.007
+bottom_radius = 0.007
+height = 0.03355592347112503
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_BrokenCloud2"]
+material = SubResource("Mat_brass")
+top_radius = 0.007
+bottom_radius = 0.007
+height = 0.03355592347112502
+radial_segments = 24
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+normal_enabled = true
+normal_scale = 0.46
+normal_texture = ExtResource("timber_fibre")
+uv1_triplanar = true
+uv1_scale = Vector3(1.3, 1.3, 1.3)
+texture_filter = 5
+albedo_texture = ExtResource("woodgrain")
+albedo_color = Color(0.66, 0.46, 0.31, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="Mesh_Cradle0"]
+material = SubResource("Mat_wood")
+size = Vector3(0.080000, 0.130000, 0.170000)
+
+[sub_resource type="BoxMesh" id="Mesh_Cradle1"]
+material = SubResource("Mat_wood")
+size = Vector3(0.080000, 0.130000, 0.170000)
+
+[sub_resource type="BoxMesh" id="Mesh_Stand"]
+material = SubResource("Mat_dark")
+size = Vector3(0.620000, 0.035000, 0.230000)
+
+[node name="SignalHornFuture" type="Node3D"]
+
+[node name="BellSection0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.385000, 0.265000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, -1.937970)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_BellSection0")
+
+[node name="BoundRim0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.320000, 0.240000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, -1.937970)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_BoundRim0")
+
+[node name="BellSection1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.220000, 0.220000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, -1.768192)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_BellSection1")
+
+[node name="BoundRim1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.120000, 0.200000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, -1.768192)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_BoundRim1")
+
+[node name="BellSection2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.010000, 0.215000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, -1.435269)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_BellSection2")
+
+[node name="BoundRim2" type="MeshInstance3D" parent="."]
+position = Vector3(0.100000, 0.230000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, -1.435269)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_BoundRim2")
+
+[node name="BellSection3" type="MeshInstance3D" parent="."]
+position = Vector3(0.195000, 0.275000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, -1.128422)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_BellSection3")
+
+[node name="BoundRim3" type="MeshInstance3D" parent="."]
+position = Vector3(0.290000, 0.320000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, -1.128422)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_BoundRim3")
+
+[node name="BellSection4" type="MeshInstance3D" parent="."]
+position = Vector3(0.365000, 0.380000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, -0.896055)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_BellSection4")
+
+[node name="BoundRim4" type="MeshInstance3D" parent="."]
+position = Vector3(0.440000, 0.440000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, -0.896055)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_BoundRim4")
+
+[node name="BellInterior" type="MeshInstance3D" parent="."]
+position = Vector3(0.290000, 0.320000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, -0.896055)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_BellInterior")
+
+[node name="BrokenCloud0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.037000, 0.237500, 0.068500)
+rotation = Vector3(0.089523, 0.000000, -0.891383)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_BrokenCloud0")
+
+[node name="BrokenCloud1" type="MeshInstance3D" parent="."]
+position = Vector3(0.004000, 0.237500, 0.068500)
+rotation = Vector3(0.089523, 0.000000, -0.891383)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_BrokenCloud1")
+
+[node name="BrokenCloud2" type="MeshInstance3D" parent="."]
+position = Vector3(0.045000, 0.237500, 0.068500)
+rotation = Vector3(0.089523, 0.000000, -0.891383)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_BrokenCloud2")
+
+[node name="Cradle0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.170000, 0.072000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Cradle0")
+
+[node name="Cradle1" type="MeshInstance3D" parent="."]
+position = Vector3(0.210000, 0.072000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Cradle1")
+
+[node name="Stand" type="MeshInstance3D" parent="."]
+position = Vector3(0.020000, 0.017500, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Stand")

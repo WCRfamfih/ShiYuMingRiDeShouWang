@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/story_sets/route/east_gate_vista.res" id="route_east_gate_vista"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/junctions/lane_0.tscn" id="lane"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/junctions/court.tscn" id="court"]
+
+[node name="更亭前街" type="Node3D"]
+
+[node name="街巷" parent="." instance=ExtResource("lane")]
+position = Vector3(0, 0, 0)
+
+[node name="院坪" parent="." instance=ExtResource("court")]
+position = Vector3(0.5, 0, 0)
+scale = Vector3(1, 1, 1.52)
+
+[node name="环海楼城台" type="MeshInstance3D" parent="."]
+position = Vector3(1.28, -2.96, 0)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(0.81, 0.81, 0.81)
+mesh = ExtResource("route_east_gate_vista")

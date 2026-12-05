@@ -1,0 +1,1723 @@
+{
+  "version": 1,
+  "id": "9ffdedcd-59de-4b8e-8d33-70f4d5190246",
+  "title": "剧情05 · 舆图与海上火光",
+  "notes": "第15关之后。取回舆图，译出火光暗号并组织传信。",
+  "scenes": [
+    {
+      "id": "ccde5ea7-e25c-533a-9523-cf3859577438",
+      "title": "第二幕 · 取回军事图",
+      "direction": "",
+      "location": "e7fed4c7-788f-5b6f-92a3-615ea6b9cafd",
+      "music": "2fefbf83-6916-5cb5-aff2-ddeafe1ac7dd",
+      "cast": [
+        "cff6dace-69d2-5607-a4d7-70b1950cae23",
+        "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+      ],
+      "blueprint": {
+        "nodes": [
+          {
+            "id": "bbc90187-b6c2-5630-aaf1-1e6abeff6c54",
+            "type": "event",
+            "title": "取回军事图",
+            "event": "story_docx_202",
+            "x": 32,
+            "y": 38
+          },
+          {
+            "id": "82761a3b-d105-5a9c-949b-a5eacaef357d",
+            "type": "picture",
+            "title": "取回军事图",
+            "body": "{获得道具：军事图}",
+            "x": 344,
+            "y": 38
+          },
+          {
+            "id": "45fbe057-7ba4-57ca-ae6e-43ea461a732f",
+            "type": "line",
+            "key": "story-203",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "好险。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 656,
+            "y": 38,
+            "style": {
+              "cps": 22
+            }
+          },
+          {
+            "id": "9af65060-c3ad-531d-8ed1-b11b03f94f20",
+            "type": "line",
+            "key": "story-203-2",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "好在图回来了。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 968,
+            "y": 38,
+            "style": {
+              "cps": 26
+            }
+          },
+          {
+            "id": "1ff0544f-f5c7-5ade-a515-c0a67647644f",
+            "type": "line",
+            "key": "story-203-3",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "我还是想问"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "你屡次帮我"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "究竟图什么？"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1280,
+            "y": 38,
+            "style": {
+              "cps": 22
+            }
+          },
+          {
+            "id": "1b6c7fda-7492-5957-bd91-d7b351711488",
+            "type": "line",
+            "key": "story-205",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "图"
+                  },
+                  {
+                    "text": "…",
+                    "style": {
+                      "cps": 5
+                    }
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1592,
+            "y": 38,
+            "style": {
+              "cps": 12
+            }
+          },
+          {
+            "id": "3dbba4b3-8c1d-56ba-bf45-c7882b1800c8",
+            "type": "line",
+            "key": "story-205-2",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "图你别在"
+                  },
+                  {
+                    "text": "十九岁",
+                    "style": {
+                      "cps": 16
+                    }
+                  },
+                  {
+                    "text": "这年"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "被一支"
+                  },
+                  {
+                    "text": "冷箭",
+                    "style": {
+                      "cps": 34,
+                      "theme": "emphasis"
+                    }
+                  },
+                  {
+                    "text": "射下城墙。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1904,
+            "y": 38,
+            "style": {
+              "cps": 23
+            }
+          },
+          {
+            "id": "6fdb36ee-a57f-5369-b213-d212ceb10ade",
+            "type": "line",
+            "key": "story-205-3",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "沈砚"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "你有治国理政之才。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 2216,
+            "y": 38,
+            "style": {
+              "cps": 25
+            }
+          },
+          {
+            "id": "587d6164-531e-5c2f-8d7d-37b1695cc91a",
+            "type": "line",
+            "key": "story-205-4",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "等到倭患平定之后"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "去参加科考吧。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 2528,
+            "y": 38,
+            "style": {
+              "cps": 27
+            }
+          },
+          {
+            "id": "e851d61a-0b47-566a-b451-39211486c2f9",
+            "type": "line",
+            "key": "story-205-5",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "史书上说了"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "你会有一番作为的。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 2840,
+            "y": 38,
+            "style": {
+              "cps": 27
+            }
+          },
+          {
+            "id": "d4fa13b5-dc5a-5a3c-8aee-48ba124b7766",
+            "type": "line",
+            "key": "story-205-6",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "所以别管这么多啦。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 3152,
+            "y": 38,
+            "style": {
+              "cps": 35
+            }
+          },
+          {
+            "id": "2cf21363-e8de-59a6-af9e-2ff83b1ecb91",
+            "type": "line",
+            "key": "story-205-7",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "就当是"
+                  },
+                  {
+                    "text": "…",
+                    "style": {
+                      "cps": 5
+                    }
+                  },
+                  {
+                    "text": "史同女的私心",
+                    "style": {
+                      "cps": 16
+                    }
+                  },
+                  {
+                    "text": "？"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 3464,
+            "y": 38,
+            "style": {
+              "cps": 25
+            }
+          },
+          {
+            "id": "b669000e-3a04-5ce0-8681-185083f891d9",
+            "type": "line",
+            "key": "story-211",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "史同女？"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1592,
+            "y": 513,
+            "style": {
+              "cps": 20
+            }
+          },
+          {
+            "id": "be56f970-83df-5877-b25a-5fabaaf7be4f",
+            "type": "line",
+            "key": "story-212",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "呃"
+                  },
+                  {
+                    "text": "…",
+                    "style": {
+                      "cps": 5
+                    }
+                  },
+                  {
+                    "text": "就是历史同人女"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "爱给你们这些历史人物“加戏”的人。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1280,
+            "y": 513,
+            "style": {
+              "cps": 32
+            }
+          },
+          {
+            "id": "78b3e453-c180-5bbe-a6ff-2872dc1a0c83",
+            "type": "line",
+            "key": "story-213",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "听不懂。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 968,
+            "y": 513,
+            "style": {
+              "cps": 25
+            }
+          },
+          {
+            "id": "8c9dd251-b1c2-596a-b342-ef145fdb6482",
+            "type": "line",
+            "key": "story-213-2",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "但你已然来了"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "我便领这份情。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 656,
+            "y": 513,
+            "style": {
+              "cps": 23
+            }
+          },
+          {
+            "id": "b4536ade-fea6-50e1-9bbd-8720d27d6be0",
+            "type": "line",
+            "key": "story-213-3",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "你说的"
+                  },
+                  {
+                    "text": "…",
+                    "style": {
+                      "cps": 5
+                    }
+                  },
+                  {
+                    "text": "我记下了",
+                    "style": {
+                      "cps": 16
+                    }
+                  },
+                  {
+                    "text": "。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 344,
+            "y": 513,
+            "style": {
+              "cps": 19
+            }
+          },
+          {
+            "id": "11f19af5-c77a-5caf-b891-bceedf7ad792",
+            "type": "picture",
+            "title": "切回林知微视角",
+            "body": "{分屏退去，视角回到女主这边}",
+            "x": 32,
+            "y": 513
+          },
+          {
+            "id": "5863faa4-416c-5816-b161-b865ad2d3df5",
+            "type": "line",
+            "key": "story-217",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "军事图回来了"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "被破坏的设施也修复好了。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 32,
+            "y": 988,
+            "style": {
+              "cps": 29
+            }
+          },
+          {
+            "id": "1d5818bc-f115-5dda-bde0-411b1ad24a97",
+            "type": "picture",
+            "title": "资料特写",
+            "body": "{特写：林知微桌上资料，一行字被荧光笔标记出。——“倭大举乘夜袭”}",
+            "x": 344,
+            "y": 988
+          },
+          {
+            "id": "f686937e-1eec-57c5-9a90-2c1b7d0454ae",
+            "type": "line",
+            "key": "story-219",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "但还没有结束"
+                  },
+                  {
+                    "text": "…",
+                    "style": {
+                      "cps": 5
+                    }
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 656,
+            "y": 988,
+            "style": {
+              "cps": 19
+            }
+          },
+          {
+            "id": "556a8a76-52e3-5632-b7eb-a15810a2a2f2",
+            "type": "picture",
+            "title": "画面暗下",
+            "body": "{画面暗下}",
+            "x": 968,
+            "y": 988
+          },
+          {
+            "id": "b6ec3638-b2bb-5aaf-81f3-c55e1fc07715",
+            "type": "end",
+            "title": "本场结束",
+            "x": 968,
+            "y": 1463
+          }
+        ],
+        "edges": [
+          {
+            "from": "bbc90187-b6c2-5630-aaf1-1e6abeff6c54",
+            "port": "next",
+            "to": "82761a3b-d105-5a9c-949b-a5eacaef357d"
+          },
+          {
+            "from": "82761a3b-d105-5a9c-949b-a5eacaef357d",
+            "port": "next",
+            "to": "45fbe057-7ba4-57ca-ae6e-43ea461a732f"
+          },
+          {
+            "from": "1ff0544f-f5c7-5ade-a515-c0a67647644f",
+            "port": "next",
+            "to": "1b6c7fda-7492-5957-bd91-d7b351711488"
+          },
+          {
+            "from": "2cf21363-e8de-59a6-af9e-2ff83b1ecb91",
+            "port": "next",
+            "to": "b669000e-3a04-5ce0-8681-185083f891d9"
+          },
+          {
+            "from": "b669000e-3a04-5ce0-8681-185083f891d9",
+            "port": "next",
+            "to": "be56f970-83df-5877-b25a-5fabaaf7be4f"
+          },
+          {
+            "from": "be56f970-83df-5877-b25a-5fabaaf7be4f",
+            "port": "next",
+            "to": "78b3e453-c180-5bbe-a6ff-2872dc1a0c83"
+          },
+          {
+            "from": "b4536ade-fea6-50e1-9bbd-8720d27d6be0",
+            "port": "next",
+            "to": "11f19af5-c77a-5caf-b891-bceedf7ad792"
+          },
+          {
+            "from": "11f19af5-c77a-5caf-b891-bceedf7ad792",
+            "port": "next",
+            "to": "5863faa4-416c-5816-b161-b865ad2d3df5"
+          },
+          {
+            "from": "5863faa4-416c-5816-b161-b865ad2d3df5",
+            "port": "next",
+            "to": "1d5818bc-f115-5dda-bde0-411b1ad24a97"
+          },
+          {
+            "from": "1d5818bc-f115-5dda-bde0-411b1ad24a97",
+            "port": "next",
+            "to": "f686937e-1eec-57c5-9a90-2c1b7d0454ae"
+          },
+          {
+            "from": "f686937e-1eec-57c5-9a90-2c1b7d0454ae",
+            "port": "next",
+            "to": "556a8a76-52e3-5632-b7eb-a15810a2a2f2"
+          },
+          {
+            "from": "556a8a76-52e3-5632-b7eb-a15810a2a2f2",
+            "port": "next",
+            "to": "b6ec3638-b2bb-5aaf-81f3-c55e1fc07715"
+          },
+          {
+            "from": "45fbe057-7ba4-57ca-ae6e-43ea461a732f",
+            "port": "next",
+            "to": "9af65060-c3ad-531d-8ed1-b11b03f94f20"
+          },
+          {
+            "from": "9af65060-c3ad-531d-8ed1-b11b03f94f20",
+            "port": "next",
+            "to": "1ff0544f-f5c7-5ade-a515-c0a67647644f"
+          },
+          {
+            "from": "1b6c7fda-7492-5957-bd91-d7b351711488",
+            "port": "next",
+            "to": "3dbba4b3-8c1d-56ba-bf45-c7882b1800c8"
+          },
+          {
+            "from": "3dbba4b3-8c1d-56ba-bf45-c7882b1800c8",
+            "port": "next",
+            "to": "6fdb36ee-a57f-5369-b213-d212ceb10ade"
+          },
+          {
+            "from": "6fdb36ee-a57f-5369-b213-d212ceb10ade",
+            "port": "next",
+            "to": "587d6164-531e-5c2f-8d7d-37b1695cc91a"
+          },
+          {
+            "from": "587d6164-531e-5c2f-8d7d-37b1695cc91a",
+            "port": "next",
+            "to": "e851d61a-0b47-566a-b451-39211486c2f9"
+          },
+          {
+            "from": "e851d61a-0b47-566a-b451-39211486c2f9",
+            "port": "next",
+            "to": "d4fa13b5-dc5a-5a3c-8aee-48ba124b7766"
+          },
+          {
+            "from": "d4fa13b5-dc5a-5a3c-8aee-48ba124b7766",
+            "port": "next",
+            "to": "2cf21363-e8de-59a6-af9e-2ff83b1ecb91"
+          },
+          {
+            "from": "78b3e453-c180-5bbe-a6ff-2872dc1a0c83",
+            "port": "next",
+            "to": "8c9dd251-b1c2-596a-b342-ef145fdb6482"
+          },
+          {
+            "from": "8c9dd251-b1c2-596a-b342-ef145fdb6482",
+            "port": "next",
+            "to": "b4536ade-fea6-50e1-9bbd-8720d27d6be0"
+          }
+        ]
+      },
+      "props": [
+        "bf14ea13-b7ed-5fc3-bfe1-1ef4698447e6",
+        "13de7643-b7da-50da-90e9-12194d606fc2",
+        "27f1c990-3d1e-5b8a-9c31-e7ac228bdc72",
+        "89be9d77-0a13-5d66-86a5-bdf10b6736eb"
+      ]
+    },
+    {
+      "id": "d28102e5-cb45-5aa1-aa5f-87e500e8f330",
+      "title": "第三幕 · 海上火光与传信",
+      "direction": "",
+      "location": "66710222-c5e6-5aff-91b8-c719d984c7f9",
+      "music": "2fefbf83-6916-5cb5-aff2-ddeafe1ac7dd",
+      "cast": [
+        "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b",
+        "cff6dace-69d2-5607-a4d7-70b1950cae23",
+        "fb6a877b-8386-544b-a3c9-8c7b8810e0d0",
+        "3f1bcda7-e3dd-5538-8dfd-733f44b5ee17"
+      ],
+      "blueprint": {
+        "nodes": [
+          {
+            "id": "820264f2-cc8e-577b-86f7-a9be6c015ad1",
+            "type": "event",
+            "title": "谯楼望见海上火光",
+            "event": "story_docx_230",
+            "x": 32,
+            "y": 38
+          },
+          {
+            "id": "dccf443f-82fd-54ce-87e0-52585c386c84",
+            "type": "picture",
+            "title": "现代遗址与古代谯楼分屏",
+            "body": "{画面亮起。分屏：左侧现代遗址，天色尚明；右侧，谯楼上远望视角，可以斜切，一半男主站在楼上，一半远处海面。入夜，风起。}",
+            "x": 344,
+            "y": 38
+          },
+          {
+            "id": "97b90772-cfe6-5810-a923-1a4a785f68a1",
+            "type": "picture",
+            "title": "远处海面火光",
+            "body": "{镜头推近海面，远处有火光明灭。}",
+            "x": 656,
+            "y": 38
+          },
+          {
+            "id": "c6de4054-c6c3-58cb-b929-bf064c40f99d",
+            "type": "line",
+            "key": "story-232",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "史料里写"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "倭寇"
+                  },
+                  {
+                    "text": "趁着夜晚",
+                    "style": {
+                      "cps": 22
+                    }
+                  },
+                  {
+                    "text": "发起了突袭。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 968,
+            "y": 38,
+            "style": {
+              "cps": 26
+            }
+          },
+          {
+            "id": "a61e7d00-b567-5e43-8b0a-6baec5e0f6c6",
+            "type": "line",
+            "key": "story-232-2",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "但没有说清是从"
+                  },
+                  {
+                    "text": "哪个方位",
+                    "style": {
+                      "cps": 16
+                    }
+                  },
+                  {
+                    "text": "、",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "怎么突袭的。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1280,
+            "y": 38,
+            "style": {
+              "cps": 24
+            }
+          },
+          {
+            "id": "320d5e73-c7d9-504c-90d1-5f350d97fb85",
+            "type": "line",
+            "key": "story-232-3",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "沈砚"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "要拿下这一战"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "得先弄明白他们是怎么"
+                  },
+                  {
+                    "text": "互通讯息",
+                    "style": {
+                      "cps": 16
+                    }
+                  },
+                  {
+                    "text": "的。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1592,
+            "y": 38,
+            "style": {
+              "cps": 32
+            }
+          },
+          {
+            "id": "0b3dd613-68f0-5cc3-9f0b-9aa07543d3cd",
+            "type": "line",
+            "key": "story-235",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "海上那些火"
+                  },
+                  {
+                    "text": "…",
+                    "style": {
+                      "cps": 5
+                    }
+                  },
+                  {
+                    "text": "忽明忽暗",
+                    "style": {
+                      "cps": 21,
+                      "theme": "clue"
+                    }
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "不像照明用的。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1904,
+            "y": 513,
+            "style": {
+              "cps": 23
+            }
+          },
+          {
+            "id": "3e36ad9e-7895-5be6-8cb0-5c5bd92c50cd",
+            "type": "line",
+            "key": "story-236",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "我翻到过一段的记载。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1592,
+            "y": 513,
+            "style": {
+              "cps": 29
+            }
+          },
+          {
+            "id": "cce52cb4-5ed7-5cc9-ba56-b348b3960576",
+            "type": "line",
+            "key": "story-236-2",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "这些火光是有规律的"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "是他们打给岸上同党的暗号！"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1280,
+            "y": 513,
+            "style": {
+              "cps": 35
+            }
+          },
+          {
+            "id": "89017133-1bd3-5542-93af-389a71b6dcc3",
+            "type": "line",
+            "key": "story-236-3",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "告诉我"
+                  },
+                  {
+                    "text": "明灭的次序",
+                    "style": {
+                      "cps": 21,
+                      "theme": "clue"
+                    }
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "我比对一下"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "就能译出来。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 968,
+            "y": 513,
+            "style": {
+              "cps": 33
+            }
+          },
+          {
+            "id": "4feb6595-9378-57f4-b448-5b5d8ae4020c",
+            "type": "line",
+            "key": "story-239",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "…",
+                    "style": {
+                      "cps": 5
+                    }
+                  },
+                  {
+                    "text": "子时",
+                    "style": {
+                      "cps": 16
+                    }
+                  },
+                  {
+                    "text": "动手"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "方位在"
+                  },
+                  {
+                    "text": "…",
+                    "style": {
+                      "cps": 5
+                    }
+                  },
+                  {
+                    "text": "东",
+                    "style": {
+                      "cps": 12,
+                      "theme": "emphasis"
+                    }
+                  },
+                  {
+                    "text": "。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 656,
+            "y": 513,
+            "style": {
+              "cps": 18
+            }
+          },
+          {
+            "id": "0846c7fe-92e8-5f73-863e-19de14714ff7",
+            "type": "line",
+            "key": "story-240",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "子时",
+                    "style": {
+                      "cps": 16
+                    }
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "东面。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 344,
+            "y": 513,
+            "style": {
+              "cps": 24
+            }
+          },
+          {
+            "id": "2060aa07-04c1-5bb7-b21c-84e39bcac4fa",
+            "type": "line",
+            "key": "story-240-2",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "我这就找人去布防！"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 32,
+            "y": 513,
+            "style": {
+              "cps": 40
+            }
+          },
+          {
+            "id": "e8672b12-7a7e-5725-b46f-794074252e83",
+            "type": "line",
+            "key": "story-242",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "等等！",
+                    "style": {
+                      "cps": 34,
+                      "theme": "emphasis"
+                    }
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 32,
+            "y": 988,
+            "style": {
+              "cps": 42
+            }
+          },
+          {
+            "id": "27a1578a-6c20-54d1-896d-9a0191af16a1",
+            "type": "line",
+            "key": "story-242-2",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "光靠你们十几个是守不住的。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 344,
+            "y": 988,
+            "style": {
+              "cps": 35
+            }
+          },
+          {
+            "id": "8785a48a-a3a0-5917-9572-c7ac17553ebb",
+            "type": "line",
+            "key": "story-242-3",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "史料说"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "那晚是村里人"
+                  },
+                  {
+                    "text": "敲锣传信",
+                    "style": {
+                      "cps": 21,
+                      "theme": "clue"
+                    }
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "一处传一处"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "才把消息送出去"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "等来了援兵。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 656,
+            "y": 988,
+            "style": {
+              "cps": 32
+            }
+          },
+          {
+            "id": "b741838a-3ab9-5ac7-b9ef-333877ef8d05",
+            "type": "line",
+            "key": "story-242-4",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "得把百姓们发动起来。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 968,
+            "y": 988,
+            "style": {
+              "cps": 37
+            }
+          },
+          {
+            "id": "cca88fde-4582-5b2d-9d69-b3652004b347",
+            "type": "picture",
+            "title": "陈里长上场",
+            "body": "{周成引陈里长上。}",
+            "x": 1280,
+            "y": 988
+          },
+          {
+            "id": "7c6b18a3-eebd-50ab-b031-e5c55aab52a2",
+            "type": "line",
+            "key": "story-246",
+            "speaker": {
+              "name": "周成",
+              "asset": "fb6a877b-8386-544b-a3c9-8c7b8810e0d0"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "阿砚"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "这是陈里长。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1592,
+            "y": 988,
+            "style": {
+              "cps": 34
+            }
+          },
+          {
+            "id": "6d32b896-2acf-5fe1-835f-ed1dcfd50714",
+            "type": "line",
+            "key": "story-246-2",
+            "speaker": {
+              "name": "周成",
+              "asset": "fb6a877b-8386-544b-a3c9-8c7b8810e0d0"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "村里的事"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "他说话绝对好使！"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1904,
+            "y": 988,
+            "style": {
+              "cps": 36
+            }
+          },
+          {
+            "id": "2106e305-d072-531d-9b4e-218f18dc1617",
+            "type": "line",
+            "key": "story-247",
+            "speaker": {
+              "name": "陈里长",
+              "asset": "3f1bcda7-e3dd-5538-8dfd-733f44b5ee17"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "沈兄弟"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "当年筑这堡"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "咱村民也是出了大力气的。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 2216,
+            "y": 988,
+            "style": {
+              "cps": 29
+            }
+          },
+          {
+            "id": "005a1d97-5fdd-5ecc-9006-d8c47971c55d",
+            "type": "line",
+            "key": "story-247-2",
+            "speaker": {
+              "name": "陈里长",
+              "asset": "3f1bcda7-e3dd-5538-8dfd-733f44b5ee17"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "要传信"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "我这就去敲锣。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 2528,
+            "y": 988,
+            "style": {
+              "cps": 33
+            }
+          },
+          {
+            "id": "40e66767-d41f-5684-9f33-478bf760cdee",
+            "type": "line",
+            "key": "story-247-3",
+            "speaker": {
+              "name": "陈里长",
+              "asset": "3f1bcda7-e3dd-5538-8dfd-733f44b5ee17"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "只是"
+                  },
+                  {
+                    "text": "…",
+                    "style": {
+                      "cps": 5
+                    }
+                  },
+                  {
+                    "text": "夜里各家都睡了"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "一处一处叫"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "怕是来不及。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 2840,
+            "y": 988,
+            "style": {
+              "cps": 24
+            }
+          },
+          {
+            "id": "a66ec361-fc17-5a3d-b2ea-1e18b29c0481",
+            "type": "line",
+            "key": "story-250",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "我来指引你走最佳的路线"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "帮你解决路上的障碍。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 968,
+            "y": 1463,
+            "style": {
+              "cps": 34
+            }
+          },
+          {
+            "id": "c22a339e-443d-593a-bbe9-2b16fce41e4c",
+            "type": "level-transition",
+            "title": "建立全村传信链",
+            "levelType": "mixed",
+            "levelRange": [
+              16,
+              27
+            ],
+            "body": "{进行12个解密关卡，预期结果：建立全村传信链，锣声贯通到堡内}",
+            "x": 656,
+            "y": 1463
+          },
+          {
+            "id": "06c26814-a229-5bbf-a13a-452b04ce11cd",
+            "type": "end",
+            "title": "本场结束",
+            "x": 344,
+            "y": 1463
+          }
+        ],
+        "edges": [
+          {
+            "from": "820264f2-cc8e-577b-86f7-a9be6c015ad1",
+            "port": "next",
+            "to": "dccf443f-82fd-54ce-87e0-52585c386c84"
+          },
+          {
+            "from": "dccf443f-82fd-54ce-87e0-52585c386c84",
+            "port": "next",
+            "to": "97b90772-cfe6-5810-a923-1a4a785f68a1"
+          },
+          {
+            "from": "97b90772-cfe6-5810-a923-1a4a785f68a1",
+            "port": "next",
+            "to": "c6de4054-c6c3-58cb-b929-bf064c40f99d"
+          },
+          {
+            "from": "320d5e73-c7d9-504c-90d1-5f350d97fb85",
+            "port": "next",
+            "to": "0b3dd613-68f0-5cc3-9f0b-9aa07543d3cd"
+          },
+          {
+            "from": "0b3dd613-68f0-5cc3-9f0b-9aa07543d3cd",
+            "port": "next",
+            "to": "3e36ad9e-7895-5be6-8cb0-5c5bd92c50cd"
+          },
+          {
+            "from": "89017133-1bd3-5542-93af-389a71b6dcc3",
+            "port": "next",
+            "to": "4feb6595-9378-57f4-b448-5b5d8ae4020c"
+          },
+          {
+            "from": "4feb6595-9378-57f4-b448-5b5d8ae4020c",
+            "port": "next",
+            "to": "0846c7fe-92e8-5f73-863e-19de14714ff7"
+          },
+          {
+            "from": "2060aa07-04c1-5bb7-b21c-84e39bcac4fa",
+            "port": "next",
+            "to": "e8672b12-7a7e-5725-b46f-794074252e83"
+          },
+          {
+            "from": "b741838a-3ab9-5ac7-b9ef-333877ef8d05",
+            "port": "next",
+            "to": "cca88fde-4582-5b2d-9d69-b3652004b347"
+          },
+          {
+            "from": "cca88fde-4582-5b2d-9d69-b3652004b347",
+            "port": "next",
+            "to": "7c6b18a3-eebd-50ab-b031-e5c55aab52a2"
+          },
+          {
+            "from": "6d32b896-2acf-5fe1-835f-ed1dcfd50714",
+            "port": "next",
+            "to": "2106e305-d072-531d-9b4e-218f18dc1617"
+          },
+          {
+            "from": "40e66767-d41f-5684-9f33-478bf760cdee",
+            "port": "next",
+            "to": "a66ec361-fc17-5a3d-b2ea-1e18b29c0481"
+          },
+          {
+            "from": "a66ec361-fc17-5a3d-b2ea-1e18b29c0481",
+            "port": "next",
+            "to": "c22a339e-443d-593a-bbe9-2b16fce41e4c"
+          },
+          {
+            "from": "c22a339e-443d-593a-bbe9-2b16fce41e4c",
+            "port": "next",
+            "to": "06c26814-a229-5bbf-a13a-452b04ce11cd"
+          },
+          {
+            "from": "c6de4054-c6c3-58cb-b929-bf064c40f99d",
+            "port": "next",
+            "to": "a61e7d00-b567-5e43-8b0a-6baec5e0f6c6"
+          },
+          {
+            "from": "a61e7d00-b567-5e43-8b0a-6baec5e0f6c6",
+            "port": "next",
+            "to": "320d5e73-c7d9-504c-90d1-5f350d97fb85"
+          },
+          {
+            "from": "3e36ad9e-7895-5be6-8cb0-5c5bd92c50cd",
+            "port": "next",
+            "to": "cce52cb4-5ed7-5cc9-ba56-b348b3960576"
+          },
+          {
+            "from": "cce52cb4-5ed7-5cc9-ba56-b348b3960576",
+            "port": "next",
+            "to": "89017133-1bd3-5542-93af-389a71b6dcc3"
+          },
+          {
+            "from": "0846c7fe-92e8-5f73-863e-19de14714ff7",
+            "port": "next",
+            "to": "2060aa07-04c1-5bb7-b21c-84e39bcac4fa"
+          },
+          {
+            "from": "e8672b12-7a7e-5725-b46f-794074252e83",
+            "port": "next",
+            "to": "27a1578a-6c20-54d1-896d-9a0191af16a1"
+          },
+          {
+            "from": "27a1578a-6c20-54d1-896d-9a0191af16a1",
+            "port": "next",
+            "to": "8785a48a-a3a0-5917-9572-c7ac17553ebb"
+          },
+          {
+            "from": "8785a48a-a3a0-5917-9572-c7ac17553ebb",
+            "port": "next",
+            "to": "b741838a-3ab9-5ac7-b9ef-333877ef8d05"
+          },
+          {
+            "from": "7c6b18a3-eebd-50ab-b031-e5c55aab52a2",
+            "port": "next",
+            "to": "6d32b896-2acf-5fe1-835f-ed1dcfd50714"
+          },
+          {
+            "from": "2106e305-d072-531d-9b4e-218f18dc1617",
+            "port": "next",
+            "to": "005a1d97-5fdd-5ecc-9006-d8c47971c55d"
+          },
+          {
+            "from": "005a1d97-5fdd-5ecc-9006-d8c47971c55d",
+            "port": "next",
+            "to": "40e66767-d41f-5684-9f33-478bf760cdee"
+          }
+        ]
+      },
+      "props": [
+        "bf14ea13-b7ed-5fc3-bfe1-1ef4698447e6",
+        "13de7643-b7da-50da-90e9-12194d606fc2",
+        "3a7ee22a-4ba2-5450-9e9e-f3956d777ccc",
+        "89be9d77-0a13-5d66-86a5-bdf10b6736eb"
+      ]
+    }
+  ],
+  "level": "剧情关5"
+}

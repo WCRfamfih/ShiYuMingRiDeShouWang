@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/fort/stage/surfaces/painted_current.gdshader" id="shader"]
+
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/current_patterns.png" id="patterns"]
+
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/river_pigment.png" id="river_pigment"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/patterns = ExtResource("patterns")
+shader_parameter/pigment = ExtResource("river_pigment")
+
+shader_parameter/channel = Color(0.06, 0.13, 0.19, 1)
+shader_parameter/shoal = Color(0.14, 0.28, 0.32, 1)
+shader_parameter/reflected_sky = Color(0.23, 0.37, 0.43, 1)
+shader_parameter/wash = Color(0.51, 0.67, 0.68, 1)
+shader_parameter/flow_speed = 0.48
+
+shader_parameter/pigment_tint = Color(0.72, 0.77, 0.81, 1)
+shader_parameter/shore_count = 57
+shader_parameter/shores = PackedVector4Array(-56, 35.01, 3.2, -2.6, -54, 34.64, 3.2, -2.6, -52, 32.23, 3.2, -2.6, -50, 29.79, 3.2, -2.6, -48, 29.37, 3.2, -2.6, -46, 28.74, 3.2, -2.6, -44, 29.38, 3.2, -2.6, -42, 27.28, 3.2, -2.6, -40, 26.96, 3.2, -2.6, -38, 26.53, 3.2, -2.6, -36, 29.02, 3.2, -2.6, -34, 31.26, 3.2, -2.6, -32, 32.43, 3.2, -2.6, -30, 32.93, 3.2, -2.6, -28, 32.27, 3.2, -2.6, -26, 34.08, 3.2, -2.6, -24, 34.49, 3.2, -2.6, -22, 35.59, 3.2, -2.6, -20, 33.22, 3.2, -2.6, -18, 31.25, 3.2, -2.6, -16, 29.32, 3.2, -2.6, -14, 28.94, 3.2, -2.6, -12, 29.42, 3.2, -2.6, -10, 28.09, 3.2, -2.6, -8, 27.54, 3.2, -2.6, -6, 25.98, 3.2, -2.6, -4, 28.04, 3.2, -2.6, -2, 29.69, 3.2, -2.6, 0, 32.3, 3.2, -2.6, 2, 32.63, 3.2, -2.6, 4, 32.48, 3.2, -2.6, 6, 33.22, 3.2, -2.6, 8, 33.93, 3.2, -2.6, 10, 35.72, 3.2, -2.6, 12, 34.15, 3.2, -2.6, 14, 32.83, 3.2, -2.6, 16, 29.72, 3.2, -2.6, 18, 29.33, 3.2, -2.6, 20, 29.03, 3.2, -2.6, 22, 28.91, 3.2, -2.6, 24, 28.05, 3.2, -2.6, 26, 26.27, 3.2, -2.6, 28, 27.18, 3.2, -2.6, 30, 28.21, 3.2, -2.6, 32, 31.58, 3.2, -2.6, 34, 32.15, 3.2, -2.6, 36, 32.93, 3.2, -2.6, 38, 32.5, 3.2, -2.6, 40, 33.5, 3.2, -2.6, 42, 35.06, 3.2, -2.6, 44, 34.9, 3.2, -2.6, 46, 34.12, 3.2, -2.6, 48, 30.75, 3.2, -2.6, 50, 29.89, 3.2, -2.6, 52, 28.64, 3.2, -2.6, 54, 29.47, 3.2, -2.6, 56, 28.38, 3.2, -2.6)

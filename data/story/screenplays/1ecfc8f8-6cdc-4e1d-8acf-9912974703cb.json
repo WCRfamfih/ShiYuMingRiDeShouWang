@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "id": "1ecfc8f8-6cdc-4e1d-8acf-9912974703cb",
+  "title": "【解谜关】第32关 · 从木梯到河岸",
+  "notes": "《时间守望》第三幕\n第28–36关 · 将主要布防由东转向南\n本关类型 · 双时间线",
+  "scenes": [
+    {
+      "id": "c4c4e0db-72ec-523a-8d9a-fcda58625afe",
+      "title": "第32关 · 从木梯到河岸",
+      "direction": "",
+      "location": "",
+      "music": "",
+      "cast": [],
+      "blueprint": {
+        "nodes": [
+          {
+            "id": "2f8e38a8-5fd1-58c8-b088-8b0b7c671440",
+            "type": "monologue",
+            "x": 40,
+            "y": 80,
+            "title": "记下井侧榫口",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "看清了，"
+                  },
+                  {
+                    "text": "靠井的榫头",
+                    "style": {
+                      "theme": "clue"
+                    }
+                  },
+                  {
+                    "text": "先退了出来，楼梯才往那边歪。得趁它还没松时撑住这一侧。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fd19592e-cdad-5dac-8be2-4979eae93655",
+            "type": "monologue",
+            "x": 300,
+            "y": 80,
+            "title": "记下墙侧榫口",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "看清了，"
+                  },
+                  {
+                    "text": "靠墙的榫头",
+                    "style": {
+                      "theme": "clue"
+                    }
+                  },
+                  {
+                    "text": "先退了出来，楼梯才往那边歪。得趁它还没松时撑住这一侧。"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "edges": []
+      }
+    }
+  ],
+  "level": "第32关"
+}

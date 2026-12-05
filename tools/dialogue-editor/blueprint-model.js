@@ -2,7 +2,9 @@
   "use strict";
 
   const dialogueModel = typeof module === "object" ? require("./model.js") : window.DialogueModel;
-  const types = { npc: "NPC 对话", event: "游戏事件", line: "对白句", monologue: "主角独白", note: "可读纸条", end: "结束" };
+  const types = { npc: "NPC 对话", event: "游戏事件", line: "对白句", monologue: "主角独白",
+    note: "可读纸条", picture: "画面描述", "level-transition": "关卡衔接", end: "结束" };
+  const levelTypes = { "single-future": "单时间线·未来", dual: "双时间线", story: "剧情交流", mixed: "混合关卡" };
   const noteBodyLimit = 12000;
   const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
   const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
@@ -17,6 +19,7 @@
   const isBound = node => node.type === "note" || node.type === "monologue";
   const isSpoken = node => node.type === "line" || node.type === "monologue";
   const isEntry = node => isBound(node) || node.type === "npc" || node.type === "event";
+  const isEditorial = node => node?.type === "picture" || node?.type === "level-transition";
 
   function create(type, id, x, y, options = {}) {
     const base = { id, type, x, y };
@@ -32,7 +35,10 @@
       case "monologue":
         return { ...base, title: options.title ?? "", paragraphs: [{ runs: [] }] };
       case "note":
+      case "picture":
         return { ...base, title: options.title ?? "", body: options.body ?? "" };
+      case "level-transition":
+        return { ...base, title: options.title ?? "", levelType: options.levelType ?? "" };
       case "end":
         return { ...base, title: options.title ?? "" };
       default:
@@ -41,7 +47,7 @@
   }
 
   function inputs(node) {
-    return node?.type === "line" || node?.type === "end" ? [{ id: "in", label: "输入" }] : [];
+    return node?.type === "line" || node?.type === "end" || isEditorial(node) ? [{ id: "in", label: "输入" }] : [];
   }
 
   function outputs(node) {
@@ -49,7 +55,18 @@
     if (node.type === "line" && node.choices?.length) {
       return node.choices.map(choice => ({ id: choice.id, label: choice.label || "未命名选项" }));
     }
-    return [{ id: "next", label: node.type === "line" ? "继续" : "发起" }];
+    return [{ id: "next", label: node.type === "line" || isEditorial(node) ? "继续" : "发起" }];
+  }
+
+  function playableFrom(graph, id) {
+    const visited = new Set();
+    while (id && !visited.has(id)) {
+      visited.add(id);
+      const node = graph.nodes.find(candidate => candidate.id === id);
+      if (!isEditorial(node)) return node;
+      id = graph.edges.find(edge => edge.from === id && edge.port === "next")?.to;
+    }
+    return undefined;
   }
 
   function connect(graph, from, port, to) {
@@ -143,9 +160,18 @@
         if (!short(node.title)) return "独白标题格式无效。";
         const invalid = spokenError(node);
         if (invalid) return invalid;
-      } else if (node.type === "note") {
+      } else if (node.type === "note" || node.type === "picture") {
         if (!short(node.title) || typeof node.body !== "string" || node.body.length > noteBodyLimit) {
-          return "纸条的标题或正文格式无效。";
+          return types[node.type] + "的标题或正文格式无效。";
+        }
+      } else if (node.type === "level-transition") {
+        const range = node.levelRange;
+        if (!short(node.title) || typeof node.levelType !== "string" ||
+            (node.levelType !== "" && !Object.hasOwn(levelTypes, node.levelType)) ||
+            (range !== undefined && (!Array.isArray(range) || range.length !== 2 ||
+              !range.every(n => Number.isInteger(n) && n >= 1 && n <= 36) || range[0] > range[1])) ||
+            (node.body !== undefined && (typeof node.body !== "string" || node.body.length > noteBodyLimit))) {
+          return "关卡衔接的标题或关卡类型无效。";
         }
       } else if (!short(node.title) || (node.type === "npc" && !reference(node.actor)) ||
           (node.type === "event" && !short(node.event)) ||
@@ -179,10 +205,10 @@
     }
     const triggers = graph.nodes.filter(node => node.type === "npc" || node.type === "event");
     const reached = new Set(triggers.map(node => node.id));
-    if (!triggers.length && graph.nodes.some(node => !isBound(node))) note(null, "添加 NPC 或游戏事件作为剧情入口。");
+    if (!triggers.length && graph.nodes.some(node => !isBound(node) && !isEditorial(node))) note(null, "添加 NPC 或游戏事件作为剧情入口。");
     for (const id of reached) for (const to of destinations.get(id) ?? []) reached.add(to);
     for (const node of graph.nodes) {
-      if (!isBound(node) && !reached.has(node.id)) note(node, "没有发起模块能到达这个节点。");
+      if (!isBound(node) && !isEditorial(node) && !reached.has(node.id)) note(node, "没有发起模块能到达这个节点。");
       switch (node.type) {
         case "npc":
           if (!node.actor && !node.sourcePath) note(node, "请选择发起对白的 NPC。");
@@ -293,8 +319,8 @@
     return starter;
   }
 
-  const api = { types, noteBodyLimit, nodeBinding, isBound, isSpoken, isEntry, empty, create, inputs, outputs, connect, disconnect,
-    deleteNode, issues, error, importDialogue };
+  const api = { types, levelTypes, noteBodyLimit, nodeBinding, isBound, isSpoken, isEntry, empty, create, inputs, outputs,
+    playableFrom, connect, disconnect, deleteNode, issues, error, importDialogue };
   if (typeof module === "object") module.exports = api;
   else window.BlueprintModel = api;
 })();

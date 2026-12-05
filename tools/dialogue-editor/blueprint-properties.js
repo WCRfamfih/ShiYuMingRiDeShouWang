@@ -47,6 +47,10 @@
     let effectScope = "";
     let updateEffectSelection;
 
+    function refreshPreview() {
+      actions.preview(effectsOpen ? current : null);
+    }
+
     function actorField(node, key, label, direct) {
       if (direct) {
         const roles = Object.entries(direct.speakers);
@@ -76,7 +80,12 @@
     function effects(node) {
       const details = element("details", "", "property-effects");
       details.open = effectsOpen;
-      details.ontoggle = () => { effectsOpen = details.open; };
+      details.ontoggle = () => {
+        if (!details.isConnected) return;
+        effectsOpen = details.open;
+        updateEffectSelection?.();
+        refreshPreview();
+      };
       details.append(element("summary", "文字效果"));
       const currentText = () => activeText?.node === node.id ? activeText : null;
       const paragraph = () => node.paragraphs[currentText()?.index] ?? node.paragraphs[0];
@@ -122,9 +131,9 @@
           ["cps", "字 / 秒", 1, 120], ["shake_px", "抖动幅度", 0, 8], ["shake_hz", "抖动频率", 1, 24],
         ]) {
           const number = input(style?.[key] ?? "", value => {
-            if (!number.checkValidity()) return number.reportValidity();
-            apply(key, value === "" ? null : Number(value));
-          }, 12, "change");
+            if (number.validity.valid) apply(key, value === "" ? null : Number(value));
+          }, 12);
+          number.addEventListener("change", () => number.reportValidity());
           Object.assign(number, { type: "number", min, max, step: "any", placeholder: "继承" });
           controls.append(field(label, number));
         }
@@ -191,30 +200,64 @@
       return panel;
     }
 
-    function bindingFields(node, previewLabel, instruction) {
+    function bindingFields(node, previewLabel) {
       const section = element("section", "", "property-note-fields");
-      const binding = element("input");
-      binding.readOnly = true;
-      binding.value = actions.nodeBinding(node.id);
-      binding.addEventListener("focus", () => binding.select());
-      const hint = element("p", instruction, "property-note");
-      hint.setAttribute("role", "status");
-      const actionsRow = element("div", "", "inline-actions");
-      actionsRow.append(control("复制绑定", async () => {
+      const targets = element("div", "", "property-note-fields");
+      const status = element("p", "", "property-note");
+      status.setAttribute("role", "status");
+
+      async function change(option, enabled) {
+        targets.inert = true;
+        status.textContent = "";
         try {
-          await navigator.clipboard.writeText(binding.value);
-          hint.textContent = "已复制。" + instruction;
-        } catch {
-          binding.focus();
-          binding.select();
-          hint.textContent = "已选中绑定。按 Ctrl+C 复制后粘贴到 Godot。";
+          await actions.setBinding(node, option, enabled);
+          status.textContent = (enabled ? "已绑定到" : "已解除") + "「" + option.label + "」。";
+        } catch (error) {
+          status.textContent = error.message;
+        } finally {
+          targets.inert = false;
+          render();
         }
-      }), control(previewLabel, () => actions.play(node.id)));
-      section.append(field("Godot 绑定", binding), actionsRow, hint);
+      }
+
+      function render() {
+        const entries = actions.bindingOptions(node);
+        const select = element("select");
+        select.setAttribute("aria-label", "Godot 绑定");
+        const available = entries.filter(option => !option.selected);
+        const level = actions.scriptLevel();
+        const placeholder = !level ? "请先指定剧本所属关卡" : !entries.length ? "本关暂无对应触发点" :
+          available.length ? "选择触发点" : "本关触发点均已绑定到此节点";
+        select.append(new Option(placeholder, ""),
+          ...available.map(option => new Option(option.label, option.id)));
+        select.disabled = !available.length;
+        select.onchange = () => {
+          const option = entries.find(entry => entry.id === select.value);
+          if (!option) return;
+          if (option.assigned && !confirm("将「" + option.label + "」改绑到当前节点？")) {
+            select.value = "";
+            return;
+          }
+          change(option, true);
+        };
+        targets.replaceChildren(field("Godot 绑定", select));
+        if (!level) targets.append(control("打开剧本设置", actions.openScriptSettings));
+        for (const option of entries.filter(entry => entry.selected)) {
+          const row = element("div", "", "story-actor-row");
+          const clear = control("解除", () => change(option, false));
+          clear.setAttribute("aria-label", "解除 " + option.label);
+          row.append(element("span", option.label), clear);
+          targets.append(row);
+        }
+      }
+
+      render();
+      section.append(targets, control(previewLabel, () => actions.play(node.id)), status);
       return section;
     }
 
     function noteFields(node) {
+      const picture = node.type === "picture";
       const section = element("section", "", "property-note-fields");
       const body = element("textarea");
       body.rows = 8;
@@ -224,10 +267,11 @@
         node.body = body.value;
         actions.change();
       });
-      section.append(field("纸条标题", input(node.title, title => {
+      section.append(field(picture ? "备注标题" : "纸条标题", input(node.title, title => {
         node.title = title;
         actions.change();
-      })), field("正文", body), bindingFields(node, "预览纸条", "粘贴到 Godot 纸条实例的 Blueprint Note Ref。"));
+      })), field(picture ? "画面描述" : "正文", body));
+      if (!picture) section.append(bindingFields(node, "预览纸条"));
       return section;
     }
 
@@ -236,6 +280,8 @@
       if (activeText?.node !== node?.id) activeText = null;
       updateEffectSelection = null;
       current = node;
+      if (!node || !blueprint.isSpoken(node)) effectsOpen = false;
+      refreshPreview();
       if (!node) {
         root.textContent = "选择画布上的节点查看属性。";
         return;
@@ -272,9 +318,39 @@
           show(node);
         }));
         root.append(paragraphs);
-        if (node.type === "monologue") root.append(bindingFields(node, "预览独白", "粘贴到 Godot 交互机关的独白绑定字段。"));
-      } else if (node.type === "note") {
+        if (node.type === "monologue") root.append(bindingFields(node, "预览独白"));
+      } else if (node.type === "note" || node.type === "picture") {
         root.append(noteFields(node));
+      } else if (node.type === "level-transition") {
+        root.append(field("衔接标题", input(node.title, title => {
+          node.title = title;
+          actions.change();
+        })), field("承接的关卡类型", choices([["", "未指定"], ...Object.entries(blueprint.levelTypes)], node.levelType, type => {
+          node.levelType = type;
+          actions.change();
+        })));
+        const levels = [["", "未指定"], ...window.StoryModel.puzzleLevels.map((name, i) => [String(i + 1), name])];
+        for (const [index, label] of ["起始关卡", "结束关卡"].entries()) {
+          root.append(field(label, choices(levels, node.levelRange?.[index] ?? "", value => {
+            if (!value) delete node.levelRange;
+            else {
+              const level = Number(value);
+              const other = node.levelRange?.[1 - index] ?? level;
+              node.levelRange = index === 0 ? [level, Math.max(level, other)] : [Math.min(level, other), level];
+            }
+            actions.change();
+            show(node);
+          })));
+        }
+        const body = element("textarea");
+        body.value = node.body ?? "";
+        body.rows = 3;
+        body.maxLength = blueprint.noteBodyLimit;
+        body.addEventListener("input", () => {
+          node.body = body.value;
+          actions.change();
+        });
+        root.append(field("关卡说明", body));
       } else {
         if (!direct) root.append(field("模块标题", input(node.title, title => {
           node.title = title;
@@ -297,7 +373,7 @@
       if (current?.id === id) updateEffectSelection?.();
     }
 
-    return { show, textActive };
+    return { show, textActive, refreshPreview };
   }
 
   window.StoryProperties = { connect };

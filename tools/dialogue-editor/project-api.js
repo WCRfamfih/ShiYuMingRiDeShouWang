@@ -417,7 +417,7 @@ function projectApi(projectDirectory, gameRoot, storyLinks = noStoryLinks) {
       return;
     }
     if (["PUT", "PATCH", "DELETE", "POST"].includes(request.method) &&
-        request.headers.origin !== "http://" + request.headers.host) {
+        request.headers.origin !== request.editorOrigin) {
       request.resume();
       throw new RequestError(403, "请从本地对白编辑器操作。");
     }

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/camphor.tscn" id="leaf"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/junctions/lane_down11.tscn" id="lane"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/waterside_pavilion.tscn" id="pavilion"]
+
+[ext_resource type="PackedScene" path="res://assets/fort/brush/planter.tscn" id="plant"]
+
+[node name="双渡候船亭" type="Node3D"]
+
+[node name="街巷" parent="." instance=ExtResource("lane")]
+position = Vector3(0, 0, 0)
+
+[node name="双渡候船亭" parent="." instance=ExtResource("pavilion")]
+position = Vector3(3.2, -0.532, -2.68)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="盆景枝叶" parent="." instance=ExtResource("leaf")]
+position = Vector3(4.16, -0.212, -1.2)
+rotation_degrees = Vector3(0, 57, 0)
+scale = Vector3(0.4, 0.4, 0.4)
+
+[node name="巷边陈设" parent="." instance=ExtResource("plant")]
+position = Vector3(4.16, -0.532, -1.2)
+rotation_degrees = Vector3(0, -12, 0)
+scale = Vector3(0.88, 0.88, 0.88)

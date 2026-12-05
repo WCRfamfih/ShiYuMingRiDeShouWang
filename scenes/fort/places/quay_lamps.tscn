@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/fort/places/quay_lamp.gd" id="lamp_control"]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/quay_lamps_0.res" id="1_qqamv"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/quay_lamps_1.res" id="2_5sksx"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/quay_lamps_2.res" id="3_u17by"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/quay_lamps_3.res" id="4_mpenk"]
+
+[node name="quay_lamps" type="Node3D" unique_id=1251028543]
+script = ExtResource("lamp_control")
+
+[node name="Quayside timber bracket" type="MeshInstance3D" parent="." unique_id=979586425]
+mesh = ExtResource("1_qqamv")
+
+[node name="Silk lantern panels" type="MeshInstance3D" parent="." unique_id=155419170]
+mesh = ExtResource("2_5sksx")
+
+[node name="Bentwood lantern ribs" type="MeshInstance3D" parent="." unique_id=1100098033]
+mesh = ExtResource("3_u17by")
+
+[node name="Mooring tackle" type="MeshInstance3D" parent="." unique_id=1346427563]
+mesh = ExtResource("4_mpenk")

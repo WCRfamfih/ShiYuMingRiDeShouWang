@@ -61,6 +61,8 @@
 .bp-card-line { --node-accent: #b4c7f1; }
 .bp-card-monologue { --node-accent: #a4d3cf; }
 .bp-card-note { --node-accent: #e2c8a0; }
+.bp-card-picture { --node-accent: #c5afe7; }
+.bp-card-level-transition { --node-accent: #edb98d; }
 .bp-card-end { --node-accent: #c2a7b0; }
 .bp-card.bp-selected { border-color: var(--node-accent); z-index: 1; box-shadow: 0 0 0 1px var(--node-accent), 0 9px 24px #080e14b3; }
 .bp-card-header {
@@ -80,7 +82,9 @@
 .bp-card-header small { max-width: 46%; color: var(--muted); font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bp-card-end .bp-card-header { border-radius: 8px; }
 .bp-copy:empty, .bp-outputs:empty { display: none; }
-.bp-card-note .bp-copy {
+.bp-card-note .bp-copy,
+.bp-card-picture .bp-copy,
+.bp-card-level-transition .bp-copy {
   min-width: 0;
   display: -webkit-box;
   -webkit-box-orient: vertical;

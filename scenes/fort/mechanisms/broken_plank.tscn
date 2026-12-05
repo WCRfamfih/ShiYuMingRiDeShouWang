@@ -1,27 +1,19 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/baked/stone_color.res" id="baked_stone_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/stone_normal.res" id="baked_stone_normal"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/wood_color.res" id="baked_wood_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/timber_color.res" id="baked_timber_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/timber_normal.res" id="baked_timber_normal"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/cyan_color.res" id="baked_cyan_color"]
+
 [ext_resource type="Script" path="res://scripts/fort/timeline_object.gd" id="1_4htxb"]
 
 [ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="normal_timber_fibre"]
 
-[sub_resource type="Gradient" id="Gradient_wkyym"]
-colors = PackedColorArray(0.24313726, 0.6392157, 0.6039216, 1, 0.41568628, 0.83137256, 0.7529412, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_gueel"]
-seed = 2090166448
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2bfyf"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_gueel")
-color_ramp = SubResource("Gradient_wkyym")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uypfx"]
 resource_name = "cyan"
-albedo_texture = SubResource("NoiseTexture2D_2bfyf")
+albedo_texture = ExtResource("baked_cyan_color")
 roughness = 0.5
 emission_enabled = true
 emission = Color(0.41568628, 0.83137256, 0.7529412, 1)
@@ -38,37 +30,14 @@ ring_segments = 8
 [sub_resource type="BoxShape3D" id="BoxShape3D_4htxb"]
 size = Vector3(2.98, 0.26, 2.06)
 
-[sub_resource type="Gradient" id="Gradient_u8i3x"]
-colors = PackedColorArray(0.49411765, 0.5176471, 0.48235294, 1, 0.64705884, 0.6509804, 0.59607846, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_337sv"]
-seed = 274826446
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hpt6q"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_337sv")
-color_ramp = SubResource("Gradient_u8i3x")
-seamless = true
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cf3jn"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_337sv")
-seamless = true
-as_normal_map = true
-bump_strength = 0.28
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c0ey6"]
 resource_name = "stone"
 albedo_color = Color(0.86, 0.88, 0.86, 1)
-albedo_texture = SubResource("NoiseTexture2D_hpt6q")
+albedo_texture = ExtResource("baked_stone_color")
 roughness = 0.9
 normal_enabled = true
 normal_scale = 0.65
-normal_texture = SubResource("NoiseTexture2D_cf3jn")
+normal_texture = ExtResource("baked_stone_normal")
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
 uv1_world_triplanar = true
@@ -79,36 +48,13 @@ size = Vector3(0.2, 0.41, 2)
 [sub_resource type="BoxMesh" id="BoxMesh_q3ruk"]
 size = Vector3(0.2, 0.41, 2)
 
-[sub_resource type="Gradient" id="Gradient_wydyy"]
-colors = PackedColorArray(0.5411765, 0.3529412, 0.21176471, 1, 0.77254903, 0.5882353, 0.38039216, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_kolor"]
-seed = 505343560
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_r464g"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_kolor")
-color_ramp = SubResource("Gradient_wydyy")
-seamless = true
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dxshd"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_kolor")
-seamless = true
-as_normal_map = true
-bump_strength = 0.28
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xcjrc"]
 resource_name = "timber"
-albedo_texture = SubResource("NoiseTexture2D_r464g")
+albedo_texture = ExtResource("baked_timber_color")
 roughness = 0.81
 normal_enabled = true
 normal_scale = 0.65
-normal_texture = SubResource("NoiseTexture2D_dxshd")
+normal_texture = ExtResource("baked_timber_normal")
 uv1_scale = Vector3(1.8, 1.8, 1.8)
 uv1_triplanar = true
 uv1_world_triplanar = true
@@ -143,24 +89,9 @@ size = Vector3(0.282, 0.164, 2.06)
 [sub_resource type="BoxMesh" id="BoxMesh_8nlf6"]
 size = Vector3(0.282, 0.164, 2.06)
 
-[sub_resource type="Gradient" id="Gradient_5w0dh"]
-colors = PackedColorArray(0.33333334, 0.20784314, 0.17254902, 1, 0.5254902, 0.34901962, 0.28627452, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_cxtvk"]
-seed = 2090874750
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ddsyg"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_cxtvk")
-color_ramp = SubResource("Gradient_5w0dh")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rikxx"]
 resource_name = "wood"
-albedo_texture = SubResource("NoiseTexture2D_ddsyg")
+albedo_texture = ExtResource("baked_wood_color")
 roughness = 0.8
 uv1_scale = Vector3(1.3, 1.3, 1.3)
 uv1_triplanar = true

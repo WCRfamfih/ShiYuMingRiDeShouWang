@@ -45,7 +45,7 @@ func play(who: CharacterBody3D, reference: String, speaker: String, fallback: St
 func _load_line(reference: String, fallback: String) -> Dictionary:
 	if not reference.strip_edges().is_empty():
 		var found := ScreenplayNode.read(reference, "monologue")
-		if not found.has("error"):
+		if found.has("node"):
 			var node: Dictionary = found.node
 			var graph: Dictionary = found.graph
 			var palette := PALETTE.duplicate()
@@ -61,7 +61,8 @@ func _load_line(reference: String, fallback: String) -> Dictionary:
 			var line := {"paragraphs": node.get("paragraphs"), "style": node.get("style", {})}
 			if Document.validate_spoken_text(line, palette, defaults):
 				return {"line": line, "style": {"palette": palette, "defaults": defaults}}
-		push_warning("独白 %s：%s" % [reference, found.get("error", "正文或文字效果无效")])
+		if not found.get("unbound", false):
+			push_warning("独白 %s：%s" % [reference, found.get("error", "正文或文字效果无效")])
 	if fallback.strip_edges().is_empty():
 		return {}
 	var paragraphs: Array[Dictionary] = []

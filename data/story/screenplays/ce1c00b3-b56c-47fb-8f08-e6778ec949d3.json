@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "ce1c00b3-b56c-47fb-8f08-e6778ec949d3",
+  "title": "【解谜关】第14关 · 巷尾核对点",
+  "notes": "《时间守望》第二幕\n第6–15关 · 截获失窃的军事图\n本关类型 · 单时间线·未来",
+  "scenes": [
+    {
+      "id": "f5341f85-7856-538e-b4df-014beafd29f8",
+      "title": "第14关 · 巷尾核对点",
+      "direction": "",
+      "location": "",
+      "music": "",
+      "cast": [],
+      "blueprint": {
+        "nodes": [],
+        "edges": []
+      }
+    }
+  ],
+  "level": "第14关"
+}

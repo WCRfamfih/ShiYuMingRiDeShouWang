@@ -1,28 +1,57 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/fort/campaign/junctions/route_outline.gd" id="route_outline"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/junctions/turning_court.tscn" id="turning_court"]
+[ext_resource type="PackedScene" path="res://assets/fort/props/maintenance_landmark.tscn" id="maintenance_landmark"]
+[ext_resource type="PackedScene" path="res://assets/fort/props/exit_landmark.tscn" id="exit_landmark"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/eras/wall_trace.tscn" id="era_wall_trace"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/eras/heritage_panel.tscn" id="era_heritage_panel"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/eras/watch_stores.tscn" id="era_watch_stores"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/eras/watch_standard.tscn" id="era_watch_standard"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/places/pile_deck.tscn" id="place_pile_deck"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/watch_shelter.tscn" id="place_watch_shelter"]
+
+[ext_resource type="Script" path="res://scenes/fort/campaign/junctions/neighbor_view.gd" id="vista"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/junctions/32.tscn" id="arrival"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/junctions/33.tscn" id="departure"]
 [ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/33.tscn" id="background"]
 [ext_resource type="Script" path="res://scripts/fort/campaign_level.gd" id="level"]
-[ext_resource type="Material" path="res://assets/fort/materials/paving.tres" id="paving"]
 [ext_resource type="Material" path="res://assets/fort/materials/cut_stone.tres" id="cut_stone"]
-[ext_resource type="Material" path="res://assets/fort/materials/plaster.tres" id="plaster"]
-[ext_resource type="Material" path="res://assets/fort/materials/timber.tres" id="timber"]
-[ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="wood"]
 [ext_resource type="PackedScene" path="res://assets/fort/brush/planter.tscn" id="planter"]
 [ext_resource type="PackedScene" path="res://assets/fort/brush/crates.tscn" id="crates"]
 [ext_resource type="PackedScene" path="res://scenes/fort/mechanisms/torn_canopy.tscn" id="canopy"]
 [ext_resource type="PackedScene" path="res://scenes/fort/mechanisms/temporary_walkway.tscn" id="walkway"]
 [ext_resource type="PackedScene" path="res://scenes/fort/mechanisms/inspection_map.tscn" id="map"]
 
-[sub_resource type="BoxMesh" id="Resource1"]
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.gd" id="walkstone_mesh"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.tres" id="walkstone_paint"]
+
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/masonry_facing.gd" id="abutment_mesh"]
+
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/masonry_facing.tres" id="abutment"]
+
+[ext_resource type="Script" path="res://assets/fort/brush/capped_parapet.gd" id="cope"]
+[ext_resource type="Material" path="res://assets/fort/brush/parapet_paint.tres" id="parapet_paint"]
+
+[sub_resource type="ConcavePolygonShape3D" id="RouteRim"]
+script = ExtResource("route_outline")
+outline = PackedVector2Array(-11.4, -11.41, -11.4, 1.66, -8.08, 1.66, -8.08, 1.43, -0.1, 1.43, -0.1, 2.22, 4.24, 2.22, 4.24, -2.22, -0.1, -2.22, -0.1, -1.43, -8.08, -1.43, -8.08, -1.54, -8.03, -1.54, -8.03, -6.27, -3.76, -6.27, -3.76, -8.27, -4.38, -8.27, -4.38, -8.46, -1.02, -8.46, -1.02, -8.06, 1.5, -8.06, 1.5, -7.54, 5.8, -7.54, 5.8, -11.96, 1.5, -11.96, 1.5, -11.51, -1.02, -11.51, -1.02, -11.04, -4.38, -11.04, -4.38, -11.51, -8.2, -11.51, -8.2, -11.41)
+
+[sub_resource type="PrimitiveMesh" id="Resource1"]
+script = ExtResource("abutment_mesh")
+material = ExtResource("abutment")
 size = Vector3(4.22, 0.54, 4.32)
-material = ExtResource("paving")
+below_paving = true
+pattern_seed = 6600
 
 [sub_resource type="BoxShape3D" id="Resource2"]
 size = Vector3(4.22, 0.54, 4.32)
 
-[sub_resource type="BoxMesh" id="Resource3"]
+[sub_resource type="PrimitiveMesh" id="Resource3"]
+script = ExtResource("cope")
+material = ExtResource("parapet_paint")
 size = Vector3(4.17, 0.78, 0.22)
-material = ExtResource("cut_stone")
 
 [sub_resource type="BoxShape3D" id="Resource4"]
 size = Vector3(4.17, 0.78, 0.22)
@@ -31,97 +60,108 @@ size = Vector3(4.17, 0.78, 0.22)
 size = Vector3(3.59, 1.58, 0.4)
 material = ExtResource("cut_stone")
 
-[sub_resource type="BoxMesh" id="Resource6"]
+[sub_resource type="PrimitiveMesh" id="Resource6"]
+script = ExtResource("abutment_mesh")
+material = ExtResource("abutment")
 size = Vector3(8.14, 0.54, 2.74)
-material = ExtResource("paving")
+below_paving = true
+pattern_seed = 6601
 
 [sub_resource type="BoxShape3D" id="Resource7"]
 size = Vector3(8.14, 0.54, 2.74)
 
-[sub_resource type="BoxMesh" id="Resource8"]
-size = Vector3(8.14, 1.85, 0.22)
-material = ExtResource("cut_stone")
+[sub_resource type="PrimitiveMesh" id="Resource8"]
+script = ExtResource("cope")
+material = ExtResource("parapet_paint")
+size = Vector3(8.14, 0.62, 0.22)
 
 [sub_resource type="BoxShape3D" id="Resource9"]
-size = Vector3(8.14, 1.85, 0.22)
+size = Vector3(8.14, 0.62, 0.22)
 
-[sub_resource type="BoxMesh" id="Resource10"]
+[sub_resource type="PrimitiveMesh" id="Resource10"]
+script = ExtResource("cope")
+material = ExtResource("parapet_paint")
 size = Vector3(5.14, 1.05, 0.22)
-material = ExtResource("cut_stone")
 
 [sub_resource type="BoxShape3D" id="Resource11"]
 size = Vector3(5.14, 1.05, 0.22)
 
-[sub_resource type="StandardMaterial3D" id="Resource12"]
-shading_mode = 0
-albedo_color = Color(0.34, 0.93, 0.79, 1)
-
-[sub_resource type="TorusMesh" id="Resource13"]
-inner_radius = 0.25
-outer_radius = 0.32
-rings = 18
-ring_segments = 8
-material = SubResource("Resource12")
-
-[sub_resource type="BoxMesh" id="Resource14"]
+[sub_resource type="PrimitiveMesh" id="Resource14"]
+script = ExtResource("abutment_mesh")
+material = ExtResource("abutment")
 size = Vector3(6.55, 0.54, 3.28)
-material = ExtResource("paving")
+below_paving = true
+pattern_seed = 6602
 
 [sub_resource type="BoxShape3D" id="Resource15"]
 size = Vector3(6.55, 0.54, 3.28)
 
-[sub_resource type="BoxMesh" id="Resource16"]
+[sub_resource type="PrimitiveMesh" id="Resource16"]
+script = ExtResource("cope")
+material = ExtResource("parapet_paint")
 size = Vector3(6.55, 1.36, 0.22)
-material = ExtResource("cut_stone")
 
 [sub_resource type="BoxShape3D" id="Resource17"]
 size = Vector3(6.55, 1.36, 0.22)
 
-[sub_resource type="BoxMesh" id="Resource18"]
+[sub_resource type="PrimitiveMesh" id="Resource18"]
+script = ExtResource("abutment_mesh")
+material = ExtResource("abutment")
 size = Vector3(3.7, 0.54, 3.33)
-material = ExtResource("paving")
+below_paving = true
+pattern_seed = 6603
 
 [sub_resource type="BoxShape3D" id="Resource19"]
 size = Vector3(3.7, 0.54, 3.33)
 
-[sub_resource type="BoxMesh" id="Resource20"]
+[sub_resource type="PrimitiveMesh" id="Resource20"]
+script = ExtResource("abutment_mesh")
+material = ExtResource("abutment")
 size = Vector3(2.55, 0.54, 3.33)
-material = ExtResource("paving")
+below_paving = true
+pattern_seed = 6604
 
 [sub_resource type="BoxShape3D" id="Resource21"]
 size = Vector3(2.55, 0.54, 3.33)
 
-[sub_resource type="BoxMesh" id="Resource22"]
+[sub_resource type="PrimitiveMesh" id="Resource22"]
+script = ExtResource("cope")
+material = ExtResource("parapet_paint")
 size = Vector3(3.7, 0.77, 0.22)
-material = ExtResource("cut_stone")
 
 [sub_resource type="BoxShape3D" id="Resource23"]
 size = Vector3(3.7, 0.77, 0.22)
 
-[sub_resource type="BoxMesh" id="Resource24"]
+[sub_resource type="PrimitiveMesh" id="Resource24"]
+script = ExtResource("cope")
+material = ExtResource("parapet_paint")
 size = Vector3(2.55, 0.77, 0.22)
-material = ExtResource("cut_stone")
 
 [sub_resource type="BoxShape3D" id="Resource25"]
 size = Vector3(2.55, 0.77, 0.22)
 
-[sub_resource type="BoxMesh" id="Resource26"]
+[sub_resource type="PrimitiveMesh" id="Resource26"]
+script = ExtResource("abutment_mesh")
+material = ExtResource("abutment")
 size = Vector3(4.2, 0.54, 1.88)
-material = ExtResource("paving")
+below_paving = true
+pattern_seed = 6605
 
 [sub_resource type="BoxShape3D" id="Resource27"]
 size = Vector3(4.2, 0.54, 1.88)
 
-[sub_resource type="BoxMesh" id="Resource28"]
+[sub_resource type="PrimitiveMesh" id="Resource28"]
+script = ExtResource("cope")
+material = ExtResource("parapet_paint")
 size = Vector3(4.2, 0.77, 0.22)
-material = ExtResource("cut_stone")
 
 [sub_resource type="BoxShape3D" id="Resource29"]
 size = Vector3(4.2, 0.77, 0.22)
 
-[sub_resource type="BoxMesh" id="Resource30"]
+[sub_resource type="PrimitiveMesh" id="Resource30"]
+script = ExtResource("cope")
+material = ExtResource("parapet_paint")
 size = Vector3(0.18, 0.93, 1.75)
-material = ExtResource("cut_stone")
 
 [sub_resource type="BoxShape3D" id="Resource31"]
 size = Vector3(0.18, 0.93, 1.75)
@@ -134,35 +174,98 @@ roughness = 0.9
 size = Vector3(3.48, 0.13, 3.1)
 material = SubResource("Resource32")
 
-[sub_resource type="BoxMesh" id="Resource34"]
+[sub_resource type="PrimitiveMesh" id="Resource34"]
+script = ExtResource("abutment_mesh")
+material = ExtResource("abutment")
 size = Vector3(4.18, 0.54, 4.3)
-material = ExtResource("paving")
+below_paving = true
+pattern_seed = 6606
 
 [sub_resource type="BoxShape3D" id="Resource35"]
 size = Vector3(4.18, 0.54, 4.3)
 
-[sub_resource type="BoxMesh" id="Resource36"]
+[sub_resource type="PrimitiveMesh" id="Resource36"]
+script = ExtResource("cope")
+material = ExtResource("parapet_paint")
 size = Vector3(4.1, 0.77, 0.22)
-material = ExtResource("cut_stone")
 
 [sub_resource type="BoxShape3D" id="Resource37"]
 size = Vector3(4.1, 0.77, 0.22)
 
-[sub_resource type="StandardMaterial3D" id="Resource38"]
-shading_mode = 0
-albedo_color = Color(1, 0.71, 0.28, 1)
+[sub_resource type="PrimitiveMesh" id="Walkstone1"]
+script = ExtResource("walkstone_mesh")
+material = ExtResource("walkstone_paint")
+footprint = Vector2(4.22, 4.32)
+pattern_seed = 3333
 
-[sub_resource type="TorusMesh" id="Resource39"]
-inner_radius = 0.25
-outer_radius = 0.32
-rings = 18
-ring_segments = 8
-material = SubResource("Resource38")
+[sub_resource type="PrimitiveMesh" id="Walkstone2"]
+script = ExtResource("walkstone_mesh")
+material = ExtResource("walkstone_paint")
+footprint = Vector2(8.14, 2.74)
+pattern_seed = 3334
+
+[sub_resource type="PrimitiveMesh" id="Walkstone3"]
+script = ExtResource("walkstone_mesh")
+material = ExtResource("walkstone_paint")
+footprint = Vector2(6.55, 3.28)
+pattern_seed = 3335
+
+[sub_resource type="PrimitiveMesh" id="Walkstone4"]
+script = ExtResource("walkstone_mesh")
+material = ExtResource("walkstone_paint")
+footprint = Vector2(3.7, 3.33)
+pattern_seed = 3336
+
+[sub_resource type="PrimitiveMesh" id="Walkstone5"]
+script = ExtResource("walkstone_mesh")
+material = ExtResource("walkstone_paint")
+footprint = Vector2(2.55, 3.33)
+pattern_seed = 3337
+
+[sub_resource type="PrimitiveMesh" id="Walkstone6"]
+script = ExtResource("walkstone_mesh")
+material = ExtResource("walkstone_paint")
+footprint = Vector2(4.2, 1.88)
+pattern_seed = 3338
+
+[sub_resource type="PrimitiveMesh" id="Walkstone7"]
+script = ExtResource("walkstone_mesh")
+material = ExtResource("walkstone_paint")
+footprint = Vector2(4.18, 4.3)
+pattern_seed = 3339
+
+[sub_resource type="BoxShape3D" id="Boundary0"]
+size = Vector3(12.32, 20, 0.12)
+
+[sub_resource type="BoxShape3D" id="Boundary1"]
+size = Vector3(12.32, 20, 0.12)
+
+[sub_resource type="BoxShape3D" id="Boundary2"]
+size = Vector3(6.55, 20, 0.12)
+
+[sub_resource type="BoxShape3D" id="Boundary3"]
+size = Vector3(6.55, 20, 0.12)
+
+[sub_resource type="BoxShape3D" id="Boundary4"]
+size = Vector3(13.88, 20, 0.12)
+
+[sub_resource type="BoxShape3D" id="Boundary5"]
+size = Vector3(13.88, 20, 0.12)
+
+[sub_resource type="BoxShape3D" id="Boundary6"]
+size = Vector3(0.12, 20, 8.58)
+
+[sub_resource type="BoxShape3D" id="Boundary7"]
+size = Vector3(0.12, 20, 8.58)
 
 [node name="Level33" type="Node3D" node_paths=PackedStringArray("passage_checks", "spawn_point", "camera_focus", "exit_point", "future_set", "past_set")]
 script = ExtResource("level")
+setting = 2
 title = "上层便道与门牌"
-description = "检查沿途的机关，找到通往出口的路。"
+description = "穿过上层的便道与雨棚，看清图上的路线和门牌。"
+opening_monologue_ref = "da1f55e4-c9ac-48c6-afba-a9e3b2f6cd88/8d1ff86b-bb3a-5172-a884-7c3f9f941037"
+future_speaker = "林知微"
+departure_prompt = "绕到旧账房"
 passage_checks = [NodePath("Present/旧检修图")]
 spawn_point = NodePath("Markers/起点")
 camera_focus = NodePath("Markers/起点")
@@ -177,6 +280,7 @@ rewind_minimum_rise = 0.9
 [node name="Mechanisms" type="Node3D" parent="."]
 
 [node name="Past" type="Node3D" parent="."]
+visible = false
 
 [node name="Present" type="Node3D" parent="."]
 
@@ -185,16 +289,23 @@ rewind_minimum_rise = 0.9
 [node name="Dressing" type="Node3D" parent="."]
 
 [node name="入口平台" type="StaticBody3D" parent="Terrain"]
-position = Vector3(-2.07, -0.27, 0)
+rotation_degrees = Vector3(0, -180, 0)
+position = Vector3(2.07, -0.27, 0)
 
 [node name="铺面" type="MeshInstance3D" parent="Terrain/入口平台"]
 mesh = SubResource("Resource1")
+
+
+[node name="石板面层" type="MeshInstance3D" parent="Terrain/入口平台/铺面"]
+position = Vector3(0, 0.27, 0)
+mesh = SubResource("Walkstone1")
 
 [node name="碰撞" type="CollisionShape3D" parent="Terrain/入口平台"]
 shape = SubResource("Resource2")
 
 [node name="入口石栏" type="StaticBody3D" parent="Terrain"]
-position = Vector3(-2.075, 0.39, -2.12)
+rotation_degrees = Vector3(0, -180, 0)
+position = Vector3(2.075, 0.39, 2.12)
 
 [node name="铺面" type="MeshInstance3D" parent="Terrain/入口石栏"]
 mesh = SubResource("Resource3")
@@ -202,32 +313,41 @@ mesh = SubResource("Resource3")
 [node name="碰撞" type="CollisionShape3D" parent="Terrain/入口石栏"]
 shape = SubResource("Resource4")
 
-[node name="入口花盆" parent="Dressing" instance=ExtResource("planter")]
-position = Vector3(-3.42, 0, -1.48)
-rotation_degrees = Vector3(0, 0, 0)
+[node name="入口花盆" parent="Dressing" groups=["fort_modern_art"] instance=ExtResource("planter")]
+position = Vector3(3.42, 0, 1.48)
+rotation_degrees = Vector3(0, 2.9, 0)
 
-[node name="入口杂物" parent="Dressing" instance=ExtResource("crates")]
-position = Vector3(-1.18, 0, -1.52)
-rotation_degrees = Vector3(0, 0, 0)
+[node name="入口杂物" parent="Dressing" groups=["fort_modern_art"] instance=ExtResource("crates")]
+position = Vector3(1.18, 0, 1.52)
+rotation_degrees = Vector3(0, -180, 0)
 
 [node name="入口后侧石墙" type="MeshInstance3D" parent="Dressing"]
-position = Vector3(-2.34, 0.52, -2.34)
+rotation_degrees = Vector3(0, -180, 0)
+position = Vector3(2.34, 0.52, 2.34)
 mesh = SubResource("Resource5")
 
 [node name="起点" type="Marker3D" parent="Markers"]
-position = Vector3(-2.43, 0, 0.03)
+rotation_degrees = Vector3(0, -180, 0)
+position = Vector3(2.43, 0, -0.03)
 
 [node name="雨棚窄巷" type="StaticBody3D" parent="Terrain"]
-position = Vector3(4.07, -0.27, 0)
+rotation_degrees = Vector3(0, -180, 0)
+position = Vector3(-4.07, -0.27, 0)
 
 [node name="铺面" type="MeshInstance3D" parent="Terrain/雨棚窄巷"]
 mesh = SubResource("Resource6")
+
+
+[node name="石板面层" type="MeshInstance3D" parent="Terrain/雨棚窄巷/铺面"]
+position = Vector3(0, 0.27, 0)
+mesh = SubResource("Walkstone2")
 
 [node name="碰撞" type="CollisionShape3D" parent="Terrain/雨棚窄巷"]
 shape = SubResource("Resource7")
 
 [node name="雨棚北墙" type="StaticBody3D" parent="Terrain"]
-position = Vector3(4.07, 0.925, -1.36)
+rotation_degrees = Vector3(0, -180, 0)
+position = Vector3(-4.07, 0.31, 1.36)
 
 [node name="铺面" type="MeshInstance3D" parent="Terrain/雨棚北墙"]
 mesh = SubResource("Resource8")
@@ -236,7 +356,8 @@ mesh = SubResource("Resource8")
 shape = SubResource("Resource9")
 
 [node name="雨棚南墙" type="StaticBody3D" parent="Terrain"]
-position = Vector3(5.57, 0.525, 1.36)
+rotation_degrees = Vector3(0, -180, 0)
+position = Vector3(-5.57, 0.525, -1.36)
 
 [node name="铺面" type="MeshInstance3D" parent="Terrain/雨棚南墙"]
 mesh = SubResource("Resource10")
@@ -245,39 +366,33 @@ mesh = SubResource("Resource10")
 shape = SubResource("Resource11")
 
 [node name="半塌雨棚" parent="Present" instance=ExtResource("canopy")]
-position = Vector3(3.9, 0, 0)
+rotation_degrees = Vector3(0, -180, 0)
+position = Vector3(-3.9, 0, 0)
 interaction_offset = Vector3(-1.75, 0, 0)
 interaction_reach = 1.22
 
 [node name="雨棚观察标记" type="Marker3D" parent="Present"]
-position = Vector3(2.15, 0, 0)
-
-[node name="地面标记" type="MeshInstance3D" parent="Present/雨棚观察标记"]
-position = Vector3(0, 0.027, 0)
-scale = Vector3(1, 0.27, 1)
-cast_shadow = 0
-mesh = SubResource("Resource13")
-
-[node name="提示" type="Label3D" parent="Present/雨棚观察标记"]
-position = Vector3(0, 0.42, 0)
-billboard = 1
-pixel_size = 0.0044
-font_size = 29
-outline_size = 6
-modulate = Color(0.34, 0.93, 0.79, 1)
-text = "回放雨棚"
+rotation_degrees = Vector3(0, -180, 0)
+position = Vector3(-2.15, 0, 0)
 
 [node name="查图前厅" type="StaticBody3D" parent="Terrain"]
-position = Vector3(11.415, -0.27, 0.01)
+rotation_degrees = Vector3(0, 90, 0)
+position = Vector3(-9.73, -0.27, -4.875)
 
 [node name="铺面" type="MeshInstance3D" parent="Terrain/查图前厅"]
 mesh = SubResource("Resource14")
+
+
+[node name="石板面层" type="MeshInstance3D" parent="Terrain/查图前厅/铺面"]
+position = Vector3(0, 0.27, 0)
+mesh = SubResource("Walkstone3")
 
 [node name="碰撞" type="CollisionShape3D" parent="Terrain/查图前厅"]
 shape = SubResource("Resource15")
 
 [node name="查图前厅墙" type="StaticBody3D" parent="Terrain"]
-position = Vector3(11.415, 0.68, -1.6)
+rotation_degrees = Vector3(0, 90, 0)
+position = Vector3(-11.34, 0.68, -4.875)
 
 [node name="铺面" type="MeshInstance3D" parent="Terrain/查图前厅墙"]
 mesh = SubResource("Resource16")
@@ -286,25 +401,35 @@ mesh = SubResource("Resource16")
 shape = SubResource("Resource17")
 
 [node name="便道近岸" type="StaticBody3D" parent="Terrain"]
-position = Vector3(16.54, -0.27, -0.035)
+position = Vector3(-6.29, -0.27, -9.785)
 
 [node name="铺面" type="MeshInstance3D" parent="Terrain/便道近岸"]
 mesh = SubResource("Resource18")
+
+
+[node name="石板面层" type="MeshInstance3D" parent="Terrain/便道近岸/铺面"]
+position = Vector3(0, 0.27, 0)
+mesh = SubResource("Walkstone4")
 
 [node name="碰撞" type="CollisionShape3D" parent="Terrain/便道近岸"]
 shape = SubResource("Resource19")
 
 [node name="便道远岸" type="StaticBody3D" parent="Terrain"]
-position = Vector3(23.145, -0.27, -0.035)
+position = Vector3(0.315, -0.27, -9.785)
 
 [node name="铺面" type="MeshInstance3D" parent="Terrain/便道远岸"]
 mesh = SubResource("Resource20")
+
+
+[node name="石板面层" type="MeshInstance3D" parent="Terrain/便道远岸/铺面"]
+position = Vector3(0, 0.27, 0)
+mesh = SubResource("Walkstone5")
 
 [node name="碰撞" type="CollisionShape3D" parent="Terrain/便道远岸"]
 shape = SubResource("Resource21")
 
 [node name="便道上岸栏墙" type="StaticBody3D" parent="Terrain"]
-position = Vector3(16.54, 0.385, -1.72)
+position = Vector3(-6.29, 0.385, -11.47)
 
 [node name="铺面" type="MeshInstance3D" parent="Terrain/便道上岸栏墙"]
 mesh = SubResource("Resource22")
@@ -313,7 +438,7 @@ mesh = SubResource("Resource22")
 shape = SubResource("Resource23")
 
 [node name="便道远岸栏墙" type="StaticBody3D" parent="Terrain"]
-position = Vector3(23.145, 0.385, -1.72)
+position = Vector3(0.315, 0.385, -11.47)
 
 [node name="铺面" type="MeshInstance3D" parent="Terrain/便道远岸栏墙"]
 mesh = SubResource("Resource24")
@@ -322,16 +447,21 @@ mesh = SubResource("Resource24")
 shape = SubResource("Resource25")
 
 [node name="便道低位观察台" type="StaticBody3D" parent="Terrain"]
-position = Vector3(16.91, -1.75, 2.48)
+position = Vector3(-5.92, -1.75, -7.27)
 
 [node name="铺面" type="MeshInstance3D" parent="Terrain/便道低位观察台"]
 mesh = SubResource("Resource26")
+
+
+[node name="石板面层" type="MeshInstance3D" parent="Terrain/便道低位观察台/铺面"]
+position = Vector3(0, 0.27, 0)
+mesh = SubResource("Walkstone6")
 
 [node name="碰撞" type="CollisionShape3D" parent="Terrain/便道低位观察台"]
 shape = SubResource("Resource27")
 
 [node name="便道低位护墙" type="StaticBody3D" parent="Terrain"]
-position = Vector3(16.91, -1.095, 3.38)
+position = Vector3(-5.92, -1.095, -6.37)
 
 [node name="铺面" type="MeshInstance3D" parent="Terrain/便道低位护墙"]
 mesh = SubResource("Resource28")
@@ -340,7 +470,7 @@ mesh = SubResource("Resource28")
 shape = SubResource("Resource29")
 
 [node name="便道低位封端" type="StaticBody3D" parent="Terrain"]
-position = Vector3(18.92, -1.02, 2.48)
+position = Vector3(-3.91, -1.02, -7.27)
 
 [node name="铺面" type="MeshInstance3D" parent="Terrain/便道低位封端"]
 mesh = SubResource("Resource30")
@@ -349,7 +479,7 @@ mesh = SubResource("Resource30")
 shape = SubResource("Resource31")
 
 [node name="便道低位入口挡墙" type="StaticBody3D" parent="Terrain"]
-position = Vector3(14.9, -1.02, 2.48)
+position = Vector3(-7.93, -1.02, -7.27)
 
 [node name="铺面" type="MeshInstance3D" parent="Terrain/便道低位入口挡墙"]
 mesh = SubResource("Resource30")
@@ -358,61 +488,40 @@ mesh = SubResource("Resource30")
 shape = SubResource("Resource31")
 
 [node name="便道下方检修台" type="Marker3D" parent="Markers"]
-position = Vector3(16.91, -1.48, 3.05)
+position = Vector3(-5.92, -1.48, -7.58)
 
-[node name="地面标记" type="MeshInstance3D" parent="Markers/便道下方检修台"]
-position = Vector3(0, 0.027, 0)
-scale = Vector3(1, 0.27, 1)
-cast_shadow = 0
-mesh = SubResource("Resource13")
+[node name="地标" parent="Markers/便道下方检修台" instance=ExtResource("maintenance_landmark")]
+position = Vector3(0.58, 0, 0.38)
 
-[node name="提示" type="Label3D" parent="Markers/便道下方检修台"]
-position = Vector3(0, 0.42, 0)
-billboard = 1
-pixel_size = 0.0044
-font_size = 29
-outline_size = 6
-modulate = Color(0.34, 0.93, 0.79, 1)
-text = "下方检修区"
-
-[node name="临时便道" parent="Present" instance=ExtResource("walkway")]
-position = Vector3(20.13, 0, 0)
+[node name="临时便道" parent="Present" node_paths=PackedStringArray("interaction_visual") instance=ExtResource("walkway")]
+position = Vector3(-2.7, 0, -9.75)
 interaction_offset = Vector3(-2.64, -1.48, 2.55)
+interaction_visual = NodePath("../../Markers/便道下方检修台/地标")
 interaction_reach = 1.22
 
 [node name="便道观察标记" type="Marker3D" parent="Present"]
-position = Vector3(17.49, -1.48, 2.55)
-
-[node name="地面标记" type="MeshInstance3D" parent="Present/便道观察标记"]
-position = Vector3(0, 0.027, 0)
-scale = Vector3(1, 0.27, 1)
-cast_shadow = 0
-mesh = SubResource("Resource13")
-
-[node name="提示" type="Label3D" parent="Present/便道观察标记"]
-position = Vector3(0, 0.42, 0)
-billboard = 1
-pixel_size = 0.0044
-font_size = 29
-outline_size = 6
-modulate = Color(0.34, 0.93, 0.79, 1)
-text = "回放便道"
+position = Vector3(-5.34, -1.48, -7.2)
 
 [node name="便道沟底" type="MeshInstance3D" parent="Terrain"]
-position = Vector3(20.13, -2.6, 0)
+position = Vector3(-2.7, -2.6, -9.75)
 mesh = SubResource("Resource33")
 
 [node name="出口平台" type="StaticBody3D" parent="Terrain"]
-position = Vector3(26.48, -0.27, 0)
+position = Vector3(3.65, -0.27, -9.75)
 
 [node name="铺面" type="MeshInstance3D" parent="Terrain/出口平台"]
 mesh = SubResource("Resource34")
+
+
+[node name="石板面层" type="MeshInstance3D" parent="Terrain/出口平台/铺面"]
+position = Vector3(0, 0.27, 0)
+mesh = SubResource("Walkstone7")
 
 [node name="碰撞" type="CollisionShape3D" parent="Terrain/出口平台"]
 shape = SubResource("Resource35")
 
 [node name="出口石栏" type="StaticBody3D" parent="Terrain"]
-position = Vector3(26.47, 0.385, -2.1)
+position = Vector3(3.64, 0.385, -11.85)
 
 [node name="铺面" type="MeshInstance3D" parent="Terrain/出口石栏"]
 mesh = SubResource("Resource36")
@@ -421,68 +530,141 @@ mesh = SubResource("Resource36")
 shape = SubResource("Resource37")
 
 [node name="出口花盆" parent="Dressing" instance=ExtResource("planter")]
-position = Vector3(27.79, 0, -1.51)
-rotation_degrees = Vector3(0, 0, 0)
+position = Vector3(4.96, 0, -11.26)
+rotation_degrees = Vector3(0, 116.26, 0)
 
 [node name="出口" type="Marker3D" parent="Markers"]
-position = Vector3(27.12, 0, 0)
+position = Vector3(4.29, 0, -9.75)
 
-[node name="地面标记" type="MeshInstance3D" parent="Markers/出口"]
-position = Vector3(0, 0.027, 0)
-scale = Vector3(1, 0.27, 1)
-cast_shadow = 0
-mesh = SubResource("Resource39")
-
-[node name="提示" type="Label3D" parent="Markers/出口"]
-position = Vector3(0, 0.42, 0)
-billboard = 1
-pixel_size = 0.0044
-font_size = 29
-outline_size = 6
-modulate = Color(1, 0.71, 0.28, 1)
-text = "终点"
+[node name="地标" parent="Markers/出口" instance=ExtResource("exit_landmark")]
+rotation_degrees = Vector3(0, 180, 0)
 
 [node name="旧检修图" parent="Present" instance=ExtResource("map")]
-position = Vector3(11.09, 0, -1.32)
+position = Vector3(-11.06, 0, -4.55)
 route_symbol = "G"
 current_door = "20"
-verification_offset = Vector3(14.11, 0, 0.37)
-rotation_degrees = Vector3(0, 0, 0)
+verification_offset = Vector3(6.15, 0, 13.43)
+rotation_degrees = Vector3(0, 90, 0)
 
 [node name="旧图观察标记" type="Marker3D" parent="Present"]
-position = Vector3(11.09, 0, -0.32)
-
-[node name="地面标记" type="MeshInstance3D" parent="Present/旧图观察标记"]
-position = Vector3(0, 0.027, 0)
-scale = Vector3(1, 0.27, 1)
-cast_shadow = 0
-mesh = SubResource("Resource13")
-
-[node name="提示" type="Label3D" parent="Present/旧图观察标记"]
-position = Vector3(0, 0.42, 0)
-billboard = 1
-pixel_size = 0.0044
-font_size = 29
-outline_size = 6
-modulate = Color(0.34, 0.93, 0.79, 1)
-text = "查看旧图"
+rotation_degrees = Vector3(0, 90, 0)
+position = Vector3(-10.06, 0, -4.55)
 
 [node name="路线核对标记" type="Marker3D" parent="Present"]
-position = Vector3(25.2, 0, -0.95)
-
-[node name="地面标记" type="MeshInstance3D" parent="Present/路线核对标记"]
-position = Vector3(0, 0.027, 0)
-scale = Vector3(1, 0.27, 1)
-cast_shadow = 0
-mesh = SubResource("Resource13")
-
-[node name="提示" type="Label3D" parent="Present/路线核对标记"]
-position = Vector3(0, 0.42, 0)
-billboard = 1
-pixel_size = 0.0044
-font_size = 29
-outline_size = 6
-modulate = Color(0.34, 0.93, 0.79, 1)
-text = "核对路线"
+position = Vector3(2.37, 0, -10.7)
 
 [node name="Background" parent="." instance=ExtResource("background")]
+
+[node name="Connections" type="Node3D" parent="."]
+
+[node name="Approach" type="Marker3D" parent="Connections"]
+rotation_degrees = Vector3(0, -180, 0)
+position = Vector3(4.18, 0, 0)
+
+[node name="Passage" parent="Connections/Approach" instance=ExtResource("arrival")]
+position = Vector3(-6.4, 3.2, 0)
+
+[node name="Neighbor" type="Node3D" parent="Connections/Approach"]
+position = Vector3(-6.4, 3.2, 0)
+script = ExtResource("vista")
+source_level = "res://scenes/fort/campaign/levels/32.tscn"
+source_end = 1
+
+[node name="Departure" type="Marker3D" parent="Connections"]
+position = Vector3(5.74, 0, -9.75)
+
+[node name="Passage" parent="Connections/Departure" instance=ExtResource("departure")]
+position = Vector3(0, 0, 0)
+
+[node name="Neighbor" type="Node3D" parent="Connections/Departure"]
+position = Vector3(6.4, 0, 0)
+script = ExtResource("vista")
+source_level = "res://scenes/fort/campaign/levels/34.tscn"
+source_end = 0
+
+[node name="Perimeter" type="Node3D" parent="."]
+
+[node name="路面边界" type="StaticBody3D" parent="Perimeter"]
+collision_mask = 0
+
+[node name="外围" type="CollisionShape3D" parent="Perimeter/路面边界"]
+shape = SubResource("RouteRim")
+
+[node name="桩木埠台" parent="Dressing" instance=ExtResource("place_pile_deck")]
+rotation_degrees = Vector3(0, -180, 0)
+position = Vector3(2.36, 0, 3.75)
+
+[node name="蓑衣值棚" parent="Past" instance=ExtResource("place_watch_shelter")]
+position = Vector3(2.36, 0, 3.75)
+rotation_degrees = Vector3(0, -177, 0)
+scale = Vector3(0.95, 0.95, 0.95)
+
+[node name="入口遗存" parent="Present" instance=ExtResource("era_wall_trace")]
+position = Vector3(2.36, 0, 3.75)
+rotation_degrees = Vector3(0, 175, 0)
+scale = Vector3(0.98, 0.98, 0.98)
+
+[node name="入口遗址说明" parent="Present" instance=ExtResource("era_heritage_panel")]
+position = Vector3(1.13, 0, 2.98)
+rotation_degrees = Vector3(0, 164, 0)
+scale = Vector3(0.87, 0.87, 0.87)
+
+[node name="入口交接物资" parent="Past" instance=ExtResource("era_watch_stores")]
+position = Vector3(1.18, 0, 1.52)
+rotation_degrees = Vector3(0, -175, 0)
+scale = Vector3(0.61, 0.61, 0.61)
+
+[node name="入口值更幡" parent="Past" instance=ExtResource("era_watch_standard")]
+position = Vector3(4.0862, 0, 1.9527)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1.09, 1.09, 1.09)
+[node name="折角1" parent="Terrain" instance=ExtResource("turning_court")]
+position = Vector3(-9.74, 0, 0)
+rotation_degrees = Vector3(0, 270, 0)
+
+[node name="折角2" parent="Terrain" instance=ExtResource("turning_court")]
+position = Vector3(-9.74, 0, -9.75)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="边界" type="StaticBody3D" parent="Perimeter"]
+collision_mask = 0
+
+[node name="外沿1" type="CollisionShape3D" parent="Perimeter/边界"]
+position = Vector3(-1.98, 0, 2.59)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("Boundary0")
+
+[node name="内沿1" type="CollisionShape3D" parent="Perimeter/边界"]
+position = Vector3(-1.98, 0, -3.85)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("Boundary1")
+
+[node name="外沿2" type="CollisionShape3D" parent="Perimeter/边界"]
+position = Vector3(-12.33, 0, -4.875)
+rotation_degrees = Vector3(0, 90, 0)
+shape = SubResource("Boundary2")
+
+[node name="内沿2" type="CollisionShape3D" parent="Perimeter/边界"]
+position = Vector3(-5.89, 0, -4.875)
+rotation_degrees = Vector3(0, 90, 0)
+shape = SubResource("Boundary3")
+
+[node name="外沿3" type="CollisionShape3D" parent="Perimeter/边界"]
+position = Vector3(-1.2, 0, -12.34)
+rotation_degrees = Vector3(0, 0, 0)
+shape = SubResource("Boundary4")
+
+[node name="内沿3" type="CollisionShape3D" parent="Perimeter/边界"]
+position = Vector3(-1.2, 0, -5.9)
+rotation_degrees = Vector3(0, 0, 0)
+shape = SubResource("Boundary5")
+
+[node name="来路" type="CollisionShape3D" parent="Perimeter/边界"]
+position = Vector3(4.24, 0, 0)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("Boundary6")
+
+[node name="去路" type="CollisionShape3D" parent="Perimeter/边界"]
+position = Vector3(5.8, 0, -9.75)
+rotation_degrees = Vector3(0, 0, 0)
+shape = SubResource("Boundary7")

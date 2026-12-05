@@ -1,0 +1,159 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.gd" id="flags"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.tres" id="paving"]
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/masonry_facing.gd" id="pier"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/masonry_facing.tres" id="face"]
+[ext_resource type="Script" path="res://assets/fort/brush/capped_parapet.gd" id="cope"]
+[ext_resource type="Material" path="res://assets/fort/brush/parapet_paint.tres" id="paint"]
+
+[sub_resource type="PrimitiveMesh" id="Detail1"]
+script = ExtResource("pier")
+material = ExtResource("face")
+size = Vector3(1.45, 4.65, 3.42)
+below_paving = true
+pattern_seed = 370
+
+[sub_resource type="PrimitiveMesh" id="Detail2"]
+script = ExtResource("flags")
+material = ExtResource("paving")
+footprint = Vector2(1.45, 3.42)
+pattern_seed = 99
+
+[sub_resource type="BoxShape3D" id="Detail3"]
+size = Vector3(1.45, 0.26, 3.42)
+
+[sub_resource type="PrimitiveMesh" id="Detail4"]
+script = ExtResource("pier")
+material = ExtResource("face")
+size = Vector3(1.85, 4.65, 1.6)
+below_paving = true
+pattern_seed = 371
+
+[sub_resource type="PrimitiveMesh" id="Detail5"]
+script = ExtResource("flags")
+material = ExtResource("paving")
+footprint = Vector2(1.85, 1.6)
+pattern_seed = 100
+
+[sub_resource type="BoxShape3D" id="Detail6"]
+size = Vector3(1.85, 0.26, 1.6)
+
+[sub_resource type="PrimitiveMesh" id="Detail7"]
+script = ExtResource("pier")
+material = ExtResource("face")
+size = Vector3(1.38, 4.65, 2.04)
+below_paving = true
+pattern_seed = 372
+
+[sub_resource type="PrimitiveMesh" id="Detail8"]
+script = ExtResource("flags")
+material = ExtResource("paving")
+footprint = Vector2(1.38, 2.04)
+pattern_seed = 101
+
+[sub_resource type="BoxShape3D" id="Detail9"]
+size = Vector3(1.38, 0.26, 2.04)
+
+[sub_resource type="PrimitiveMesh" id="Detail10"]
+script = ExtResource("cope")
+material = ExtResource("paint")
+size = Vector3(3.38, 0.39, 0.13)
+
+[sub_resource type="PrimitiveMesh" id="Detail11"]
+script = ExtResource("cope")
+material = ExtResource("paint")
+size = Vector3(1.41, 0.39, 0.13)
+
+[sub_resource type="PrimitiveMesh" id="Detail12"]
+script = ExtResource("cope")
+material = ExtResource("paint")
+size = Vector3(1.81, 0.49, 0.13)
+
+[sub_resource type="PrimitiveMesh" id="Detail13"]
+script = ExtResource("cope")
+material = ExtResource("paint")
+size = Vector3(1.34, 0.39, 0.13)
+
+[sub_resource type="PrimitiveMesh" id="Detail14"]
+script = ExtResource("cope")
+material = ExtResource("paint")
+size = Vector3(2, 0.49, 0.13)
+
+[sub_resource type="PrimitiveMesh" id="Detail15"]
+script = ExtResource("cope")
+material = ExtResource("paint")
+size = Vector3(1.78, 0.39, 0.13)
+
+[node name="碑侧小巷" type="StaticBody3D"]
+
+[node name="支巷条石驳岸" type="MeshInstance3D" parent="."]
+position = Vector3(0, -2.325, 1.71)
+mesh = SubResource("Detail1")
+
+[node name="支巷错缝石面" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 1.71)
+mesh = SubResource("Detail2")
+
+[node name="支巷承重面" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.13, 1.71)
+shape = SubResource("Detail3")
+
+[node name="回折条石驳岸" type="MeshInstance3D" parent="."]
+position = Vector3(1.65, -2.325, 2.62)
+mesh = SubResource("Detail4")
+
+[node name="回折错缝石面" type="MeshInstance3D" parent="."]
+position = Vector3(1.65, 0, 2.62)
+mesh = SubResource("Detail5")
+
+[node name="回折承重面" type="CollisionShape3D" parent="."]
+position = Vector3(1.65, -0.13, 2.62)
+shape = SubResource("Detail6")
+
+[node name="尽端条石驳岸" type="MeshInstance3D" parent="."]
+position = Vector3(3.265, -2.325, 2.72)
+mesh = SubResource("Detail7")
+
+[node name="尽端错缝石面" type="MeshInstance3D" parent="."]
+position = Vector3(3.265, 0, 2.72)
+mesh = SubResource("Detail8")
+
+[node name="尽端承重面" type="CollisionShape3D" parent="."]
+position = Vector3(3.265, -0.13, 2.72)
+shape = SubResource("Detail9")
+
+[node name="压顶矮墙1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.725, 0.195, 1.71)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Detail10")
+
+[node name="压顶矮墙2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.195, 3.42)
+mesh = SubResource("Detail11")
+
+[node name="压顶矮墙3" type="MeshInstance3D" parent="."]
+position = Vector3(1.65, 0.245, 3.42)
+mesh = SubResource("Detail12")
+
+[node name="压顶矮墙5" type="MeshInstance3D" parent="."]
+position = Vector3(3.265, 0.195, 3.74)
+mesh = SubResource("Detail13")
+
+[node name="压顶矮墙6" type="MeshInstance3D" parent="."]
+position = Vector3(3.955, 0.245, 2.72)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Detail14")
+
+[node name="压顶矮墙7" type="MeshInstance3D" parent="."]
+position = Vector3(3.265, 0.195, 1.7)
+mesh = SubResource("Detail13")
+
+[node name="压顶矮墙9" type="MeshInstance3D" parent="."]
+position = Vector3(1.65, 0.245, 1.82)
+mesh = SubResource("Detail12")
+
+[node name="压顶矮墙10" type="MeshInstance3D" parent="."]
+position = Vector3(0.725, 0.195, 0.91)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Detail15")

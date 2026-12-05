@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "947ac520-399a-4f27-9cdf-f30149906faa",
+  "title": "【解谜关】第10关 · 检修跨板",
+  "notes": "《时间守望》第二幕\n第6–15关 · 截获失窃的军事图\n本关类型 · 单时间线·未来",
+  "scenes": [
+    {
+      "id": "a3f75e25-e933-5019-aaa4-2cc9a9bcdc12",
+      "title": "第10关 · 检修跨板",
+      "direction": "",
+      "location": "",
+      "music": "",
+      "cast": [],
+      "blueprint": {
+        "nodes": [],
+        "edges": []
+      }
+    }
+  ],
+  "level": "第10关"
+}

@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/folio_shop_0.res" id="1_uc7m1"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/folio_shop_1.res" id="2_4r2xe"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/folio_shop_2.res" id="3_xm5a5"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/folio_shop_3.res" id="4_qsssi"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/folio_shop_4.res" id="5_5dsta"]
+
+[node name="folio_shop" type="Node3D" unique_id=1410360055]
+
+[node name="Joinery and open shelves" type="MeshInstance3D" parent="." unique_id=1806107668]
+mesh = ExtResource("1_uc7m1")
+
+[node name="Bound folios and boxes" type="MeshInstance3D" parent="." unique_id=205251526]
+mesh = ExtResource("2_4r2xe")
+
+[node name="Hood and hanging shop cloth" type="MeshInstance3D" parent="." unique_id=532926438]
+mesh = ExtResource("3_xm5a5")
+
+[node name="Resist dyed lengths" type="MeshInstance3D" parent="." unique_id=1031286525]
+mesh = ExtResource("4_qsssi")
+
+[node name="Lacquer counter" type="MeshInstance3D" parent="." unique_id=1725774346]
+mesh = ExtResource("5_5dsta")

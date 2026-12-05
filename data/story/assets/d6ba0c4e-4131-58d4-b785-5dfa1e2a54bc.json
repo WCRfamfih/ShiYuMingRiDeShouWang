@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "d6ba0c4e-4131-58d4-b785-5dfa1e2a54bc",
+  "kind": "prop",
+  "name": "投石器特写布景",
+  "preview": "",
+  "resource": "assets/fort/stage/props/fort_thrower_setpiece.tscn",
+  "description": "第四幕用于特写镜头的静态布景。"
+}

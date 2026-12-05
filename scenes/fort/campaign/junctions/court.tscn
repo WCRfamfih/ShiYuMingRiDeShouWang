@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.gd" id="flagstone_paving"]
+
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/masonry_facing.gd" id="masonry_facing"]
+
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.tres" id="flagstone_paving_mat"]
+
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/masonry_facing.tres" id="masonry_facing_mat"]
+
+[sub_resource type="PrimitiveMesh" id="Stone1"]
+script = ExtResource("flagstone_paving")
+footprint = Vector2(4.4, 4.5)
+pattern_seed = 20
+material = ExtResource("flagstone_paving_mat")
+
+[sub_resource type="PrimitiveMesh" id="Stone2"]
+script = ExtResource("masonry_facing")
+size = Vector3(4.372, 4.505, 4.472)
+pattern_seed = 27
+material = ExtResource("masonry_facing_mat")
+
+[node name="court" type="Node3D"]
+
+[node name="院坪铺石" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Stone1")
+
+[node name="院坪砌体" type="MeshInstance3D" parent="."]
+position = Vector3(0, -2.3475, 0)
+mesh = SubResource("Stone2")

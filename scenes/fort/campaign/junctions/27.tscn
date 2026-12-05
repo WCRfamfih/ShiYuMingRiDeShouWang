@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/route/south_postern.tscn" id="route_south_postern"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/route/hung_gong.tscn" id="route_messenger_gong"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/route/gong_bay.tscn" id="route_gong_bay"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/junctions/stone_span.tscn" id="lane"]
+
+[node name="检修岔巷" type="Node3D"]
+
+[node name="街巷" parent="." instance=ExtResource("lane")]
+position = Vector3(0, 0, 0)
+
+[node name="东面回声锣架" parent="." instance=ExtResource("route_gong_bay")]
+position = Vector3(1.53, 0.002, -1.77)
+
+[node name="巷口传令锣" parent="." instance=ExtResource("route_messenger_gong")]
+position = Vector3(1.53, 0.365, -1.77)
+
+[node name="折往堡南的穿巷" parent="." instance=ExtResource("route_south_postern")]
+position = Vector3(3.95, 0.006, -1.62)
+rotation_degrees = Vector3(0, -12, 0)
+scale = Vector3(1.07, 1.07, 1.07)

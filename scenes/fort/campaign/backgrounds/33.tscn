@@ -1,11 +1,19 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/fort/meadow/plots/33.scn" id="meadow_plot"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/eras/conserved_bay.tscn" id="era_conserved_bay"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/eras/watch_stores.tscn" id="era_watch_stores"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/places/canal_beam_bridge.tscn" id="place_canal_beam_bridge"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/courtyard_taimen.tscn" id="place_courtyard_taimen"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/covered_skiff.tscn" id="place_covered_skiff"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/folio_shop.tscn" id="place_folio_shop"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/kitchen_garden.tscn" id="place_kitchen_garden"]
+
 [ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/water_shoreline.gd" id="water_shores"]
 [ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/bank_stones.tscn" id="stone_group"]
 [ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/street_workshop.tscn" id="shop"]
 [ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/sedges.tscn" id="reeds"]
-[ext_resource type="Texture2D" path="res://scenes/fort/campaign/backgrounds/courtyard_flags.jpg" id="flags"]
-[ext_resource type="Texture2D" path="res://scenes/fort/campaign/backgrounds/courtyard_flags_normal.png" id="flag_relief"]
 [ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/bank_ground.tres" id="earth"]
 [ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/masonry.tres" id="soil"]
 [ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/masonry.tres" id="cut_stone"]
@@ -15,6 +23,10 @@
 [ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/camphor.tscn" id="tree"]
 [ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/garden_wall.tscn" id="court"]
 [ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/waterside_pavilion.tscn" id="pavilion"]
+
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/masonry_facing.gd" id="abutment_mesh"]
+
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/masonry_facing.tres" id="abutment"]
 
 [sub_resource type="BoxMesh" id="earthBoxMesh"]
 material = ExtResource("earth")
@@ -33,6 +45,48 @@ material = ExtResource("water")
 [sub_resource type="BoxMesh" id="jointBoxMesh"]
 material = ExtResource("joint")
 
+[sub_resource type="PrimitiveMesh" id="Pier1"]
+script = ExtResource("abutment_mesh")
+material = ExtResource("abutment")
+size = Vector3(4.04, 2.54, 4.14)
+pattern_seed = 6699
+
+[sub_resource type="PrimitiveMesh" id="Pier2"]
+script = ExtResource("abutment_mesh")
+material = ExtResource("abutment")
+size = Vector3(7.96, 2.54, 2.56)
+pattern_seed = 6700
+
+[sub_resource type="PrimitiveMesh" id="Pier3"]
+script = ExtResource("abutment_mesh")
+material = ExtResource("abutment")
+size = Vector3(6.37, 2.54, 3.1)
+pattern_seed = 6701
+
+[sub_resource type="PrimitiveMesh" id="Pier4"]
+script = ExtResource("abutment_mesh")
+material = ExtResource("abutment")
+size = Vector3(3.52, 2.54, 3.15)
+pattern_seed = 6702
+
+[sub_resource type="PrimitiveMesh" id="Pier5"]
+script = ExtResource("abutment_mesh")
+material = ExtResource("abutment")
+size = Vector3(2.37, 2.54, 3.15)
+pattern_seed = 6703
+
+[sub_resource type="PrimitiveMesh" id="Pier6"]
+script = ExtResource("abutment_mesh")
+material = ExtResource("abutment")
+size = Vector3(4.02, 1.06, 1.7)
+pattern_seed = 6704
+
+[sub_resource type="PrimitiveMesh" id="Pier7"]
+script = ExtResource("abutment_mesh")
+material = ExtResource("abutment")
+size = Vector3(4, 2.54, 4.12)
+pattern_seed = 6705
+
 [node name="城濠远景" type="Node3D"]
 
 [node name="地貌" type="Node3D" parent="."]
@@ -41,29 +95,39 @@ material = ExtResource("joint")
 position = Vector3(14.5, -3.14, 3)
 scale = Vector3(159, 0.12, 114)
 mesh = SubResource("earthBoxMesh")
+instance_shader_parameters/trail_frame = Vector4(-18.298200, -3.177400, 0.995953, 0.089879)
+instance_shader_parameters/trail_shape = Vector4(0.880000, 4.191000, 0.172000, 0.700000)
 
 [node name="后街驳岸" type="MeshInstance3D" parent="地貌"]
-position = Vector3(14.5, -3.12, -29.8)
+position = Vector3(14.5, -3.12, -39.55)
 scale = Vector3(159, 1, 48.4)
 mesh = SubResource("soilBoxMesh")
 
 [node name="沿岸石脚" type="MeshInstance3D" parent="地貌"]
-position = Vector3(14.5, -3.07, -5.755)
+position = Vector3(14.5, -3.07, -15.505)
 scale = Vector3(159, 1.02, 0.33)
 mesh = SubResource("cut_stoneBoxMesh")
 
 [node name="沿街水渠" type="MeshInstance3D" parent="地貌"]
-position = Vector3(14.5, -3.045, -4.75)
+position = Vector3(14.5, -3.045, -14.5)
 scale = Vector3(159, 0.04, 1.66)
 mesh = SubResource("waterBoxMesh")
 script = ExtResource("water_shores")
+moored_boats = Array[NodePath]([NodePath("../../岸边/弧篷河船")])
+shore_groups = Array[NodePath]([NodePath(".."), NodePath("../../台地下砌石"), NodePath("../../岸边"), NodePath("../../../Connections/Approach/Passage/街巷"), NodePath("../../../Connections/Departure/Passage/街巷")])
 
 [node name="沟沿压石" type="MeshInstance3D" parent="地貌"]
-position = Vector3(14.5, -3.035, -3.79)
+position = Vector3(14.5, -3.035, -13.54)
 scale = Vector3(159, 0.17, 0.26)
 mesh = SubResource("jointBoxMesh")
 
 [node name="街坊" type="Node3D" parent="."]
+position = Vector3(0, 0, -9.75)
+
+[node name="战时河街" type="Node3D" parent="街坊" groups=["fort_historic_art"]]
+visible = false
+
+[node name="今日河街" type="Node3D" parent="街坊" groups=["fort_modern_art"]]
 
 [node name="沿街瓦屋01" parent="街坊" instance=ExtResource("house")]
 position = Vector3(-14.34, -2.62, -8)
@@ -83,9 +147,6 @@ position = Vector3(-11.94, -2.62, -13.2)
 rotation_degrees = Vector3(0, 90, 0)
 scale = Vector3(1.22, 1.14, 1.08)
 
-[node name="沿街瓦屋02" parent="街坊" instance=ExtResource("house")]
-position = Vector3(-5.84, -2.62, -8)
-scale = Vector3(1.1, 0.88, 1)
 
 [node name="庭树02" parent="街坊" instance=ExtResource("tree")]
 position = Vector3(-2.32, -2.62, -7.1)
@@ -99,9 +160,6 @@ scale = Vector3(0.82, 0.82, 0.82)
 position = Vector3(-3.44, -2.62, -13.2)
 scale = Vector3(0.96, 1.14, 1.08)
 
-[node name="水亭03" parent="街坊" instance=ExtResource("pavilion")]
-position = Vector3(2.96, -2.62, -8.54)
-scale = Vector3(1, 0.95, 1)
 
 [node name="庭树03" parent="街坊" instance=ExtResource("tree")]
 position = Vector3(6.48, -2.62, -7.1)
@@ -116,18 +174,12 @@ scale = Vector3(0.82, 0.82, 0.82)
 position = Vector3(5.36, -2.62, -13.2)
 scale = Vector3(0.96, 1.14, 1.08)
 
-[node name="水亭04" parent="街坊" instance=ExtResource("pavilion")]
-position = Vector3(12.61, -2.62, -8.12)
-scale = Vector3(1, 0.95, 1)
 
 [node name="庭树04" parent="街坊" instance=ExtResource("tree")]
 position = Vector3(16.13, -2.62, -7.1)
 rotation_degrees = Vector3(0, 252, 0)
 scale = Vector3(0.82, 0.95, 0.8)
 
-[node name="花窗短墙04" parent="街坊" instance=ExtResource("court")]
-position = Vector3(16.51, -2.62, -6.15)
-scale = Vector3(0.82, 0.82, 0.82)
 
 [node name="沿街瓦屋05" parent="街坊" instance=ExtResource("house")]
 position = Vector3(21.86, -2.62, -8.42)
@@ -143,18 +195,12 @@ scale = Vector3(0.82, 0.95, 0.8)
 position = Vector3(25.76, -2.62, -6.15)
 scale = Vector3(0.82, 0.82, 0.82)
 
-[node name="沿街瓦屋06" parent="街坊" instance=ExtResource("shop")]
-position = Vector3(29.71, -2.62, -8)
-scale = Vector3(1.1, 0.88, 1)
 
 [node name="庭树06" parent="街坊" instance=ExtResource("tree")]
 position = Vector3(33.23, -2.62, -7.9)
 rotation_degrees = Vector3(0, 189, 0)
 scale = Vector3(0.82, 0.83, 0.8)
 
-[node name="花窗短墙06" parent="街坊" instance=ExtResource("court")]
-position = Vector3(33.61, -2.62, -6.15)
-scale = Vector3(0.82, 0.82, 0.82)
 
 [node name="后排屋脊06" parent="街坊" instance=ExtResource("house")]
 position = Vector3(32.11, -2.62, -13.2)
@@ -180,22 +226,22 @@ scale = Vector3(0.96, 1.14, 1.08)
 [node name="岸边" type="Node3D" parent="."]
 
 [node name="岸边樟树1" parent="岸边" instance=ExtResource("tree")]
-position = Vector3(-10.28, -3.08, -0.42)
-rotation_degrees = Vector3(0, 1155, 0)
+position = Vector3(20.78, -3.08, 0.42)
+rotation_degrees = Vector3(0, -105, 0)
 scale = Vector3(0.92, 1, 0.91)
 
 [node name="石院侧墙1" parent="岸边" instance=ExtResource("court")]
-position = Vector3(-11.98, -3.08, -0.21)
-rotation_degrees = Vector3(0, 90, 0)
+position = Vector3(22.48, -3.08, 0.21)
+rotation_degrees = Vector3(0, -90, 0)
 scale = Vector3(0.96, 0.65, 0.82)
 
 [node name="岸边樟树2" parent="岸边" instance=ExtResource("tree")]
-position = Vector3(34.77, -3.08, -0.42)
+position = Vector3(22.44, -3.08, -10.17)
 rotation_degrees = Vector3(0, 1275, 0)
 scale = Vector3(0.92, 1, 0.91)
 
 [node name="石院侧墙2" parent="岸边" instance=ExtResource("court")]
-position = Vector3(33.07, -3.08, -0.21)
+position = Vector3(20.74, -3.08, -9.96)
 rotation_degrees = Vector3(0, 90, 0)
 scale = Vector3(0.96, 0.65, 0.82)
 
@@ -256,700 +302,668 @@ scale = Vector3(0.72, 0.53, 0.69)
 [node name="台地下砌石" type="Node3D" parent="."]
 
 [node name="入口平台基础" type="MeshInstance3D" parent="台地下砌石"]
-position = Vector3(-2.07, -1.81, 0)
-scale = Vector3(4.04, 2.54, 4.14)
-mesh = SubResource("jointBoxMesh")
+rotation_degrees = Vector3(0, -180, 0)
+position = Vector3(2.07, -1.81, 0)
+mesh = SubResource("Pier1")
 
 [node name="雨棚窄巷基础" type="MeshInstance3D" parent="台地下砌石"]
-position = Vector3(4.07, -1.81, 0)
-scale = Vector3(7.96, 2.54, 2.56)
-mesh = SubResource("jointBoxMesh")
+rotation_degrees = Vector3(0, -180, 0)
+position = Vector3(-4.07, -1.81, 0)
+mesh = SubResource("Pier2")
 
 [node name="查图前厅基础" type="MeshInstance3D" parent="台地下砌石"]
-position = Vector3(11.415, -1.81, 0.01)
-scale = Vector3(6.37, 2.54, 3.1)
-mesh = SubResource("jointBoxMesh")
+rotation_degrees = Vector3(0, 90, 0)
+position = Vector3(-9.73, -1.81, -4.875)
+mesh = SubResource("Pier3")
 
 [node name="便道近岸基础" type="MeshInstance3D" parent="台地下砌石"]
-position = Vector3(16.54, -1.81, -0.035)
-scale = Vector3(3.52, 2.54, 3.15)
-mesh = SubResource("jointBoxMesh")
+position = Vector3(-6.29, -1.81, -9.785)
+mesh = SubResource("Pier4")
 
 [node name="便道远岸基础" type="MeshInstance3D" parent="台地下砌石"]
-position = Vector3(23.145, -1.81, -0.035)
-scale = Vector3(2.37, 2.54, 3.15)
-mesh = SubResource("jointBoxMesh")
+position = Vector3(0.315, -1.81, -9.785)
+mesh = SubResource("Pier5")
 
 [node name="便道低位观察台基础" type="MeshInstance3D" parent="台地下砌石"]
-position = Vector3(16.91, -2.55, 2.48)
-scale = Vector3(4.02, 1.06, 1.7)
-mesh = SubResource("jointBoxMesh")
+position = Vector3(-5.92, -2.55, -7.27)
+mesh = SubResource("Pier6")
 
 [node name="出口平台基础" type="MeshInstance3D" parent="台地下砌石"]
-position = Vector3(26.48, -1.81, 0)
-scale = Vector3(4, 2.54, 4.12)
-mesh = SubResource("jointBoxMesh")
+position = Vector3(3.65, -1.81, -9.75)
+mesh = SubResource("Pier7")
 
 [node name="岸芦1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(-9.2735, -3.075, -5.13731)
+position = Vector3(-9.2735, -3.075, -14.88731)
 scale = Vector3(0.63305, 0.67587, 0.63305)
 rotation_degrees = Vector3(0, 112, 0)
 
 [node name="岸芦2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(-7.78762, -3.075, -5.25265)
+position = Vector3(-7.78762, -3.075, -15.00265)
 scale = Vector3(0.57881, 0.62646, 0.57881)
 rotation_degrees = Vector3(0, 147, 0)
 
 [node name="岸芦3" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(-5.16282, -3.075, -5.04099)
+position = Vector3(-5.16282, -3.075, -14.79099)
 scale = Vector3(0.53368, 0.42753, 0.53368)
 rotation_degrees = Vector3(0, 289, 0)
 
 [node name="岸芦4" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(-3.26179, -3.075, -4.95366)
+position = Vector3(-3.26179, -3.075, -14.70366)
 scale = Vector3(0.691, 0.67187, 0.691)
 rotation_degrees = Vector3(0, 46, 0)
 
 [node name="岸芦5" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(-0.66042, -3.075, -4.97765)
+position = Vector3(-0.66042, -3.075, -14.72765)
 scale = Vector3(0.60901, 0.63889, 0.60901)
 rotation_degrees = Vector3(0, 21, 0)
 
 [node name="岸芦6" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(1.58493, -3.075, -5.05853)
+position = Vector3(1.58493, -3.075, -14.80853)
 scale = Vector3(0.78949, 0.83521, 0.78949)
 rotation_degrees = Vector3(0, 84, 0)
 
 [node name="岸芦7" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(3.17704, -3.075, -5.11957)
+position = Vector3(3.17704, -3.075, -14.86957)
 scale = Vector3(0.50482, 0.44466, 0.50482)
 rotation_degrees = Vector3(0, 263, 0)
 
 [node name="岸芦8" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(5.40623, -3.075, -4.94877)
+position = Vector3(5.40623, -3.075, -14.69877)
 scale = Vector3(0.61458, 0.73236, 0.61458)
 rotation_degrees = Vector3(0, 162, 0)
 
 [node name="岸芦9" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(7.61853, -3.075, -5.16358)
+position = Vector3(7.61853, -3.075, -14.91358)
 scale = Vector3(0.53908, 0.68667, 0.53908)
 rotation_degrees = Vector3(0, 182, 0)
 
 [node name="岸芦10" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(9.82977, -3.075, -5.06715)
+position = Vector3(9.82977, -3.075, -14.81715)
 scale = Vector3(0.56753, 0.47096, 0.56753)
 rotation_degrees = Vector3(0, 291, 0)
 
 [node name="岸芦11" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(12.25145, -3.075, -5.09573)
+position = Vector3(12.25145, -3.075, -14.84573)
 scale = Vector3(0.5978, 0.66291, 0.5978)
 rotation_degrees = Vector3(0, 254, 0)
 
 [node name="岸芦12" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(14.50887, -3.075, -5.09033)
+position = Vector3(14.50887, -3.075, -14.84033)
 scale = Vector3(0.73928, 0.9105, 0.73928)
 rotation_degrees = Vector3(0, 151, 0)
 
 [node name="岸芦13" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(16.44587, -3.075, -5.07331)
+position = Vector3(16.44587, -3.075, -14.82331)
 scale = Vector3(0.75365, 0.86745, 0.75365)
 rotation_degrees = Vector3(0, 201, 0)
 
 [node name="岸芦14" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(19.07124, -3.075, -4.94513)
+position = Vector3(19.07124, -3.075, -14.69513)
 scale = Vector3(0.47938, 0.4972, 0.47938)
 rotation_degrees = Vector3(0, 77, 0)
 
 [node name="岸芦15" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(21.29326, -3.075, -5.19876)
+position = Vector3(21.29326, -3.075, -14.94876)
 scale = Vector3(0.87821, 0.89888, 0.87821)
 rotation_degrees = Vector3(0, 149, 0)
 
 [node name="岸芦16" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(23.45906, -3.075, -5.15993)
+position = Vector3(23.45906, -3.075, -14.90993)
 scale = Vector3(0.67939, 0.70761, 0.67939)
 rotation_degrees = Vector3(0, 278, 0)
 
 [node name="岸芦17" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(25.38928, -3.075, -5.10952)
+position = Vector3(25.38928, -3.075, -14.85952)
 scale = Vector3(0.51262, 0.58198, 0.51262)
 rotation_degrees = Vector3(0, 280, 0)
 
 [node name="岸芦18" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(28.0667, -3.075, -5.21913)
+position = Vector3(28.0667, -3.075, -14.96913)
 scale = Vector3(0.71639, 0.71686, 0.71639)
 rotation_degrees = Vector3(0, 37, 0)
 
 [node name="岸芦19" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(30.28509, -3.075, -5.18735)
+position = Vector3(30.28509, -3.075, -14.93735)
 scale = Vector3(0.72156, 0.91906, 0.72156)
 rotation_degrees = Vector3(0, 46, 0)
 
 [node name="岸芦20" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(32.46933, -3.075, -5.19487)
+position = Vector3(32.46933, -3.075, -14.94487)
 scale = Vector3(0.95327, 0.96472, 0.95327)
 rotation_degrees = Vector3(0, 269, 0)
 
 [node name="岸芦21" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(34.5222, -3.075, -5.04802)
+position = Vector3(34.5222, -3.075, -14.79802)
 scale = Vector3(0.99472, 1.15275, 0.99472)
 rotation_degrees = Vector3(0, 290, 0)
 
 [node name="岸芦22" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(36.35788, -3.075, -4.99112)
+position = Vector3(36.35788, -3.075, -14.74112)
 scale = Vector3(0.79534, 0.8612, 0.79534)
 rotation_degrees = Vector3(0, 85, 0)
 
-[node name="石板铺装" type="Node3D" parent="."]
-
-[node name="入口平台_1_1" type="Decal" parent="石板铺装"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.07, 0, 0)
-size = Vector3(4.22000, 0.038, 4.32000)
-texture_albedo = ExtResource("flags")
-texture_normal = ExtResource("flag_relief")
-upper_fade = 0.0
-lower_fade = 0.0
-normal_fade = 0.65
-
-[node name="雨棚窄巷_1_1" type="Decal" parent="石板铺装"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.035, 0, 0)
-size = Vector3(4.07000, 0.038, 2.74000)
-texture_albedo = ExtResource("flags")
-texture_normal = ExtResource("flag_relief")
-upper_fade = 0.0
-lower_fade = 0.0
-normal_fade = 0.65
-
-[node name="雨棚窄巷_2_1" type="Decal" parent="石板铺装"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.105, 0, 0)
-size = Vector3(4.07000, 0.038, 2.74000)
-texture_albedo = ExtResource("flags")
-texture_normal = ExtResource("flag_relief")
-upper_fade = 0.0
-lower_fade = 0.0
-normal_fade = 0.65
-
-[node name="查图前厅_1_1" type="Decal" parent="石板铺装"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.415, 0, 0.01)
-size = Vector3(6.55000, 0.038, 3.28000)
-texture_albedo = ExtResource("flags")
-texture_normal = ExtResource("flag_relief")
-upper_fade = 0.0
-lower_fade = 0.0
-normal_fade = 0.65
-
-[node name="便道近岸_1_1" type="Decal" parent="石板铺装"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.54, 0, -0.035)
-size = Vector3(3.70000, 0.038, 3.33000)
-texture_albedo = ExtResource("flags")
-texture_normal = ExtResource("flag_relief")
-upper_fade = 0.0
-lower_fade = 0.0
-normal_fade = 0.65
-
-[node name="便道远岸_1_1" type="Decal" parent="石板铺装"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.145, 0, -0.035)
-size = Vector3(2.55000, 0.038, 3.33000)
-texture_albedo = ExtResource("flags")
-texture_normal = ExtResource("flag_relief")
-upper_fade = 0.0
-lower_fade = 0.0
-normal_fade = 0.65
-
-[node name="便道低位观察台_1_1" type="Decal" parent="石板铺装"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.91, -1.48, 2.48)
-size = Vector3(4.20000, 0.038, 1.88000)
-texture_albedo = ExtResource("flags")
-texture_normal = ExtResource("flag_relief")
-upper_fade = 0.0
-lower_fade = 0.0
-normal_fade = 0.65
-
-[node name="出口平台_1_1" type="Decal" parent="石板铺装"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.48, 0, 0)
-size = Vector3(4.18000, 0.038, 4.30000)
-texture_albedo = ExtResource("flags")
-texture_normal = ExtResource("flag_relief")
-upper_fade = 0.0
-lower_fade = 0.0
-normal_fade = 0.65
-
 [node name="林下植被1_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(-6.235, -3.080, 6.887)
+position = Vector3(-6.235, -3.08, 6.887)
 rotation_degrees = Vector3(0, 0, 0)
 scale = Vector3(0.650, 0.520, 0.650)
 
 [node name="林下植被1_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(-8.605, -3.080, 7.339)
+position = Vector3(-8.605, -3.08, 7.339)
 rotation_degrees = Vector3(0, 53, 0)
 scale = Vector3(0.395, 0.316, 0.395)
 
 [node name="林下植被1_3" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(-6.692, -3.080, 5.792)
+position = Vector3(-6.692, -3.08, 5.792)
 rotation_degrees = Vector3(0, 106, 0)
 scale = Vector3(0.421, 0.337, 0.421)
 
 [node name="林下植被1_4" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(-6.814, -3.080, 7.654)
+position = Vector3(-6.814, -3.08, 7.654)
 rotation_degrees = Vector3(0, 159, 0)
 scale = Vector3(0.641, 0.513, 0.641)
 
 [node name="林下植被1_5" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(-7.793, -3.080, 5.599)
+position = Vector3(-7.793, -3.08, 5.599)
 rotation_degrees = Vector3(0, 212, 0)
 scale = Vector3(0.471, 0.377, 0.471)
 
 [node name="林下植被1_6" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(-6.574, -3.080, 6.659)
+position = Vector3(-6.574, -3.08, 6.659)
 rotation_degrees = Vector3(0, 265, 0)
 scale = Vector3(0.533, 0.427, 0.533)
 
 [node name="林下植被2_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(5.291, -3.080, 8.366)
+position = Vector3(5.291, -3.08, 8.366)
 rotation_degrees = Vector3(0, 0, 0)
 scale = Vector3(0.697, 0.557, 0.697)
 
 [node name="林下植被2_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(3.481, -3.080, 7.940)
+position = Vector3(3.481, -3.08, 7.94)
 rotation_degrees = Vector3(0, 53, 0)
 scale = Vector3(0.496, 0.397, 0.496)
 
 [node name="林下植被2_3" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(4.574, -3.080, 7.426)
+position = Vector3(4.574, -3.08, 7.426)
 rotation_degrees = Vector3(0, 106, 0)
 scale = Vector3(0.535, 0.428, 0.535)
 
 [node name="林下植被2_4" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(4.011, -3.080, 8.514)
+position = Vector3(4.011, -3.08, 8.514)
 rotation_degrees = Vector3(0, 159, 0)
 scale = Vector3(0.541, 0.433, 0.541)
 
 [node name="林下植被2_5" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(3.421, -3.080, 7.329)
+position = Vector3(3.421, -3.08, 7.329)
 rotation_degrees = Vector3(0, 212, 0)
 scale = Vector3(0.475, 0.380, 0.475)
 
 [node name="林下植被2_6" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(5.477, -3.080, 7.544)
+position = Vector3(5.477, -3.08, 7.544)
 rotation_degrees = Vector3(0, 265, 0)
 scale = Vector3(0.511, 0.409, 0.511)
 
 [node name="林下植被3_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(15.721, -3.080, 9.180)
+position = Vector3(15.721, -3.08, 9.18)
 rotation_degrees = Vector3(0, 0, 0)
 scale = Vector3(0.626, 0.501, 0.626)
 
 [node name="林下植被3_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(13.502, -3.080, 9.154)
+position = Vector3(13.502, -3.08, 9.154)
 rotation_degrees = Vector3(0, 53, 0)
 scale = Vector3(0.578, 0.463, 0.578)
 
 [node name="林下植被3_3" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(15.597, -3.080, 8.041)
+position = Vector3(15.597, -3.08, 8.041)
 rotation_degrees = Vector3(0, 106, 0)
 scale = Vector3(0.391, 0.313, 0.391)
 
 [node name="林下植被3_4" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(15.229, -3.080, 9.528)
+position = Vector3(15.229, -3.08, 9.528)
 rotation_degrees = Vector3(0, 159, 0)
 scale = Vector3(0.646, 0.517, 0.646)
 
 [node name="林下植被3_5" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(14.212, -3.080, 7.956)
+position = Vector3(14.212, -3.08, 7.956)
 rotation_degrees = Vector3(0, 212, 0)
 scale = Vector3(0.430, 0.344, 0.430)
 
 [node name="林下植被3_6" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(15.889, -3.080, 8.686)
+position = Vector3(15.889, -3.08, 8.686)
 rotation_degrees = Vector3(0, 265, 0)
 scale = Vector3(0.648, 0.518, 0.648)
 
 [node name="林下植被4_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(27.051, -3.080, 7.028)
+position = Vector3(27.051, -3.08, 7.028)
 rotation_degrees = Vector3(0, 0, 0)
 scale = Vector3(0.367, 0.293, 0.367)
 
 [node name="林下植被4_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(24.831, -3.080, 6.652)
+position = Vector3(24.831, -3.08, 6.652)
 rotation_degrees = Vector3(0, 53, 0)
 scale = Vector3(0.402, 0.322, 0.402)
 
 [node name="林下植被4_3" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(26.387, -3.080, 6.199)
+position = Vector3(26.387, -3.08, 6.199)
 rotation_degrees = Vector3(0, 106, 0)
 scale = Vector3(0.462, 0.369, 0.462)
 
 [node name="林下植被4_4" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(25.927, -3.080, 7.304)
+position = Vector3(25.927, -3.08, 7.304)
 rotation_degrees = Vector3(0, 159, 0)
 scale = Vector3(0.417, 0.334, 0.417)
 
 [node name="林下植被4_5" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(25.300, -3.080, 5.272)
+position = Vector3(25.3, -3.08, 5.272)
 rotation_degrees = Vector3(0, 212, 0)
 scale = Vector3(0.382, 0.305, 0.382)
 
 [node name="林下植被4_6" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(26.620, -3.080, 6.379)
+position = Vector3(26.62, -3.08, 6.379)
 rotation_degrees = Vector3(0, 265, 0)
 scale = Vector3(0.638, 0.510, 0.638)
 
 [node name="林下植被5_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(37.436, -3.080, 7.830)
+position = Vector3(37.436, -3.08, 7.83)
 rotation_degrees = Vector3(0, 0, 0)
 scale = Vector3(0.565, 0.452, 0.565)
 
 [node name="林下植被5_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(35.635, -3.080, 8.752)
+position = Vector3(35.635, -3.08, 8.752)
 rotation_degrees = Vector3(0, 53, 0)
 scale = Vector3(0.690, 0.552, 0.690)
 
 [node name="林下植被5_3" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(37.114, -3.080, 7.354)
+position = Vector3(37.114, -3.08, 7.354)
 rotation_degrees = Vector3(0, 106, 0)
 scale = Vector3(0.632, 0.505, 0.632)
 
 [node name="林下植被5_4" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(36.785, -3.080, 8.859)
+position = Vector3(36.785, -3.08, 8.859)
 rotation_degrees = Vector3(0, 159, 0)
 scale = Vector3(0.651, 0.521, 0.651)
 
 [node name="林下植被5_5" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(36.624, -3.080, 7.226)
+position = Vector3(36.624, -3.08, 7.226)
 rotation_degrees = Vector3(0, 212, 0)
 scale = Vector3(0.373, 0.298, 0.373)
 
 [node name="林下植被5_6" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(37.763, -3.080, 7.396)
+position = Vector3(37.763, -3.08, 7.396)
 rotation_degrees = Vector3(0, 265, 0)
 scale = Vector3(0.439, 0.351, 0.439)
 
-[node name="盆景枝叶1" parent="岸边" instance=ExtResource("tree")]
-position = Vector3(-3.420, 0.370, -1.480)
-rotation_degrees = Vector3(0, 182.90, 0)
-scale = Vector3(0.480, 0.343, 0.460)
-
-[node name="盆景枝叶2" parent="岸边" instance=ExtResource("tree")]
-position = Vector3(27.790, 0.370, -1.510)
-rotation_degrees = Vector3(0, 116.26, 0)
-scale = Vector3(0.480, 0.343, 0.460)
-
 [node name="树池岩石1_1" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(-11.180, -3.080, 0.300)
-rotation_degrees = Vector3(0, 145.00, 0)
+position = Vector3(21.68, -3.08, -0.3)
+rotation_degrees = Vector3(0, -35, 0)
 scale = Vector3(0.982, 0.834, 0.982)
 
 [node name="树下莎草1_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(-11.540, -3.080, 0.410)
-rotation_degrees = Vector3(0, 39.00, 0)
+position = Vector3(22.04, -3.08, -0.41)
+rotation_degrees = Vector3(0, -141, 0)
 scale = Vector3(0.785, 0.766, 0.785)
 
 [node name="树池岩石1_2" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(-9.130, -3.080, -0.110)
-rotation_degrees = Vector3(0, 295.00, 0)
+position = Vector3(19.63, -3.08, 0.11)
+rotation_degrees = Vector3(0, 115, 0)
 scale = Vector3(0.905, 0.769, 0.905)
 
 [node name="树下莎草1_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(-9.490, -3.080, 0.000)
-rotation_degrees = Vector3(0, 200.00, 0)
+position = Vector3(19.99, -3.08, 0)
+rotation_degrees = Vector3(0, 20, 0)
 scale = Vector3(0.724, 0.706, 0.724)
 
 [node name="树池岩石1_3" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(-9.920, -3.080, -0.900)
-rotation_degrees = Vector3(0, 139.00, 0)
+position = Vector3(20.42, -3.08, 0.9)
+rotation_degrees = Vector3(0, -41, 0)
 scale = Vector3(0.947, 0.805, 0.947)
 
 [node name="树下莎草1_3" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(-10.280, -3.080, -0.790)
-rotation_degrees = Vector3(0, 247.00, 0)
+position = Vector3(20.78, -3.08, 0.79)
+rotation_degrees = Vector3(0, 67, 0)
 scale = Vector3(0.758, 0.739, 0.758)
 
 [node name="树池岩石2_1" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(33.870, -3.080, 0.300)
+position = Vector3(21.54, -3.08, -9.45)
 rotation_degrees = Vector3(0, 126.00, 0)
 scale = Vector3(0.834, 0.709, 0.834)
 
 [node name="树下莎草2_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(33.510, -3.080, 0.410)
+position = Vector3(21.18, -3.08, -9.34)
 rotation_degrees = Vector3(0, 0.00, 0)
 scale = Vector3(0.667, 0.651, 0.667)
 
 [node name="树池岩石2_2" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(35.920, -3.080, -0.110)
+position = Vector3(23.59, -3.08, -9.86)
 rotation_degrees = Vector3(0, 258.00, 0)
 scale = Vector3(1.078, 0.916, 1.078)
 
 [node name="树下莎草2_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(35.560, -3.080, 0.000)
+position = Vector3(23.23, -3.08, -9.75)
 rotation_degrees = Vector3(0, 349.00, 0)
 scale = Vector3(0.862, 0.841, 0.862)
 
 [node name="树池岩石2_3" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(35.130, -3.080, -0.900)
+position = Vector3(22.8, -3.08, -10.65)
 rotation_degrees = Vector3(0, 301.00, 0)
 scale = Vector3(0.877, 0.745, 0.877)
 
 [node name="树下莎草2_3" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(34.770, -3.080, -0.790)
+position = Vector3(22.44, -3.08, -10.54)
 rotation_degrees = Vector3(0, 5.00, 0)
 scale = Vector3(0.701, 0.684, 0.701)
 
 [node name="坡脚卧石1" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(-6.160, -3.090, 6.080)
+position = Vector3(-6.16, -3.09, 6.08)
 rotation_degrees = Vector3(0, 54.00, 0)
 scale = Vector3(1.430, 1.120, 1.000)
 
 [node name="坡脚卧石2" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(4.840, -3.090, 7.080)
+position = Vector3(4.84, -3.09, 7.08)
 rotation_degrees = Vector3(0, 62.00, 0)
 scale = Vector3(1.430, 1.120, 1.000)
 
 [node name="坡脚卧石3" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(15.840, -3.090, 8.080)
+position = Vector3(15.84, -3.09, 8.08)
 rotation_degrees = Vector3(0, 110.00, 0)
 scale = Vector3(1.430, 1.120, 1.000)
 
 [node name="坡脚卧石4" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(26.840, -3.090, 6.080)
+position = Vector3(26.84, -3.09, 6.08)
 rotation_degrees = Vector3(0, 125.00, 0)
 scale = Vector3(1.430, 1.120, 1.000)
 
 [node name="坡脚卧石5" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(37.840, -3.090, 7.080)
+position = Vector3(37.84, -3.09, 7.08)
 rotation_degrees = Vector3(0, 95.00, 0)
 scale = Vector3(1.430, 1.120, 1.000)
 
 [node name="水线乱石1" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(-8.574, -3.150, -5.047)
+position = Vector3(-8.574, -3.15, -14.797)
 rotation_degrees = Vector3(0, 213.00, 0)
 scale = Vector3(1.200, 0.780, 0.840)
 
 [node name="水线乱石4" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(-2.562, -3.150, -4.864)
+position = Vector3(-2.562, -3.15, -14.614)
 rotation_degrees = Vector3(0, 86.00, 0)
 scale = Vector3(1.200, 0.780, 0.840)
 
 [node name="水线乱石7" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(3.877, -3.150, -5.030)
+position = Vector3(3.877, -3.15, -14.78)
 rotation_degrees = Vector3(0, 264.00, 0)
 scale = Vector3(1.200, 0.780, 0.840)
 
 [node name="水线乱石10" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(10.530, -3.150, -4.977)
+position = Vector3(10.53, -3.15, -14.727)
 rotation_degrees = Vector3(0, 327.00, 0)
 scale = Vector3(1.200, 0.780, 0.840)
 
 [node name="水线乱石13" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(17.146, -3.150, -4.983)
+position = Vector3(17.146, -3.15, -14.733)
 rotation_degrees = Vector3(0, 67.00, 0)
 scale = Vector3(1.200, 0.780, 0.840)
 
 [node name="水线乱石16" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(24.159, -3.150, -5.070)
+position = Vector3(24.159, -3.15, -14.82)
 rotation_degrees = Vector3(0, 117.00, 0)
 scale = Vector3(1.200, 0.780, 0.840)
 
 [node name="水线乱石19" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(30.985, -3.150, -5.097)
+position = Vector3(30.985, -3.15, -14.847)
 rotation_degrees = Vector3(0, 208.00, 0)
 scale = Vector3(1.200, 0.780, 0.840)
 
 [node name="水线乱石22" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(37.058, -3.150, -4.901)
+position = Vector3(37.058, -3.15, -14.651)
 rotation_degrees = Vector3(0, 258.00, 0)
 scale = Vector3(1.200, 0.780, 0.840)
 
 [node name="近岸叠石1" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(-6.000, -3.175, 3.714)
-rotation_degrees = Vector3(0, 93.00, 0)
+position = Vector3(6, -3.175, -3.714)
+rotation_degrees = Vector3(0, -87, 0)
 scale = Vector3(1.076, 0.753, 1.076)
 
 [node name="坡草1_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(-6.069, -3.080, 3.464)
-rotation_degrees = Vector3(0, 294.00, 0)
+position = Vector3(6.069, -3.08, -3.464)
+rotation_degrees = Vector3(0, 114, 0)
 scale = Vector3(0.699, 0.581, 0.774)
 
 [node name="坡草1_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(-5.654, -3.080, 4.010)
-rotation_degrees = Vector3(0, 56.00, 0)
+position = Vector3(5.654, -3.08, -4.01)
+rotation_degrees = Vector3(0, -124, 0)
 scale = Vector3(0.699, 0.581, 0.774)
 
 [node name="近岸叠石2" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(-3.000, -3.175, 4.289)
-rotation_degrees = Vector3(0, 286.00, 0)
+position = Vector3(3, -3.175, -4.289)
+rotation_degrees = Vector3(0, 106, 0)
 scale = Vector3(0.771, 0.540, 0.771)
 
 [node name="坡草2_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(-2.404, -3.080, 4.308)
-rotation_degrees = Vector3(0, 300.00, 0)
+position = Vector3(2.404, -3.08, -4.308)
+rotation_degrees = Vector3(0, 120, 0)
 scale = Vector3(0.501, 0.417, 0.555)
 
 [node name="坡草2_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(-3.298, -3.080, 4.176)
-rotation_degrees = Vector3(0, 143.00, 0)
+position = Vector3(3.298, -3.08, -4.176)
+rotation_degrees = Vector3(0, -37, 0)
 scale = Vector3(0.501, 0.417, 0.555)
 
 [node name="近岸叠石3" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(0.000, -3.175, 4.841)
-rotation_degrees = Vector3(0, 42.00, 0)
+position = Vector3(0, -3.175, -4.841)
+rotation_degrees = Vector3(0, -138, 0)
 scale = Vector3(0.682, 0.478, 0.682)
 
 [node name="坡草3_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(0.323, -3.080, 4.666)
-rotation_degrees = Vector3(0, 74.00, 0)
+position = Vector3(-0.323, -3.08, -4.666)
+rotation_degrees = Vector3(0, -106, 0)
 scale = Vector3(0.443, 0.368, 0.491)
 
 [node name="坡草3_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(0.364, -3.080, 4.970)
-rotation_degrees = Vector3(0, 42.00, 0)
+position = Vector3(-0.364, -3.08, -4.97)
+rotation_degrees = Vector3(0, -138, 0)
 scale = Vector3(0.443, 0.368, 0.491)
 
 [node name="近岸叠石4" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(3.000, -3.175, 3.714)
-rotation_degrees = Vector3(0, 69.00, 0)
+position = Vector3(-3, -3.175, -3.714)
+rotation_degrees = Vector3(0, -111, 0)
 scale = Vector3(0.695, 0.487, 0.695)
 
 [node name="坡草4_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(3.156, -3.080, 3.763)
-rotation_degrees = Vector3(0, 33.00, 0)
+position = Vector3(-3.156, -3.08, -3.763)
+rotation_degrees = Vector3(0, -147, 0)
 scale = Vector3(0.452, 0.376, 0.501)
 
 [node name="坡草4_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(2.462, -3.080, 3.602)
-rotation_degrees = Vector3(0, 241.00, 0)
+position = Vector3(-2.462, -3.08, -3.602)
+rotation_degrees = Vector3(0, 61, 0)
 scale = Vector3(0.452, 0.376, 0.501)
 
 [node name="近岸叠石5" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(6.000, -3.175, 3.924)
-rotation_degrees = Vector3(0, 256.00, 0)
+position = Vector3(-6, -3.175, -3.924)
+rotation_degrees = Vector3(0, 76, 0)
 scale = Vector3(0.901, 0.630, 0.901)
 
 [node name="坡草5_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(5.891, -3.080, 3.934)
-rotation_degrees = Vector3(0, 223.00, 0)
+position = Vector3(-5.891, -3.08, -3.934)
+rotation_degrees = Vector3(0, 43, 0)
 scale = Vector3(0.585, 0.486, 0.648)
 
 [node name="坡草5_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(6.128, -3.080, 4.157)
-rotation_degrees = Vector3(0, 53.00, 0)
+position = Vector3(-6.128, -3.08, -4.157)
+rotation_degrees = Vector3(0, -127, 0)
 scale = Vector3(0.585, 0.486, 0.648)
 
 [node name="近岸叠石6" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(9.000, -3.175, 3.733)
-rotation_degrees = Vector3(0, 18.00, 0)
+position = Vector3(-6.007, -3.175, -2.46)
+rotation_degrees = Vector3(0, 108, 0)
 scale = Vector3(0.642, 0.450, 0.642)
 
 [node name="坡草6_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(9.226, -3.080, 3.572)
-rotation_degrees = Vector3(0, 239.00, 0)
+position = Vector3(-6.168, -3.08, -2.686)
+rotation_degrees = Vector3(0, -31, 0)
 scale = Vector3(0.418, 0.347, 0.463)
 
 [node name="坡草6_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(8.645, -3.080, 3.772)
-rotation_degrees = Vector3(0, 224.00, 0)
+position = Vector3(-5.968, -3.08, -2.105)
+rotation_degrees = Vector3(0, -46, 0)
 scale = Vector3(0.418, 0.347, 0.463)
 
 [node name="近岸叠石7" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(12.000, -3.175, 4.909)
-rotation_degrees = Vector3(0, 15.00, 0)
+position = Vector3(-4.831, -3.175, -5.46)
+rotation_degrees = Vector3(0, 105, 0)
 scale = Vector3(0.805, 0.563, 0.805)
 
 [node name="坡草7_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(12.574, -3.080, 4.712)
-rotation_degrees = Vector3(0, 143.00, 0)
+position = Vector3(-5.028, -3.08, -6.034)
+rotation_degrees = Vector3(0, -127, 0)
 scale = Vector3(0.523, 0.435, 0.579)
 
 [node name="坡草7_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(12.369, -3.080, 4.700)
-rotation_degrees = Vector3(0, 30.00, 0)
+position = Vector3(-5.04, -3.08, -5.829)
+rotation_degrees = Vector3(0, 120, 0)
 scale = Vector3(0.523, 0.435, 0.579)
 
 [node name="近岸叠石8" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(15.000, -3.175, 3.612)
+position = Vector3(-7.83, -3.175, -6.138)
 rotation_degrees = Vector3(0, 256.00, 0)
 scale = Vector3(0.894, 0.626, 0.894)
 
 [node name="坡草8_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(14.714, -3.080, 3.233)
+position = Vector3(-8.116, -3.08, -6.517)
 rotation_degrees = Vector3(0, 148.00, 0)
 scale = Vector3(0.581, 0.483, 0.644)
 
 [node name="坡草8_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(14.917, -3.080, 3.739)
+position = Vector3(-7.913, -3.08, -6.011)
 rotation_degrees = Vector3(0, 206.00, 0)
 scale = Vector3(0.581, 0.483, 0.644)
 
 [node name="近岸叠石9" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(18.000, -3.175, 4.139)
+position = Vector3(-4.83, -3.175, -5.611)
 rotation_degrees = Vector3(0, 250.00, 0)
 scale = Vector3(0.510, 0.357, 0.510)
 
 [node name="坡草9_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(18.166, -3.080, 4.522)
+position = Vector3(-4.664, -3.08, -5.228)
 rotation_degrees = Vector3(0, 279.00, 0)
 scale = Vector3(0.332, 0.275, 0.367)
 
 [node name="坡草9_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(18.404, -3.080, 3.791)
+position = Vector3(-4.426, -3.08, -5.959)
 rotation_degrees = Vector3(0, 162.00, 0)
 scale = Vector3(0.332, 0.275, 0.367)
 
 [node name="近岸叠石10" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(21.000, -3.175, 4.327)
+position = Vector3(-1.83, -3.175, -5.423)
 rotation_degrees = Vector3(0, 109.00, 0)
 scale = Vector3(0.996, 0.697, 0.996)
 
 [node name="坡草10_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(21.597, -3.080, 4.402)
+position = Vector3(-1.233, -3.08, -5.348)
 rotation_degrees = Vector3(0, 336.00, 0)
 scale = Vector3(0.647, 0.538, 0.717)
 
 [node name="坡草10_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(21.095, -3.080, 4.307)
+position = Vector3(-1.735, -3.08, -5.443)
 rotation_degrees = Vector3(0, 151.00, 0)
 scale = Vector3(0.647, 0.538, 0.717)
 
 [node name="近岸叠石11" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(24.000, -3.175, 3.925)
+position = Vector3(1.17, -3.175, -5.825)
 rotation_degrees = Vector3(0, 335.00, 0)
 scale = Vector3(0.983, 0.688, 0.983)
 
 [node name="坡草11_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(24.524, -3.080, 3.694)
+position = Vector3(1.694, -3.08, -6.056)
 rotation_degrees = Vector3(0, 42.00, 0)
 scale = Vector3(0.639, 0.531, 0.708)
 
 [node name="坡草11_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(24.241, -3.080, 4.221)
+position = Vector3(1.411, -3.08, -5.529)
 rotation_degrees = Vector3(0, 8.00, 0)
 scale = Vector3(0.639, 0.531, 0.708)
 
 [node name="近岸叠石12" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(27.000, -3.175, 3.716)
+position = Vector3(4.17, -3.175, -6.034)
 rotation_degrees = Vector3(0, 55.00, 0)
 scale = Vector3(0.987, 0.691, 0.987)
 
 [node name="坡草12_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(27.197, -3.080, 3.996)
+position = Vector3(4.367, -3.08, -5.754)
 rotation_degrees = Vector3(0, 173.00, 0)
 scale = Vector3(0.642, 0.533, 0.711)
 
 [node name="坡草12_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(26.804, -3.080, 3.552)
+position = Vector3(3.974, -3.08, -6.198)
 rotation_degrees = Vector3(0, 142.00, 0)
 scale = Vector3(0.642, 0.533, 0.711)
 
 [node name="近岸叠石13" parent="岸边" instance=ExtResource("stone_group")]
-position = Vector3(30.000, -3.175, 4.543)
+position = Vector3(7.17, -3.175, -5.207)
 rotation_degrees = Vector3(0, 229.00, 0)
 scale = Vector3(0.521, 0.365, 0.521)
 
 [node name="坡草13_1" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(29.920, -3.080, 4.604)
+position = Vector3(7.09, -3.08, -5.146)
 rotation_degrees = Vector3(0, 222.00, 0)
 scale = Vector3(0.339, 0.281, 0.375)
 
 [node name="坡草13_2" parent="岸边" instance=ExtResource("reeds")]
-position = Vector3(29.489, -3.080, 4.219)
+position = Vector3(6.659, -3.08, -5.531)
 rotation_degrees = Vector3(0, 196.00, 0)
 scale = Vector3(0.339, 0.281, 0.375)
+
+[node name="小青瓦台门02" parent="街坊" instance=ExtResource("place_courtyard_taimen")]
+position = Vector3(-5.84, -2.62, -7.55)
+rotation_degrees = Vector3(0, 11, 0)
+scale = Vector3(1.14, 1.14, 1.14)
+
+[node name="小青瓦台门03" parent="街坊" instance=ExtResource("place_courtyard_taimen")]
+position = Vector3(2.96, -2.62, -8.09)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1.14, 1.14, 1.14)
+
+[node name="临街账簿架04" parent="街坊/战时河街" instance=ExtResource("place_folio_shop")]
+position = Vector3(12.61, -2.62, -7.67)
+rotation_degrees = Vector3(0, -9, 0)
+scale = Vector3(1.14, 1.14, 1.14)
+
+[node name="临街账簿架06" parent="街坊/战时河街" instance=ExtResource("place_folio_shop")]
+position = Vector3(29.71, -2.62, -7.55)
+rotation_degrees = Vector3(0, 11, 0)
+scale = Vector3(1.14, 1.14, 1.14)
+
+[node name="跨浃石梁桥" parent="岸边" instance=ExtResource("place_canal_beam_bridge")]
+position = Vector3(-0.34, -2.987, -14.5)
+rotation_degrees = Vector3(0, 1, 0)
+scale = Vector3(0.99, 0.99, 0.99)
+
+[node name="弧篷河船" parent="岸边" instance=ExtResource("place_covered_skiff")]
+position = Vector3(-5.28, -3.025, -14.5)
+scale = Vector3(0.72, 0.72, 0.72)
+
+
+[node name="下院畦田" parent="岸边" instance=ExtResource("place_kitchen_garden")]
+position = Vector3(-3.65, -3.077, -4.64)
+rotation_degrees = Vector3(0, 176, 0)
+scale = Vector3(0.94, 0.94, 0.94)
+
+[node name="临街账簿架04旧址" parent="街坊/今日河街" instance=ExtResource("era_conserved_bay")]
+position = Vector3(12.61, -2.62, -7.67)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="临街账簿架04周转货担" parent="街坊/战时河街" instance=ExtResource("era_watch_stores")]
+position = Vector3(14.65, -2.62, -6.72)
+rotation_degrees = Vector3(0, 8, 0)
+scale = Vector3(0.84, 0.84, 0.84)
+
+[node name="临街账簿架06旧址" parent="街坊/今日河街" instance=ExtResource("era_conserved_bay")]
+position = Vector3(29.71, -2.62, -7.55)
+rotation_degrees = Vector3(0, -7, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="内庭菜畦" parent="岸边" instance=ExtResource("place_kitchen_garden")]
+position = Vector3(-4.15, -3.08, -4.7)
+rotation_degrees = Vector3(0, 8, 0)
+scale = Vector3(0.78, 0.78, 0.78)
+
+[node name="地被与野石" parent="." instance=ExtResource("meadow_plot")]

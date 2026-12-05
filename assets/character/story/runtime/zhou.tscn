@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/character/story/runtime/npc.tscn" id="npc"]
+
+[node name="ZhouCheng" instance=ExtResource("npc")]
+art_scale = 0.426
+foot_offset = Vector2(-3.4, 2.5)
+costume = "zhou_cheng"

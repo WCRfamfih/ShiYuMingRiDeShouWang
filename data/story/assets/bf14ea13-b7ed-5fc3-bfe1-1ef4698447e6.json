@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "bf14ea13-b7ed-5fc3-bfe1-1ef4698447e6",
+  "kind": "prop",
+  "name": "传声号角（过去）",
+  "preview": "",
+  "resource": "assets/fort/stage/props/signal_horn_past.tscn",
+  "description": "沈砚桌上的传声号角，与现代号角具有相同纹样。"
+}

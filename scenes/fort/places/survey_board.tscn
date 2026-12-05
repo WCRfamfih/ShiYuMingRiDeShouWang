@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/survey_board_0.res" id="1_kbrqo"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/survey_board_1.res" id="2_f731b"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/survey_board_2.res" id="3_vewa4"]
+
+[node name="survey_board" type="Node3D" unique_id=534112242]
+metadata/regional_source = "https://www.wzmuseum.cn/Art/Art_96/Art_96_4206.aspx"
+metadata/art_interpretation = "剧情道具示意图，以两渠十浃与石桥为形制依据。渠桥位置为美术设计。"
+
+[node name="Map frame" type="MeshInstance3D" parent="." unique_id=1985860048]
+mesh = ExtResource("1_kbrqo")
+
+[node name="Coastal survey scroll" type="MeshInstance3D" parent="." unique_id=302652213]
+mesh = ExtResource("2_f731b")
+
+[node name="Ink contour and watercourse" type="MeshInstance3D" parent="." unique_id=2102759955]
+mesh = ExtResource("3_vewa4")

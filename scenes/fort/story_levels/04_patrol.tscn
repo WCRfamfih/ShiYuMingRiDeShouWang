@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/story_level.gd" id="1"]
+
+[node name="Story04" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+screenplay_path = "res://data/story/screenplays/f1537a6b-54b9-4442-b2c2-c8fbddc6c077.json"
+departure_prompt = "去西仓找图"
+after_puzzle = 5
+default_view = "res://scenes/fort/story_sets/patrol_store.tscn"
+scene_views = Dictionary[String, String](
+{
+	"35a63128-cc6e-5c6d-a63a-fe0b1247255a": "res://scenes/fort/story_sets/patrol_store.tscn",
+	"275b87a6-5959-5bf9-a43f-15ee56508c48": "res://scenes/fort/story_sets/watch_room.tscn"
+}
+)
+cue_shots = Dictionary[String, Dictionary](
+{
+	"6360efe4-f862-50a7-9002-ffd74bc323a3": {
+		"prompt": "核对更鼓与烽燧",
+		"framing": "Clues"
+	},
+	"2fcc876a-59ad-5a2e-a267-1bea81bd0f5a": {
+		"reward": "巡防设施被破坏的痕迹",
+		"prompt": "记下发现"
+	},
+	"a3c4da4c-e1c9-530f-aefa-645f1355e503": {
+		"left": "res://scenes/fort/story_sets/watch_room.tscn",
+		"right": "",
+		"hold": 0.9
+	},
+	"19d04269-4861-5b6c-8dbd-2bc7aee3e896": {
+		"left": "res://assets/fort/story_art/gazetteer_placeholder.png",
+		"hold": 0.9
+	},
+	"ceb49d1d-bb9e-5694-93e5-b386ca503ae7": {
+		"caption": "舆图暂藏西仓",
+		"prompt": "比对史书记载"
+	},
+	"7f0086da-60e8-5406-a585-2ba6cb01dd25": {
+		"reward": "舆图暂藏西仓",
+		"prompt": "记下线索"
+	},
+	"5d244c46-7f3a-5f6f-8681-207fd6f10e5a": {
+		"left": "res://scenes/fort/story_sets/patrol_store.tscn",
+		"hold": 1,
+		"framing": "WestStore"
+	},
+	"d3cfc255-d581-5b99-88ff-b806af19248c": {
+		"actor_leaves": "周成"
+	}
+}
+)

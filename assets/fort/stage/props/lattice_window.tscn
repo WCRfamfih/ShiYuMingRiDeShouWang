@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/stage/static_mesh_batch.gd" id="batch"]
 [ext_resource type="Material" path="res://assets/fort/stage/surfaces/lacquer.tres" id="wood"]
 
 [ext_resource type="Texture2D" path="res://assets/materials/normals/paper_fibre_normal.png" id="normal_paper_fibre"]
@@ -21,6 +22,7 @@ size = Vector3(1,1,1)
 material = ExtResource("wood")
 
 [node name="朱漆槛窗" type="Node3D"]
+script = ExtResource("batch")
 
 [node name="窗心" type="MeshInstance3D" parent="."]
 mesh = SubResource("panel")

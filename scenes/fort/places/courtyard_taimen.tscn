@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/courtyard_taimen_0.res" id="1_244tb"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/courtyard_taimen_1.res" id="2_robuo"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/courtyard_taimen_2.res" id="3_t0wlr"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/courtyard_taimen_3.res" id="4_drbgj"]
+
+[node name="courtyard_taimen" type="Node3D" unique_id=1493345538]
+metadata/regional_source = "温州博物馆《永昌堡》 https://www.wzmuseum.cn/Art/Art_96/Art_96_4206.aspx"
+metadata/art_interpretation = "取材于永昌堡宅院台门、双坡小青瓦硬山和简洁木作。开间、尺度为关卡设计。"
+
+[node name="Stone plinths and flagged doorstep" type="MeshInstance3D" groups=["fort_preserved_surface"] parent="." unique_id=1821400704]
+mesh = ExtResource("1_244tb")
+
+[node name="Timber doorway and side panels" type="MeshInstance3D" groups=["fort_preserved_surface"] parent="." unique_id=256170294]
+mesh = ExtResource("2_robuo")
+
+[node name="Flush gable ends" type="MeshInstance3D" groups=["fort_preserved_surface"] parent="." unique_id=518808520]
+mesh = ExtResource("3_t0wlr")
+
+[node name="Two pitches of small grey tile" type="MeshInstance3D" groups=["fort_preserved_surface"] parent="." unique_id=2142563366]
+mesh = ExtResource("4_drbgj")

@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/fort/places/places.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/materials/drybrush.png" id="brush"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/brush = ExtResource("brush")
+shader_parameter/dyed_fabric = false
+shader_parameter/lantern_silk = true

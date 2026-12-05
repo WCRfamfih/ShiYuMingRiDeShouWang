@@ -4,7 +4,13 @@
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/paint_values.tres" id="paint_values"]
+[ext_resource type="PackedScene" path="res://assets/materials/world_contours.tscn" id="contours"]
+
 [sub_resource type="Environment" id="StationEnvironment"]
+adjustment_enabled = true
+adjustment_saturation = 1.10
+adjustment_color_correction = ExtResource("paint_values")
 background_mode = 1
 background_color = Color(0.035, 0.062, 0.09, 1)
 ambient_light_source = 2
@@ -682,3 +688,5 @@ text = "再玩一次"
 unique_name_in_owner = true
 layout_mode = 2
 text = "返回白盒"
+
+[node name="WorldContours" parent="Environment" instance=ExtResource("contours")]

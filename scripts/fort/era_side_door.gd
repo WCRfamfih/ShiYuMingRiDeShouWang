@@ -23,5 +23,6 @@ func open_door() -> void:
 	if opened:
 		return
 	opened = true
+	get_node("/root/GameSfx").play(preload("res://assets/audio/sfx/开门.ogg"), -6.0)
 	past_blocker.set_deferred("disabled", true)
 	create_tween().tween_property(hinge, "rotation:y", PI * 0.5, 0.32).set_trans(Tween.TRANS_SINE)

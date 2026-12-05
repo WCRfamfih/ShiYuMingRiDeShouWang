@@ -9,6 +9,7 @@ const MODERN_TIME_LAB := "res://scenes/fort/playtest.tscn"
 const FORT_PROLOGUE := "res://scenes/fort/stage/prologue.tscn"
 const DUAL_ERA_COURTYARD := "res://scenes/fort/dual_era/playtest.tscn"
 const FORT_CAMPAIGN := "res://scenes/fort/campaign/playtest.tscn"
+const FORT_STORY := "res://scenes/fort/story_campaign.tscn"
 const PUZZLE_RETURN_STATE := &"whitebox_before_future_time_puzzle"
 
 @onready var past_player: CharacterBody3D = $PastPlayer
@@ -47,6 +48,7 @@ func _ready() -> void:
 	modern_lab_button.pressed.connect(_enter_future_scene.bind(MODERN_TIME_LAB))
 	prologue_button.pressed.connect(_enter_scene.bind(FORT_PROLOGUE))
 	courtyard_button.pressed.connect(_enter_scene.bind(DUAL_ERA_COURTYARD))
+	debug_panel.get_node("%FortStory").pressed.connect(_enter_scene.bind(FORT_STORY))
 	if campaign_button:
 		campaign_button.pressed.connect(_enter_scene.bind(FORT_CAMPAIGN))
 	var tree := get_tree()
@@ -64,6 +66,7 @@ func _ready() -> void:
 func _switch_era() -> void:
 	if dialogue_active:
 		return
+	get_node("/root/GameSfx").play(preload("res://assets/audio/sfx/切换时代.ogg"), -10.0)
 	era = Era.FUTURE if era == Era.PAST else Era.PAST
 	_refresh_world()
 

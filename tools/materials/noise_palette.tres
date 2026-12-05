@@ -1,0 +1,494 @@
+[gd_resource type="Resource" format=3]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0"]
+frequency = 0.16
+
+[sub_resource type="Gradient" id="Gradient_1"]
+colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
+
+[sub_resource type="NoiseTexture2D" id="equipment_grain"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_0")
+color_ramp = SubResource("Gradient_1")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3"]
+seed = 254587024
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_4"]
+colors = PackedColorArray(0.43529412, 0.30980393, 0.2509804, 1, 0.6509804, 0.45882353, 0.3647059, 1)
+
+[sub_resource type="NoiseTexture2D" id="brick_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_3")
+color_ramp = SubResource("Gradient_4")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="brick_normal"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_3")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_7"]
+seed = 263966953
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_8"]
+colors = PackedColorArray(0.27058825, 0.30588236, 0.28627452, 1, 0.4117647, 0.44313726, 0.41568628, 1)
+
+[sub_resource type="NoiseTexture2D" id="joint_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_7")
+color_ramp = SubResource("Gradient_8")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="joint_normal"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_7")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_11"]
+seed = 274826446
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_12"]
+colors = PackedColorArray(0.49411765, 0.5176471, 0.48235294, 1, 0.64705884, 0.6509804, 0.59607846, 1)
+
+[sub_resource type="NoiseTexture2D" id="stone_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_11")
+color_ramp = SubResource("Gradient_12")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="stone_normal"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_11")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_15"]
+seed = -1078810439
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_16"]
+colors = PackedColorArray(0.6156863, 0.60784316, 0.54509807, 1, 0.74509805, 0.7294118, 0.63529414, 1)
+
+[sub_resource type="NoiseTexture2D" id="cut_stone_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_15")
+color_ramp = SubResource("Gradient_16")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="cut_stone_normal"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_15")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_19"]
+seed = 2090760307
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_20"]
+colors = PackedColorArray(0.14117648, 0.18431373, 0.19607843, 1, 0.22745098, 0.29411766, 0.29803923, 1)
+
+[sub_resource type="NoiseTexture2D" id="tile_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_19")
+color_ramp = SubResource("Gradient_20")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="tile_normal"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_19")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_23"]
+seed = 527526747
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_24"]
+colors = PackedColorArray(0.20392157, 0.27058825, 0.2901961, 1, 0.29411766, 0.3764706, 0.38431373, 1)
+
+[sub_resource type="NoiseTexture2D" id="tile_lit_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_23")
+color_ramp = SubResource("Gradient_24")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_26"]
+seed = 273233008
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_27"]
+colors = PackedColorArray(0.34509805, 0.39607844, 0.3764706, 1, 0.43137255, 0.4862745, 0.45882353, 1)
+
+[sub_resource type="NoiseTexture2D" id="ridge_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_26")
+color_ramp = SubResource("Gradient_27")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_29"]
+seed = 2090874750
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_30"]
+colors = PackedColorArray(0.33333334, 0.20784314, 0.17254902, 1, 0.5254902, 0.34901962, 0.28627452, 1)
+
+[sub_resource type="NoiseTexture2D" id="wood_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_29")
+color_ramp = SubResource("Gradient_30")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_32"]
+seed = 2090975993
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_33"]
+colors = PackedColorArray(0.6039216, 0.64705884, 0.627451, 1, 0.7019608, 0.7411765, 0.6901961, 1)
+
+[sub_resource type="NoiseTexture2D" id="zinc_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_32")
+color_ramp = SubResource("Gradient_33")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_35"]
+seed = 260292831
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_36"]
+colors = PackedColorArray(0.20784314, 0.2901961, 0.2784314, 1, 0.3254902, 0.41960785, 0.39607844, 1)
+
+[sub_resource type="NoiseTexture2D" id="glass_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_35")
+color_ramp = SubResource("Gradient_36")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_38"]
+seed = 267176888
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_39"]
+colors = PackedColorArray(0.2627451, 0.34117648, 0.3529412, 1, 0.34901962, 0.44313726, 0.45882353, 1)
+
+[sub_resource type="NoiseTexture2D" id="metal_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_38")
+color_ramp = SubResource("Gradient_39")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_41"]
+seed = 255564415
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_42"]
+colors = PackedColorArray(0.6784314, 0.52156866, 0.32941177, 1, 0.8, 0.6431373, 0.4509804, 1)
+
+[sub_resource type="NoiseTexture2D" id="cloth_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_41")
+color_ramp = SubResource("Gradient_42")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_44"]
+seed = -1270634208
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_45"]
+colors = PackedColorArray(0.7019608, 0.6784314, 0.5647059, 1, 0.9411765, 0.8901961, 0.7882353, 1)
+
+[sub_resource type="NoiseTexture2D" id="plaster_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_44")
+color_ramp = SubResource("Gradient_45")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="infill_plaster_normal"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_44")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_48"]
+seed = 505343560
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_49"]
+colors = PackedColorArray(0.5411765, 0.3529412, 0.21176471, 1, 0.77254903, 0.5882353, 0.38039216, 1)
+
+[sub_resource type="NoiseTexture2D" id="timber_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_48")
+color_ramp = SubResource("Gradient_49")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="timber_normal"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_48")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_52"]
+seed = 2090695099
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_53"]
+colors = PackedColorArray(0.5411765, 0.4627451, 0.28235295, 1, 0.7490196, 0.64705884, 0.44313726, 1)
+
+[sub_resource type="NoiseTexture2D" id="rope_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_52")
+color_ramp = SubResource("Gradient_53")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_55"]
+seed = 2090515527
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_56"]
+colors = PackedColorArray(0.20392157, 0.30588236, 0.22352941, 1, 0.3764706, 0.47058824, 0.34509805, 1)
+
+[sub_resource type="NoiseTexture2D" id="moss_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_55")
+color_ramp = SubResource("Gradient_56")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_58"]
+seed = 2090468093
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_59"]
+colors = PackedColorArray(0.22745098, 0.35686275, 0.27450982, 1, 0.39607844, 0.5019608, 0.40784314, 1)
+
+[sub_resource type="NoiseTexture2D" id="leaf_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_58")
+color_ramp = SubResource("Gradient_59")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_61"]
+seed = 339645962
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_62"]
+colors = PackedColorArray(0.5294118, 0.5176471, 0.46666667, 1, 0.74509805, 0.7137255, 0.6313726, 1)
+
+[sub_resource type="NoiseTexture2D" id="paving_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_61")
+color_ramp = SubResource("Gradient_62")
+seamless = true
+
+[sub_resource type="NoiseTexture2D" id="paving_normal"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_61")
+seamless = true
+as_normal_map = true
+bump_strength = 0.28
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_65"]
+seed = 193504576
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_66"]
+colors = PackedColorArray(0.44313726, 0.24313726, 0.2, 1, 0.6039216, 0.3372549, 0.27058825, 1)
+
+[sub_resource type="NoiseTexture2D" id="red_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_65")
+color_ramp = SubResource("Gradient_66")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_68"]
+seed = 2090166448
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_69"]
+colors = PackedColorArray(0.24313726, 0.6392157, 0.6039216, 1, 0.41568628, 0.83137256, 0.7529412, 1)
+
+[sub_resource type="NoiseTexture2D" id="cyan_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_68")
+color_ramp = SubResource("Gradient_69")
+seamless = true
+
+[sub_resource type="Gradient" id="Gradient_71"]
+colors = PackedColorArray(0.32, 0.4, 0.43, 1, 0.5, 0.59, 0.61, 1)
+
+[sub_resource type="NoiseTexture2D" id="infill_plaster_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_44")
+color_ramp = SubResource("Gradient_71")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_73"]
+seed = 270586685
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_74"]
+colors = PackedColorArray(0.7882353, 0.6862745, 0.5019608, 1, 0.92941177, 0.8745098, 0.7254902, 1)
+
+[sub_resource type="NoiseTexture2D" id="paper_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_73")
+color_ramp = SubResource("Gradient_74")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_76"]
+seed = 466005475
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_77"]
+colors = PackedColorArray(0.7176471, 0.47058824, 0.15686275, 1, 0.8509804, 0.6, 0.21176471, 1)
+
+[sub_resource type="NoiseTexture2D" id="signal_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_76")
+color_ramp = SubResource("Gradient_77")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_79"]
+seed = 2090730812
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_80"]
+colors = PackedColorArray(0.28627452, 0.30588236, 0.25490198, 1, 0.4117647, 0.45490196, 0.39215687, 1)
+
+[sub_resource type="NoiseTexture2D" id="soil_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_79")
+color_ramp = SubResource("Gradient_80")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_82"]
+seed = 274811044
+frequency = 0.09
+fractal_octaves = 4
+
+[sub_resource type="Gradient" id="Gradient_83"]
+colors = PackedColorArray(0.46666667, 0.36862746, 0.23921569, 1, 0.6039216, 0.47843137, 0.31764707, 1)
+
+[sub_resource type="NoiseTexture2D" id="stain_color"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_82")
+color_ramp = SubResource("Gradient_83")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_85"]
+seed = 379
+frequency = 0.019
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="sunset_clouds"]
+noise = SubResource("FastNoiseLite_85")
+seamless = true
+
+[resource]
+metadata/equipment_grain = SubResource("equipment_grain")
+metadata/brick_color = SubResource("brick_color")
+metadata/brick_normal = SubResource("brick_normal")
+metadata/joint_color = SubResource("joint_color")
+metadata/joint_normal = SubResource("joint_normal")
+metadata/stone_color = SubResource("stone_color")
+metadata/stone_normal = SubResource("stone_normal")
+metadata/cut_stone_color = SubResource("cut_stone_color")
+metadata/cut_stone_normal = SubResource("cut_stone_normal")
+metadata/tile_color = SubResource("tile_color")
+metadata/tile_normal = SubResource("tile_normal")
+metadata/tile_lit_color = SubResource("tile_lit_color")
+metadata/ridge_color = SubResource("ridge_color")
+metadata/wood_color = SubResource("wood_color")
+metadata/zinc_color = SubResource("zinc_color")
+metadata/glass_color = SubResource("glass_color")
+metadata/metal_color = SubResource("metal_color")
+metadata/cloth_color = SubResource("cloth_color")
+metadata/plaster_color = SubResource("plaster_color")
+metadata/infill_plaster_normal = SubResource("infill_plaster_normal")
+metadata/timber_color = SubResource("timber_color")
+metadata/timber_normal = SubResource("timber_normal")
+metadata/rope_color = SubResource("rope_color")
+metadata/moss_color = SubResource("moss_color")
+metadata/leaf_color = SubResource("leaf_color")
+metadata/paving_color = SubResource("paving_color")
+metadata/paving_normal = SubResource("paving_normal")
+metadata/red_color = SubResource("red_color")
+metadata/cyan_color = SubResource("cyan_color")
+metadata/infill_plaster_color = SubResource("infill_plaster_color")
+metadata/paper_color = SubResource("paper_color")
+metadata/signal_color = SubResource("signal_color")
+metadata/soil_color = SubResource("soil_color")
+metadata/stain_color = SubResource("stain_color")
+metadata/sunset_clouds = SubResource("sunset_clouds")

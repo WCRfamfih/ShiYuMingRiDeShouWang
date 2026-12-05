@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b",
+  "kind": "character",
+  "name": "林知微",
+  "description": "林知微的手绘 2D 骨骼角色。",
+  "resource": "assets/character/story/runtime/lin.tscn",
+  "preview": "assets/character/story/runtime/lin_preview.png"
+}

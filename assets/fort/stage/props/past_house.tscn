@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Script" path="res://scripts/stage/static_mesh_batch.gd" id="batch"]
 [ext_resource type="Material" path="res://assets/fort/materials/stone.tres" id="1_3sa3k"]
 [ext_resource type="Material" path="res://assets/fort/materials/plaster.tres" id="2_nq7wq"]
 [ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="3_x0br7"]
@@ -77,6 +78,7 @@ size = Vector3(4.51, 0.12, 0.15)
 size = Vector3(3.89, 2.48, 3.04)
 
 [node name="古民居叠瓦屋" type="Node3D" unique_id=276675056]
+script = ExtResource("batch")
 
 [node name="石基" type="MeshInstance3D" parent="." unique_id=669038854]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)

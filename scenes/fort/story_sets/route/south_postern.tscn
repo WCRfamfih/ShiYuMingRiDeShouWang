@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/story_sets/route/south_postern_0.res" id="1_ny0lk"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/story_sets/route/south_postern_1.res" id="2_v1yg8"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/story_sets/route/south_postern_2.res" id="3_6ti34"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/story_sets/route/south_postern_3.res" id="4_gvvb0"]
+
+[node name="south_postern" type="Node3D" unique_id=1158825282]
+
+[node name="Old granite bed" type="MeshInstance3D" parent="." unique_id=50666392]
+mesh = ExtResource("1_ny0lk")
+
+[node name="Lime render" type="MeshInstance3D" parent="." unique_id=1316908943]
+mesh = ExtResource("2_v1yg8")
+
+[node name="Timber doorway and side panels" type="MeshInstance3D" parent="." unique_id=1921235507]
+mesh = ExtResource("3_6ti34")
+
+[node name="Weather hood" type="MeshInstance3D" parent="." unique_id=565067723]
+mesh = ExtResource("4_gvvb0")

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/watch_shelter_0.res" id="1_gqvdk"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/watch_shelter_1.res" id="2_l8kx4"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/watch_shelter_2.res" id="3_s0of7"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/watch_shelter_3.res" id="4_pxvd2"]
+
+[node name="watch_shelter" type="Node3D" unique_id=633596764]
+
+[node name="Shelter frame" type="MeshInstance3D" parent="." unique_id=886602063]
+mesh = ExtResource("1_gqvdk")
+
+[node name="Weather hood" type="MeshInstance3D" parent="." unique_id=299437095]
+mesh = ExtResource("2_l8kx4")
+
+[node name="Rain capes and woven hats" type="MeshInstance3D" parent="." unique_id=857472426]
+mesh = ExtResource("3_s0of7")
+
+[node name="Travel chest" type="MeshInstance3D" parent="." unique_id=347734262]
+mesh = ExtResource("4_pxvd2")

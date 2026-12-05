@@ -1,29 +1,27 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/fort/mechanisms/boarding_apron.tscn" id="apron"]
+[ext_resource type="Script" path="res://scripts/fort/basin_water.gd" id="basin_water"]
+[ext_resource type="PackedScene" path="res://scenes/fort/mechanisms/canal_banks.tscn" id="banks"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/baked/cut_stone_color.res" id="baked_cut_stone_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/cut_stone_normal.res" id="baked_cut_stone_normal"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/metal_color.res" id="baked_metal_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/timber_color.res" id="baked_timber_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/timber_normal.res" id="baked_timber_normal"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/rope_color.res" id="baked_rope_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/cyan_color.res" id="baked_cyan_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/signal_color.res" id="baked_signal_color"]
+
 [ext_resource type="Script" path="res://scripts/fort/timeline_object.gd" id="1_rgoy8"]
 [ext_resource type="Material" path="res://assets/fort/stage/surfaces/painted_current.tres" id="current"]
 
 [ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="normal_brushed_metal"]
 [ext_resource type="Texture2D" path="res://assets/materials/normals/laid_cord_normal.png" id="normal_laid_cord"]
 
-[sub_resource type="Gradient" id="Gradient_wkyym"]
-colors = PackedColorArray(0.24313726, 0.6392157, 0.6039216, 1, 0.41568628, 0.83137256, 0.7529412, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_gueel"]
-seed = 2090166448
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2bfyf"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_gueel")
-color_ramp = SubResource("Gradient_wkyym")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uypfx"]
 resource_name = "cyan"
-albedo_texture = SubResource("NoiseTexture2D_2bfyf")
+albedo_texture = ExtResource("baked_cyan_color")
 roughness = 0.5
 emission_enabled = true
 emission = Color(0.41568628, 0.83137256, 0.7529412, 1)
@@ -37,94 +35,47 @@ outer_radius = 0.282
 rings = 20
 ring_segments = 8
 
-[sub_resource type="BoxMesh" id="BoxMesh_bc88i"]
-size = Vector3(8.08, 0.15, 6.34)
-
-[sub_resource type="Gradient" id="Gradient_wydyy"]
-colors = PackedColorArray(0.5411765, 0.3529412, 0.21176471, 1, 0.77254903, 0.5882353, 0.38039216, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_kolor"]
-seed = 505343560
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_r464g"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_kolor")
-color_ramp = SubResource("Gradient_wydyy")
-seamless = true
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dxshd"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_kolor")
-seamless = true
-as_normal_map = true
-bump_strength = 0.28
+[sub_resource type="PlaneMesh" id="WaterSurface"]
+size = Vector2(7.19, 5.73)
+center_offset = Vector3(0, 0.5, 0)
+subdivide_width = 22
+subdivide_depth = 18
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xcjrc"]
 resource_name = "timber"
-albedo_texture = SubResource("NoiseTexture2D_r464g")
+albedo_texture = ExtResource("baked_timber_color")
 roughness = 0.81
 normal_enabled = true
 normal_scale = 0.65
-normal_texture = SubResource("NoiseTexture2D_dxshd")
+normal_texture = ExtResource("baked_timber_normal")
 uv1_scale = Vector3(1.8, 1.8, 1.8)
 uv1_triplanar = true
 uv1_world_triplanar = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_rgoy8"]
-size = Vector3(0.26683822, 0.164, 2.07)
-
-[sub_resource type="BoxMesh" id="BoxMesh_jo215"]
-size = Vector3(0.26683822, 0.164, 2.07)
-
 [sub_resource type="BoxMesh" id="BoxMesh_f7cgx"]
-size = Vector3(0.26683822, 0.164, 2.07)
+size = Vector3(0.225, 0.164, 2.07)
 
 [sub_resource type="BoxMesh" id="BoxMesh_w8q5o"]
-size = Vector3(0.26683822, 0.164, 2.07)
+size = Vector3(0.225, 0.164, 2.07)
 
 [sub_resource type="BoxMesh" id="BoxMesh_kaeny"]
-size = Vector3(0.26683822, 0.164, 2.07)
+size = Vector3(0.225, 0.164, 2.07)
 
 [sub_resource type="BoxMesh" id="BoxMesh_7hra1"]
-size = Vector3(0.26683822, 0.164, 2.07)
+size = Vector3(0.225, 0.164, 2.07)
 
 [sub_resource type="BoxMesh" id="BoxMesh_o0vrf"]
-size = Vector3(0.26683822, 0.164, 2.07)
+size = Vector3(0.225, 0.164, 2.07)
 
 [sub_resource type="BoxMesh" id="BoxMesh_7u8rw"]
-size = Vector3(0.26683822, 0.164, 2.07)
-
-[sub_resource type="BoxMesh" id="BoxMesh_j363s"]
-size = Vector3(0.26683822, 0.164, 2.07)
-
-[sub_resource type="BoxMesh" id="BoxMesh_sam4b"]
-size = Vector3(0.26683822, 0.164, 2.07)
+size = Vector3(0.225, 0.164, 2.07)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wmnh5"]
-size = Vector3(2.88, 0.272, 2.07)
-
-[sub_resource type="Gradient" id="Gradient_kfv7u"]
-colors = PackedColorArray(0.2627451, 0.34117648, 0.3529412, 1, 0.34901962, 0.44313726, 0.45882353, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_fxj8t"]
-seed = 267176888
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_b7acs"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_fxj8t")
-color_ramp = SubResource("Gradient_kfv7u")
-seamless = true
+size = Vector3(1.4, 0.272, 2.07)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rcl4t"]
 resource_name = "metal"
-albedo_texture = SubResource("NoiseTexture2D_b7acs")
+albedo_texture = ExtResource("baked_metal_color")
 metallic = 0.35
 roughness = 0.45
 uv1_scale = Vector3(1.7, 1.7, 1.7)
@@ -135,26 +86,11 @@ normal_scale = 0.31
 normal_texture = ExtResource("normal_brushed_metal")
 
 [sub_resource type="BoxMesh" id="BoxMesh_yl2jd"]
-size = Vector3(2.6683822, 0.35, 0.36)
-
-[sub_resource type="Gradient" id="Gradient_54vl1"]
-colors = PackedColorArray(0.7176471, 0.47058824, 0.15686275, 1, 0.8509804, 0.6, 0.21176471, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_ayua2"]
-seed = 466005475
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_rpscc"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_ayua2")
-color_ramp = SubResource("Gradient_54vl1")
-seamless = true
+size = Vector3(1.32, 0.35, 0.36)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7u8rw"]
 resource_name = "signal"
-albedo_texture = SubResource("NoiseTexture2D_rpscc")
+albedo_texture = ExtResource("baked_signal_color")
 roughness = 0.68
 uv1_scale = Vector3(1.2, 1.2, 1.2)
 uv1_triplanar = true
@@ -163,24 +99,9 @@ uv1_world_triplanar = true
 [sub_resource type="BoxMesh" id="BoxMesh_h4fx3"]
 size = Vector3(0.14044118, 0.36, 0.36)
 
-[sub_resource type="Gradient" id="Gradient_aewro"]
-colors = PackedColorArray(0.5411765, 0.4627451, 0.28235295, 1, 0.7490196, 0.64705884, 0.44313726, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_nxrhy"]
-seed = 2090695099
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_k3idx"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_nxrhy")
-color_ramp = SubResource("Gradient_aewro")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ftsqh"]
 resource_name = "rope"
-albedo_texture = SubResource("NoiseTexture2D_k3idx")
+albedo_texture = ExtResource("baked_rope_color")
 roughness = 0.94
 uv1_scale = Vector3(3.5, 3.5, 3.5)
 uv1_triplanar = true
@@ -190,16 +111,16 @@ normal_scale = 0.6
 normal_texture = ExtResource("normal_laid_cord")
 
 [sub_resource type="BoxMesh" id="BoxMesh_3832x"]
-size = Vector3(0.037, 2.4717648, 0.037)
+size = Vector3(0.037, 1.27, 0.037)
 
 [sub_resource type="BoxMesh" id="BoxMesh_fu60g"]
-size = Vector3(2.6683822, 0.35, 0.36)
+size = Vector3(1.32, 0.35, 0.36)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ieifc"]
 size = Vector3(0.14044118, 0.36, 0.36)
 
 [sub_resource type="BoxMesh" id="BoxMesh_eg2oq"]
-size = Vector3(0.037, 2.4717648, 0.037)
+size = Vector3(0.037, 1.27, 0.037)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h4fx3"]
 size = Vector3(0.62, 1, 2.36)
@@ -207,37 +128,14 @@ size = Vector3(0.62, 1, 2.36)
 [sub_resource type="BoxMesh" id="BoxMesh_wmnh5"]
 size = Vector3(0.28, 2.95, 0.12)
 
-[sub_resource type="Gradient" id="Gradient_nuurw"]
-colors = PackedColorArray(0.6156863, 0.60784316, 0.54509807, 1, 0.74509805, 0.7294118, 0.63529414, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_sr615"]
-seed = -1078810439
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0lenk"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_sr615")
-color_ramp = SubResource("Gradient_nuurw")
-seamless = true
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_u37jo"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_sr615")
-seamless = true
-as_normal_map = true
-bump_strength = 0.28
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yh0t0"]
 resource_name = "cut_stone"
 albedo_color = Color(0.86, 0.88, 0.86, 1)
-albedo_texture = SubResource("NoiseTexture2D_0lenk")
+albedo_texture = ExtResource("baked_cut_stone_color")
 roughness = 0.88
 normal_enabled = true
 normal_scale = 0.65
-normal_texture = SubResource("NoiseTexture2D_u37jo")
+normal_texture = ExtResource("baked_cut_stone_normal")
 uv1_scale = Vector3(2.5, 2.5, 2.5)
 uv1_triplanar = true
 uv1_world_triplanar = true
@@ -262,7 +160,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 71.4, 98.7, 138.6, 222.6, 262.5, 306.6, 420),
 "transitions": PackedFloat32Array(1, -1.42, 1, 1, -1.42, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0.52, -2.395, 0.7), Vector3(0.52, -2.395, 0.7), Vector3(0.52, -1.65, 0.7), Vector3(0.52, -0.495, 0.7), Vector3(0.52, -0.495, 0.7), Vector3(0.52, -1.22, 0.7), Vector3(0.52, -2.315, 0.7), Vector3(0.52, -2.315, 0.7)]
+"values": [Vector3(0.075, -2.985000, 0.395), Vector3(0.075, -2.985000, 0.395), Vector3(0.075, -2.612500, 0.395), Vector3(0.075, -2.035000, 0.395), Vector3(0.075, -2.035000, 0.395), Vector3(0.075, -2.397500, 0.395), Vector3(0.075, -2.945000, 0.395), Vector3(0.075, -2.945000, 0.395)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -301,6 +199,41 @@ tracks/3/keys = {
 "values": [Vector3(3.67, -1.8000001, 2.765), Vector3(3.67, -1.8000001, 2.765), Vector3(3.67, -0.2, 2.765), Vector3(3.67, -0.2, 2.765)]
 }
 
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("连续历史/水面:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 71.4, 98.7, 138.6, 222.6, 262.5, 306.6, 420),
+"transitions": PackedFloat32Array(1, -1.42, 1, 1, -1.42, 1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1.330000, 1), Vector3(1, 1.330000, 1), Vector3(1, 2.075000, 1), Vector3(1, 3.230000, 1), Vector3(1, 3.230000, 1), Vector3(1, 2.505000, 1), Vector3(1, 1.410000, 1), Vector3(1, 1.410000, 1)]
+}
+
+tracks/5/type = "value"
+tracks/5/path = NodePath("连续历史/近岸搭板/Leaf:rotation:z")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 133.5, 138.6, 222.6, 230.6, 420),
+"transitions": PackedFloat32Array(1, -1.6, 1, -1.6, 1, 1),
+"update": 0,
+"values": [1.46, 1.46, 0.0, 0.0, 1.46, 1.46]
+}
+
+tracks/6/type = "value"
+tracks/6/path = NodePath("连续历史/远岸搭板/Leaf:rotation:z")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 133.5, 138.6, 222.6, 230.6, 420),
+"transitions": PackedFloat32Array(1, -1.6, 1, -1.6, 1, 1),
+"update": 0,
+"values": [1.46, 1.46, 0.0, 0.0, 1.46, 1.46]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jo215"]
 _data = {
 &"history": SubResource("Animation_rgoy8")
@@ -319,6 +252,8 @@ history_animation = NodePath("历史动画")
 preview_offset = Vector3(0.52, -0.84, 0.62)
 interaction_offset = Vector3(0.48, 0, -3.62)
 interaction_marker = NodePath("观察点")
+
+[node name="蓄水石岸" parent="." instance=ExtResource("banks")]
 
 [node name="观察点" type="Marker3D" parent="." unique_id=1982277730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0, -3.62)
@@ -349,67 +284,52 @@ process_mode = 4
 
 [node name="连续历史" type="Node3D" parent="." unique_id=552858475]
 
-[node name="水面" type="MeshInstance3D" parent="连续历史" unique_id=1816076172]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, -2.315, 0.7)
+[node name="水面" type="MeshInstance3D" parent="连续历史" unique_id=1816076172 groups=["interaction_highlight_ignore"] node_paths=PackedStringArray("banks")]
+script = ExtResource("basin_water")
+banks = NodePath("../../蓄水石岸")
+low_level = -2.32
+sill_level = -2.01
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, -2.945, 0.395)
+scale = Vector3(1, 1.41, 1)
 material_override = ExtResource("current")
 instance_shader_parameters/perimeter_wash = 0.0
-instance_shader_parameters/mesh_span = Vector2(8.08, 6.34)
-instance_shader_parameters/float_a = Vector4(-2.5375, -2.15, 1.44, 1.035)
+instance_shader_parameters/mesh_span = Vector2(7.19, 5.73)
+instance_shader_parameters/float_a = Vector4(-2.0925, -1.845, 0.7, 1.035)
 cast_shadow = 0
-mesh = SubResource("BoxMesh_bc88i")
+mesh = SubResource("WaterSurface")
 
 [node name="浮台" type="Node3D" parent="连续历史" unique_id=1752152687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0175, -1.82, -1.45)
 
-[node name="浮台木板" type="MeshInstance3D" parent="连续历史/浮台" unique_id=2099512005]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.28925, -0.082, 0)
-material_override = SubResource("StandardMaterial3D_xcjrc")
-mesh = SubResource("BoxMesh_rgoy8")
-
-[node name="浮台木板2" type="MeshInstance3D" parent="连续历史/浮台" unique_id=1060877600]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.00275, -0.082, 0)
-material_override = SubResource("StandardMaterial3D_xcjrc")
-mesh = SubResource("BoxMesh_jo215")
-
 [node name="浮台木板3" type="MeshInstance3D" parent="连续历史/浮台" unique_id=1023225071]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.71625, -0.082, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5875, -0.082, 0)
 material_override = SubResource("StandardMaterial3D_xcjrc")
 mesh = SubResource("BoxMesh_f7cgx")
 
 [node name="浮台木板4" type="MeshInstance3D" parent="连续历史/浮台" unique_id=2104099018]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42975, -0.082, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3525, -0.082, 0)
 material_override = SubResource("StandardMaterial3D_xcjrc")
 mesh = SubResource("BoxMesh_w8q5o")
 
 [node name="浮台木板5" type="MeshInstance3D" parent="连续历史/浮台" unique_id=1359015008]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14325, -0.082, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1175, -0.082, 0)
 material_override = SubResource("StandardMaterial3D_xcjrc")
 mesh = SubResource("BoxMesh_kaeny")
 
 [node name="浮台木板6" type="MeshInstance3D" parent="连续历史/浮台" unique_id=361996800]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14325, -0.082, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1175, -0.082, 0)
 material_override = SubResource("StandardMaterial3D_xcjrc")
 mesh = SubResource("BoxMesh_7hra1")
 
 [node name="浮台木板7" type="MeshInstance3D" parent="连续历史/浮台" unique_id=71246062]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42975, -0.082, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3525, -0.082, 0)
 material_override = SubResource("StandardMaterial3D_xcjrc")
 mesh = SubResource("BoxMesh_o0vrf")
 
 [node name="浮台木板8" type="MeshInstance3D" parent="连续历史/浮台" unique_id=268666506]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.71625, -0.082, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5875, -0.082, 0)
 material_override = SubResource("StandardMaterial3D_xcjrc")
 mesh = SubResource("BoxMesh_7u8rw")
-
-[node name="浮台木板9" type="MeshInstance3D" parent="连续历史/浮台" unique_id=1939082747]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.00275, -0.082, 0)
-material_override = SubResource("StandardMaterial3D_xcjrc")
-mesh = SubResource("BoxMesh_j363s")
-
-[node name="浮台木板10" type="MeshInstance3D" parent="连续历史/浮台" unique_id=1070444192]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28925, -0.082, 0)
-material_override = SubResource("StandardMaterial3D_xcjrc")
-mesh = SubResource("BoxMesh_sam4b")
 
 [node name="浮台承重面" type="StaticBody3D" parent="连续历史/浮台" unique_id=1561600460]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.136, 0)
@@ -423,7 +343,7 @@ material_override = SubResource("StandardMaterial3D_rcl4t")
 mesh = SubResource("BoxMesh_yl2jd")
 
 [node name="黄色浮筒端" type="MeshInstance3D" parent="连续历史/浮台" unique_id=610532867]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2920588, -0.24, -0.67)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.594, -0.24, -0.67)
 material_override = SubResource("StandardMaterial3D_7u8rw")
 mesh = SubResource("BoxMesh_h4fx3")
 
@@ -438,7 +358,7 @@ material_override = SubResource("StandardMaterial3D_rcl4t")
 mesh = SubResource("BoxMesh_fu60g")
 
 [node name="黄色浮筒端2" type="MeshInstance3D" parent="连续历史/浮台" unique_id=1671957134]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2920588, -0.24, 0.67)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.594, -0.24, 0.67)
 material_override = SubResource("StandardMaterial3D_7u8rw")
 mesh = SubResource("BoxMesh_ieifc")
 
@@ -522,6 +442,13 @@ mesh = SubResource("BoxMesh_d3a4h")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.67, -0.2, 2.765)
 material_override = SubResource("StandardMaterial3D_7u8rw")
 mesh = SubResource("BoxMesh_eb6pu")
+
+[node name="近岸搭板" parent="连续历史" instance=ExtResource("apron")]
+position = Vector3(-3.397, 0, -1.45)
+
+[node name="远岸搭板" parent="连续历史" instance=ExtResource("apron")]
+position = Vector3(-0.64, 0, -1.45)
+rotation_degrees = Vector3(0, 180, 0)
 
 [node name="历史动画" type="AnimationPlayer" parent="." unique_id=256403842]
 libraries/ = SubResource("AnimationLibrary_jo215")

@@ -1,0 +1,165 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/route/letter_impression.tscn" id="route_letter_impression"]
+
+[ext_resource type="Script" path="res://scripts/stage/preserved_site.gd" id="preserved_site"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/places/eras/heritage_panel.tscn" id="era_heritage_panel"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/places/courier_bundle.tscn" id="place_courier_bundle"]
+
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.tres" id="paver_mat"]
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.gd" id="paver_script"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/paper_color.res" id="paper_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/paper_fibre_normal.png" id="paper_fibre"]
+[ext_resource type="Material" path="res://assets/fort/stage/surfaces/granite.tres" id="stone"]
+[ext_resource type="PackedScene" path="res://assets/character/story/runtime/lin.tscn" id="lin"]
+[ext_resource type="PackedScene" path="res://scenes/fort/story_actor.tscn" id="actor"]
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/gate_banks.tscn" id="banks"]
+[ext_resource type="PackedScene" path="res://scenes/fort/stage/east_gate_set.tscn" id="gate"]
+[ext_resource type="Texture2D" path="res://assets/materials/paint_values.tres" id="paint_values"]
+
+[sub_resource type="Environment" id="Morning"]
+adjustment_enabled = true
+adjustment_saturation = 1.10
+adjustment_color_correction = ExtResource("paint_values")
+background_mode = 1
+background_color = Color(0.64, 0.77, 0.81, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.82, 0.93, 1)
+ambient_light_energy = 0.57
+tonemap_mode = 2
+tonemap_exposure = 0.93
+ssao_enabled = true
+ssao_radius = 0.62
+ssao_intensity = 1.35
+fog_enabled = true
+fog_mode = 1
+fog_depth_begin = 26.0
+fog_depth_end = 93.0
+fog_light_color = Color(0.72, 0.8, 0.82, 1)
+fog_density = 0.001
+
+[sub_resource type="BoxMesh" id="StepBase0Mesh"]
+size = Vector3(4.4, 0.18, 2.2)
+material = ExtResource("stone")
+
+[sub_resource type="PrimitiveMesh" id="StepStone0Mesh"]
+script = ExtResource("paver_script")
+material = ExtResource("paver_mat")
+footprint = Vector2(4.4, 2.2)
+pattern_seed = 44
+
+[sub_resource type="BoxMesh" id="StepBase1Mesh"]
+size = Vector3(4.4, 0.18, 1.7)
+material = ExtResource("stone")
+
+[sub_resource type="PrimitiveMesh" id="StepStone1Mesh"]
+script = ExtResource("paver_script")
+material = ExtResource("paver_mat")
+footprint = Vector2(4.4, 1.7)
+pattern_seed = 45
+
+[sub_resource type="BoxMesh" id="StepBase2Mesh"]
+size = Vector3(4.4, 0.18, 1.18)
+material = ExtResource("stone")
+
+[sub_resource type="PrimitiveMesh" id="StepStone2Mesh"]
+script = ExtResource("paver_script")
+material = ExtResource("paver_mat")
+footprint = Vector2(4.4, 1.18)
+pattern_seed = 46
+
+[sub_resource type="StandardMaterial3D" id="LetterPaper"]
+albedo_color = Color(0.88, 0.85, 0.78, 1)
+albedo_texture = ExtResource("paper_color")
+roughness = 0.9
+normal_enabled = true
+normal_scale = 0.31
+normal_texture = ExtResource("paper_fibre")
+uv1_scale = Vector3(1.2, 1.2, 1.2)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="PapersMesh"]
+size = Vector3(0.38, 0.036, 0.29)
+material = SubResource("LetterPaper")
+
+[node name="遗址石阶" type="Node3D"]
+script = ExtResource("preserved_site")
+
+[node name="Gate" parent="." instance=ExtResource("gate")]
+script = null
+
+[node name="环境" parent="Gate" index="0"]
+environment = SubResource("Morning")
+
+[node name="斜照" parent="Gate" index="1"]
+rotation_degrees = Vector3(-39, -48, 0)
+light_color = Color(1, 0.86, 0.68, 1)
+light_energy = 1.26
+
+[node name="云海与落日" parent="Gate" index="2"]
+visible = false
+
+[node name="城门两岸" parent="." instance=ExtResource("banks")]
+
+[node name="阶座0" type="MeshInstance3D" parent="."]
+position = Vector3(3.7, 0.02500000000000001, 2.08)
+mesh = SubResource("StepBase0Mesh")
+
+[node name="阶石0" type="MeshInstance3D" parent="."]
+position = Vector3(3.7, 0.1, 2.08)
+mesh = SubResource("StepStone0Mesh")
+
+[node name="阶座1" type="MeshInstance3D" parent="."]
+position = Vector3(3.7, 0.21499999999999997, 1.83)
+mesh = SubResource("StepBase1Mesh")
+
+[node name="阶石1" type="MeshInstance3D" parent="."]
+position = Vector3(3.7, 0.29, 1.83)
+mesh = SubResource("StepStone1Mesh")
+
+[node name="阶座2" type="MeshInstance3D" parent="."]
+position = Vector3(3.7, 0.40499999999999997, 1.58)
+mesh = SubResource("StepBase2Mesh")
+
+[node name="阶石2" type="MeshInstance3D" parent="."]
+position = Vector3(3.7, 0.48, 1.58)
+mesh = SubResource("StepStone2Mesh")
+
+[node name="Traveler" parent="." instance=ExtResource("actor")]
+position = Vector3(3.05, 0.338, 2.35)
+rotation_degrees = Vector3(0, 122, 0)
+skeleton_scene = ExtResource("lin")
+speaker_name = "林知微"
+seated_reading = true
+
+[node name="膝上资料" type="MeshInstance3D" parent="."]
+position = Vector3(3.11, 0.78, 2.43)
+mesh = SubResource("PapersMesh")
+rotation_degrees = Vector3(5, -27, 12)
+
+
+[node name="Framing" type="Node3D" parent="."]
+
+[node name="Wide" type="Marker3D" parent="Framing"]
+position = Vector3(2.84, 0.86, 2.38)
+metadata/view_size = 4.45
+
+[node name="Gate" type="Marker3D" parent="Framing"]
+position = Vector3(0.85, 2.35, 1.55)
+metadata/view_size = 11.8
+
+[node name="石阶旧行箧" parent="." instance=ExtResource("place_courier_bundle")]
+position = Vector3(3.71, 0.347, 2.1)
+rotation_degrees = Vector3(0, -13, 0)
+scale = Vector3(1.03, 1.03, 1.03)
+
+[node name="城门遗址说明" parent="." instance=ExtResource("era_heritage_panel")]
+position = Vector3(1.57, 0, 1.7)
+rotation_degrees = Vector3(0, -12, 0)
+scale = Vector3(0.73, 0.73, 0.73)
+
+[node name="回信影印页" parent="膝上资料" instance=ExtResource("route_letter_impression")]
+position = Vector3(0, 0.0184, 0)

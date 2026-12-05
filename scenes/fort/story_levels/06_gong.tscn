@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/story_level.gd" id="1"]
+
+[node name="Story06" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+screenplay_path = "res://data/story/screenplays/f7e289c8-18f5-474d-9735-65c8ce1a415a.json"
+departure_prompt = "赶往南仓"
+after_puzzle = 27
+default_view = "res://scenes/fort/story_sets/patrol_store.tscn"
+scene_views = Dictionary[String, String](
+{
+	"95db0f3f-5ca3-550c-bf79-0813b4335270": "res://scenes/fort/story_sets/patrol_store.tscn"
+}
+)
+cue_shots = Dictionary[String, Dictionary](
+{
+	"b00c9724-65f2-510e-8f1d-1c2bf5bb6fc3": {
+		"left": "res://scenes/fort/story_sets/wall_walk_with_horn.tscn",
+		"right": "res://scenes/fort/story_sets/patrol_store.tscn",
+		"hold": 1.1,
+		"right_framing": "Gong"
+	},
+	"6177638a-fcbc-5c26-8089-6200cba81648": {
+		"right": "res://scenes/fort/story_sets/sea_watch.tscn",
+		"right_framing": "SouthTurn"
+	}
+}
+)

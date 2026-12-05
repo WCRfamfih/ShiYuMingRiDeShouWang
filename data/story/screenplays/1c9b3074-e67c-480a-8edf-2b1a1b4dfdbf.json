@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "id": "1c9b3074-e67c-480a-8edf-2b1a1b4dfdbf",
+  "title": "剧情02 · 堡墙马道",
+  "notes": "第1关之前。回溯失败保留为独立事件，从场次入口按需排演。结束后直接接剧情关3。",
+  "scenes": [
+    {
+      "id": "31534174-467d-5c66-81df-08fe997131e5",
+      "title": "第一幕 · 堡墙马道",
+      "direction": "视角：林知微\n场景：堡墙马道（此处可安排玩家自由移动和搜查,走到关卡触发点让玩家摔下去。）",
+      "location": "87ac2e38-45eb-5544-aea3-101c333e0fd4",
+      "music": "65f66696-c795-5eda-b538-cd0c4e642d61",
+      "cast": [
+        "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+      ],
+      "blueprint": {
+        "nodes": [
+          {
+            "id": "feada39e-b379-56e5-a957-71a3cdb261cd",
+            "type": "event",
+            "title": "走到关卡触发点",
+            "event": "story_docx_059",
+            "x": 32,
+            "y": 38
+          },
+          {
+            "id": "d6e3acf2-7835-566d-bd28-d5f7f92c242f",
+            "type": "line",
+            "key": "story-066",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "糟了。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 344,
+            "y": 38,
+            "style": {
+              "cps": 40
+            }
+          },
+          {
+            "id": "37bf5317-620f-5c60-a52d-70ba5bc80b51",
+            "type": "line",
+            "key": "story-066-2",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "手机怎么"
+                  },
+                  {
+                    "text": "没信号",
+                    "style": {
+                      "cps": 34,
+                      "theme": "emphasis"
+                    }
+                  },
+                  {
+                    "text": "？"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 656,
+            "y": 38,
+            "style": {
+              "cps": 34
+            }
+          },
+          {
+            "id": "a02fae51-3d55-5ac5-a468-fdffa19b0d80",
+            "type": "line",
+            "key": "story-066-3",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "有人吗"
+                  },
+                  {
+                    "text": "——",
+                    "style": {
+                      "cps": 5
+                    }
+                  },
+                  {
+                    "text": "不行"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "这一带偏僻"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "就是喊也没人听见。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 968,
+            "y": 38,
+            "style": {
+              "cps": 37
+            }
+          },
+          {
+            "id": "e9caf216-f458-5095-93e9-927734b0fbb5",
+            "type": "line",
+            "key": "story-066-4",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "还好可以"
+                  },
+                  {
+                    "text": "回溯上去",
+                    "style": {
+                      "cps": 16
+                    }
+                  },
+                  {
+                    "text": "…",
+                    "style": {
+                      "cps": 5
+                    }
+                  },
+                  {
+                    "text": "否则今天的实地考察计划就泡汤了。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1280,
+            "y": 38,
+            "style": {
+              "cps": 27
+            }
+          },
+          {
+            "id": "fc885afd-2e64-5adc-9410-07239c1dab19",
+            "type": "level-transition",
+            "title": "剧情关3 · 传声号角",
+            "levelType": "story",
+            "body": "林知微回到堡墙马道后，沿墙继续探索。",
+            "x": 1904,
+            "y": 38
+          },
+          {
+            "id": "e5789489-647b-58cd-9e9d-c025df38acee",
+            "type": "end",
+            "title": "本场结束",
+            "x": 2216,
+            "y": 38
+          },
+          {
+            "id": "f91cf81a-66ed-504d-96bf-c18005c09a42",
+            "type": "event",
+            "title": "回溯失败",
+            "event": "story_docx_074",
+            "x": 32,
+            "y": 418
+          },
+          {
+            "id": "3becabd8-3225-5f35-b961-e4dd080b1fc8",
+            "type": "picture",
+            "title": "回溯失败",
+            "body": "{失败——画面闪烁，林知微踉跄跌回原地。}",
+            "x": 344,
+            "y": 418
+          },
+          {
+            "id": "bb50b5e2-7089-5cee-95b8-3f594e309f8f",
+            "type": "line",
+            "key": "story-075",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "没关系"
+                  },
+                  {
+                    "text": "…",
+                    "style": {
+                      "cps": 5
+                    }
+                  },
+                  {
+                    "text": "稳住呼吸",
+                    "style": {
+                      "cps": 16
+                    }
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "再试一次。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 656,
+            "y": 418,
+            "style": {
+              "cps": 19
+            }
+          },
+          {
+            "id": "639005c5-8bee-56c6-84ea-a12b1564d512",
+            "type": "picture",
+            "title": "回到上层马道",
+            "body": "林知微沿刚才的轨迹退回墙边。她稳住脚，望向前面有刻痕的墙根。",
+            "x": 1592,
+            "y": 38
+          }
+        ],
+        "edges": [
+          {
+            "from": "feada39e-b379-56e5-a957-71a3cdb261cd",
+            "port": "next",
+            "to": "d6e3acf2-7835-566d-bd28-d5f7f92c242f"
+          },
+          {
+            "from": "e9caf216-f458-5095-93e9-927734b0fbb5",
+            "port": "next",
+            "to": "639005c5-8bee-56c6-84ea-a12b1564d512"
+          },
+          {
+            "from": "fc885afd-2e64-5adc-9410-07239c1dab19",
+            "port": "next",
+            "to": "e5789489-647b-58cd-9e9d-c025df38acee"
+          },
+          {
+            "from": "f91cf81a-66ed-504d-96bf-c18005c09a42",
+            "port": "next",
+            "to": "3becabd8-3225-5f35-b961-e4dd080b1fc8"
+          },
+          {
+            "from": "3becabd8-3225-5f35-b961-e4dd080b1fc8",
+            "port": "next",
+            "to": "bb50b5e2-7089-5cee-95b8-3f594e309f8f"
+          },
+          {
+            "from": "bb50b5e2-7089-5cee-95b8-3f594e309f8f",
+            "port": "next",
+            "to": "639005c5-8bee-56c6-84ea-a12b1564d512"
+          },
+          {
+            "from": "639005c5-8bee-56c6-84ea-a12b1564d512",
+            "port": "next",
+            "to": "fc885afd-2e64-5adc-9410-07239c1dab19"
+          },
+          {
+            "from": "d6e3acf2-7835-566d-bd28-d5f7f92c242f",
+            "port": "next",
+            "to": "37bf5317-620f-5c60-a52d-70ba5bc80b51"
+          },
+          {
+            "from": "37bf5317-620f-5c60-a52d-70ba5bc80b51",
+            "port": "next",
+            "to": "a02fae51-3d55-5ac5-a468-fdffa19b0d80"
+          },
+          {
+            "from": "a02fae51-3d55-5ac5-a468-fdffa19b0d80",
+            "port": "next",
+            "to": "e9caf216-f458-5095-93e9-927734b0fbb5"
+          }
+        ]
+      }
+    }
+  ],
+  "level": "剧情关2"
+}

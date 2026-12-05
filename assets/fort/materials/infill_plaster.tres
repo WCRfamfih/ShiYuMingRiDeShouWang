@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/baked/infill_plaster_normal.res" id="baked_infill_plaster_normal"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/infill_plaster_color.res" id="baked_infill_plaster_color"]
+
+[resource]
+diffuse_mode = 3
+resource_name = "infill_plaster"
+albedo_texture = ExtResource("baked_infill_plaster_color")
+roughness = 0.93
+normal_enabled = true
+normal_scale = 0.65
+normal_texture = ExtResource("baked_infill_plaster_normal")
+uv1_scale = Vector3(1.1, 1.1, 1.1)
+uv1_triplanar = true
+uv1_world_triplanar = true

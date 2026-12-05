@@ -13,12 +13,18 @@ const HISTORICAL_SECONDS := 48
 @export var observation: Marker3D
 @export var focus: Marker3D
 @export var braces: Array[Node3D]
+@export var left_highlight: Array[Node3D]
+@export var right_highlight: Array[Node3D]
 @export var walk_surface: CollisionShape3D
 @export var history_animation: AnimationPlayer
 
 var observed := false
 var support := -1
 var history_time := 1.0
+
+
+func support_highlight(index: int) -> Array[Node3D]:
+	return left_highlight if index == 0 else right_highlight
 
 
 func is_preserved() -> bool:

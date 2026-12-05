@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/net_loft_0.res" id="1_o2apa"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/net_loft_1.res" id="2_2wkh2"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/net_loft_2.res" id="3_aig2e"]
+
+[node name="net_loft" type="Node3D" unique_id=1894027559]
+
+[node name="Cantilevered fishing frame" type="MeshInstance3D" parent="." unique_id=517739506]
+mesh = ExtResource("1_o2apa")
+
+[node name="Knotted lift net" type="MeshInstance3D" parent="." unique_id=1930236141]
+mesh = ExtResource("2_2wkh2")
+
+[node name="Fish baskets" type="MeshInstance3D" parent="." unique_id=1611711560]
+mesh = ExtResource("3_aig2e")

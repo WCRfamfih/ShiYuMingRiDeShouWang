@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://scenes/fort/mechanisms/sluice_stream.gdshader" id="spill"]
+[ext_resource type="Shader" path="res://assets/fort/stage/surfaces/breaking_foam.gdshader" id="foam"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/current_patterns.png" id="patterns"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/fall_pigment.png" id="water_paint"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/river_pigment.png" id="foam_paint"]
+
+[sub_resource type="ShaderMaterial" id="Sheet"]
+render_priority = 2
+shader = ExtResource("spill")
+shader_parameter/pigment = ExtResource("water_paint")
+shader_parameter/patterns = ExtResource("patterns")
+
+[sub_resource type="ShaderMaterial" id="Impact"]
+render_priority = 3
+shader = ExtResource("foam")
+shader_parameter/pigment = ExtResource("foam_paint")
+shader_parameter/patterns = ExtResource("patterns")
+
+[sub_resource type="PlaneMesh" id="Ribbon"]
+material = SubResource("Sheet")
+subdivide_width = 22
+subdivide_depth = 32
+
+[sub_resource type="PlaneMesh" id="Roller"]
+material = SubResource("Impact")
+subdivide_width = 22
+subdivide_depth = 12
+
+[node name="Stream" type="Node3D" groups=["interaction_highlight_ignore"]]
+visible = false
+
+[node name="Sheet" type="MeshInstance3D" parent="."]
+mesh = SubResource("Ribbon")
+cast_shadow = 0
+custom_aabb = AABB(-2, -0.4, -1, 4, 2.3, 2.5)
+
+[node name="Impact" type="MeshInstance3D" parent="."]
+mesh = SubResource("Roller")
+cast_shadow = 0
+custom_aabb = AABB(-2, -0.2, -0.6, 4, 0.9, 1.6)

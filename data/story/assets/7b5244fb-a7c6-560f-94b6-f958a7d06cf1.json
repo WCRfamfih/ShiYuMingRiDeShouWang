@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "7b5244fb-a7c6-560f-94b6-f958a7d06cf1",
+  "kind": "character",
+  "name": "士兵",
+  "preview": "assets/character/story/runtime/soldier_preview.png",
+  "resource": "assets/character/story/runtime/soldier.tscn",
+  "description": "过去的守堡士兵，前来报告南面敌情，使用盔甲差分。"
+}

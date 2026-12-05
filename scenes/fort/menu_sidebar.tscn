@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/fort/menu_title.png" id="art"]
+[ext_resource type="Shader" path="res://assets/fort/menu_paper.gdshader" id="paper"]
+[ext_resource type="Shader" path="res://assets/fort/menu_title_reveal.gdshader" id="reveal"]
+
+[sub_resource type="ShaderMaterial" id="Paper"]
+shader = ExtResource("paper")
+
+[sub_resource type="ShaderMaterial" id="Reveal"]
+resource_local_to_scene = true
+shader = ExtResource("reveal")
+shader_parameter/spread = 0.0
+
+[node name="Navigation" type="Control"]
+anchor_right = 0.43
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Ink" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+material = SubResource("Paper")
+mouse_filter = 2
+
+[node name="Title" type="TextureRect" parent="."]
+anchor_left = 0.08
+anchor_right = 0.79
+anchor_top = 0.035
+anchor_bottom = 0.28
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("art")
+material = SubResource("Reveal")
+
+[node name="MenuCenter" type="CenterContainer" parent="."]
+anchor_left = 0.02
+anchor_right = 0.84
+anchor_top = 0.29
+anchor_bottom = 0.95
+mouse_filter = 2
+
+[node name="Pages" type="VBoxContainer" parent="MenuCenter"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(305,0)
+theme_override_constants/separation = 5

@@ -89,25 +89,63 @@ func run() -> void:
 	await capture("04-hall")
 	await walk_to(Vector2(-1.35, 0.66))
 	var chart := object_named("旧检修图")
-	check_motion(chart, "水渍/湿纸", 0.23, 0.31, "The map's water stain spreads before the next recorded event")
-	check(await seek_with_e(0.1) and chart.read_evidence(0.1).ends_with("B"), "Original map supplies the route letter")
-	check(await seek_with_e(0.53) and chart.read_evidence(0.53).contains("油墨"), "Water-damaged map loses the old annotation")
-	check(await seek_with_e(0.92) and chart.read_evidence(0.92).ends_with("07"), "Later map supplies the current address")
-	await walk_to(Vector2(2.65, 1.21))
+	var paper: MeshInstance3D = chart.get_node("水渍/图纸")
+	for moment in [0.23, 0.46, 0.31, 0.23]:
+		chart.seek(moment)
+		check(is_equal_approx(paper.get_instance_shader_parameter("history"), moment),
+			"Ink diffusion follows the selected time in either direction")
+	chart.inspect_exit()
+	check(lab.mode == Lab.Mode.WALK and not chart.is_satisfied(), "Checking the route first cannot open the exit")
 	await press(KEY_E)
-	check(lab.mode == Lab.Mode.CODE, "Route check is reachable from the hall forecourt")
-	lab.hud.code_input.text = "A07"
-	lab.hud.message_confirm.pressed.emit()
-	check(lab.mode == Lab.Mode.CODE and not chart.is_satisfied(), "An unrelated route fails validation")
-	lab.hud.code_input.text = "B07"
-	lab.hud.message_confirm.pressed.emit()
-	await ticks(3)
-	check(chart.is_satisfied(), "Combining the two historical clues opens the correct result")
+	check(lab.mode == Lab.Mode.OBJECT, "Open the inspection map from the forecourt")
+	var start_time := chart.time
+	var actor_position := at()
+	await press(KEY_A)
+	check(chart.time < start_time, "A nudges the history backward")
+	var tapped := chart.time
+	Input.action_press("move_right")
+	await ticks(28)
+	Input.action_release("move_right")
+	check(chart.time > tapped + 0.03 and at().is_equal_approx(actor_position),
+		"Holding right turns the dial without moving the character")
+	var held := chart.time
+	await pad(JOY_BUTTON_DPAD_LEFT)
+	check(chart.time < held and is_equal_approx(lab.hud._dial.progress, chart.time),
+		"The controller updates the same clock and object history")
+	for moment in [0.1, 0.92, 0.53]:
+		lab.hud.seek_time(moment)
+	check(lab.hud.timeline_confirm.disabled, "Wet ink cannot be copied")
+	lab.continue_timeline()
+	check(chart.route_rubbing.is_empty() and chart.door_rubbing.is_empty(), "Scrubbing and confirming wet ink leave no record")
+	lab.hud.seek_time(0.92)
+	await pad(JOY_BUTTON_A)
+	check(lab.mode == Lab.Mode.OBJECT and chart.door_rubbing == "07" and lab.hud.timeline_confirm.disabled,
+		"The controller takes the later rubbing once and preserves its leading zero")
+	await pad(JOY_BUTTON_B)
+	chart.inspect_exit()
+	check(lab.mode == Lab.Mode.WALK and not chart.is_satisfied(), "A single rubbing survives closing the map but cannot open the exit")
+	await press(KEY_E)
+	lab.hud.seek_time(0.1)
+	await press(KEY_E)
+	check(chart.route_rubbing == "B" and lab.mode == Lab.Mode.WALK and not chart.is_satisfied(),
+		"Taking both rubbings in reverse order still requires visiting the checkpoint")
+	await walk_to(Vector2(2.65, 1.21))
+	await pad(JOY_BUTTON_A)
+	check(chart.is_satisfied() and lab.mode == Lab.Mode.WALK, "Present both rubbings at the checkpoint with one controller press")
 	await walk_to(Vector2(6.92, 1.38))
 	check(lab.mode == Lab.Mode.COMPLETE and lab.cleared.all(func(value: bool) -> bool: return value), "All four rooms can be completed in order")
 	await reuse()
 	print("FORT_TIMELINE failures=", failures)
 	quit(int(failures > 0))
+
+
+func pad(button: JoyButton) -> void:
+	for down in [true, false]:
+		var event := InputEventJoypadButton.new()
+		event.button_index = button
+		event.pressed = down
+		root.push_input(event, true)
+		await ticks(2)
 
 
 func check_motion(object: HistoryObject, path: NodePath, earlier: float, later: float, label: String) -> void:
@@ -178,14 +216,40 @@ func verify_camera() -> void:
 	var player_start := lab.player.global_position
 	var orientation := lab.camera.global_basis
 	check(lab.camera.size < lab.room.camera_size and camera_centers_spawn(), "Fort starts with a closer shot centered on the player")
+	var center := root.get_visible_rect().get_center()
+	var mouse := InputEventMouseMotion.new()
+	mouse.position = center + Vector2(center.x * 0.85, 0.0)
+	mouse.relative = Vector2(25, 0)
+	root.push_input(mouse, true)
+	await ticks(55)
+	var pan := lab.camera.global_position - camera_start
+	check(pan.dot(orientation.x) > 0.45 and pan.length() < lab.camera.size * 0.11, "Mouse peeks right within the framing limit")
+
+	var stick := InputEventJoypadMotion.new()
+	stick.axis = JOY_AXIS_RIGHT_Y
+	stick.axis_value = -1.0
+	Input.parse_input_event(stick)
+	await ticks(55)
+	pan = lab.camera.global_position - camera_start
+	check(pan.dot(orientation.y) > 0.65 and absf(pan.dot(orientation.x)) < 0.05, "Right stick takes over and peeks up")
+	stick.axis_value = -0.1
+	Input.parse_input_event(stick)
+	await ticks(60)
+	check(lab.camera.global_position.distance_to(camera_start) < 0.05 and lab.player.global_position.distance_to(player_start) < 0.03,
+		"Stick dead zone recenters without moving the player or restoring the previous mouse offset")
+	stick.axis_value = 0.0
+	Input.parse_input_event(stick)
+
 	await walk_to(Vector2(-4.4, 0))
+	var lag := (lab.player.global_position - player_start) - (lab.camera.global_position - camera_start)
+	check(lag.length() > 0.14, "Walking leaves a visible camera lag before it settles")
 	await ticks(45)
 	var camera_moved := lab.camera.global_position
 	check(lab.player.global_position.distance_to(player_start) > 1.5
 		and (camera_moved - camera_start).distance_to(lab.player.global_position - player_start) < 0.05
 		and lab.camera.global_basis.is_equal_approx(orientation), "Camera follows walking and keeps its view angle")
 	await press(KEY_R)
-	lab.hud.timeline_slider.value = 0
+	lab.hud.seek_time(0)
 	await ticks(3)
 	var remaining := lab.camera.global_position.distance_to(camera_start)
 	check(lab.mode == Lab.Mode.REWIND and remaining > 0.05 and remaining < camera_moved.distance_to(camera_start),
@@ -277,14 +341,14 @@ func seek_with_e(value: float, verify_view: bool = false) -> bool:
 		return false
 	if verify_view:
 		await ticks(44)
-		var timeline := lab.hud._timeline.get_global_rect()
+		var prompts := lab.hud._time_hints.get_global_rect()
 		var viewport := root.get_visible_rect()
 		var focus: Vector3 = lab.interactions[lab.active_object].preview
 		var projection := lab.camera.unproject_position(focus)
-		check(not lab.hud._header.visible and timeline.size.y < viewport.size.y * 0.15
-			and projection.distance_to(viewport.get_center()) < 8.0 and projection.y < timeline.position.y,
-			"Compact timeline leaves the focused mechanism clear")
-	lab.hud.timeline_slider.value = value
+		check(not lab.hud._header.visible and prompts.position.x > viewport.size.x * 0.55
+			and projection.distance_to(viewport.get_center()) < 8.0 and not prompts.has_point(projection),
+			"The corner hints leave the focused mechanism clear")
+	lab.hud.seek_time(value)
 	await ticks(2)
 	lab.hud.timeline_confirm.pressed.emit()
 	await ticks(2)
@@ -294,7 +358,7 @@ func seek_with_e(value: float, verify_view: bool = false) -> bool:
 func rewind(sample: int) -> void:
 	await press(KEY_R)
 	if lab.mode == Lab.Mode.REWIND:
-		lab.hud.timeline_slider.value = sample
+		lab.hud.seek_time(sample)
 		lab.hud.timeline_confirm.pressed.emit()
 		await ticks(4)
 

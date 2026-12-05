@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/stage/static_mesh_batch.gd" id="batch"]
 [ext_resource type="Material" path="res://assets/fort/materials/joint.tres" id="1_tslfl"]
 [ext_resource type="Material" path="res://assets/fort/stage/surfaces/granite.tres" id="2_6uv5n"]
 [ext_resource type="Material" path="res://assets/fort/materials/cut_stone.tres" id="3_p4i3g"]
@@ -29,6 +30,7 @@ size = Vector3(0.61, 0.075, 0.46)
 size = Vector3(4, 3.64, 1.42)
 
 [node name="斜垒花岗岩墙段" type="Node3D" unique_id=82167312]
+script = ExtResource("batch")
 
 [node name="墙芯" type="MeshInstance3D" parent="." unique_id=1529760243]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.775, 0)

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/junctions/lane_19.tscn" id="lane"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/camphor.tscn" id="tree"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/garden_wall.tscn" id="wall"]
+
+[node name="门牌坡脚" type="Node3D"]
+
+[node name="街巷" parent="." instance=ExtResource("lane")]
+position = Vector3(0, 0, 0)
+
+[node name="门牌坡脚" parent="." instance=ExtResource("tree")]
+position = Vector3(3.2, 0.968, -2.68)
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="花窗" parent="." instance=ExtResource("wall")]
+position = Vector3(3.2, 0.968, -3.82)
+scale = Vector3(0.93, 0.93, 0.93)

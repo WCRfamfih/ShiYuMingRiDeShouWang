@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="menu"]
+[ext_resource type="Texture2D" path="res://assets/fort/menu_title.png" id="art"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/stage/menu_quay.tscn" id="dusk"]
+[ext_resource type="PackedScene" path="res://scenes/fort/menu_sidebar.tscn" id="sidebar"]
+
+[ext_resource type="SystemFont" path="res://assets/fort/menu_font.tres" id="TitleFont"]
+
+[sub_resource type="Theme" id="MenuTheme"]
+default_font = ExtResource("TitleFont")
+
+[node name="MainMenu" type="Control" groups=["audible_menu"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("menu")
+theme = SubResource("MenuTheme")
+
+[node name="Fort" parent="." instance=ExtResource("dusk")]
+
+[node name="Navigation" parent="." instance=ExtResource("sidebar")]
+visible = false
+
+[node name="Intro" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1,1,1,1)
+
+[node name="Title" type="TextureRect" parent="Intro"]
+anchor_left = 0.17
+anchor_right = 0.83
+anchor_top = 0.13
+anchor_bottom = 0.72
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("art")
+mouse_filter = 2
+
+[node name="Prompt" type="Label" parent="Intro"]
+anchor_right = 1.0
+anchor_top = 0.89
+anchor_bottom = 0.97
+text = "点　击　任　意　处"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("TitleFont")
+theme_override_colors/font_color = Color(0.28,0.23,0.2,1)

@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/fort/follow_camera.gd" id="follow_cam"]
+
 [ext_resource type="Script" path="res://scripts/fort/dual_era_courtyard.gd" id="root"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/fort/dual_era/hud.tscn" id="hud"]
@@ -14,7 +16,13 @@
 
 [ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="normal_brushed_metal"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/paint_values.tres" id="paint_values"]
+[ext_resource type="PackedScene" path="res://assets/materials/world_contours.tscn" id="contours"]
+
 [sub_resource type="Environment" id="CourtyardSky"]
+adjustment_enabled = true
+adjustment_saturation = 1.10
+adjustment_color_correction = ExtResource("paint_values")
 resource_local_to_scene = true
 background_mode = 1
 background_color = Color(0.095, 0.139, 0.145, 1)
@@ -180,6 +188,7 @@ shadow_normal_bias = 0.86
 directional_shadow_max_distance = 34.0
 
 [node name="Camera" type="Camera3D" parent="."]
+script = ExtResource("follow_cam")
 position = Vector3(9.62, 13.85, 12.56)
 rotation_degrees = Vector3(-50, 34, 0)
 projection = 1
@@ -782,3 +791,5 @@ position = Vector3(-5.06, 0.064, 1.11)
 billboard_tint = Color(0.77, 0.94, 1, 1)
 screen_relative_movement = true
 local_note_interaction = false
+
+[node name="WorldContours" parent="Environment" instance=ExtResource("contours")]

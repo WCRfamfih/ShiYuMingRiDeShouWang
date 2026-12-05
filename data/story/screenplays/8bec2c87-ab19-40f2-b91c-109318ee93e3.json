@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "8bec2c87-ab19-40f2-b91c-109318ee93e3",
+  "title": "【解谜关】第23关 · 回到核对点",
+  "notes": "《时间守望》第三幕\n第16–27关 · 建立全村传信链\n本关类型 · 单时间线·未来",
+  "scenes": [
+    {
+      "id": "3951ffa2-41df-5d8e-b1f0-e1792bef24b8",
+      "title": "第23关 · 回到核对点",
+      "direction": "",
+      "location": "",
+      "music": "",
+      "cast": [],
+      "blueprint": {
+        "nodes": [
+          {
+            "id": "e83f2f59-132f-567f-a0aa-ed36a6819daf",
+            "type": "monologue",
+            "x": 0,
+            "y": 0,
+            "title": "岸上的核对点",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "从河边上来，巷口看着都一样。先记住这块牌子，免得给陈里长指错了路。"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "edges": []
+      }
+    }
+  ],
+  "level": "第23关"
+}

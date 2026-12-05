@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/produce_stall_0.res" id="1_6x8h4"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/produce_stall_1.res" id="2_0rr7n"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/produce_stall_2.res" id="3_cri70"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/produce_stall_3.res" id="4_5wbad"]
+
+[node name="produce_stall" type="Node3D" unique_id=934649265]
+
+[node name="Awning frame" type="MeshInstance3D" parent="." unique_id=1722524678]
+mesh = ExtResource("1_6x8h4")
+
+[node name="Pieced canopy" type="MeshInstance3D" parent="." unique_id=1686423950]
+mesh = ExtResource("2_0rr7n")
+
+[node name="Counter and bamboo trays" type="MeshInstance3D" parent="." unique_id=2066074919]
+mesh = ExtResource("3_cri70")
+
+[node name="Store baskets" type="MeshInstance3D" parent="." unique_id=1420527231]
+mesh = ExtResource("4_5wbad")

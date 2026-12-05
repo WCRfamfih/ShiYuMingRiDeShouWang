@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/character/story/runtime/npc.tscn" id="npc"]
+
+[node name="Soldier" instance=ExtResource("npc")]
+art_scale = 0.386
+foot_offset = Vector2(1.5, 0.0)
+costume = "guard"

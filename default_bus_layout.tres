@@ -1,0 +1,59 @@
+[gd_resource type="AudioBusLayout" format=3 uid="uid://dr6q4scapi4wi"]
+
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_music"]
+resource_name = "音乐压缩"
+threshold = -18.0
+ratio = 2.5
+attack_us = 2000.0
+release_ms = 220.0
+
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_future"]
+resource_name = "未来 · 高切"
+cutoff_hz = 20500.0
+db = 1
+
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_past"]
+resource_name = "过去 · 高切"
+cutoff_hz = 680.0
+db = 1
+
+[sub_resource type="AudioEffectCompressor" id="SfxCompressor"]
+resource_name = "音效压缩"
+threshold = -14.0
+ratio = 3.0
+attack_us = 6000.0
+release_ms = 140.0
+
+[resource]
+bus/1/name = &"Music"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = -3.0
+bus/1/send = &"Master"
+bus/1/effect/0/effect = SubResource("AudioEffectCompressor_music")
+bus/1/effect/0/enabled = true
+bus/2/name = &"PuzzleFuture"
+bus/2/solo = false
+bus/2/mute = false
+bus/2/bypass_fx = false
+bus/2/volume_db = 0.0
+bus/2/send = &"Music"
+bus/2/effect/0/effect = SubResource("AudioEffectLowPassFilter_future")
+bus/2/effect/0/enabled = true
+bus/3/name = &"PuzzlePast"
+bus/3/solo = false
+bus/3/mute = false
+bus/3/bypass_fx = false
+bus/3/volume_db = 0.0
+bus/3/send = &"Music"
+bus/3/effect/0/effect = SubResource("AudioEffectLowPassFilter_past")
+bus/3/effect/0/enabled = true
+bus/4/name = &"SFX"
+bus/4/solo = false
+bus/4/mute = false
+bus/4/bypass_fx = false
+bus/4/volume_db = 0.0
+bus/4/send = &"Master"
+bus/4/effect/0/effect = SubResource("SfxCompressor")
+bus/4/effect/0/enabled = true

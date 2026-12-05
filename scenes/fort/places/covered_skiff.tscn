@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/skiff_bottom.res" id="sole"]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/covered_skiff_0.res" id="1_gv4oo"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/covered_skiff_1.res" id="2_r8o2b"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/covered_skiff_2.res" id="3_pfm6t"]
+
+[node name="covered_skiff" type="Node3D" unique_id=1396750847]
+
+[node name="Clinker hull" type="MeshInstance3D" parent="." unique_id=465376458]
+instance_shader_parameters/afloat = true
+mesh = ExtResource("1_gv4oo")
+
+[node name="Woven arched boat cover" type="MeshInstance3D" parent="." unique_id=466288310]
+instance_shader_parameters/afloat = true
+mesh = ExtResource("2_r8o2b")
+
+[node name="Scull and cargo" type="MeshInstance3D" parent="." unique_id=1601441749]
+instance_shader_parameters/afloat = true
+mesh = ExtResource("3_pfm6t")
+
+[node name="Keel and fitted sole" type="MeshInstance3D" parent="."]
+instance_shader_parameters/afloat = true
+mesh = ExtResource("sole")

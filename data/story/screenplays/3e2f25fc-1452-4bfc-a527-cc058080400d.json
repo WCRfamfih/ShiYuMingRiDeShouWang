@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "3e2f25fc-1452-4bfc-a527-cc058080400d",
+  "title": "【解谜关】第31关 · 坡口与门牌",
+  "notes": "《时间守望》第三幕\n第28–36关 · 将主要布防由东转向南\n本关类型 · 单时间线·未来",
+  "scenes": [
+    {
+      "id": "0ccb8fe1-6661-55e7-9ab9-fcee00ff0c35",
+      "title": "第31关 · 坡口与门牌",
+      "direction": "",
+      "location": "",
+      "music": "",
+      "cast": [],
+      "blueprint": {
+        "nodes": [],
+        "edges": []
+      }
+    }
+  ],
+  "level": "第31关"
+}

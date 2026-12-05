@@ -12,6 +12,9 @@ const TimelineObject := preload("res://scripts/fort/timeline_object.gd")
 @export var animation_name: StringName
 @export_group("历史物件")
 @export var history_object: TimelineObject
+@export var highlight_target: Node3D
+## 远端观察点可指定此处实际受影响的物件，供时间线镜头取景。
+@export var observation: Node3D
 @export_group("模块回调")
 @export var apply_method: StringName
 @export var readout_method: StringName
@@ -20,7 +23,7 @@ const TimelineObject := preload("res://scripts/fort/timeline_object.gd")
 
 func bind(lab: Node3D, module: Node3D) -> void:
 	if history_object:
-		history_object.bind(lab, global_position, reach)
+		history_object.bind(lab, global_position, reach, highlight_target, observation)
 	elif animation_player and animation_player.has_animation(animation_name):
 		lab.add_timeline(title, global_position, initial_time, _seek_animation, _read_animation_time, hint, reach)
 	elif not action_method.is_empty() and module.has_method(action_method):

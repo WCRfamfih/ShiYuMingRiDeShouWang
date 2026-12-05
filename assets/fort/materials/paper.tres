@@ -1,25 +1,13 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/baked/paper_color.res" id="baked_paper_color"]
+
 [ext_resource type="Texture2D" path="res://assets/materials/normals/paper_fibre_normal.png" id="normal_paper_fibre"]
 
-[sub_resource type="Gradient" id="Gradient_wbvhv"]
-colors = PackedColorArray(0.7882353, 0.6862745, 0.5019608, 1, 0.92941177, 0.8745098, 0.7254902, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_n8esy"]
-seed = 270586685
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bk2aq"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_n8esy")
-color_ramp = SubResource("Gradient_wbvhv")
-seamless = true
-
 [resource]
+diffuse_mode = 3
 resource_name = "paper"
-albedo_texture = SubResource("NoiseTexture2D_bk2aq")
+albedo_texture = ExtResource("baked_paper_color")
 roughness = 0.9
 uv1_scale = Vector3(1.2, 1.2, 1.2)
 uv1_triplanar = true

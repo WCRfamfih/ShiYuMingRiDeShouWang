@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/fort/places/places.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/materials/drybrush.png" id="brush"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/baked/tile_normal.res" id="relief"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/brush = ExtResource("brush")
+shader_parameter/dyed_fabric = false
+shader_parameter/lantern_silk = false
+shader_parameter/surface_normal = ExtResource("relief")
+shader_parameter/relief = 0.28
+shader_parameter/grain_scale = Vector2(1.2, 0.8)

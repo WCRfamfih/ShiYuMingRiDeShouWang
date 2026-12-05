@@ -48,3 +48,5 @@ void fragment() {
 	ALBEDO = finish_color.rgb * (1.0 + variation * (fleck + 0.8 * cloud));
 	ROUGHNESS = clamp(surface_roughness + fleck * 0.13, 0.0, 1.0);
 }
+
+#include "res://assets/materials/cel_light.gdshaderinc"

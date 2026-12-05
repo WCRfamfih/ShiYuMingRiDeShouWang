@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/modern/level_base.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://assets/character/story/runtime/shen.tscn" id="shen_rig"]
+[ext_resource type="PackedScene" path="res://assets/character/story/runtime/lin.tscn" id="lin_rig"]
 [ext_resource type="Script" path="res://scripts/fort/campaign.gd" id="campaign"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="actor"]
 [ext_resource type="PackedScene" path="res://scenes/fort/campaign/levels/01.tscn" id="level_01"]
@@ -43,18 +45,29 @@
 [node name="FortCampaign" instance=ExtResource("base")]
 script = ExtResource("campaign")
 follow_camera_size = 10.5
+highlight_interactions = true
 levels = Array[PackedScene]([ExtResource("level_01"), ExtResource("level_02"), ExtResource("level_03"), ExtResource("level_04"), ExtResource("level_05"), ExtResource("level_06"), ExtResource("level_07"), ExtResource("level_08"), ExtResource("level_09"), ExtResource("level_10"), ExtResource("level_11"), ExtResource("level_12"), ExtResource("level_13"), ExtResource("level_14"), ExtResource("level_15"), ExtResource("level_16"), ExtResource("level_17"), ExtResource("level_18"), ExtResource("level_19"), ExtResource("level_20"), ExtResource("level_21"), ExtResource("level_22"), ExtResource("level_23"), ExtResource("level_24"), ExtResource("level_25"), ExtResource("level_26"), ExtResource("level_27"), ExtResource("level_28"), ExtResource("level_29"), ExtResource("level_30"), ExtResource("level_31"), ExtResource("level_32"), ExtResource("level_33"), ExtResource("level_34"), ExtResource("level_35"), ExtResource("level_36")])
 
 [node name="KeyLight" parent="." index="2"]
 light_energy = 1.24
 light_angular_distance = 1.35
+shadow_bias = 0.09
+directional_shadow_mode = 0
+
+[node name="Player" parent="." index="4"]
+cutout_scene = ExtResource("lin_rig")
+local_note_interaction = false
 
 [node name="HUD" parent="." index="5"]
 location_heading = "永昌堡 · 36 关试玩"
 stage_noun = "关"
+contextual_field = true
+fort_style = true
+side_objective = true
 
 [node name="PastPlayer" parent="." index="6" instance=ExtResource("actor")]
 ground_speed = 4.35
+cutout_scene = ExtResource("shen_rig")
 billboard_tint = Color(1, 0.88, 0.66, 1)
 screen_relative_movement = true
 local_note_interaction = false

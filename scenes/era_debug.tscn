@@ -73,6 +73,12 @@ custom_minimum_size = Vector2(134, 34)
 layout_mode = 2
 text = "双时代院落"
 
+[node name="FortStory" type="Button" parent="Rows/EraRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(112, 34)
+text = "主线试玩"
+
 [node name="FortCampaign" type="Button" parent="Rows/EraRow"]
 unique_name_in_owner = true
 layout_mode = 2

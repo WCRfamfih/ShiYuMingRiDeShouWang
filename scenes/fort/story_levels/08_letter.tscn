@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/story_level.gd" id="1"]
+
+[node name="Story08" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+finale_music = true
+screenplay_path = "res://data/story/screenplays/243df630-59c3-488b-9427-1f099437e463.json"
+after_puzzle = 36
+default_view = "res://scenes/fort/story_sets/epilogue_steps.tscn"
+scene_views = Dictionary[String, String]({"a966d7d9-55c0-5a60-818f-b4e2b04166ea": "res://scenes/fort/story_sets/epilogue_steps.tscn"})
+cue_shots = Dictionary[String, Dictionary](
+{
+	"218b6259-5dbe-511d-b67c-b06d9662f288": {
+		"left": "res://assets/fort/story_art/epilogue_steps_placeholder.png",
+		"effect": "dim",
+		"hold": 1.6
+	},
+	"e71bf0af-596b-5dd9-8bdd-b98628f8d800": {
+		"effect": "dim",
+		"hold": 1.5
+	},
+	"80030cca-74e2-5b8d-99d0-2d5f13fb4fb6": {
+		"left": "res://scenes/fort/story_sets/epilogue_steps.tscn",
+		"start_framing": "Wide",
+		"framing": "Gate",
+		"hold": 1.2
+	},
+	"c66654c2-50ec-59ff-97ba-2f13447ab3da": {
+		"effect": "black",
+		"hold": 1.1
+	},
+	"5a87d5dc-7871-57ae-b47c-0d8d5cbd5d64": {
+		"text_treatment": "letter"
+	},
+	"ce0e392d-2606-5c36-9db6-a5d82952e7ae": {
+		"text_treatment": "letter"
+	},
+	"ec0452cd-00d0-5881-93dc-1ca15acc130e": {
+		"text_treatment": "letter"
+	},
+	"71d83682-5475-5635-8ce8-39d0aff57648": {
+		"text_treatment": "letter"
+	}
+}
+)

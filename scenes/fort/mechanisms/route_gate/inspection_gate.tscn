@@ -1,0 +1,404 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fort/campaign_map_gate.gd" id="gate"]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/mechanisms/route_gate/lattice_leaf.res" id="leaf"]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/mechanisms/route_gate/pivot_post.res" id="post"]
+
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="bevel"]
+
+[ext_resource type="Material" path="res://assets/fort/materials/metal.tres" id="metal"]
+
+[ext_resource type="Material" path="res://assets/fort/materials/cut_stone.tres" id="cut_stone"]
+
+[ext_resource type="Material" path="res://assets/fort/materials/zinc.tres" id="zinc"]
+
+[sub_resource type="BoxShape3D" id="Panel"]
+size = Vector3(0.085, 1.055, 0.689)
+
+[sub_resource type="BoxShape3D" id="StoneFoot"]
+size = Vector3(0.3, 0.308, 0.29)
+
+[sub_resource type="BoxShape3D" id="Stile"]
+size = Vector3(0.18, 1.08, 0.18)
+
+[sub_resource type="PrimitiveMesh" id="Sill"]
+script = ExtResource("bevel")
+material = ExtResource("cut_stone")
+size = Vector3(0.22, 0.058, 2.82)
+bevel = 0.0080
+
+[sub_resource type="PrimitiveMesh" id="Guide"]
+script = ExtResource("bevel")
+material = ExtResource("metal")
+size = Vector3(0.045, 0.01, 2.8)
+bevel = 0.0023
+
+[sub_resource type="PrimitiveMesh" id="Ear"]
+script = ExtResource("bevel")
+material = ExtResource("metal")
+size = Vector3(0.246, 0.05, 0.113)
+bevel = 0.0080
+
+[sub_resource type="PrimitiveMesh" id="KnuckleBand"]
+script = ExtResource("bevel")
+material = ExtResource("metal")
+size = Vector3(0.095, 0.086, 0.115)
+bevel = 0.0080
+
+[sub_resource type="PrimitiveMesh" id="Keeper"]
+script = ExtResource("bevel")
+material = ExtResource("metal")
+size = Vector3(0.064, 0.106, 0.056)
+bevel = 0.0080
+
+[sub_resource type="PrimitiveMesh" id="Thumb"]
+script = ExtResource("bevel")
+material = ExtResource("zinc")
+size = Vector3(0.076, 0.074, 0.041)
+bevel = 0.0080
+
+[sub_resource type="CylinderMesh" id="Pin"]
+material = ExtResource("metal")
+top_radius = 0.029
+bottom_radius = 0.029
+height = 0.2
+radial_segments = 16
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Sleeve"]
+material = ExtResource("zinc")
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.095
+radial_segments = 16
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Bolt"]
+material = ExtResource("zinc")
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.32
+radial_segments = 16
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Roller"]
+material = ExtResource("metal")
+top_radius = 0.046
+bottom_radius = 0.046
+height = 0.035
+radial_segments = 16
+rings = 0
+
+[sub_resource type="Animation" id="Opening"]
+resource_name = "open"
+length = 1.35
+tracks/0/type = "value"
+tracks/0/path = NodePath("North/Elbow/SlideBolt:position:z")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.24, 1.35),
+"transitions": PackedFloat32Array(-1.65, 1, 1),
+"update": 0,
+"values": [0.70, 0.48, 0.48]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("North:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.24, 1.35),
+"transitions": PackedFloat32Array(1, -1.65, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.5358897]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("North/Elbow:rotation:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.24, 1.35),
+"transitions": PackedFloat32Array(1, -1.65, 1),
+"update": 0,
+"values": [0.0, 0.0, -3.0717795]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("South:rotation:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.24, 1.35),
+"transitions": PackedFloat32Array(1, -1.65, 1),
+"update": 0,
+"values": [0.0, 0.0, -1.5358897]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("South/Elbow:rotation:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.24, 1.35),
+"transitions": PackedFloat32Array(1, -1.65, 1),
+"update": 0,
+"values": [0.0, 0.0, 3.0717795]
+}
+
+[sub_resource type="AnimationLibrary" id="Motion"]
+_data = {&"open": SubResource("Opening")}
+
+[node name="查验折门" type="Node3D"]
+script = ExtResource("gate")
+
+[node name="嵌石门限" type="MeshInstance3D" parent="."]
+position = Vector3(0.012, 0.006, 0)
+mesh = SubResource("Sill")
+
+[node name="导槽" type="MeshInstance3D" parent="."]
+position = Vector3(0.012, 0.038, 0)
+mesh = SubResource("Guide")
+
+[node name="NorthPost" type="StaticBody3D" parent="."]
+position = Vector3(-0.196, 0, -1.411)
+
+[node name="石础木柱" type="MeshInstance3D" parent="NorthPost"]
+position = Vector3(0, 0, 0)
+mesh = ExtResource("post")
+
+[node name="石础" type="CollisionShape3D" parent="NorthPost"]
+position = Vector3(0, 0.154, 0)
+shape = SubResource("StoneFoot")
+
+[node name="门柱" type="CollisionShape3D" parent="NorthPost"]
+position = Vector3(0, 0.865, 0)
+shape = SubResource("Stile")
+
+[node name="枢座0" type="MeshInstance3D" parent="NorthPost"]
+position = Vector3(0.113, 0.35, 0.011)
+mesh = SubResource("Ear")
+
+[node name="枢座1" type="MeshInstance3D" parent="NorthPost"]
+position = Vector3(0.113, 1.0, 0.011)
+mesh = SubResource("Ear")
+
+[node name="North" type="Node3D" parent="."]
+position = Vector3(0.012, 0, -1.4)
+
+[node name="Elbow" type="Node3D" parent="North"]
+position = Vector3(0, 0, 0.7)
+
+[node name="Leaf" type="AnimatableBody3D" parent="North"]
+position = Vector3(0.064, 0, 0.35)
+sync_to_physics = false
+
+[node name="格扇" type="MeshInstance3D" parent="North/Leaf"]
+position = Vector3(0, 0, 0)
+mesh = ExtResource("leaf")
+scale = Vector3(1, 1, 0.968)
+
+[node name="扇框" type="CollisionShape3D" parent="North/Leaf"]
+position = Vector3(0, 0.637, 0)
+shape = SubResource("Panel")
+
+[node name="枢钉0" type="MeshInstance3D" parent="North"]
+position = Vector3(0, 0.35, 0)
+mesh = SubResource("Pin")
+
+[node name="轴套0" type="MeshInstance3D" parent="North"]
+position = Vector3(0, 0.356, 0)
+mesh = SubResource("Sleeve")
+
+[node name="铁搭0" type="MeshInstance3D" parent="North"]
+position = Vector3(0.043, 0.35, 0.048)
+mesh = SubResource("KnuckleBand")
+
+[node name="枢钉1" type="MeshInstance3D" parent="North"]
+position = Vector3(0, 1.0, 0)
+mesh = SubResource("Pin")
+
+[node name="轴套1" type="MeshInstance3D" parent="North"]
+position = Vector3(0, 1.006, 0)
+mesh = SubResource("Sleeve")
+
+[node name="铁搭1" type="MeshInstance3D" parent="North"]
+position = Vector3(0.043, 1.0, 0.048)
+mesh = SubResource("KnuckleBand")
+
+[node name="Leaf" type="AnimatableBody3D" parent="North/Elbow"]
+position = Vector3(0.064, 0, 0.35)
+sync_to_physics = false
+
+[node name="格扇" type="MeshInstance3D" parent="North/Elbow/Leaf"]
+position = Vector3(0, 0, 0)
+mesh = ExtResource("leaf")
+scale = Vector3(1, 1, 0.968)
+
+[node name="扇框" type="CollisionShape3D" parent="North/Elbow/Leaf"]
+position = Vector3(0, 0.637, 0)
+shape = SubResource("Panel")
+
+[node name="枢钉0" type="MeshInstance3D" parent="North/Elbow"]
+position = Vector3(0, 0.35, 0)
+mesh = SubResource("Pin")
+
+[node name="轴套0" type="MeshInstance3D" parent="North/Elbow"]
+position = Vector3(0, 0.356, 0)
+mesh = SubResource("Sleeve")
+
+[node name="铁搭0" type="MeshInstance3D" parent="North/Elbow"]
+position = Vector3(0.043, 0.35, 0.048)
+mesh = SubResource("KnuckleBand")
+
+[node name="枢钉1" type="MeshInstance3D" parent="North/Elbow"]
+position = Vector3(0, 1.0, 0)
+mesh = SubResource("Pin")
+
+[node name="轴套1" type="MeshInstance3D" parent="North/Elbow"]
+position = Vector3(0, 1.006, 0)
+mesh = SubResource("Sleeve")
+
+[node name="铁搭1" type="MeshInstance3D" parent="North/Elbow"]
+position = Vector3(0.043, 1.0, 0.048)
+mesh = SubResource("KnuckleBand")
+
+[node name="导轮" type="MeshInstance3D" parent="North/Elbow"]
+position = Vector3(0, 0.083, 0.663)
+mesh = SubResource("Roller")
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="栓鼻" type="MeshInstance3D" parent="North/Elbow"]
+position = Vector3(0.13, 0.632, 0.612)
+mesh = SubResource("Keeper")
+
+[node name="后栓鼻" type="MeshInstance3D" parent="North/Elbow"]
+position = Vector3(0.13, 0.632, 0.416)
+mesh = SubResource("Keeper")
+
+[node name="SlideBolt" type="Node3D" parent="North/Elbow"]
+position = Vector3(0.143, 0.632, 0.7)
+
+[node name="门闩" type="MeshInstance3D" parent="North/Elbow/SlideBolt"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Bolt")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="拨钮" type="MeshInstance3D" parent="North/Elbow/SlideBolt"]
+position = Vector3(0.025, 0.034, -0.115)
+mesh = SubResource("Thumb")
+
+[node name="SouthPost" type="StaticBody3D" parent="."]
+position = Vector3(-0.196, 0, 1.507)
+
+[node name="石础木柱" type="MeshInstance3D" parent="SouthPost"]
+position = Vector3(0, 0, 0)
+mesh = ExtResource("post")
+
+[node name="石础" type="CollisionShape3D" parent="SouthPost"]
+position = Vector3(0, 0.154, 0)
+shape = SubResource("StoneFoot")
+
+[node name="门柱" type="CollisionShape3D" parent="SouthPost"]
+position = Vector3(0, 0.865, 0)
+shape = SubResource("Stile")
+
+[node name="枢座0" type="MeshInstance3D" parent="SouthPost"]
+position = Vector3(0.113, 0.35, -0.107)
+mesh = SubResource("Ear")
+
+[node name="枢座1" type="MeshInstance3D" parent="SouthPost"]
+position = Vector3(0.113, 1.0, -0.107)
+mesh = SubResource("Ear")
+
+[node name="South" type="Node3D" parent="."]
+position = Vector3(0.012, 0, 1.4)
+
+[node name="Elbow" type="Node3D" parent="South"]
+position = Vector3(0, 0, -0.7)
+
+[node name="Leaf" type="AnimatableBody3D" parent="South"]
+position = Vector3(0.064, 0, -0.35)
+sync_to_physics = false
+
+[node name="格扇" type="MeshInstance3D" parent="South/Leaf"]
+position = Vector3(0, 0, 0)
+mesh = ExtResource("leaf")
+scale = Vector3(1, 1, 0.968)
+
+[node name="扇框" type="CollisionShape3D" parent="South/Leaf"]
+position = Vector3(0, 0.637, 0)
+shape = SubResource("Panel")
+
+[node name="枢钉0" type="MeshInstance3D" parent="South"]
+position = Vector3(0, 0.35, 0)
+mesh = SubResource("Pin")
+
+[node name="轴套0" type="MeshInstance3D" parent="South"]
+position = Vector3(0, 0.356, 0)
+mesh = SubResource("Sleeve")
+
+[node name="铁搭0" type="MeshInstance3D" parent="South"]
+position = Vector3(0.043, 0.35, -0.048)
+mesh = SubResource("KnuckleBand")
+
+[node name="枢钉1" type="MeshInstance3D" parent="South"]
+position = Vector3(0, 1.0, 0)
+mesh = SubResource("Pin")
+
+[node name="轴套1" type="MeshInstance3D" parent="South"]
+position = Vector3(0, 1.006, 0)
+mesh = SubResource("Sleeve")
+
+[node name="铁搭1" type="MeshInstance3D" parent="South"]
+position = Vector3(0.043, 1.0, -0.048)
+mesh = SubResource("KnuckleBand")
+
+[node name="Leaf" type="AnimatableBody3D" parent="South/Elbow"]
+position = Vector3(0.064, 0, -0.35)
+sync_to_physics = false
+
+[node name="格扇" type="MeshInstance3D" parent="South/Elbow/Leaf"]
+position = Vector3(0, 0, 0)
+mesh = ExtResource("leaf")
+scale = Vector3(1, 1, 0.968)
+
+[node name="扇框" type="CollisionShape3D" parent="South/Elbow/Leaf"]
+position = Vector3(0, 0.637, 0)
+shape = SubResource("Panel")
+
+[node name="枢钉0" type="MeshInstance3D" parent="South/Elbow"]
+position = Vector3(0, 0.35, 0)
+mesh = SubResource("Pin")
+
+[node name="轴套0" type="MeshInstance3D" parent="South/Elbow"]
+position = Vector3(0, 0.356, 0)
+mesh = SubResource("Sleeve")
+
+[node name="铁搭0" type="MeshInstance3D" parent="South/Elbow"]
+position = Vector3(0.043, 0.35, -0.048)
+mesh = SubResource("KnuckleBand")
+
+[node name="枢钉1" type="MeshInstance3D" parent="South/Elbow"]
+position = Vector3(0, 1.0, 0)
+mesh = SubResource("Pin")
+
+[node name="轴套1" type="MeshInstance3D" parent="South/Elbow"]
+position = Vector3(0, 1.006, 0)
+mesh = SubResource("Sleeve")
+
+[node name="铁搭1" type="MeshInstance3D" parent="South/Elbow"]
+position = Vector3(0.043, 1.0, -0.048)
+mesh = SubResource("KnuckleBand")
+
+[node name="导轮" type="MeshInstance3D" parent="South/Elbow"]
+position = Vector3(0, 0.083, -0.663)
+mesh = SubResource("Roller")
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="栓鼻" type="MeshInstance3D" parent="South/Elbow"]
+position = Vector3(0.13, 0.632, -0.612)
+mesh = SubResource("Keeper")
+
+[node name="Motion" type="AnimationPlayer" parent="."]
+callback_mode_process = 0
+libraries/ = SubResource("Motion")

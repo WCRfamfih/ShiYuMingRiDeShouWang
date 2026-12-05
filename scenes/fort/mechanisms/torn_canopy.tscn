@@ -1,28 +1,17 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/baked/wood_color.res" id="baked_wood_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/cloth_color.res" id="baked_cloth_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/cyan_color.res" id="baked_cyan_color"]
+
 [ext_resource type="Script" path="res://scripts/fort/timeline_object.gd" id="1_ftped"]
 
 [ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="normal_timber_fibre"]
 [ext_resource type="Texture2D" path="res://assets/materials/normals/woven_linen_normal.png" id="normal_woven_linen"]
 
-[sub_resource type="Gradient" id="Gradient_wkyym"]
-colors = PackedColorArray(0.24313726, 0.6392157, 0.6039216, 1, 0.41568628, 0.83137256, 0.7529412, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_gueel"]
-seed = 2090166448
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2bfyf"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_gueel")
-color_ramp = SubResource("Gradient_wkyym")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uypfx"]
 resource_name = "cyan"
-albedo_texture = SubResource("NoiseTexture2D_2bfyf")
+albedo_texture = ExtResource("baked_cyan_color")
 roughness = 0.5
 emission_enabled = true
 emission = Color(0.41568628, 0.83137256, 0.7529412, 1)
@@ -42,24 +31,9 @@ size = Vector3(0.2, 1.56, 2.48)
 [sub_resource type="BoxShape3D" id="BoxShape3D_72yld"]
 size = Vector3(1.54, 1.06, 2.53)
 
-[sub_resource type="Gradient" id="Gradient_yx7x2"]
-colors = PackedColorArray(0.6784314, 0.52156866, 0.32941177, 1, 0.8, 0.6431373, 0.4509804, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_xs27j"]
-seed = 255564415
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_rvly5"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_xs27j")
-color_ramp = SubResource("Gradient_yx7x2")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_omca1"]
 resource_name = "cloth"
-albedo_texture = SubResource("NoiseTexture2D_rvly5")
+albedo_texture = ExtResource("baked_cloth_color")
 roughness = 0.92
 uv1_scale = Vector3(1.5, 1.5, 1.5)
 uv1_triplanar = true
@@ -71,24 +45,9 @@ normal_texture = ExtResource("normal_woven_linen")
 [sub_resource type="BoxMesh" id="BoxMesh_djxd6"]
 size = Vector3(0.038, 1.92, 0.4)
 
-[sub_resource type="Gradient" id="Gradient_5w0dh"]
-colors = PackedColorArray(0.33333334, 0.20784314, 0.17254902, 1, 0.5254902, 0.34901962, 0.28627452, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_cxtvk"]
-seed = 2090874750
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ddsyg"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_cxtvk")
-color_ramp = SubResource("Gradient_5w0dh")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rikxx"]
 resource_name = "wood"
-albedo_texture = SubResource("NoiseTexture2D_ddsyg")
+albedo_texture = ExtResource("baked_wood_color")
 roughness = 0.8
 uv1_scale = Vector3(1.3, 1.3, 1.3)
 uv1_triplanar = true

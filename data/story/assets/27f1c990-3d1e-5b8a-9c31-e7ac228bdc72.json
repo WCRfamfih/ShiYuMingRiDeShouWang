@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "27f1c990-3d1e-5b8a-9c31-e7ac228bdc72",
+  "kind": "prop",
+  "name": "舆图",
+  "preview": "",
+  "resource": "assets/fort/stage/props/west_granary_map.tscn",
+  "description": "在西仓追查的军事图。"
+}

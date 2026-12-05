@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "13de7643-b7da-50da-90e9-12194d606fc2",
+  "kind": "prop",
+  "name": "传声号角（现代）",
+  "preview": "",
+  "resource": "assets/fort/stage/props/signal_horn_future.tscn",
+  "description": "现代遗址发现的传声号角，带铜绿与残缺纹样。"
+}

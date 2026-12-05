@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/baked/signal_color.res" id="baked_signal_color"]
+
 [ext_resource type="Script" path="res://scripts/stage/flame_prop.gd" id="1_rhdaq"]
 [ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="2_jidjn"]
 [ext_resource type="Material" path="res://assets/fort/materials/metal.tres" id="3_02qxi"]
@@ -16,25 +18,10 @@ bottom_radius = 0.073
 height = 0.21
 radial_segments = 10
 
-[sub_resource type="Gradient" id="Gradient_54vl1"]
-colors = PackedColorArray(0.7176471, 0.47058824, 0.15686275, 1, 0.8509804, 0.6, 0.21176471, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_ayua2"]
-seed = 466005475
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_rpscc"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_ayua2")
-color_ramp = SubResource("Gradient_54vl1")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ii2x"]
 resource_local_to_scene = true
 resource_name = "signal"
-albedo_texture = SubResource("NoiseTexture2D_rpscc")
+albedo_texture = ExtResource("baked_signal_color")
 roughness = 0.68
 emission_enabled = true
 uv1_scale = Vector3(1.2, 1.2, 1.2)

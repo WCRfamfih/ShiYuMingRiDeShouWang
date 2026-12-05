@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/junctions/stone_span.tscn" id="lane"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/garden_wall.tscn" id="wall"]
+
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/guard_banner.tscn" id="banner"]
+
+[node name="上层巡巷" type="Node3D"]
+
+[node name="街巷" parent="." instance=ExtResource("lane")]
+position = Vector3(0, 0, 0)
+
+[node name="上层巡巷" parent="." instance=ExtResource("wall")]
+position = Vector3(3.2, 0.018, -2.9)
+scale = Vector3(0.96, 0.96, 0.96)
+
+[node name="巷边陈设" parent="." instance=ExtResource("banner")]
+position = Vector3(4.16, 0.018, -1.2)
+rotation_degrees = Vector3(0, -12, 0)
+scale = Vector3(0.88, 0.88, 0.88)

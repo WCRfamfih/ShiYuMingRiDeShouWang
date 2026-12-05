@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/story_sets/route/gong_bay_0.res" id="1_6480e"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/story_sets/route/gong_bay_1.res" id="2_xm6pm"]
+
+[node name="gong_bay" type="Node3D" unique_id=458447629]
+
+[node name="Quay stones" type="MeshInstance3D" parent="." unique_id=1870094767]
+mesh = ExtResource("1_6480e")
+
+[node name="Crossbar and socket" type="MeshInstance3D" parent="." unique_id=898218771]
+mesh = ExtResource("2_xm6pm")

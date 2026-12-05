@@ -5,6 +5,7 @@ const { createServer, get } = require("node:http");
 const { join } = require("node:path");
 const { projectApi } = require("./project-api.js");
 const { storyApi, storyReferences } = require("./story-api.js");
+const { snapshot } = require("./online-content.js");
 
 const host = "127.0.0.1";
 const port = Number(process.env.DIALOGUE_EDITOR_PORT ?? 4280);
@@ -37,7 +38,11 @@ if (!Number.isInteger(port) || port < 1024 || port > 65535) {
 }
 
 const origin = "http://" + host + ":" + port;
-const hosts = new Set([host + ":" + port, "localhost:" + port]);
+const publicOrigin = process.env.DIALOGUE_EDITOR_PUBLIC_ORIGIN;
+if (publicOrigin && (!publicOrigin.startsWith("https://") || new URL(publicOrigin).origin !== publicOrigin)) {
+  throw new Error("DIALOGUE_EDITOR_PUBLIC_ORIGIN must be an HTTPS origin without a trailing slash.");
+}
+const hosts = publicOrigin ? new Set([new URL(publicOrigin).host]) : new Set([host + ":" + port, "localhost:" + port]);
 const projectRoot = join(__dirname, "../..");
 const dialogueRoot = join(projectRoot, "data/dialogue");
 const handleProject = projectApi(dialogueRoot, projectRoot, () => storyReferences(projectRoot));
@@ -62,7 +67,14 @@ const server = createServer(async (request, response) => {
   if (path.startsWith("/api/")) {
     const json = (status, value) => reply(request, response, status, "application/json", JSON.stringify(value));
     try {
-      const url = new URL(request.url, origin);
+      const url = new URL(request.url, publicOrigin ?? origin);
+      if (path === "/api/editor-mode" && request.method === "GET") return json(200, { online: Boolean(publicOrigin) });
+      if (publicOrigin && path === "/api/story/git") return json(404, { error: "在线工作区使用只读拉取接口。" });
+      if (publicOrigin && path === "/api/online/snapshot") {
+        if (request.method !== "GET") return json(405, { error: "此接口只用于拉取。" });
+        return json(200, await snapshot(projectRoot, dialogueRoot));
+      }
+      request.editorOrigin = publicOrigin ?? "http://" + request.headers.host;
       if (path === "/api/story" || path.startsWith("/api/story/")) await handleStory(request, url, json, response);
       else await handleProject(request, url, json);
     } catch (error) {

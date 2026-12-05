@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/baked/equipment_grain.res" id="baked_equipment_grain"]
+
 [ext_resource type="Shader" path="res://assets/modern/exhibit/architectural_surface.gdshader" id="1_a2t38"]
 [ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="2_8dv5i"]
 
@@ -30,22 +32,9 @@ bevel = 0.032
 [sub_resource type="BoxShape3D" id="BoxShape3D_jerrt"]
 size = Vector3(2, 1.8, 0.24)
 
-[sub_resource type="Gradient" id="Gradient_l5hry"]
-colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_odonp"]
-frequency = 0.16
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lw3yy"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_odonp")
-color_ramp = SubResource("Gradient_l5hry")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8p41b"]
 albedo_color = Color(0.91764706, 0.8745098, 0.7647059, 1)
-albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+albedo_texture = ExtResource("baked_equipment_grain")
 metallic = 0.13
 roughness = 0.68
 uv1_scale = Vector3(1.6, 1.6, 1.6)

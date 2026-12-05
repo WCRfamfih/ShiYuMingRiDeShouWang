@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "da1f55e4-c9ac-48c6-afba-a9e3b2f6cd88",
+  "title": "【解谜关】第33关 · 上层便道与门牌",
+  "notes": "《时间守望》第三幕\n第28–36关 · 将主要布防由东转向南\n本关类型 · 单时间线·未来",
+  "scenes": [
+    {
+      "id": "bd341bf3-1746-5d08-b8a9-bab727db362b",
+      "title": "第33关 · 上层便道与门牌",
+      "direction": "",
+      "location": "",
+      "music": "",
+      "cast": [],
+      "blueprint": {
+        "nodes": [
+          {
+            "id": "8d1ff86b-bb3a-5172-a884-7c3f9f941037",
+            "type": "monologue",
+            "x": 0,
+            "y": 0,
+            "title": "从河岸回到上层",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "刚才在河岸看不见门牌。现在走到高处，应该能认出哪条路通南仓了。"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "edges": []
+      }
+    }
+  ],
+  "level": "第33关"
+}

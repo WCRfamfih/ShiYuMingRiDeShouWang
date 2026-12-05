@@ -13,12 +13,16 @@ const HISTORY_CLIP := &"history"
 @export var poses: Array[Node3D]
 @export var history_animation: AnimationPlayer
 @export var preview_offset := Vector3.ZERO
+## Orthographic size when framing the player with a small item. Zero keeps the walking zoom.
+@export_range(0.0, 12.0, 0.1) var inspection_size := 0.0
 @export var interaction_offset := Vector3.ZERO:
 	set(value):
 		interaction_offset = value
 		_place_marker()
 @export_range(0.25, 8.0, 0.05) var interaction_reach := 1.5
 @export var interaction_marker: Marker3D
+## Optional model at an observation point away from the object being rewound.
+@export var interaction_visual: Node3D
 
 var lab: Node3D
 var time := 1.0
@@ -35,13 +39,15 @@ func _place_marker() -> void:
 
 
 func register(host: Node3D) -> void:
-	bind(host, to_global(interaction_offset), interaction_reach)
+	bind(host, to_global(interaction_offset), interaction_reach, interaction_visual)
 
 
-func bind(host: Node3D, at: Vector3, reach: float) -> void:
+func bind(host: Node3D, at: Vector3, reach: float, control_visual: Node3D = null, observation: Node3D = null) -> void:
 	lab = host
+	var targets: Array[Node3D] = [control_visual if control_visual else self]
 	lab.add_timeline(title, at, initial_time, seek, read_evidence, hint, reach, history_seconds, current_time,
-		to_global(preview_offset))
+		observation.global_position if observation else to_global(preview_offset), targets,
+		[self, observation] if observation else [self], inspection_size)
 
 
 func current_time() -> float:

@@ -2,58 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/note_reader.gd" id="1"]
 
-[sub_resource type="StyleBoxFlat" id="Paper"]
-content_margin_left = 42.0
-content_margin_top = 30.0
-content_margin_right = 42.0
-content_margin_bottom = 27.0
-bg_color = Color(0.946, 0.887, 0.754, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.715, 0.59, 0.402, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_left = 5
-corner_radius_bottom_right = 5
-shadow_color = Color(0.04, 0.027, 0.014, 0.48)
-shadow_size = 12
-shadow_offset = Vector2(0, 7)
-
-[sub_resource type="StyleBoxFlat" id="Button"]
-content_margin_left = 15.0
-content_margin_top = 8.0
-content_margin_right = 15.0
-content_margin_bottom = 8.0
-bg_color = Color(0.83, 0.746, 0.592, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_left = 4
-corner_radius_bottom_right = 4
-
-[sub_resource type="StyleBoxFlat" id="ButtonHover"]
-content_margin_left = 15.0
-content_margin_top = 8.0
-content_margin_right = 15.0
-content_margin_bottom = 8.0
-bg_color = Color(0.759, 0.659, 0.493, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_left = 4
-corner_radius_bottom_right = 4
-
-[sub_resource type="StyleBoxFlat" id="ButtonFocus"]
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.397, 0.273, 0.143, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_left = 4
-corner_radius_bottom_right = 4
+[ext_resource type="Texture2D" path="res://assets/fort/note_folder.png" id="folder"]
+[ext_resource type="Font" path="res://assets/fort/menu_font.tres" id="font"]
 
 [node name="NoteReader" type="CanvasLayer"]
 layer = 20
@@ -68,46 +18,37 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.054, 0.063, 0.07, 0.68)
 
-[node name="Paper" type="PanelContainer" parent="Veil"]
+[node name="Paper" type="TextureRect" parent="Veil"]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -280.0
-offset_top = -228.0
-offset_right = 280.0
-offset_bottom = 228.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("Paper")
+texture = ExtResource("folder")
+expand_mode = 1
+offset_right = 1500
+offset_bottom = 1149
+mouse_filter = 2
 
-[node name="Page" type="VBoxContainer" parent="Veil/Paper"]
-layout_mode = 2
-theme_override_constants/separation = 15
-
-[node name="NoteTitle" type="Label" parent="Veil/Paper/Page"]
+[node name="NoteTitle" type="Label" parent="Veil/Paper"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.22, 0.137, 0.079, 1)
+offset_left = 601
+offset_top = 285
+offset_right = 974
+offset_bottom = 357
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
 theme_override_font_sizes/font_size = 31
 text_overrun_behavior = 3
 
-[node name="Rule" type="ColorRect" parent="Veil/Paper/Page"]
-custom_minimum_size = Vector2(0, 1)
-layout_mode = 2
-mouse_filter = 2
-color = Color(0.67, 0.549, 0.369, 1)
-
-[node name="NoteScroll" type="ScrollContainer" parent="Veil/Paper/Page"]
+[node name="NoteScroll" type="ScrollContainer" parent="Veil/Paper"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
+offset_left = 601
+offset_right = 1002
+offset_top = 393
+offset_bottom = 728
 horizontal_scroll_mode = 0
 
-[node name="NoteBody" type="Label" parent="Veil/Paper/Page/NoteScroll"]
+[node name="NoteBody" type="Label" parent="Veil/Paper/NoteScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -115,19 +56,3 @@ theme_override_colors/font_color = Color(0.26, 0.18, 0.115, 1)
 theme_override_constants/line_spacing = 8
 theme_override_font_sizes/font_size = 23
 autowrap_mode = 3
-
-[node name="CloseNote" type="Button" parent="Veil/Paper/Page"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 8
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.24, 0.145, 0.085, 1)
-theme_override_colors/font_hover_color = Color(0.24, 0.145, 0.085, 1)
-theme_override_colors/font_focus_color = Color(0.24, 0.145, 0.085, 1)
-theme_override_colors/font_pressed_color = Color(0.24, 0.145, 0.085, 1)
-theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("Button")
-theme_override_styles/hover = SubResource("ButtonHover")
-theme_override_styles/pressed = SubResource("ButtonHover")
-theme_override_styles/focus = SubResource("ButtonFocus")
-text = "收起 · Esc"

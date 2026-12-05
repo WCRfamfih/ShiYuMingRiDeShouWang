@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/story_actor.gd" id="actor"]
+[ext_resource type="PackedScene" path="res://scenes/fort/character_contact_shadow.tscn" id="contact"]
+
+[sub_resource type="ViewportTexture" id="CharacterTexture"]
+resource_local_to_scene = true
+viewport_path = NodePath("CharacterCanvas")
+
+[node name="Actor" type="Node3D"]
+script = ExtResource("actor")
+
+[node name="CharacterCanvas" type="SubViewport" parent="."]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(512, 512)
+render_target_update_mode = 4
+oversampling = false
+
+[node name="Billboard" type="Sprite3D" parent="."]
+position = Vector3(0, 0.008, 0)
+texture = SubResource("CharacterTexture")
+pixel_size = 0.0058
+offset = Vector2(0, 212)
+double_sided = true
+billboard = 1
+shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.35
+texture_filter = 1
+cast_shadow = 0
+
+[node name="头部" type="Marker3D" parent="."]
+position = Vector3(0, 1.58, 0)
+
+[node name="FootContact" parent="." instance=ExtResource("contact")]

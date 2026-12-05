@@ -1,0 +1,788 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/masonry_facing.gd" id="mason"]
+
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/masonry_facing.tres" id="grout"]
+
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.gd" id="paver"]
+
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.tres" id="cap"]
+
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="bevel"]
+
+[ext_resource type="Material" path="res://scenes/fort/story_sets/oiled_wood.tres" id="wood"]
+
+[ext_resource type="Material" path="res://assets/fort/materials/metal.tres" id="iron"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/mechanisms/outfall_stream.tscn" id="jet"]
+
+[sub_resource type="PrimitiveMesh" id="M1"]
+script = ExtResource("mason")
+size = Vector3(6.81, 4.25, 0.44)
+pattern_seed = 51
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M2"]
+script = ExtResource("paver")
+footprint = Vector2(6.8380, 0.4850)
+pattern_seed = 70
+material = ExtResource("cap")
+
+[sub_resource type="PrimitiveMesh" id="M3"]
+script = ExtResource("mason")
+size = Vector3(3.305, 4.281, 0.57)
+pattern_seed = 85
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M4"]
+script = ExtResource("paver")
+footprint = Vector2(3.3330, 0.6150)
+pattern_seed = 104
+material = ExtResource("cap")
+
+[sub_resource type="PrimitiveMesh" id="M5"]
+script = ExtResource("mason")
+size = Vector3(2.505, 4.281, 0.57)
+pattern_seed = 119
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M6"]
+script = ExtResource("paver")
+footprint = Vector2(2.5330, 0.6150)
+pattern_seed = 138
+material = ExtResource("cap")
+
+[sub_resource type="PrimitiveMesh" id="M7"]
+script = ExtResource("mason")
+size = Vector3(1.15, 3.15, 0.66)
+pattern_seed = 153
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M8"]
+script = ExtResource("mason")
+size = Vector3(1.2, 0.561, 0.63)
+pattern_seed = 170
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M9"]
+script = ExtResource("paver")
+footprint = Vector2(1.2280, 0.6750)
+pattern_seed = 189
+material = ExtResource("cap")
+
+[sub_resource type="PrimitiveMesh" id="M10"]
+script = ExtResource("mason")
+size = Vector3(1.24, 0.13, 0.76)
+pattern_seed = 81
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M11"]
+script = ExtResource("mason")
+size = Vector3(0.24, 0.775, 0.58)
+pattern_seed = 221
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M12"]
+script = ExtResource("mason")
+size = Vector3(0.24, 0.775, 0.58)
+pattern_seed = 238
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M13"]
+script = ExtResource("mason")
+size = Vector3(1.52, 0.16, 0.62)
+pattern_seed = 97
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M14"]
+script = ExtResource("bevel")
+size = Vector3(1.07, 0.67, 0.105)
+bevel = 0.0168
+material = ExtResource("wood")
+
+[sub_resource type="PrimitiveMesh" id="M15"]
+script = ExtResource("bevel")
+size = Vector3(1.04, 0.055, 0.047)
+bevel = 0.0075
+material = ExtResource("iron")
+
+[sub_resource type="PrimitiveMesh" id="M16"]
+script = ExtResource("bevel")
+size = Vector3(0.12, 0.98, 0.26)
+bevel = 0.0192
+material = ExtResource("iron")
+
+[sub_resource type="PrimitiveMesh" id="M17"]
+script = ExtResource("mason")
+size = Vector3(6.9, 0.32, 8.38)
+pattern_seed = 121
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M18"]
+script = ExtResource("mason")
+size = Vector3(0.46, 4.125, 0.38)
+pattern_seed = 425
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M19"]
+script = ExtResource("paver")
+footprint = Vector2(0.4880, 0.4250)
+pattern_seed = 444
+material = ExtResource("cap")
+
+[sub_resource type="PrimitiveMesh" id="M20"]
+script = ExtResource("mason")
+size = Vector3(0.6, 3.275, 0.56)
+pattern_seed = 459
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M21"]
+script = ExtResource("mason")
+size = Vector3(0.46, 3.775, 0.38)
+pattern_seed = 476
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M22"]
+script = ExtResource("paver")
+footprint = Vector2(0.4880, 0.4250)
+pattern_seed = 495
+material = ExtResource("cap")
+
+[sub_resource type="PrimitiveMesh" id="M23"]
+script = ExtResource("mason")
+size = Vector3(0.6, 2.925, 0.56)
+pattern_seed = 510
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M24"]
+script = ExtResource("mason")
+size = Vector3(0.46, 3.775, 0.38)
+pattern_seed = 527
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M25"]
+script = ExtResource("paver")
+footprint = Vector2(0.4880, 0.4250)
+pattern_seed = 546
+material = ExtResource("cap")
+
+[sub_resource type="PrimitiveMesh" id="M26"]
+script = ExtResource("mason")
+size = Vector3(0.6, 2.925, 0.56)
+pattern_seed = 561
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M27"]
+script = ExtResource("mason")
+size = Vector3(0.46, 4.125, 0.38)
+pattern_seed = 578
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M28"]
+script = ExtResource("paver")
+footprint = Vector2(0.4880, 0.4250)
+pattern_seed = 597
+material = ExtResource("cap")
+
+[sub_resource type="PrimitiveMesh" id="M29"]
+script = ExtResource("mason")
+size = Vector3(0.6, 3.275, 0.56)
+pattern_seed = 612
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M30"]
+script = ExtResource("mason")
+size = Vector3(1, 4.275, 8.05)
+pattern_seed = 629
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M31"]
+script = ExtResource("paver")
+footprint = Vector2(1.0280, 8.0950)
+pattern_seed = 648
+material = ExtResource("cap")
+
+[sub_resource type="PrimitiveMesh" id="M32"]
+script = ExtResource("mason")
+size = Vector3(1, 4.275, 0.46)
+pattern_seed = 663
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M33"]
+script = ExtResource("paver")
+footprint = Vector2(1.0280, 0.5050)
+pattern_seed = 682
+material = ExtResource("cap")
+
+[sub_resource type="PrimitiveMesh" id="M34"]
+script = ExtResource("mason")
+size = Vector3(0.4, 3.185, 1.72)
+pattern_seed = 697
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M35"]
+script = ExtResource("mason")
+size = Vector3(0.61, 4.37, 0.38)
+pattern_seed = 714
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M36"]
+script = ExtResource("paver")
+footprint = Vector2(0.6380, 0.4250)
+pattern_seed = 733
+material = ExtResource("cap")
+
+[sub_resource type="PrimitiveMesh" id="M37"]
+script = ExtResource("bevel")
+size = Vector3(0.14, 1.15, 0.732)
+bevel = 0.0210
+material = ExtResource("wood")
+
+[sub_resource type="PrimitiveMesh" id="M38"]
+script = ExtResource("bevel")
+size = Vector3(0.038, 0.222, 0.726)
+bevel = 0.0061
+material = ExtResource("wood")
+
+[sub_resource type="PrimitiveMesh" id="M39"]
+script = ExtResource("bevel")
+size = Vector3(0.06, 0.092, 0.6954)
+bevel = 0.0096
+material = ExtResource("iron")
+
+[sub_resource type="PrimitiveMesh" id="M40"]
+script = ExtResource("bevel")
+size = Vector3(0.09, 0.125, 0.71004)
+bevel = 0.0144
+material = ExtResource("wood")
+
+[sub_resource type="PrimitiveMesh" id="M41"]
+script = ExtResource("bevel")
+size = Vector3(0.084, 0.092, 0.86451)
+bevel = 0.0134
+material = ExtResource("wood")
+
+[sub_resource type="PrimitiveMesh" id="M42"]
+script = ExtResource("bevel")
+size = Vector3(0.045, 1.15, 0.08)
+bevel = 0.0072
+material = ExtResource("wood")
+
+[sub_resource type="PrimitiveMesh" id="M43"]
+script = ExtResource("mason")
+size = Vector3(0.61, 4.37, 0.38)
+pattern_seed = 969
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M44"]
+script = ExtResource("paver")
+footprint = Vector2(0.6380, 0.4250)
+pattern_seed = 988
+material = ExtResource("cap")
+
+[sub_resource type="PrimitiveMesh" id="M45"]
+script = ExtResource("mason")
+size = Vector3(1, 4.275, 2.085)
+pattern_seed = 1207
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M46"]
+script = ExtResource("paver")
+footprint = Vector2(1.0280, 2.1300)
+pattern_seed = 1226
+material = ExtResource("cap")
+
+[sub_resource type="PrimitiveMesh" id="M47"]
+script = ExtResource("mason")
+size = Vector3(0.4, 3.185, 2.37)
+pattern_seed = 1241
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M48"]
+script = ExtResource("mason")
+size = Vector3(0.61, 4.37, 0.38)
+pattern_seed = 1258
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M49"]
+script = ExtResource("paver")
+footprint = Vector2(0.6380, 0.4250)
+pattern_seed = 1277
+material = ExtResource("cap")
+
+[sub_resource type="PrimitiveMesh" id="M50"]
+script = ExtResource("bevel")
+size = Vector3(0.14, 1.15, 1.057)
+bevel = 0.0210
+material = ExtResource("wood")
+
+[sub_resource type="PrimitiveMesh" id="M51"]
+script = ExtResource("bevel")
+size = Vector3(0.038, 0.222, 1.051)
+bevel = 0.0061
+material = ExtResource("wood")
+
+[sub_resource type="PrimitiveMesh" id="M52"]
+script = ExtResource("bevel")
+size = Vector3(0.06, 0.092, 1.00415)
+bevel = 0.0096
+material = ExtResource("iron")
+
+[sub_resource type="PrimitiveMesh" id="M53"]
+script = ExtResource("bevel")
+size = Vector3(0.09, 0.125, 1.02529)
+bevel = 0.0144
+material = ExtResource("wood")
+
+[sub_resource type="PrimitiveMesh" id="M54"]
+script = ExtResource("bevel")
+size = Vector3(0.084, 0.092, 1.04503)
+bevel = 0.0134
+material = ExtResource("wood")
+
+[sub_resource type="PrimitiveMesh" id="M55"]
+script = ExtResource("mason")
+size = Vector3(0.61, 4.37, 0.38)
+pattern_seed = 1513
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M56"]
+script = ExtResource("paver")
+footprint = Vector2(0.6380, 0.4250)
+pattern_seed = 1532
+material = ExtResource("cap")
+
+[sub_resource type="PrimitiveMesh" id="M57"]
+script = ExtResource("mason")
+size = Vector3(1, 4.275, 2.2)
+pattern_seed = 1751
+material = ExtResource("grout")
+
+[sub_resource type="PrimitiveMesh" id="M58"]
+script = ExtResource("paver")
+footprint = Vector2(1.0280, 2.2450)
+pattern_seed = 1770
+material = ExtResource("cap")
+
+[sub_resource type="PrimitiveMesh" id="M59"]
+script = ExtResource("mason")
+size = Vector3(6.72, 0.34, 8.13)
+pattern_seed = 1785
+material = ExtResource("grout")
+
+[node name="蓄水石岸" type="Node3D" groups=["interaction_highlight_ignore"]]
+
+[node name="Stonework" type="Node3D" parent="."]
+
+[node name="Gates" type="Node3D" parent="."]
+
+[node name="背河石堤" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(0, -1.115, -3.915)
+mesh = SubResource("M1")
+
+[node name="背河石堤压顶" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(0, 1.018, -3.915)
+mesh = SubResource("M2")
+
+[node name="迎水驳岸左" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-1.7525, -1.0995, 3.915)
+mesh = SubResource("M3")
+
+[node name="迎水驳岸左压顶" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-1.7525, 1.049, 3.915)
+mesh = SubResource("M4")
+
+[node name="迎水驳岸右" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(2.1525, -1.0995, 3.915)
+mesh = SubResource("M5")
+
+[node name="迎水驳岸右压顶" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(2.1525, 1.049, 3.915)
+mesh = SubResource("M6")
+
+[node name="涵底" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(0.4, -1.665, 3.915)
+mesh = SubResource("M7")
+
+[node name="涵顶" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(0.4, 0.7605, 3.915)
+mesh = SubResource("M8")
+
+[node name="涵顶压顶" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(0.4, 1.049, 3.915)
+mesh = SubResource("M9")
+
+[node name="挑唇条石" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(0.4, -0.155, 4.145)
+mesh = SubResource("M10")
+
+[node name="涵口面石0" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-0.204, 0.1175, 4.085)
+mesh = SubResource("M11")
+
+[node name="涵口面石1" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(1.004, 0.1175, 4.085)
+mesh = SubResource("M12")
+
+[node name="横楣条石" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(0.4, 0.56, 4.105)
+mesh = SubResource("M13")
+
+[node name="Outfall" type="Node3D" parent="."]
+position = Vector3(0.4, -0.09, 3.915)
+
+[node name="Shutter" type="Node3D" parent="Outfall"]
+
+[node name="闸板" type="MeshInstance3D" parent="Outfall/Shutter"]
+position = Vector3(0, 0.295, -0.19)
+mesh = SubResource("M14")
+
+[node name="闸箍0" type="MeshInstance3D" parent="Outfall/Shutter"]
+position = Vector3(0, 0.1, -0.126)
+mesh = SubResource("M15")
+
+[node name="闸箍1" type="MeshInstance3D" parent="Outfall/Shutter"]
+position = Vector3(0, 0.4, -0.126)
+mesh = SubResource("M15")
+
+[node name="闸槽0" type="MeshInstance3D" parent="Outfall"]
+position = Vector3(-0.53, 0.36, -0.19)
+mesh = SubResource("M16")
+
+[node name="闸槽1" type="MeshInstance3D" parent="Outfall"]
+position = Vector3(0.53, 0.36, -0.19)
+mesh = SubResource("M16")
+
+[node name="Stream" parent="Outfall" instance=ExtResource("jet")]
+
+[node name="RiverFooting" type="MeshInstance3D" parent="."]
+position = Vector3(0, -3.38, 0)
+mesh = SubResource("M17")
+
+[node name="驳岸收分墩0" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-2.9486, -1.1775, 4.195)
+mesh = SubResource("M18")
+
+[node name="驳岸收分墩0压顶" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-2.9486, 0.893, 4.195)
+mesh = SubResource("M19")
+
+[node name="压脚石0" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-2.9486, -1.6025, 4.365)
+mesh = SubResource("M20")
+
+[node name="驳岸收分墩1" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-0.7051, -1.3525, 4.195)
+mesh = SubResource("M21")
+
+[node name="驳岸收分墩1压顶" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-0.7051, 0.543, 4.195)
+mesh = SubResource("M22")
+
+[node name="压脚石1" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-0.7051, -1.7775, 4.365)
+mesh = SubResource("M23")
+
+[node name="驳岸收分墩2" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(1.3461, -1.3525, 4.195)
+mesh = SubResource("M24")
+
+[node name="驳岸收分墩2压顶" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(1.3461, 0.543, 4.195)
+mesh = SubResource("M25")
+
+[node name="压脚石2" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(1.3461, -1.7775, 4.365)
+mesh = SubResource("M26")
+
+[node name="驳岸收分墩3" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(2.9486, -1.1775, 4.195)
+mesh = SubResource("M27")
+
+[node name="驳岸收分墩3压顶" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(2.9486, 0.893, 4.195)
+mesh = SubResource("M28")
+
+[node name="压脚石3" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(2.9486, -1.6025, 4.365)
+mesh = SubResource("M29")
+
+[node name="高岸护脚" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(3.205, -1.1025, 0)
+mesh = SubResource("M30")
+
+[node name="高岸护脚压顶" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(3.205, 1.043, 0)
+mesh = SubResource("M31")
+
+[node name="门侧翼墙0" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-3.205, -1.1025, -3.8325)
+mesh = SubResource("M32")
+
+[node name="门侧翼墙0压顶" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-3.205, 1.043, -3.8325)
+mesh = SubResource("M33")
+
+[node name="施工水口埋石门槛" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-3.205, -1.6475, -2.92)
+mesh = SubResource("M34")
+
+[node name="施工水口闸墩0" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-3.205, -1.055, -3.78)
+mesh = SubResource("M35")
+
+[node name="施工水口闸墩0压顶" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-3.205, 1.138, -3.78)
+mesh = SubResource("M36")
+
+[node name="施工水口左扇" type="Node3D" parent="Gates"]
+position = Vector3(-3.205, -0.11, -3.64)
+metadata/open_angle = 1.535890
+
+[node name="封水背板" type="MeshInstance3D" parent="Gates/施工水口左扇"]
+position = Vector3(0, 0.575, 0.366)
+mesh = SubResource("M37")
+
+[node name="榫板1" type="MeshInstance3D" parent="Gates/施工水口左扇"]
+position = Vector3(0.074, 0.115, 0.366)
+mesh = SubResource("M38")
+
+[node name="榫板2" type="MeshInstance3D" parent="Gates/施工水口左扇"]
+position = Vector3(0.074, 0.345, 0.366)
+mesh = SubResource("M38")
+
+[node name="榫板3" type="MeshInstance3D" parent="Gates/施工水口左扇"]
+position = Vector3(0.074, 0.575, 0.366)
+mesh = SubResource("M38")
+
+[node name="榫板4" type="MeshInstance3D" parent="Gates/施工水口左扇"]
+position = Vector3(0.074, 0.805, 0.366)
+mesh = SubResource("M38")
+
+[node name="榫板5" type="MeshInstance3D" parent="Gates/施工水口左扇"]
+position = Vector3(0.074, 1.035, 0.366)
+mesh = SubResource("M38")
+
+[node name="闸带0" type="MeshInstance3D" parent="Gates/施工水口左扇"]
+position = Vector3(0.102, 0.1955, 0.366)
+mesh = SubResource("M39")
+
+[node name="背枋0" type="MeshInstance3D" parent="Gates/施工水口左扇"]
+position = Vector3(-0.096, 0.1955, 0.366)
+mesh = SubResource("M40")
+
+[node name="闸带1" type="MeshInstance3D" parent="Gates/施工水口左扇"]
+position = Vector3(0.102, 0.92, 0.366)
+mesh = SubResource("M39")
+
+[node name="背枋1" type="MeshInstance3D" parent="Gates/施工水口左扇"]
+position = Vector3(-0.096, 0.92, 0.366)
+mesh = SubResource("M40")
+
+[node name="斜撑" type="MeshInstance3D" parent="Gates/施工水口左扇"]
+position = Vector3(-0.115, 0.552, 0.366)
+mesh = SubResource("M41")
+rotation_degrees = Vector3(-49.30899, 0, 0)
+
+[node name="搭接止口" type="MeshInstance3D" parent="Gates/施工水口左扇"]
+position = Vector3(0.109, 0.575, 0.72)
+mesh = SubResource("M42")
+
+[node name="施工水口闸墩1" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-3.205, -1.055, -2.06)
+mesh = SubResource("M43")
+
+[node name="施工水口闸墩1压顶" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-3.205, 1.138, -2.06)
+mesh = SubResource("M44")
+
+[node name="施工水口右扇" type="Node3D" parent="Gates"]
+position = Vector3(-3.205, -0.11, -2.2)
+metadata/open_angle = -1.535890
+
+[node name="封水背板" type="MeshInstance3D" parent="Gates/施工水口右扇"]
+position = Vector3(0, 0.575, -0.366)
+mesh = SubResource("M37")
+
+[node name="榫板1" type="MeshInstance3D" parent="Gates/施工水口右扇"]
+position = Vector3(0.074, 0.115, -0.366)
+mesh = SubResource("M38")
+
+[node name="榫板2" type="MeshInstance3D" parent="Gates/施工水口右扇"]
+position = Vector3(0.074, 0.345, -0.366)
+mesh = SubResource("M38")
+
+[node name="榫板3" type="MeshInstance3D" parent="Gates/施工水口右扇"]
+position = Vector3(0.074, 0.575, -0.366)
+mesh = SubResource("M38")
+
+[node name="榫板4" type="MeshInstance3D" parent="Gates/施工水口右扇"]
+position = Vector3(0.074, 0.805, -0.366)
+mesh = SubResource("M38")
+
+[node name="榫板5" type="MeshInstance3D" parent="Gates/施工水口右扇"]
+position = Vector3(0.074, 1.035, -0.366)
+mesh = SubResource("M38")
+
+[node name="闸带0" type="MeshInstance3D" parent="Gates/施工水口右扇"]
+position = Vector3(0.102, 0.1955, -0.366)
+mesh = SubResource("M39")
+
+[node name="背枋0" type="MeshInstance3D" parent="Gates/施工水口右扇"]
+position = Vector3(-0.096, 0.1955, -0.366)
+mesh = SubResource("M40")
+
+[node name="闸带1" type="MeshInstance3D" parent="Gates/施工水口右扇"]
+position = Vector3(0.102, 0.92, -0.366)
+mesh = SubResource("M39")
+
+[node name="背枋1" type="MeshInstance3D" parent="Gates/施工水口右扇"]
+position = Vector3(-0.096, 0.92, -0.366)
+mesh = SubResource("M40")
+
+[node name="斜撑" type="MeshInstance3D" parent="Gates/施工水口右扇"]
+position = Vector3(-0.115, 0.552, -0.366)
+mesh = SubResource("M41")
+rotation_degrees = Vector3(49.30899, 0, 0)
+
+[node name="门侧翼墙1" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-3.205, -1.1025, -1.195)
+mesh = SubResource("M45")
+
+[node name="门侧翼墙1压顶" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-3.205, 1.043, -1.195)
+mesh = SubResource("M46")
+
+[node name="登岸水口埋石门槛" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-3.205, -1.6475, 0.855)
+mesh = SubResource("M47")
+
+[node name="登岸水口闸墩0" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-3.205, -1.055, -0.33)
+mesh = SubResource("M48")
+
+[node name="登岸水口闸墩0压顶" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-3.205, 1.138, -0.33)
+mesh = SubResource("M49")
+
+[node name="登岸水口左扇" type="Node3D" parent="Gates"]
+position = Vector3(-3.205, -0.11, -0.19)
+metadata/open_angle = 1.535890
+
+[node name="封水背板" type="MeshInstance3D" parent="Gates/登岸水口左扇"]
+position = Vector3(0, 0.575, 0.5285)
+mesh = SubResource("M50")
+
+[node name="榫板1" type="MeshInstance3D" parent="Gates/登岸水口左扇"]
+position = Vector3(0.074, 0.115, 0.5285)
+mesh = SubResource("M51")
+
+[node name="榫板2" type="MeshInstance3D" parent="Gates/登岸水口左扇"]
+position = Vector3(0.074, 0.345, 0.5285)
+mesh = SubResource("M51")
+
+[node name="榫板3" type="MeshInstance3D" parent="Gates/登岸水口左扇"]
+position = Vector3(0.074, 0.575, 0.5285)
+mesh = SubResource("M51")
+
+[node name="榫板4" type="MeshInstance3D" parent="Gates/登岸水口左扇"]
+position = Vector3(0.074, 0.805, 0.5285)
+mesh = SubResource("M51")
+
+[node name="榫板5" type="MeshInstance3D" parent="Gates/登岸水口左扇"]
+position = Vector3(0.074, 1.035, 0.5285)
+mesh = SubResource("M51")
+
+[node name="闸带0" type="MeshInstance3D" parent="Gates/登岸水口左扇"]
+position = Vector3(0.102, 0.1955, 0.5285)
+mesh = SubResource("M52")
+
+[node name="背枋0" type="MeshInstance3D" parent="Gates/登岸水口左扇"]
+position = Vector3(-0.096, 0.1955, 0.5285)
+mesh = SubResource("M53")
+
+[node name="闸带1" type="MeshInstance3D" parent="Gates/登岸水口左扇"]
+position = Vector3(0.102, 0.92, 0.5285)
+mesh = SubResource("M52")
+
+[node name="背枋1" type="MeshInstance3D" parent="Gates/登岸水口左扇"]
+position = Vector3(-0.096, 0.92, 0.5285)
+mesh = SubResource("M53")
+
+[node name="斜撑" type="MeshInstance3D" parent="Gates/登岸水口左扇"]
+position = Vector3(-0.115, 0.552, 0.5285)
+mesh = SubResource("M54")
+rotation_degrees = Vector3(-38.84767, 0, 0)
+
+[node name="搭接止口" type="MeshInstance3D" parent="Gates/登岸水口左扇"]
+position = Vector3(0.109, 0.575, 1.045)
+mesh = SubResource("M42")
+
+[node name="登岸水口闸墩1" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-3.205, -1.055, 2.04)
+mesh = SubResource("M55")
+
+[node name="登岸水口闸墩1压顶" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-3.205, 1.138, 2.04)
+mesh = SubResource("M56")
+
+[node name="登岸水口右扇" type="Node3D" parent="Gates"]
+position = Vector3(-3.205, -0.11, 1.9)
+metadata/open_angle = -1.535890
+
+[node name="封水背板" type="MeshInstance3D" parent="Gates/登岸水口右扇"]
+position = Vector3(0, 0.575, -0.5285)
+mesh = SubResource("M50")
+
+[node name="榫板1" type="MeshInstance3D" parent="Gates/登岸水口右扇"]
+position = Vector3(0.074, 0.115, -0.5285)
+mesh = SubResource("M51")
+
+[node name="榫板2" type="MeshInstance3D" parent="Gates/登岸水口右扇"]
+position = Vector3(0.074, 0.345, -0.5285)
+mesh = SubResource("M51")
+
+[node name="榫板3" type="MeshInstance3D" parent="Gates/登岸水口右扇"]
+position = Vector3(0.074, 0.575, -0.5285)
+mesh = SubResource("M51")
+
+[node name="榫板4" type="MeshInstance3D" parent="Gates/登岸水口右扇"]
+position = Vector3(0.074, 0.805, -0.5285)
+mesh = SubResource("M51")
+
+[node name="榫板5" type="MeshInstance3D" parent="Gates/登岸水口右扇"]
+position = Vector3(0.074, 1.035, -0.5285)
+mesh = SubResource("M51")
+
+[node name="闸带0" type="MeshInstance3D" parent="Gates/登岸水口右扇"]
+position = Vector3(0.102, 0.1955, -0.5285)
+mesh = SubResource("M52")
+
+[node name="背枋0" type="MeshInstance3D" parent="Gates/登岸水口右扇"]
+position = Vector3(-0.096, 0.1955, -0.5285)
+mesh = SubResource("M53")
+
+[node name="闸带1" type="MeshInstance3D" parent="Gates/登岸水口右扇"]
+position = Vector3(0.102, 0.92, -0.5285)
+mesh = SubResource("M52")
+
+[node name="背枋1" type="MeshInstance3D" parent="Gates/登岸水口右扇"]
+position = Vector3(-0.096, 0.92, -0.5285)
+mesh = SubResource("M53")
+
+[node name="斜撑" type="MeshInstance3D" parent="Gates/登岸水口右扇"]
+position = Vector3(-0.115, 0.552, -0.5285)
+mesh = SubResource("M54")
+rotation_degrees = Vector3(38.84767, 0, 0)
+
+[node name="收尾翼墙" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-3.205, -1.1025, 2.9625)
+mesh = SubResource("M57")
+
+[node name="收尾翼墙压顶" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(-3.205, 1.043, 2.9625)
+mesh = SubResource("M58")
+
+[node name="渠底铺砌" type="MeshInstance3D" parent="Stonework"]
+position = Vector3(0, -3.25, 0)
+mesh = SubResource("M59")

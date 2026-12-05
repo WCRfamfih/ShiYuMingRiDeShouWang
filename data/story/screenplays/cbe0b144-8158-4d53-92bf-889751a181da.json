@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "cbe0b144-8158-4d53-92bf-889751a181da",
+  "title": "【解谜关】第25关 · 低岸窄巷",
+  "notes": "《时间守望》第三幕\n第16–27关 · 建立全村传信链\n本关类型 · 单时间线·未来",
+  "scenes": [
+    {
+      "id": "93e63bbb-6ef7-5c87-b3a7-135544ff9697",
+      "title": "第25关 · 低岸窄巷",
+      "direction": "",
+      "location": "",
+      "music": "",
+      "cast": [],
+      "blueprint": {
+        "nodes": [],
+        "edges": []
+      }
+    }
+  ],
+  "level": "第25关"
+}

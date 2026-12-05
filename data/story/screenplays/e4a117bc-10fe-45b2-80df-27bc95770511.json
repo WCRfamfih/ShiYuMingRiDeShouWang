@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "e4a117bc-10fe-45b2-80df-27bc95770511",
+  "title": "【解谜关】第29关 · 三段沿河路",
+  "notes": "《时间守望》第三幕\n第28–36关 · 将主要布防由东转向南\n本关类型 · 单时间线·未来",
+  "scenes": [
+    {
+      "id": "62094afd-5edd-5474-9c7b-a754f43766d8",
+      "title": "第29关 · 三段沿河路",
+      "direction": "",
+      "location": "",
+      "music": "",
+      "cast": [],
+      "blueprint": {
+        "nodes": [],
+        "edges": []
+      }
+    }
+  ],
+  "level": "第29关"
+}

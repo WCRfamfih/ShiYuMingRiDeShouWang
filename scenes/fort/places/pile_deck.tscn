@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/pile_deck_0.res" id="1_e54a1"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/pile_deck_1.res" id="2_7yssl"]
+
+[node name="pile_deck" type="Node3D" unique_id=8495313]
+
+[node name="Trestles and cross braces" type="MeshInstance3D" groups=["fort_preserved_surface"] parent="." unique_id=993231773]
+mesh = ExtResource("1_e54a1")
+
+[node name="Deck planks" type="MeshInstance3D" groups=["fort_preserved_surface"] parent="." unique_id=5997592]
+mesh = ExtResource("2_7yssl")

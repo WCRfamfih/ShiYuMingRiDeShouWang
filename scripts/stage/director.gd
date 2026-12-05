@@ -5,6 +5,7 @@ signal finished
 const Cue := preload("res://scripts/stage/cue.gd")
 const Document := preload("res://scripts/dialogue/dialogue_document.gd")
 const Bubble := preload("res://scripts/dialogue/dialogue_bubble.gd")
+const Actor := preload("res://scripts/stage/story_actor.gd")
 const WHITEBOX := "res://scenes/whitebox.tscn"
 
 @export var cues: Array[Cue]
@@ -38,6 +39,13 @@ func restart() -> void:
 	active_line = ""
 	_bubble.hide()
 	ending.hide()
+	var cast := get_node_or_null("角色")
+	if cast:
+		for member in cast.get_children():
+			if member is Actor:
+				member.say("")
+				if member.enter_on_speech:
+					member.hide()
 	cue_index = -1
 	_begin_next_cue()
 
@@ -96,7 +104,15 @@ func _show_line(id: String) -> void:
 		playback.play(line_animation)
 	var path := cue.player_anchor if line.speaker == "player" else cue.npc_anchor
 	_anchor = get_node_or_null(path) as Node3D if not path.is_empty() else null
-	_bubble.load_line(_document.speakers[line.speaker], _document.palette, prepared.runs,
+	var speaker: String = _document.speakers[line.speaker]
+	var cast := get_node_or_null("角色")
+	if cast:
+		if cue.npc_anchor == NodePath("角色/楼内同伴") and line.speaker == "npc":
+			speaker = "周成"
+		for member in cast.get_children():
+			if member is Actor:
+				member.say(speaker)
+	_bubble.load_line(speaker, _document.palette, prepared.runs,
 		line.get("choices", []), get_viewport().get_visible_rect().size)
 	_place_bubble()
 

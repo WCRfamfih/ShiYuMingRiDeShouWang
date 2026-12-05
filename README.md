@@ -1,67 +1,59 @@
-# 时间守望
+# 时与明日的守望
 
-《时间守望》是一款在过去与未来之间切换的游戏原型。过去的守望者可以加固通道，让未来的守望者通过。未来的守望者可以取得线索，让过去的守望者找到遗失的怀表。
+《时与明日的守望》是一款以温州永昌堡为背景的时间解谜游戏。现代的林知微与过去的沈砚沿着同一条城防路线寻找线索。改变过去的机关、查阅物件的历史，或回溯自己走过的位置，能帮助玩家跨越断桥和水道。主线包含 8 段剧情和 36 个解谜关卡。
 
-## 运行游戏
+## 下载与运行
 
-在 Windows 上用 Godot 4.7.2 导入 `project.godot`，按 F5 运行。
+- Windows x64 试玩版见 [GitHub Releases](https://github.com/WCRfamfih/ShiYuMingRiDeShouWang/releases/tag/v1.0)。解压到同一目录，双击「时间守望.exe」。运行时需要同目录下的 `时间守望.pck` 和 `rigby_godot.dll`。
+- 从源码运行时，使用 [Godot 4.7.2 Standard](https://github.com/godotengine/godot/releases/tag/4.7.2-stable) 在 Windows x64 上导入根目录的 `project.godot`，等待资源导入后按 F5。主入口为 [主菜单场景](scenes/main_menu.tscn)。
+- 从源码导出时，安装同版本的 Godot 导出模板，使用项目自带的 `Windows Desktop` 导出预设。项目包含 Rigby2D 的 Windows x64 GDExtension 及许可。其他平台需要相应平台的 Rigby2D 库。Windows 发行包通过独立 Godot 运行，Dora 内嵌播放器目前不支持这个原生依赖。[Dora GodotNode 文档](https://dora-ssr.net/docs/tutorial/Using%20Nodes/using-godot-node/)
 
-- 用 WASD 或方向键移动。
-- 在调试面板切换时代。在过去点「加固通道」，在未来点「获取线索」。
-- 靠近巡路人后按 E 交谈，按 E 或 Enter 推进，用鼠标或键盘选分支，按 Esc 退出。
+## 操作
 
-## 36 关试玩
+| 动作 | 键盘和鼠标 | Xbox 手柄 |
+| --- | --- | --- |
+| 移动 | WASD 或方向键 | 左摇杆 |
+| 互动、推进对话、确认 | E | A |
+| 回溯自身位置 | R | X |
+| 切换时代（部分关卡） | Tab | Y |
+| 调整物件时间 | 左右移动键 | 左摇杆左右或十字键左右 |
+| 微调视野 | 鼠标 | 右摇杆 |
+| 暂停 | Esc | 菜单键 |
+| 取消 | Esc | B |
 
-在白盒点「36 关试玩」，或打开 [试玩入口](scenes/fort/campaign/playtest.tscn) 按 F6。可以逐关推进，也可以从顶部直接选关。WASD 或方向键按画面方向移动，E 交互。双时间线按 Tab 切换时代，回溯关按 R 选择走过的位置。
+画面右下角会显示当前可用的按键。可在「设置 → 操控」中改键。游戏进入关卡时自动保存进度，读档从该关起点继续。
 
-每关是 [levels](scenes/fort/campaign/levels) 里一份独立的 Godot 场景。可以在场景树里调整地形、起点、机关、线索和终点，也可以用场景笔刷添加机关。现代物件放在 `Present`，过去专属物件放在 `Past`，横跨两个时代的机关放在 `Mechanisms`。试玩入口的 `Levels` 列表决定关卡顺序。
+## 工程结构
 
-文案编辑器里打开「永昌堡 · 36 关试玩」，按关卡编号找到场次。已绑定的便笺和调查独白可直接改。需要给某关加开场独白时，新增「主角独白」节点，把它的 Godot 绑定粘到该关根节点的 `Opening Monologue Ref`。
+- [主线剧情入口](scenes/fort/story_campaign.tscn)和[剧情关](scenes/fort/story_levels)串联主要演出。
+- [36 关解谜场景](scenes/fort/campaign/levels)存放机关、起点和出口，[关卡背景](scenes/fort/campaign/backgrounds)存放配套场景资产。
+- [剧本工作区](tools/dialogue-editor/README.md)用于维护剧情和关卡内文案。游戏运行直接读取仓库里的内容，可离线游玩。
+- [测试脚本](tests)覆盖关卡、时间线和剧情衔接，可通过 Godot 的 `--headless --script` 运行。
 
-## 未来关卡 · 断桥检修站
+## 制作人员
 
-在白盒调试面板切换到未来，点「断桥检修站」。在检修台按 E 调整升降桥。按 R 打开自己的位置记录，拖到想回去的时刻，再点「从这里继续」。升降桥会保持调整后的位置。
+| 分工 | 制作人员 |
+| --- | --- |
+| 策划、程序、场景美术、骨骼动画、音效 | WCRfamfih |
+| 人物立绘 | 散修 |
+| 人物美术 | 散修、露米 |
+| 骨骼绑定、剧情 CG | 露米 |
+| 文案 | 柠溪、四月 |
+| 音乐 | 脏孩子 |
 
-## 未来关卡 · 现代永昌堡
+鸣谢 Loofi。
 
-在白盒切换到未来，点「现代永昌堡」。也可打开 [永昌堡试玩场景](scenes/fort/playtest.tscn) 按 F6。路线依次经过环海楼内侧、沿河居民巷、石桥与支渠、王氏宗祠外。顶部按钮可单独试玩某段。
+## AI 使用
 
-WASD 或方向键移动。靠近发光的观察点按 E，拖动时间线查看物件过去的外观和状态。保留选中的时点后可按 R 回到自己走过的位置，物件仍处在选中的时点。
+- 使用 OpenAI Codex 辅助编写和调整 Godot 脚本、关卡配置、演出衔接文案与开发工具，结合人工策划、编剧提供的内容及试玩反馈修改。
+- 使用 OpenAI 图像生成工具制作主菜单的水墨天空、远景城镇和山脉，以及开发过程中用到的部分占位图。主菜单背景由团队选材、分层并放入三维场景。正式结局 CG、书页和信件采用团队提供的手绘稿，人物立绘与角色骨骼由制作人员提供。
+- 赛前已有的通用依赖包括 Godot 和 Rigby2D。游戏以永昌堡历史文化为创作参考，剧情和关卡设计见仓库内的制作内容。
 
-### 自制永昌堡关卡
+## 授权与素材来源
 
-打开 [永昌堡关卡模板](scenes/fort/level_template.tscn)，另存为自己的场景。`Rooms` 下的模块按场景树顺序试玩，模块属性里可以设置起点、镜头焦点和出口。
-
-右侧「场景笔刷」里可选预设场景、地标、铺件、生活物件或历史机关。启用笔刷后在 3D 视口左键放置，R 旋转，Esc 退出，Ctrl+Z 撤销。选中模块内的节点时，自动放入该模块，也可用「用选中节点」指定父节点。
-
-「场景笔刷 → 交互道具」有「箱上纸条」和适合放到已有箱子上的「可读纸条」。标题和正文写在文案编辑器的「可读纸条」节点里。复制节点的 Godot 绑定，粘贴到纸条实例的 `Blueprint Note Ref`。白盒起点右边的示例绑定了剧本「1」的「第一场 · 巡检便笺」。靠近按 E 阅读，长文可滚动，按 Esc 或点「收起」继续行动。
-
-「历史机关」中的五个模板可以分别摆放和组合。选中机关实例，在属性栏调整观察点偏移、互动距离、初始时点、阶段起点与提示。检修图还可改路线字母和门牌，把检修图拖入模块的 `Passage Checks` 后，核对路线才能通关。保存场景后按 F6 试玩。
-
-在机关的源场景里选中「历史动画」，可以预览和调整 `history` 的关键帧。游戏里的物体时间线可以前后拖动，停在动画中的任意位置。
-
-## 环海楼序幕
-
-在白盒点「环海楼序幕」，或打开 [序幕场景](scenes/fort/stage/prologue.tscn) 按 F6。E 或 Enter 推进对白，Esc 返回白盒。
-
-[现代黄昏](scenes/fort/stage/present_dusk.tscn) 和 [过去夜晚](scenes/fort/stage/past_night.tscn) 都可单独打开。灯笼、火把、战鼓、旌旗、屋脊腾龙、石墙和叠瓦民居可在「场景笔刷 → 演出道具」中单独摆放。
-
-在序幕场景里选「演出时间线」编辑镜头、角色和转场关键帧。根节点的场次配置指定动画、对白文件和气泡位置。对白在 `data/dialogue` 内，序幕对白和角色为占位版本。
-
-乌鸦录音来自 Le tiroir du fond，授权为 CC0。 [Carrion Crow #3](https://bigsoundbank.com/carrion-crow-3-s3463.html)
-
-## 双时间线关卡
-
-在白盒点「双时代院落」开始。关卡右上可选关，达成目标后可进入下一关。WASD 按画面方向移动，E 阅读、检查和操作，Tab 切换时代。两名角色保留各自的位置。
-
-- [后院旧梯](scenes/fort/dual_era/playtest.tscn)在现代读修缮便笺和回放木梯，在过去找旧侧门和加固支点，再回现代沿木梯上楼。
-- [账房封存](scenes/fort/dual_era/archive.tscn)比较三处存放点留下的痕迹，在过去封存账册，再回现代取出并验收。
-- [河埠栈渡](scenes/fort/dual_era/ferry.tscn)在过去砌落脚台，现代先用低水位抵达石台，再从台上保留高水位，走第二块浮板到对岸。
-
-可另存任意关卡，在「场景笔刷 → 双时间线机关」放置旧侧门、历史木楼梯、封存物证、传世落脚台或分时通行浮板。侧门可绑定现代纸条，浮板可绑定对应的落脚台，关卡的 `Goal Module` 决定现代出口验证的机关。封存物证实例可调整存放点名称、痕迹、安全存放点及对应的现代陈设。
-
-账房调查台词在文案编辑器的「账房封存 → 现代账房」里维护。检查柜格时播放当前主角的独白。E 或 Enter 展开、继续，Esc 收起。复制「主角独白」节点绑定，可在机关的 `Monologue Refs` 中按存放点顺序使用。`Lost Monologue Refs` 可替换误放账册后再次检查时的台词。后院旧梯也可在 `Failure Monologue Refs` 中按支点绑定独白。
-
-## 剧本工作区
-
-安装 Node.js 后，双击 [启动对白编辑器.cmd](tools/dialogue-editor/启动对白编辑器.cmd)。从左侧编排场次，在中间蓝图写台词和连接分支，右侧可设置剧本、场次和节点属性。剧本自动保存，顶部可打开项目对白、资产库和排演。更多操作见[剧本工作区说明](tools/dialogue-editor/README.md)。
+- 项目原创代码采用 [GNU AGPL v3.0](LICENSE)。团队有权授权的原创非代码内容采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，请按表中分工注明作者及涉及的修改。第三方组件和素材沿用各自的许可。
+- [Godot 4.7.2](https://github.com/godotengine/godot/tree/4.7.2-stable) 使用 MIT 许可，发行包保留引擎授权和第三方版权信息。
+- [Rigby2D](https://github.com/jaisurya-dev-art/rigby2d) 用于角色骨骼播放。插件目录保留 [MIT 许可](addons/rigby2d/LICENSE-MIT)、[Apache-2.0 许可](addons/rigby2d/LICENSE-APACHE)以及[第三方声明](addons/rigby2d/THIRD_PARTY_NOTICES.md)。
+- 古民居场景采用了 Nikolay Fedorov 的 [Old vilage house_LOD_0](https://sketchfab.com/3d-models/old-vilage-house-lod-0-065cb734d68446ec90e3b43da86a5530) 的素材，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用，项目内对素材做了 Godot 场景和材质适配。[原始素材署名](assets/fort/stage/surfaces/old_vilage_house_LICENSE.txt)
+- 乌鸦音效素材来源为 Le tiroir du fond 的 [Carrion Crow #3](https://bigsoundbank.com/carrion-crow-3-s3463.html)，来源文件为 [CC0](https://creativecommons.org/publicdomain/zero/1.0/)。游戏使用处理后交付的 OGG 文件。
+- 中文菜单使用系统字体配置，工程及发行包未附带系统字体文件。

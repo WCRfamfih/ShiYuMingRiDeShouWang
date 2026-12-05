@@ -15,3 +15,5 @@ void fragment() {
 	NORMAL = projected_normal(VERTEX, NORMAL, uv, texture(relief, uv).rg, 0.47);
 	ROUGHNESS = .89;
 }
+
+#include "res://assets/materials/cel_light.gdshaderinc"

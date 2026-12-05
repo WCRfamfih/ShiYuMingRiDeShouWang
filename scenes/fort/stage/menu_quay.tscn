@@ -1,0 +1,679 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/fort/meadow/plots/menu_quay.scn" id="meadow_plot"]
+[ext_resource type="Shader" path="res://assets/fort/stage/surfaces/painted_current.gdshader" id="current"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/current_patterns.png" id="patterns"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/river_pigment.png" id="pigment"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/bank_ground.tres" id="ground"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/masonry_facing.tres" id="stone"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.tres" id="pavers"]
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/masonry_facing.gd" id="bank_mesh"]
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.gd" id="pave_mesh"]
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/water_shoreline.gd" id="shore"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/waterside_pavilion.tscn" id="pavilion"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/tile_house.tscn" id="house"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/street_workshop.tscn" id="shop"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/camphor.tscn" id="tree"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/sedges.tscn" id="reed"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/wet_riprap.tscn" id="rock"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/covered_skiff.tscn" id="boat"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/pile_deck.tscn" id="deck"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/wash_steps.tscn" id="steps"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/quay_lamps.tscn" id="lamps"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/canal_beam_bridge.tscn" id="bridge"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/granite_wall.tscn" id="wall"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/red_lantern.tscn" id="lamp"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/story_sets/route/granary_doors_1.res" id="doors"]
+[ext_resource type="ArrayMesh" path="res://assets/fort/menu_quay/gatehouse.res" id="gate"]
+[ext_resource type="Texture2D" path="res://assets/fort/menu_horizon/sky.png" id="sky_art"]
+[ext_resource type="Texture2D" path="res://assets/fort/menu_horizon/ridge.png" id="ridge_art"]
+[ext_resource type="Texture2D" path="res://assets/fort/menu_horizon/town.png" id="town_art"]
+
+[ext_resource type="Shader" path="res://assets/fort/menu_horizon/sky.gdshader" id="paper_sky"]
+
+[ext_resource type="ArrayMesh" path="res://assets/fort/menu_quay/planked_landing.res" id="planked_landing"]
+[ext_resource type="ArrayMesh" path="res://assets/fort/menu_quay/mooring_coil.res" id="mooring_coil"]
+[ext_resource type="ArrayMesh" path="res://assets/fort/menu_quay/woven_creel.res" id="woven_creel"]
+[ext_resource type="ArrayMesh" path="res://assets/fort/menu_quay/bamboo_trestle.res" id="bamboo_trestle"]
+[ext_resource type="ArrayMesh" path="res://assets/fort/menu_quay/mending_net.res" id="mending_net"]
+
+[ext_resource type="ArrayMesh" path="res://assets/fort/menu_quay/dressed_masonry.res" id="dressed_masonry"]
+
+[ext_resource type="ArrayMesh" path="res://assets/fort/menu_quay/gallery_joinery.res" id="gallery_joinery"]
+
+[ext_resource type="ArrayMesh" path="res://assets/fort/menu_quay/indigo_apron.res" id="indigo_apron"]
+
+[ext_resource type="ArrayMesh" path="res://assets/fort/menu_quay/reed_blind.res" id="reed_blind"]
+
+[ext_resource type="ArrayMesh" path="res://assets/fort/menu_quay/bank_egret.res" id="egret"]
+
+[ext_resource type="ArrayMesh" path="res://assets/fort/menu_quay/skiff_painter.res" id="painter"]
+
+[sub_resource type="ShaderMaterial" id="sky_wash"]
+shader = ExtResource("paper_sky")
+shader_parameter/painting = ExtResource("sky_art")
+
+[sub_resource type="QuadMesh" id="sky_plane"]
+size = Vector2(240, 80)
+material = SubResource("sky_wash")
+
+[sub_resource type="StandardMaterial3D" id="ridge_wash"]
+shading_mode = 0
+disable_fog = true
+albedo_texture = ExtResource("ridge_art")
+transparency = 1
+render_priority = -9
+albedo_color = Color(0.91, 0.85, 0.83, 0.73)
+
+[sub_resource type="QuadMesh" id="ridge_plane"]
+size = Vector2(100, 25)
+material = SubResource("ridge_wash")
+
+[sub_resource type="StandardMaterial3D" id="town_wash"]
+shading_mode = 0
+disable_fog = true
+albedo_texture = ExtResource("town_art")
+transparency = 1
+render_priority = -8
+albedo_color = Color(0.95, 0.88, 0.81, 0.79)
+
+[sub_resource type="QuadMesh" id="town_plane"]
+size = Vector2(62, 18)
+material = SubResource("town_wash")
+
+[sub_resource type="Environment" id="Light"]
+background_mode = 1
+background_color = Color(0.67, 0.61, 0.56, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.71, 0.84, 1)
+ambient_light_energy = 0.61
+tonemap_mode = 2
+ssao_enabled = true
+ssao_intensity = 1.38
+ssao_radius = 0.68
+fog_enabled = true
+fog_mode = 1
+fog_depth_begin = 29.0
+fog_depth_end = 82.0
+fog_light_color = Color(0.75, 0.66, 0.60, 1)
+fog_aerial_perspective = 0.12
+
+[sub_resource type="ShaderMaterial" id="QuayWater"]
+shader = ExtResource("current")
+shader_parameter/patterns = ExtResource("patterns")
+shader_parameter/pigment = ExtResource("pigment")
+shader_parameter/flow_speed = 0.29
+shader_parameter/sun_glitter = Vector3(0.398, 0.57, -0.917)
+shader_parameter/channel = Color(0.095, 0.255, 0.29, 1)
+shader_parameter/shoal = Color(0.24, 0.49, 0.49, 1)
+shader_parameter/reflected_sky = Color(0.61, 0.60, 0.53, 1)
+shader_parameter/wash = Color(0.77, 0.83, 0.76, 1)
+shader_parameter/pigment_tint = Color(0.78, 0.85, 0.83, 1)
+
+[sub_resource type="BoxMesh" id="River"]
+size = Vector3(105, 0.08, 55)
+subdivide_width = 92
+subdivide_depth = 35
+material = SubResource("QuayWater")
+
+[sub_resource type="BoxMesh" id="Earth"]
+size = Vector3(105, 1.2, 42)
+material = ExtResource("ground")
+
+[sub_resource type="PrimitiveMesh" id="Pier0"]
+script = ExtResource("bank_mesh")
+material = ExtResource("stone")
+size = Vector3(41, 2.3, 5.6)
+below_paving = true
+pattern_seed = 332
+
+[sub_resource type="PrimitiveMesh" id="Flag0"]
+script = ExtResource("pave_mesh")
+material = ExtResource("pavers")
+footprint = Vector2(41, 5.6)
+pattern_seed = 334
+
+[sub_resource type="PrimitiveMesh" id="Pier1"]
+script = ExtResource("bank_mesh")
+material = ExtResource("stone")
+size = Vector3(8.9, 1.58, 4.15)
+below_paving = true
+pattern_seed = 114
+
+[sub_resource type="PrimitiveMesh" id="Flag1"]
+script = ExtResource("pave_mesh")
+material = ExtResource("pavers")
+footprint = Vector2(8.9, 4.15)
+pattern_seed = 116
+
+[sub_resource type="PrimitiveMesh" id="Pier2"]
+script = ExtResource("bank_mesh")
+material = ExtResource("stone")
+size = Vector3(7.9, 1.66, 3.8)
+below_paving = true
+pattern_seed = 418
+
+[sub_resource type="PrimitiveMesh" id="Flag2"]
+script = ExtResource("pave_mesh")
+material = ExtResource("pavers")
+footprint = Vector2(7.9, 3.8)
+pattern_seed = 420
+
+[sub_resource type="PrimitiveMesh" id="Pier3"]
+script = ExtResource("bank_mesh")
+material = ExtResource("stone")
+size = Vector3(3.84, 2.02, 3.22)
+below_paving = true
+pattern_seed = 524
+
+[sub_resource type="PrimitiveMesh" id="Flag3"]
+script = ExtResource("pave_mesh")
+material = ExtResource("pavers")
+footprint = Vector2(3.84, 3.22)
+pattern_seed = 526
+
+[sub_resource type="PrimitiveMesh" id="Pier4"]
+script = ExtResource("bank_mesh")
+material = ExtResource("stone")
+size = Vector3(7.4, 1.45, 3.16)
+below_paving = true
+pattern_seed = 287
+
+[sub_resource type="PrimitiveMesh" id="Flag4"]
+script = ExtResource("pave_mesh")
+material = ExtResource("pavers")
+footprint = Vector2(7.4, 3.16)
+pattern_seed = 289
+
+[sub_resource type="PrimitiveMesh" id="NearPier"]
+script = ExtResource("bank_mesh")
+material = ExtResource("stone")
+size = Vector3(6.2, 1.3, 3.7)
+pattern_seed = 52
+below_paving = true
+
+[sub_resource type="PrimitiveMesh" id="NearFlag"]
+script = ExtResource("pave_mesh")
+material = ExtResource("pavers")
+footprint = Vector2(6.2, 3.7)
+pattern_seed = 65
+
+[sub_resource type="BoxMesh" id="QuayLand"]
+size = Vector3(32, 2.1, 19)
+material = ExtResource("ground")
+
+[node name="堡东河埠" type="Node3D"]
+
+[node name="薄暮" type="WorldEnvironment" parent="."]
+environment = SubResource("Light")
+
+[node name="斜阳" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-17, -65, 0)
+light_color = Color(1, 0.76, 0.49, 1)
+light_energy = 1.68
+shadow_enabled = true
+light_angular_distance = 0.38
+shadow_bias = 0.035
+shadow_normal_bias = 0.75
+directional_shadow_max_distance = 66
+
+[node name="取景镜头" type="Camera3D" parent="."]
+position = Vector3(-5.55, 6.50, 21.5)
+rotation_degrees = Vector3(-7.8, -20, 0)
+fov = 34.0
+near = 0.15
+far = 160
+current = true
+
+[node name="远山" type="Node3D" parent="."]
+
+[node name="堡内屋脊" type="Node3D" parent="."]
+
+[node name="城门马道" type="Node3D" parent="."]
+
+[node name="河埠" type="Node3D" parent="."]
+
+[node name="舟岸" type="Node3D" parent="."]
+
+[node name="水边" type="Node3D" parent="."]
+
+[node name="暮云留白" type="MeshInstance3D" parent="远山"]
+position = Vector3(8, -6, -79)
+rotation_degrees = Vector3(0, -20, 0)
+cast_shadow = 0
+mesh = SubResource("sky_plane")
+
+[node name="烟中远岫" type="MeshInstance3D" parent="远山"]
+position = Vector3(22, 6, -54)
+rotation_degrees = Vector3(0, -20, 0)
+cast_shadow = 0
+mesh = SubResource("ridge_plane")
+
+[node name="雾中城镇" type="MeshInstance3D" parent="远山"]
+position = Vector3(13, 7, -33)
+rotation_degrees = Vector3(0, -20, 0)
+cast_shadow = 0
+mesh = SubResource("town_plane")
+
+[node name="城内夯土" type="MeshInstance3D" parent="堡内屋脊"]
+position = Vector3(0, 0.08, -27.1)
+mesh = SubResource("Earth")
+instance_shader_parameters/trail_frame = Vector4(7.4664, 5.0434, 0.120503, 0.992713)
+instance_shader_parameters/trail_shape = Vector4(0.74, 0.3000, 0.172, 0.83)
+
+[node name="马道驳岸" type="MeshInstance3D" parent="城门马道"]
+position = Vector3(7, 0.3, -8.5)
+mesh = SubResource("Pier0")
+
+[node name="马道铺石" type="MeshInstance3D" parent="城门马道"]
+position = Vector3(7, 1.45, -8.5)
+mesh = SubResource("Flag0")
+
+[node name="河房驳岸" type="MeshInstance3D" parent="河埠"]
+position = Vector3(1.85, -0.15, -3.62)
+mesh = SubResource("Pier1")
+
+[node name="河房铺石" type="MeshInstance3D" parent="河埠"]
+position = Vector3(1.85, 0.64, -3.62)
+mesh = SubResource("Flag1")
+
+[node name="东埠驳岸" type="MeshInstance3D" parent="河埠"]
+position = Vector3(13.6, -0.09, -3.8)
+mesh = SubResource("Pier2")
+
+[node name="东埠铺石" type="MeshInstance3D" parent="河埠"]
+position = Vector3(13.6, 0.74, -3.8)
+mesh = SubResource("Flag2")
+
+[node name="门前驳岸" type="MeshInstance3D" parent="河埠"]
+position = Vector3(8.16, 0.09, -4.1)
+mesh = SubResource("Pier3")
+
+[node name="门前铺石" type="MeshInstance3D" parent="河埠"]
+position = Vector3(8.16, 1.1, -4.1)
+mesh = SubResource("Flag3")
+
+[node name="泊舟石岸驳岸" type="MeshInstance3D" parent="舟岸"]
+position = Vector3(11.1, -0.205, 5.94)
+mesh = SubResource("Pier4")
+
+[node name="泊舟石岸铺石" type="MeshInstance3D" parent="舟岸"]
+position = Vector3(11.1, 0.52, 5.94)
+mesh = SubResource("Flag4")
+
+[node name="临水轩" parent="河埠" instance=ExtResource("pavilion")]
+position = Vector3(1.38, 0.65, -3.9)
+rotation_degrees = Vector3(0, -3, 0)
+scale = Vector3(0.94, 1, 0.94)
+
+[node name="堡门楼" type="MeshInstance3D" parent="城门马道"]
+position = Vector3(8.2, 1.44, -8.12)
+scale = Vector3(1.12, 1.12, 1.12)
+mesh = ExtResource("gate")
+
+[node name="雉堞0" parent="城门马道" instance=ExtResource("wall")]
+position = Vector3(-10.28, 1.44, -8.38)
+scale = Vector3(1, 0.72, 1)
+
+[node name="雉堞1" parent="城门马道" instance=ExtResource("wall")]
+position = Vector3(-6.28, 1.44, -8.38)
+scale = Vector3(1, 0.72, 1)
+
+[node name="雉堞2" parent="城门马道" instance=ExtResource("wall")]
+position = Vector3(-2.28, 1.44, -8.38)
+scale = Vector3(1, 0.72, 1)
+
+[node name="雉堞4" parent="城门马道" instance=ExtResource("wall")]
+position = Vector3(1.72, 1.44, -8.38)
+scale = Vector3(1, 0.72, 1)
+
+[node name="雉堞5" parent="城门马道" instance=ExtResource("wall")]
+position = Vector3(14.76, 1.44, -8.38)
+scale = Vector3(1, 0.72, 1)
+
+[node name="雉堞6" parent="城门马道" instance=ExtResource("wall")]
+position = Vector3(18.76, 1.44, -8.38)
+scale = Vector3(1, 0.72, 1)
+
+[node name="雉堞7" parent="城门马道" instance=ExtResource("wall")]
+position = Vector3(22.76, 1.44, -8.38)
+scale = Vector3(1, 0.72, 1)
+
+[node name="街巷屋脊1" parent="堡内屋脊" instance=ExtResource("house")]
+position = Vector3(-13, 0.68, -14)
+rotation_degrees = Vector3(0, 8, 0)
+scale = Vector3(1.34, 1.34, 1.34)
+
+[node name="街巷屋脊2" parent="堡内屋脊" instance=ExtResource("shop")]
+position = Vector3(-7.8, 0.68, -13.7)
+rotation_degrees = Vector3(0, -7, 0)
+scale = Vector3(1.22, 1.22, 1.22)
+
+[node name="街巷屋脊3" parent="堡内屋脊" instance=ExtResource("house")]
+position = Vector3(-2.3, 0.68, -15)
+rotation_degrees = Vector3(0, 8, 0)
+scale = Vector3(1.27, 1.27, 1.27)
+
+[node name="街巷屋脊4" parent="堡内屋脊" instance=ExtResource("house")]
+position = Vector3(3.2, 0.68, -15)
+rotation_degrees = Vector3(0, -9, 0)
+scale = Vector3(1.36, 1.36, 1.36)
+
+[node name="街巷屋脊5" parent="堡内屋脊" instance=ExtResource("house")]
+position = Vector3(10.1, 0.68, -17)
+rotation_degrees = Vector3(0, -15, 0)
+scale = Vector3(1.19, 1.19, 1.19)
+
+[node name="街巷屋脊6" parent="堡内屋脊" instance=ExtResource("shop")]
+position = Vector3(17.2, 0.68, -15)
+rotation_degrees = Vector3(0, 12, 0)
+scale = Vector3(1.29, 1.29, 1.29)
+
+[node name="街巷屋脊7" parent="堡内屋脊" instance=ExtResource("house")]
+position = Vector3(23, 0.68, -18)
+rotation_degrees = Vector3(0, 5, 0)
+scale = Vector3(1.42, 1.42, 1.42)
+
+[node name="街巷屋脊8" parent="堡内屋脊" instance=ExtResource("house")]
+position = Vector3(-9, 0.68, -22)
+rotation_degrees = Vector3(0, 33, 0)
+scale = Vector3(1.48, 1.6872, 1.48)
+
+[node name="街巷屋脊9" parent="堡内屋脊" instance=ExtResource("shop")]
+position = Vector3(0.5, 0.68, -24)
+rotation_degrees = Vector3(0, 17, 0)
+scale = Vector3(1.6, 1.824, 1.6)
+
+[node name="街巷屋脊10" parent="堡内屋脊" instance=ExtResource("house")]
+position = Vector3(15, 0.68, -25)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(1.65, 1.881, 1.65)
+
+[node name="墙后香樟0" parent="堡内屋脊" instance=ExtResource("tree")]
+position = Vector3(-10, 0.68, -14)
+scale = Vector3(1.54, 1.54, 1.54)
+
+[node name="墙后香樟1" parent="堡内屋脊" instance=ExtResource("tree")]
+position = Vector3(-3.7, 0.68, -19)
+rotation_degrees = Vector3(0, 48, 0)
+scale = Vector3(2.15, 2.15, 2.15)
+
+[node name="墙后香樟2" parent="堡内屋脊" instance=ExtResource("tree")]
+position = Vector3(2.8, 0.68, -22)
+rotation_degrees = Vector3(0, 96, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="墙后香樟3" parent="堡内屋脊" instance=ExtResource("tree")]
+position = Vector3(13.9, 0.68, -18)
+rotation_degrees = Vector3(0, 144, 0)
+scale = Vector3(2.18, 2.18, 2.18)
+
+[node name="墙后香樟4" parent="堡内屋脊" instance=ExtResource("tree")]
+position = Vector3(19, 0.68, -13)
+rotation_degrees = Vector3(0, 192, 0)
+scale = Vector3(1.46, 1.46, 1.46)
+
+[node name="墙后香樟5" parent="堡内屋脊" instance=ExtResource("tree")]
+position = Vector3(27, 0.68, -16)
+rotation_degrees = Vector3(0, 240, 0)
+scale = Vector3(1.92, 1.92, 1.92)
+
+[node name="老石梁" parent="河埠" instance=ExtResource("bridge")]
+position = Vector3(8.15, 0.61, 1.02)
+scale = Vector3(1.48, 1, 2.28)
+
+[node name="洗石阶" parent="河埠" instance=ExtResource("steps")]
+position = Vector3(4.8, -0.23, -1.68)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(0.98, 0.75, 1)
+
+[node name="篷船" parent="水边" instance=ExtResource("boat")]
+position = Vector3(1.83, 0.028, 0.9)
+rotation_degrees = Vector3(0, -14, 0)
+scale = Vector3(1.02, 1.02, 1.02)
+
+[node name="系船木排" parent="河埠" instance=ExtResource("deck")]
+position = Vector3(-2.5, 0.29, -1.3)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(0.77, 0.86, 0.85)
+
+[node name="泊头灯" parent="舟岸" instance=ExtResource("lamps")]
+position = Vector3(10.18, 0.52, 4.98)
+rotation_degrees = Vector3(0, 26, 0)
+scale = Vector3(0.97, 0.97, 0.97)
+
+[node name="水际乱石0" parent="水边" instance=ExtResource("rock")]
+position = Vector3(7.7, -0.27, 5.1)
+scale = Vector3(0.7, 0.427, 0.7)
+
+[node name="芦叶0" parent="水边" instance=ExtResource("reed")]
+position = Vector3(7.92, -0.18, 5.27)
+scale = Vector3(0.7, 0.644, 0.7)
+
+[node name="水际乱石1" parent="水边" instance=ExtResource("rock")]
+position = Vector3(7.45, -0.27, 5.7)
+rotation_degrees = Vector3(0, 71, 0)
+scale = Vector3(0.83, 0.5063, 0.83)
+
+[node name="芦叶1" parent="水边" instance=ExtResource("reed")]
+position = Vector3(7.67, -0.18, 5.87)
+rotation_degrees = Vector3(0, 37, 0)
+scale = Vector3(0.83, 0.7636, 0.83)
+
+[node name="水际乱石2" parent="水边" instance=ExtResource("rock")]
+position = Vector3(13.45, -0.27, 4.42)
+rotation_degrees = Vector3(0, 142, 0)
+scale = Vector3(1, 0.61, 1)
+
+[node name="芦叶2" parent="水边" instance=ExtResource("reed")]
+position = Vector3(13.67, -0.18, 4.59)
+rotation_degrees = Vector3(0, 74, 0)
+scale = Vector3(1, 0.92, 1)
+
+[node name="水际乱石3" parent="水边" instance=ExtResource("rock")]
+position = Vector3(-3.9, -0.27, -2.04)
+rotation_degrees = Vector3(0, 213, 0)
+scale = Vector3(0.92, 0.5612, 0.92)
+
+[node name="芦叶3" parent="水边" instance=ExtResource("reed")]
+position = Vector3(-3.68, -0.18, -1.87)
+rotation_degrees = Vector3(0, 111, 0)
+scale = Vector3(0.92, 0.8464, 0.92)
+
+[node name="水际乱石4" parent="水边" instance=ExtResource("rock")]
+position = Vector3(-4.65, -0.27, -2.3)
+rotation_degrees = Vector3(0, 284, 0)
+scale = Vector3(0.73, 0.4453, 0.73)
+
+[node name="芦叶4" parent="水边" instance=ExtResource("reed")]
+position = Vector3(-4.43, -0.18, -2.13)
+rotation_degrees = Vector3(0, 148, 0)
+scale = Vector3(0.73, 0.6716, 0.73)
+
+[node name="轩下灯" parent="河埠" instance=ExtResource("lamp")]
+position = Vector3(2.28, 2.15, -2.89)
+rotation_degrees = Vector3(0, 9, 0)
+scale = Vector3(0.5, 0.5, 0.5)
+
+[node name="轩下暖色" type="OmniLight3D" parent="河埠"]
+position = Vector3(2.30, 1.58, -2.71)
+light_color = Color(1, 0.49, 0.20, 1)
+light_energy = 0.52
+omni_range = 3.2
+
+[node name="浃水" type="MeshInstance3D" parent="水边"]
+position = Vector3(1, -0.04, 4)
+mesh = SubResource("River")
+instance_shader_parameters/mesh_span = Vector2(105, 55)
+instance_shader_parameters/perimeter_wash = 0.0
+script = ExtResource("shore")
+shore_groups = Array[NodePath]([NodePath(".."), NodePath("../../河埠"), NodePath("../../舟岸"), NodePath("../../城门马道")])
+moored_boats = Array[NodePath]([NodePath("../篷船")])
+
+[node name="环海楼匾" type="Label3D" parent="城门马道/堡门楼"]
+position = Vector3(0, 4.99, 1.345)
+font_size = 80
+pixel_size = 0.0027
+modulate = Color(0.98, 0.83, 0.62, 1)
+outline_size = 0
+text = "環海樓"
+
+[node name="东门额" type="Label3D" parent="城门马道/堡门楼"]
+position = Vector3(0, 3.115, 1.595)
+font_size = 64
+pixel_size = 0.0028
+modulate = Color(0.91, 0.85, 0.72, 1)
+outline_size = 0
+text = "東　門"
+
+[node name="门内木扇" type="MeshInstance3D" parent="城门马道/堡门楼"]
+position = Vector3(0, 0.03, 0.96)
+scale = Vector3(0.7, 1.37, 0.65)
+mesh = ExtResource("doors")
+
+[node name="近岸转埠" type="MeshInstance3D" parent="舟岸"]
+position = Vector3(5.3, -0.13, 9.06)
+mesh = SubResource("NearPier")
+
+[node name="近岸压石" type="MeshInstance3D" parent="舟岸"]
+position = Vector3(5.3, 0.52, 9.06)
+mesh = SubResource("NearFlag")
+
+[node name="埠外香樟" parent="舟岸" instance=ExtResource("tree")]
+position = Vector3(4.90, 0.53, 9.36)
+rotation_degrees = Vector3(0, -19, 0)
+scale = Vector3(2.13, 2.99, 2.13)
+
+[node name="埠头青石" parent="水边" instance=ExtResource("rock")]
+position = Vector3(2.55, -0.14, 7.20)
+rotation_degrees = Vector3(0, 27, 0)
+scale = Vector3(0.83, 0.68, 0.72)
+
+[node name="石脚莎草" parent="水边" instance=ExtResource("reed")]
+position = Vector3(2.54, 0.02, 7.21)
+rotation_degrees = Vector3(0, -22, 0)
+scale = Vector3(0.9, 1.03, 0.81)
+
+[node name="收网埠" type="Node3D" parent="舟岸"]
+position = Vector3(-4.09, 0.57, 7.62)
+
+[node name="旧埠板与排桩" type="MeshInstance3D" parent="舟岸/收网埠"]
+position = Vector3(0, 0, 0)
+mesh = ExtResource("planked_landing")
+
+[node name="绕桩盘缆" type="MeshInstance3D" parent="舟岸/收网埠"]
+position = Vector3(0.56, 0.012, 0.29)
+mesh = ExtResource("mooring_coil")
+
+[node name="提梁鱼篓" type="MeshInstance3D" parent="舟岸/收网埠"]
+position = Vector3(2.37, 0.015, 0.80)
+rotation_degrees = Vector3(0, 24, 0)
+mesh = ExtResource("woven_creel")
+
+[node name="小篾篓" type="MeshInstance3D" parent="舟岸/收网埠"]
+position = Vector3(3.22, 0.015, 1.19)
+rotation_degrees = Vector3(0, -41, 0)
+scale = Vector3(0.72, 0.72, 0.72)
+mesh = ExtResource("woven_creel")
+
+[node name="晾网架" type="Node3D" parent="舟岸/收网埠"]
+position = Vector3(4.18, 0.01, 0.76)
+rotation_degrees = Vector3(0, 6, 0)
+
+[node name="交叉竹脚" type="MeshInstance3D" parent="舟岸/收网埠/晾网架"]
+position = Vector3(0, 0, 0)
+mesh = ExtResource("bamboo_trestle")
+
+[node name="挂网与浮子" type="MeshInstance3D" parent="舟岸/收网埠/晾网架"]
+position = Vector3(0, 0, 0)
+mesh = ExtResource("mending_net")
+
+[node name="架头灯" parent="舟岸/收网埠/晾网架" instance=ExtResource("lamp")]
+position = Vector3(-0.29, 1.44, 0)
+scale = Vector3(0.64, 0.64, 0.64)
+
+[node name="待收的竹篓" type="MeshInstance3D" parent="河埠"]
+position = Vector3(-0.27, 0.72, -2.68)
+rotation_degrees = Vector3(0, -21, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+mesh = ExtResource("woven_creel")
+
+[node name="小竹篓" type="MeshInstance3D" parent="河埠"]
+position = Vector3(2.42, 1.035, -3.79)
+rotation_degrees = Vector3(0, 28, 0)
+scale = Vector3(0.64, 0.64, 0.64)
+mesh = ExtResource("woven_creel")
+
+[node name="西檐灯" parent="城门马道/堡门楼" instance=ExtResource("lamp")]
+position = Vector3(-2.14, 5.09, 1.29)
+scale = Vector3(0.89, 0.89, 0.89)
+
+[node name="东檐灯" parent="城门马道/堡门楼" instance=ExtResource("lamp")]
+position = Vector3(2.14, 5.09, 1.29)
+scale = Vector3(0.89, 0.89, 0.89)
+
+[node name="水面回光" type="SpotLight3D" parent="河埠"]
+position = Vector3(4.25, 2.1, -0.4)
+rotation_degrees = Vector3(23, -21, 0)
+light_color = Color(1, 0.84, 0.64, 1)
+light_energy = 0.65
+light_specular = 0.18
+spot_range = 16.0
+spot_angle = 36.0
+spot_angle_attenuation = 1.2
+
+[node name="城台错缝角石" type="MeshInstance3D" parent="城门马道/堡门楼"]
+mesh = ExtResource("dressed_masonry")
+instance_shader_parameters/site_age = 0.48
+
+[node name="前廊柱枋与栏杆" type="MeshInstance3D" parent="城门马道/堡门楼"]
+mesh = ExtResource("gallery_joinery")
+
+[node name="搭晾的蓝花布" type="MeshInstance3D" parent="舟岸/收网埠/晾网架"]
+mesh = ExtResource("indigo_apron")
+
+[node name="轩侧竹卷帘" type="MeshInstance3D" parent="河埠/临水轩"]
+position = Vector3(-1.37, 1.38, -0.014)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.24, 1.0, 1.0)
+mesh = ExtResource("reed_blind")
+
+[node name="树下河岸" type="MeshInstance3D" parent="舟岸"]
+position = Vector3(-4.5, -0.61, 20.3)
+mesh = SubResource("QuayLand")
+instance_shader_parameters/trail_frame = Vector4(1.5440, -7.7875, 0.995953, 0.089879)
+instance_shader_parameters/trail_shape = Vector4(0.57, 0.7000, 0.172, 0.68)
+
+[node name="埠后樟荫" parent="舟岸" instance=ExtResource("tree")]
+position = Vector3(-13.15, 0.44, 13.78)
+rotation_degrees = Vector3(0, 46, 0)
+scale = Vector3(1.35, 2.24, 1.35)
+
+[node name="归鹭1" type="MeshInstance3D" parent="远山"]
+position = Vector3(4.15, 9.69, -22.2)
+scale = Vector3(0.88, 0.88, 0.88)
+custom_aabb = AABB(-6.3, -1, -3.5, 12.6, 2, 7)
+cast_shadow = 0
+mesh = ExtResource("egret")
+instance_shader_parameters/phase = 0.8
+
+[node name="归鹭2" type="MeshInstance3D" parent="远山"]
+position = Vector3(6.24, 10.05, -23.6)
+scale = Vector3(0.72, 0.72, 0.72)
+custom_aabb = AABB(-6.3, -1, -3.5, 12.6, 2, 7)
+cast_shadow = 0
+mesh = ExtResource("egret")
+instance_shader_parameters/phase = 0.85
+
+[node name="归鹭3" type="MeshInstance3D" parent="远山"]
+position = Vector3(8.18, 9.82, -24.7)
+scale = Vector3(0.78, 0.78, 0.78)
+custom_aabb = AABB(-6.3, -1, -3.5, 12.6, 2, 7)
+cast_shadow = 0
+mesh = ExtResource("egret")
+instance_shader_parameters/phase = 0.90
+
+[node name="船首系缆与埠桩" type="MeshInstance3D" parent="水边/篷船"]
+mesh = ExtResource("painter")
+
+[node name="地被与野石" parent="." instance=ExtResource("meadow_plot")]

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/kitchen_garden_0.res" id="1_r1uhm"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/kitchen_garden_1.res" id="2_vnnck"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/kitchen_garden_2.res" id="3_ktsl2"]
+
+[node name="kitchen_garden" type="Node3D" unique_id=1723054539]
+metadata/regional_source = "温州博物馆《永昌堡》 https://www.wzmuseum.cn/Art/Art_96/Art_96_4206.aspx"
+metadata/art_interpretation = "取材于堡内良田及宅院后的小菜地，畦形与作物为美术设计。"
+
+[node name="Raised garden beds" type="MeshInstance3D" parent="." unique_id=2041977504]
+mesh = ExtResource("1_r1uhm")
+
+[node name="Bamboo trellis" type="MeshInstance3D" parent="." unique_id=1597586235]
+mesh = ExtResource("2_vnnck")
+
+[node name="Vine leaves" type="MeshInstance3D" parent="." unique_id=466086708]
+mesh = ExtResource("3_ktsl2")

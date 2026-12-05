@@ -1,25 +1,13 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/baked/cloth_color.res" id="baked_cloth_color"]
+
 [ext_resource type="Texture2D" path="res://assets/materials/normals/woven_linen_normal.png" id="normal_woven_linen"]
 
-[sub_resource type="Gradient" id="Gradient_yx7x2"]
-colors = PackedColorArray(0.6784314, 0.52156866, 0.32941177, 1, 0.8, 0.6431373, 0.4509804, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_xs27j"]
-seed = 255564415
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_rvly5"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_xs27j")
-color_ramp = SubResource("Gradient_yx7x2")
-seamless = true
-
 [resource]
+diffuse_mode = 3
 resource_name = "cloth"
-albedo_texture = SubResource("NoiseTexture2D_rvly5")
+albedo_texture = ExtResource("baked_cloth_color")
 roughness = 0.92
 uv1_scale = Vector3(1.5, 1.5, 1.5)
 uv1_triplanar = true

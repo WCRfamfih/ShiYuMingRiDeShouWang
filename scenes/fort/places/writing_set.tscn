@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/writing_set_0.res" id="1_im5va"]
+
+[node name="writing_set" type="Node3D" unique_id=1481267460]
+
+[node name="Inkstone brush and seal" type="MeshInstance3D" parent="." unique_id=1471523038]
+mesh = ExtResource("1_im5va")

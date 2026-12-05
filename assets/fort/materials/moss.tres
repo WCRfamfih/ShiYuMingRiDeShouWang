@@ -1,25 +1,13 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/baked/moss_color.res" id="baked_moss_color"]
+
 [ext_resource type="Texture2D" path="res://assets/materials/normals/leaf_ridges_normal.png" id="normal_leaf_ridges"]
 
-[sub_resource type="Gradient" id="Gradient_ho1fo"]
-colors = PackedColorArray(0.20392157, 0.30588236, 0.22352941, 1, 0.3764706, 0.47058824, 0.34509805, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_s7tcv"]
-seed = 2090515527
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_iliw6"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_s7tcv")
-color_ramp = SubResource("Gradient_ho1fo")
-seamless = true
-
 [resource]
+diffuse_mode = 3
 resource_name = "moss"
-albedo_texture = SubResource("NoiseTexture2D_iliw6")
+albedo_texture = ExtResource("baked_moss_color")
 roughness = 0.94
 uv1_scale = Vector3(3, 3, 3)
 uv1_triplanar = true

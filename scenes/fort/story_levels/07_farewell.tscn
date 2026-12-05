@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/story_level.gd" id="1"]
+
+[node name="Story07" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+finale_music = true
+screenplay_path = "res://data/story/screenplays/631802d9-2e08-4b0d-9ae8-623ee8c6cc6a.json"
+departure_prompt = "回到现代遗址"
+after_puzzle = 36
+default_view = "res://scenes/fort/story_sets/sea_watch.tscn"
+scene_views = Dictionary[String, String](
+{
+	"eff2d5ce-309d-535c-a78e-09b7554cb989": "res://scenes/fort/story_sets/watch_room.tscn",
+	"e8d65506-3bd0-5627-a685-af3809bbfbd7": "res://scenes/fort/story_sets/sea_watch.tscn"
+}
+)
+cue_shots = Dictionary[String, Dictionary](
+{
+	"1cb27d29-7191-542c-ba20-e9d4b6fcbfb2": {
+		"left": "res://scenes/fort/story_sets/wall_walk_with_horn.tscn",
+		"right": "res://scenes/fort/story_sets/watch_room.tscn",
+		"effect": "dim",
+		"hold": 1.35,
+		"framing": "Horn",
+		"right_framing": "Horn"
+	},
+	"f7720801-d267-5eac-b5f4-f831b87d84d8": {
+		"effect": "black",
+		"hold": 0.65
+	},
+	"17ee2ce0-d5c9-5e25-b76c-12f4b2d4dc11": {
+		"left": "res://scenes/fort/story_sets/wall_walk_with_horn.tscn",
+		"right": "res://scenes/fort/story_sets/watch_room.tscn",
+		"hold": 1.35,
+		"right_framing": "Horn"
+	},
+	"f76cccc2-bb16-59c0-add4-a7fe2628b0ea": {
+		"right": "res://scenes/fort/story_sets/sea_watch.tscn",
+		"effect": "rain",
+		"hold": 1.6,
+		"right_framing": "Signals"
+	},
+	"c66a0ee5-8c72-5480-afb5-12aec066ce5b": {
+		"left": "res://scenes/fort/story_sets/patrol_store.tscn",
+		"right": "",
+		"effect": "flash",
+		"hold": 1.35,
+		"framing": "Thrower"
+	},
+	"c07dd871-adcf-5e82-8ee4-6d7b8e71010a": {
+		"left": "res://scenes/fort/story_sets/sea_watch.tscn",
+		"effect": "clear",
+		"hold": 1.8,
+		"framing": "Signals"
+	},
+	"753eda36-6b05-5f42-85f0-502781d12711": {
+		"left": "res://scenes/fort/story_sets/sea_watch.tscn",
+		"effect": "dawn",
+		"hold": 1.65,
+		"framing": "Wide",
+		"zoom": 1.08
+	},
+	"5014eb92-9ed2-5fda-9586-fa1cbb2e6288": {
+		"left": "res://scenes/fort/story_sets/wall_walk_with_horn.tscn",
+		"right": "res://scenes/fort/story_sets/watch_room.tscn",
+		"effect": "dim",
+		"hold": 1.45,
+		"framing": "GateReturn",
+		"right_framing": "Horn"
+	},
+	"7755d542-9baa-5d49-85e3-95765b5ded24": {
+		"left": "res://scenes/fort/story_sets/farewell_desk.tscn",
+		"right": "",
+		"effect": "dim",
+		"hold": 1.35,
+		"framing": "FarewellDesk"
+	},
+	"08ee4a4b-de5d-5d64-9876-7edb8cebb86a": {
+		"effect": "black",
+		"hold": 0.65
+	}
+}
+)

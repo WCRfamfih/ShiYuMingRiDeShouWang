@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/eras/watch_stores_0.res" id="1_54svv"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/eras/watch_stores_1.res" id="2_h0aut"]
+
+[node name="watch_stores" type="Node3D" unique_id=1771134798]
+
+[node name="Stores and bearers" type="MeshInstance3D" parent="." unique_id=2125728928]
+mesh = ExtResource("1_54svv")
+
+[node name="Rain cloth" type="MeshInstance3D" parent="." unique_id=772475491]
+mesh = ExtResource("2_h0aut")

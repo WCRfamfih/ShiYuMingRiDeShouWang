@@ -3,3 +3,6 @@
 /data/dialogue/.trash/
 /data/dialogue/**/.*.tmp
 /data/story/**/.*.tmp
+
+/Godot_v*-stable_win64*.exe
+/reviews/

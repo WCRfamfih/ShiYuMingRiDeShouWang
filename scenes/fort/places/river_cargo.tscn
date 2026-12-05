@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/covered_skiff_0.res" id="hull"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/covered_skiff_2.res" id="oar"]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/skiff_bottom.res" id="1_cjw5n"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/river_cargo_1.res" id="2_aanio"]
+
+[node name="river_cargo" type="Node3D" unique_id=1339881620]
+
+[node name="Keel and fitted sole" type="MeshInstance3D" parent="." unique_id=1288288537]
+instance_shader_parameters/afloat = true
+mesh = ExtResource("1_cjw5n")
+
+[node name="Empty river hampers" type="MeshInstance3D" groups=["fort_historic_art"] parent="." unique_id=545396773]
+instance_shader_parameters/afloat = true
+mesh = ExtResource("2_aanio")
+
+[node name="艉桨与行篓" type="MeshInstance3D" parent="."]
+instance_shader_parameters/afloat = true
+mesh = ExtResource("oar")
+
+[node name="木板船壳" type="MeshInstance3D" parent="."]
+instance_shader_parameters/afloat = true
+mesh = ExtResource("hull")

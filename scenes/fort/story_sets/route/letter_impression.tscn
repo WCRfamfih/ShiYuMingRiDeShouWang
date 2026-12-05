@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/story_sets/route/letter_impression_0.res" id="1_qut7a"]
+
+[node name="letter_impression" type="Node3D" unique_id=1700653125]
+
+[node name="Facsimile" type="MeshInstance3D" parent="." unique_id=489340922]
+mesh = ExtResource("1_qut7a")

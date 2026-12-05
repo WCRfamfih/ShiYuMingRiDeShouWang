@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/story_sets/route/drum_shelter_0.res" id="1_vr27y"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/story_sets/route/drum_shelter_1.res" id="2_8wfvw"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/story_sets/route/drum_shelter_2.res" id="3_8xvy1"]
+
+[node name="drum_shelter" type="Node3D" unique_id=524146333]
+
+[node name="Old granite bed" type="MeshInstance3D" parent="." unique_id=1381840524]
+mesh = ExtResource("1_vr27y")
+
+[node name="Shelter frame" type="MeshInstance3D" parent="." unique_id=546974218]
+mesh = ExtResource("2_8wfvw")
+
+[node name="Weather hood" type="MeshInstance3D" parent="." unique_id=631129885]
+mesh = ExtResource("3_8xvy1")

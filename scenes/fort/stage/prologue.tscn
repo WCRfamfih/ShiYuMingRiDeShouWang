@@ -1,14 +1,21 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/gate_banks.tscn" id="banks"]
 [ext_resource type="Script" path="res://scripts/stage/director.gd" id="1_ax527"]
 [ext_resource type="Script" path="res://scripts/stage/cue.gd" id="2_8nmoe"]
 [ext_resource type="PackedScene" path="res://scenes/fort/stage/east_gate_set.tscn" id="3_d4xh2"]
 [ext_resource type="Script" path="res://scripts/stage/fort_atmosphere.gd" id="4_el1ju"]
-[ext_resource type="PackedScene" path="res://assets/fort/stage/actors/traveler.tscn" id="5_e5obk"]
-[ext_resource type="Script" path="res://scripts/stage/stage_actor.gd" id="6_elufh"]
-[ext_resource type="PackedScene" path="res://assets/fort/stage/actors/watchman.tscn" id="7_cicxe"]
+[ext_resource type="PackedScene" path="res://scenes/fort/story_actor.tscn" id="Actor"]
+[ext_resource type="PackedScene" path="res://assets/character/story/runtime/lin.tscn" id="lin"]
+[ext_resource type="PackedScene" path="res://assets/character/story/runtime/shen.tscn" id="shen"]
+[ext_resource type="PackedScene" path="res://assets/character/story/runtime/zhou.tscn" id="zhou"]
 [ext_resource type="Shader" path="res://assets/fort/stage/defocus.gdshader" id="8_dg7ta"]
-[ext_resource type="AudioStream" path="res://assets/fort/stage/carrion_crow.ogg" id="9_fobnw"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/乌鸦叫.ogg" id="9_fobnw"]
+
+[sub_resource type="AudioStreamRandomizer" id="CrowOnset"]
+random_pitch = 1.00173437
+streams_count = 1
+stream_0/stream = ExtResource("9_fobnw")
 
 [sub_resource type="Resource" id="Resource_ninl4"]
 script = ExtResource("2_8nmoe")
@@ -100,7 +107,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1.45),
 "transitions": PackedFloat32Array(-1.55, 1),
 "update": 0,
-"values": [Vector3(0.26, 3.71, 1.33), Vector3(0.92, 3.71, 0.44)]
+"values": [Vector3(3.44, 3.71, 1.1), Vector3(2.41, 3.71, 0.72)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -165,7 +172,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 2.2, 3.99, 7.08),
 "transitions": PackedFloat32Array(-1.65, 1, -1.55, 1),
 "update": 0,
-"values": [Vector3(5.6738567, 8.572075, 36.625362), Vector3(4.383857, 11.242075, 36.475365), Vector3(4.383857, 11.242075, 36.475365), Vector3(6.6438565, 10.9720745, 35.685364)]
+"values": [Vector3(14.4, 17.5, 16.4), Vector3(13.3, 19.35, 16.35), Vector3(13.3, 19.35, 16.35), Vector3(15.1, 18.1, 16.4)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -177,7 +184,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 2.26, 4.03, 7.07),
 "transitions": PackedFloat32Array(-1.67, 1, -1.53, 1),
 "update": 0,
-"values": [7.3, 1.98, 1.98, 7.85]
+"values": [12.4, 8.0, 8.0, 10.8]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -261,7 +268,7 @@ tracks/8/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.26, 3.71, 1.33)]
+"values": [Vector3(3.44, 3.71, 1.1)]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
@@ -314,7 +321,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1.25, 5, 5.62, 8.1),
 "transitions": PackedFloat32Array(1, -1.6, -1.45, -1.52, 1),
 "update": 0,
-"values": [Vector3(-33.709892, 16.4547, 17.858875), Vector3(-33.709892, 16.4547, 17.858875), Vector3(6.6938567, 10.922075, 31.375364), Vector3(6.6938567, 10.922075, 31.375364), Vector3(5.6738567, 8.572075, 36.625362)]
+"values": [Vector3(15.1, 17.7, 22.5), Vector3(15.1, 17.7, 22.5), Vector3(14.4, 17.5, 16.4), Vector3(14.4, 17.5, 16.4), Vector3(14.4, 17.5, 16.4)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -326,7 +333,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 1.25, 4.9, 5.63, 8.15),
 "transitions": PackedFloat32Array(1, -1.7, 1, -1.55, 1),
 "update": 0,
-"values": [10.6, 10.6, 16.3, 15.9, 7.3]
+"values": [20.0, 20.0, 13.6, 13.6, 12.4]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -470,7 +477,7 @@ tracks/13/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("9_fobnw")
+"stream": SubResource("CrowOnset")
 }],
 "times": PackedFloat32Array(0.68)
 }
@@ -503,32 +510,53 @@ past_details = NodePath("过去陈设")
 
 [node name="角色" type="Node3D" parent="." unique_id=666277716]
 
-[node name="女主" type="Node3D" parent="角色" unique_id=981378491 node_paths=PackedStringArray("left_leg", "right_leg", "left_arm", "right_arm") instance=ExtResource("5_e5obk")]
+[node name="女主" type="Node3D" parent="角色" unique_id=981378491 instance=ExtResource("Actor")]
 transform = Transform3D(-0.72593224, 0, 0.68776625, 0, 1, 0, -0.68776625, 0, -0.72593224, -3.7, 0, 5.7)
-script = ExtResource("6_elufh")
-left_leg = NodePath("步伐")
-right_leg = NodePath("步伐2")
-left_arm = NodePath("摆臂")
-right_arm = NodePath("摆臂2")
+skeleton_scene = ExtResource("lin")
+speaker_name = "林知微"
 
-[node name="男主" type="Node3D" parent="角色" unique_id=642109176 node_paths=PackedStringArray("left_leg", "right_leg", "left_arm", "right_arm") instance=ExtResource("7_cicxe")]
-transform = Transform3D(0.5898601, 0, -0.4300757, 0, 0.73, 0, 0.4300757, 0, 0.5898601, 0.26, 3.71, 1.33)
+[node name="男主" type="Node3D" parent="角色" unique_id=642109176 instance=ExtResource("Actor")]
+transform = Transform3D(0.5898601, 0, -0.4300757, 0, 0.73, 0, 0.4300757, 0, 0.5898601, 3.44, 3.71, 1.1)
 visible = false
-script = ExtResource("6_elufh")
-left_leg = NodePath("步伐")
-right_leg = NodePath("步伐2")
-left_arm = NodePath("摆臂")
-right_arm = NodePath("摆臂2")
+skeleton_scene = ExtResource("shen")
+speaker_name = "沈砚"
+
+[node name="Zhou" parent="角色" instance=ExtResource("Actor")]
+position = Vector3(4.73, 3.68, -0.19)
+rotation = Vector3(0, 0.7, 0)
+scale = Vector3(0.73, 0.73, 0.73)
+skeleton_scene = ExtResource("zhou")
+speaker_name = "周成"
+enter_on_speech = true
 
 [node name="楼内同伴" type="Node3D" parent="角色" unique_id=1784286431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.69, 4.96, 0.32)
 
 [node name="固定角度镜头" type="Camera3D" parent="." unique_id=1685787567]
-transform = Transform3D(0.9827518, -0.03401712, 0.1817738, 0, 0.98293626, 0.18394653, -0.18492939, -0.18077378, 0.9659824, -33.709892, 16.4547, 17.858875)
+position = Vector3(15.1, 17.7, 22.5)
+rotation = Vector3(-0.6154797, 0.7853982, 0)
 projection = 1
 current = true
-size = 10.6
+size = 20.0
 far = 220.0
+
+[node name="Framing" type="Node3D" parent="."]
+
+[node name="Wide" type="Marker3D" parent="Framing"]
+position = Vector3(0.1, 2.7, 7.5)
+metadata/view_size = 20.0
+
+[node name="Gate" type="Marker3D" parent="Framing"]
+position = Vector3(-0.6, 2.5, 1.4)
+metadata/view_size = 12.4
+
+[node name="Lantern" type="Marker3D" parent="Framing"]
+position = Vector3(-1.72, 4.55, 1.68)
+metadata/view_size = 5.9
+
+[node name="Watch" type="Marker3D" parent="Framing"]
+position = Vector3(3.55, 4.12, 0.85)
+metadata/view_size = 5.15
 
 [node name="转场" type="CanvasLayer" parent="." unique_id=1642235051]
 layer = 2
@@ -575,6 +603,7 @@ layout_mode = 2
 text = "返回白盒"
 
 [node name="乌鸦声" type="AudioStreamPlayer" parent="." unique_id=741559985]
+bus = &"SFX"
 volume_db = -14.0
 
 [node name="演出时间线" type="AnimationPlayer" parent="." unique_id=1584812936]
@@ -582,3 +611,8 @@ libraries/ = SubResource("AnimationLibrary_jy18b")
 
 [connection signal="pressed" from="对白/结束操作/按钮/重看" to="." method="restart"]
 [connection signal="pressed" from="对白/结束操作/按钮/返回" to="." method="return_to_whitebox"]
+
+[node name="城门两岸" parent="." instance=ExtResource("banks")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)

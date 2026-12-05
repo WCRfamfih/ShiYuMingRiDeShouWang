@@ -6,7 +6,12 @@
 [ext_resource type="PackedScene" path="res://scenes/fort/rooms/canal.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/fort/rooms/hall.tscn" id="5"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/paint_values.tres" id="paint_values"]
+
 [sub_resource type="Environment" id="FortAir"]
+adjustment_enabled = true
+adjustment_saturation = 1.10
+adjustment_color_correction = ExtResource("paint_values")
 background_mode = 1
 background_color = Color(0.100, 0.145, 0.14, 1)
 ambient_light_source = 2

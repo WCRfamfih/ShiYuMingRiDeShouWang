@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="cut"]
+[ext_resource type="Material" path="res://assets/fort/materials/cut_stone.tres" id="stone"]
+
+[sub_resource type="PrimitiveMesh" id="Foot"]
+script = ExtResource("cut")
+material = ExtResource("stone")
+size = Vector3(0.38, 0.36, 0.22)
+bevel = 0.035
+
+[sub_resource type="BoxShape3D" id="FootShape"]
+size = Vector3(0.38, 0.36, 0.22)
+
+[node name="门枕" type="StaticBody3D"]
+
+[node name="左石" type="MeshInstance3D" parent="."]
+position = Vector3(0.05, 0.18, -1.12)
+mesh = SubResource("Foot")
+
+[node name="右石" type="MeshInstance3D" parent="."]
+position = Vector3(0.05, 0.18, 1.12)
+mesh = SubResource("Foot")
+
+[node name="左石碰撞" type="CollisionShape3D" parent="."]
+position = Vector3(0.05, 0.18, -1.12)
+shape = SubResource("FootShape")
+
+[node name="右石碰撞" type="CollisionShape3D" parent="."]
+position = Vector3(0.05, 0.18, 1.12)
+shape = SubResource("FootShape")

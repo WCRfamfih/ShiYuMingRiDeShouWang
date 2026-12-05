@@ -13,11 +13,116 @@
     return element;
   }
 
+  function blueprintStyle(graph, line) {
+    return {
+      palette: { ...basePalette, ...graph?.palette, ...line.palette },
+      defaults: { ...graph?.defaults, ...line.defaults }
+    };
+  }
+
+  function connectSpeech(text) {
+    let frame = 0;
+
+    function clear() {
+      cancelAnimationFrame(frame);
+      text.replaceChildren();
+    }
+
+    function play(dialogue, line, onComplete) {
+      clear();
+      const prepared = model.effects(dialogue, line);
+      const glyphs = [];
+      for (const paragraph of prepared.paragraphs) {
+        const row = node("p", "preview-paragraph");
+        for (const glyph of paragraph) {
+          const span = node("span", "preview-glyph", glyph.text);
+          span.style.color = dialogue.palette[glyph.style.theme];
+          span.classList.toggle("shake", glyph.style.shake_px > 0);
+          row.append(span);
+          glyphs.push({ ...glyph, span });
+        }
+        text.append(row);
+      }
+      text.scrollTop = 0;
+      let revealed = 0;
+      let complete = false;
+      const started = performance.now();
+      const completeLine = () => {
+        if (complete) return;
+        for (const glyph of glyphs.slice(revealed)) glyph.span.classList.add("revealed");
+        revealed = glyphs.length;
+        complete = true;
+        onComplete?.();
+      };
+      const animated = reduced.matches ? [] : glyphs.filter(glyph => glyph.style.shake_px > 0);
+      const tick = now => {
+        const time = (now - started) / 1000;
+        const previous = revealed;
+        while (revealed < glyphs.length && glyphs[revealed].time <= time) glyphs[revealed++].span.classList.add("revealed");
+        if (revealed > previous) {
+          const lineBottom = glyphs[revealed - 1].span.getBoundingClientRect().bottom;
+          const overflow = lineBottom - text.getBoundingClientRect().bottom;
+          if (overflow > 0) text.scrollTop += overflow;
+        }
+        if (revealed === glyphs.length) completeLine();
+        for (const glyph of animated) {
+          if (glyph.time > time && !complete) continue;
+          const phase = Math.floor(time * glyph.style.shake_hz) + glyph.index * 2.1;
+          const amplitude = glyph.style.shake_px;
+          glyph.span.style.transform = "translateY(" + (Math.cos(phase * 7.3) * amplitude) + "px)";
+        }
+        if (!complete || animated.length) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+      return completeLine;
+    }
+
+    return { clear, play };
+  }
+
+  function connectEffects() {
+    const panel = $("effectPreview");
+    const bubble = $("effectPreviewSpeech");
+    const speakerName = $("effectPreviewSpeaker");
+    const empty = $("effectPreviewEmpty");
+    const replay = $("effectReplay");
+    const speech = connectSpeech($("effectPreviewText"));
+    let current;
+    let signature = "";
+
+    replay.addEventListener("click", () => {
+      if (current) speech.play(current.style, current.line);
+    });
+
+    return (graph, line, speaker) => {
+      if (!line) {
+        if (!panel.hidden) speech.clear();
+        panel.hidden = true;
+        current = undefined;
+        signature = "";
+        return;
+      }
+      const style = blueprintStyle(graph, line);
+      const next = JSON.stringify([line.id, speaker, style, line.style, line.paragraphs]);
+      if (signature === next) return;
+      signature = next;
+      const hasText = line.paragraphs.some(paragraph => paragraph.runs.some(run => run.text.trim()));
+      current = hasText ? { style, line } : undefined;
+      panel.hidden = false;
+      bubble.hidden = replay.disabled = !hasText;
+      empty.hidden = hasText;
+      speakerName.textContent = speaker;
+      if (hasText) speech.play(style, line);
+      else speech.clear();
+    };
+  }
+
   function connect(request, mediaUrl) {
     const dialog = $("storyStageDialog");
     const audio = $("rehearsalAudio");
     const next = $("rehearsalAdvance");
     const status = $("rehearsalStatus");
+    const speech = connectSpeech($("rehearsalText"));
     const entries = node("div", "story-stage-choices");
     entries.id = "rehearsalEntries";
     entries.setAttribute("role", "group");
@@ -39,7 +144,6 @@
     let index = 0;
     let route = 0;
     let generation = 0;
-    let frame = 0;
     let advance;
 
     function offer(label, action) {
@@ -54,10 +158,9 @@
     }
 
     function clearLine() {
-      cancelAnimationFrame(frame);
+      speech.clear();
       paper.hidden = true;
       $("rehearsalSpeech").hidden = true;
-      $("rehearsalText").replaceChildren();
       $("rehearsalChoices").replaceChildren();
       for (const actor of $("rehearsalCast").children) actor.classList.remove("speaking");
     }
@@ -192,9 +295,7 @@
           chooseEntry();
         });
       } else if (item?.type === "monologue") {
-        const style = { palette: { ...basePalette, ...blueprint.palette, ...item.palette },
-          defaults: { ...blueprint.defaults, ...item.defaults } };
-        renderLine(style, item, "主角 · 独白", null, item.title || "主角独白", [], () => {
+        renderLine(blueprintStyle(blueprint, item), item, "主角 · 独白", null, item.title || "主角独白", [], () => {
           clearLine();
           chooseEntry();
         }, "收起独白");
@@ -210,14 +311,12 @@
     }
 
     function playNode(id) {
-      const line = blueprint.nodes.find(candidate => candidate.id === id);
+      const line = graphModel.playableFrom(blueprint, id);
       if (line?.type !== "line") {
         clearLine();
         finishScene(line?.title || "本段剧情已结束");
         return;
       }
-      const style = { palette: { ...basePalette, ...blueprint.palette, ...line.palette },
-        defaults: { ...blueprint.defaults, ...line.defaults } };
       const actor = line.speaker?.asset;
       const speaker = library.get(actor)?.name || line.speaker?.name || "未指定说话人";
       const nextLine = edge(line.id, "next");
@@ -225,7 +324,7 @@
         label: choice.label,
         choose: () => playNode(edge(line.id, choice.id))
       }));
-      renderLine(style, line, speaker, actor, triggerName || line.key || "对白", choices,
+      renderLine(blueprintStyle(blueprint, line), line, speaker, actor, triggerName || line.key || "对白", choices,
         () => playNode(nextLine), nextLine ? "继续剧情" : "结束本段");
     }
 
@@ -273,31 +372,9 @@
       $("rehearsalSpeaker").textContent = speaker;
       for (const actor of $("rehearsalCast").children) actor.classList.toggle("speaking", actor.dataset.actor === actorId);
       $("rehearsalSpeech").hidden = false;
-      const prepared = model.effects(dialogue, line);
-      const text = $("rehearsalText");
       const choices = $("rehearsalChoices");
-      const glyphs = [];
-      for (const paragraph of prepared.paragraphs) {
-        const row = node("p", "preview-paragraph");
-        for (const glyph of paragraph) {
-          const span = node("span", "preview-glyph", glyph.text);
-          span.style.color = dialogue.palette[glyph.style.theme];
-          span.classList.toggle("shake", glyph.style.shake_px > 0);
-          row.append(span);
-          glyphs.push({ ...glyph, span });
-        }
-        text.append(row);
-      }
-      text.scrollTop = 0;
       status.textContent = message;
-      let revealed = 0;
-      let complete = false;
-      const started = performance.now();
-      const completeLine = () => {
-        if (complete) return;
-        for (const glyph of glyphs.slice(revealed)) glyph.span.classList.add("revealed");
-        revealed = glyphs.length;
-        complete = true;
+      const showAll = speech.play(dialogue, line, () => {
         for (const choice of options) {
           const button = node("button", "", choice.label || "空白选项");
           button.type = "button";
@@ -306,28 +383,8 @@
         }
         if (options.length) offer("选择一项");
         else offer(label, proceed);
-      };
-      offer("展开整句", completeLine);
-      const animated = reduced.matches ? [] : glyphs.filter(glyph => glyph.style.shake_px > 0);
-      const tick = now => {
-        const time = (now - started) / 1000;
-        const previous = revealed;
-        while (revealed < glyphs.length && glyphs[revealed].time <= time) glyphs[revealed++].span.classList.add("revealed");
-        if (revealed > previous) {
-          const lineBottom = glyphs[revealed - 1].span.getBoundingClientRect().bottom;
-          const overflow = lineBottom - text.getBoundingClientRect().bottom;
-          if (overflow > 0) text.scrollTop += overflow;
-        }
-        if (revealed === glyphs.length) completeLine();
-        for (const glyph of animated) {
-          if (glyph.time > time && !complete) continue;
-          const phase = Math.floor(time * glyph.style.shake_hz) + glyph.index * 2.1;
-          const amplitude = glyph.style.shake_px;
-          glyph.span.style.transform = "translateY(" + (Math.cos(phase * 7.3) * amplitude) + "px)";
-        }
-        if (!complete || animated.length) frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
+      });
+      offer("展开整句", showAll);
     }
 
     audio.addEventListener("error", () => {
@@ -353,5 +410,5 @@
     };
   }
 
-  window.StoryPreview = { connect };
+  window.StoryPreview = { connect, connectEffects };
 })();

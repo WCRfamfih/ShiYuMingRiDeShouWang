@@ -1,0 +1,201 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="brushed_metal"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/weathered_planks_normal.png" id="weathered_planks"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/WoodPlanks_baseColor.jpeg" id="woodgrain"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="timber_fibre"]
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+normal_enabled = true
+normal_scale = 0.46
+normal_texture = ExtResource("timber_fibre")
+uv1_triplanar = true
+uv1_scale = Vector3(1.3, 1.3, 1.3)
+texture_filter = 5
+albedo_texture = ExtResource("woodgrain")
+albedo_color = Color(0.32, 0.18, 0.095, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="Mesh_Foot0"]
+material = SubResource("Mat_wood")
+size = Vector3(0.150000, 0.090000, 0.380000)
+
+[sub_resource type="BoxMesh" id="Mesh_Upright0"]
+material = SubResource("Mat_wood")
+size = Vector3(0.073000, 1.040000, 0.085000)
+
+[sub_resource type="StandardMaterial3D" id="Mat_red"]
+albedo_color = Color(0.56, 0.19, 0.12, 1)
+roughness = 0.83
+
+[sub_resource type="CylinderMesh" id="Mesh_Suspension0"]
+material = SubResource("Mat_red")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.15587546311077957
+radial_segments = 24
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_Foot1"]
+material = SubResource("Mat_wood")
+size = Vector3(0.150000, 0.090000, 0.380000)
+
+[sub_resource type="BoxMesh" id="Mesh_Upright1"]
+material = SubResource("Mat_wood")
+size = Vector3(0.073000, 1.040000, 0.085000)
+
+[sub_resource type="CylinderMesh" id="Mesh_Suspension1"]
+material = SubResource("Mat_red")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.15587546311077957
+radial_segments = 24
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_dark"]
+normal_enabled = true
+normal_scale = 0.43
+normal_texture = ExtResource("weathered_planks")
+uv1_triplanar = true
+uv1_scale = Vector3(1.4, 1.4, 1.4)
+texture_filter = 5
+albedo_texture = ExtResource("woodgrain")
+albedo_color = Color(0.15, 0.11, 0.085, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="Mesh_Crossbeam"]
+material = SubResource("Mat_dark")
+size = Vector3(1.030000, 0.080000, 0.110000)
+
+[sub_resource type="StandardMaterial3D" id="Mat_metal"]
+normal_enabled = true
+normal_scale = 0.24
+normal_texture = ExtResource("brushed_metal")
+uv1_triplanar = true
+uv1_scale = Vector3(2.0, 2.0, 2.0)
+texture_filter = 5
+albedo_color = Color(0.35, 0.24, 0.15, 1)
+roughness = 0.47
+metallic = 0.49
+
+[sub_resource type="CylinderMesh" id="Mesh_GongRim"]
+material = SubResource("Mat_metal")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.038
+radial_segments = 24
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_brass"]
+normal_enabled = true
+normal_scale = 0.2
+normal_texture = ExtResource("brushed_metal")
+uv1_triplanar = true
+uv1_scale = Vector3(2.8, 2.8, 2.8)
+texture_filter = 5
+albedo_color = Color(0.63, 0.43, 0.21, 1)
+roughness = 0.47
+metallic = 0.49
+
+[sub_resource type="CylinderMesh" id="Mesh_HammeredFace"]
+material = SubResource("Mat_brass")
+top_radius = 0.28
+bottom_radius = 0.26
+height = 0.038
+radial_segments = 24
+rings = 1
+
+[sub_resource type="SphereMesh" id="Mesh_RaisedBoss"]
+material = SubResource("Mat_brass")
+radius = 0.5
+height = 1.0
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="Mesh_MalletStem"]
+material = SubResource("Mat_wood")
+top_radius = 0.016
+bottom_radius = 0.016
+height = 0.3420891696619465
+radial_segments = 24
+rings = 1
+
+[sub_resource type="SphereMesh" id="Mesh_WrappedHead"]
+material = SubResource("Mat_red")
+radius = 0.5
+height = 1.0
+radial_segments = 12
+rings = 6
+
+[node name="MessengerGong" type="Node3D"]
+
+[node name="Foot0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.420000, 0.045000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Foot0")
+
+[node name="Upright0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.420000, 0.560000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Upright0")
+
+[node name="Suspension0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.153300, 0.937000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, -2.783723)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Suspension0")
+
+[node name="Foot1" type="MeshInstance3D" parent="."]
+position = Vector3(0.420000, 0.045000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Foot1")
+
+[node name="Upright1" type="MeshInstance3D" parent="."]
+position = Vector3(0.420000, 0.560000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Upright1")
+
+[node name="Suspension1" type="MeshInstance3D" parent="."]
+position = Vector3(0.153300, 0.937000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 2.783723)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Suspension1")
+
+[node name="Crossbeam" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 1.050000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Crossbeam")
+
+[node name="GongRim" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.605000, 0.000000)
+rotation = Vector3(1.570800, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_GongRim")
+
+[node name="HammeredFace" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.605000, 0.022000)
+rotation = Vector3(1.570800, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_HammeredFace")
+
+[node name="RaisedBoss" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.605000, 0.046000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(0.190000, 0.190000, 0.090000)
+mesh = SubResource("Mesh_RaisedBoss")
+
+[node name="MalletStem" type="MeshInstance3D" parent="."]
+position = Vector3(0.315000, 0.515000, 0.087500)
+rotation = Vector3(-0.014617, 0.000000, 0.266252)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_MalletStem")
+
+[node name="WrappedHead" type="MeshInstance3D" parent="."]
+position = Vector3(0.270000, 0.680000, 0.085000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(0.076000, 0.082000, 0.075000)
+mesh = SubResource("Mesh_WrappedHead")

@@ -4,6 +4,7 @@ const SideDoor := preload("res://scripts/fort/era_side_door.gd")
 const TimberStair := preload("res://scripts/fort/era_timber_stair.gd")
 const EraModule := preload("res://scripts/fort/dual_era_module.gd")
 const ReadableNote := preload("res://scripts/readable_note.gd")
+const FollowCamera := preload("res://scripts/fort/follow_camera.gd")
 const WHITEBOX := "res://scenes/whitebox.tscn"
 const COURSES := [
 	["后院旧梯", "res://scenes/fort/dual_era/playtest.tscn"],
@@ -25,7 +26,7 @@ const COURSES := [
 
 @onready var past_player = $PastPlayer
 @onready var future_player = $FuturePlayer
-@onready var camera: Camera3D = $Camera
+@onready var camera: FollowCamera = $Camera
 @onready var sun: DirectionalLight3D = $Sun
 @onready var environment: Environment = $Environment.environment
 @onready var hud: CanvasLayer = $HUD
@@ -101,7 +102,10 @@ func _go_to_course(index: int) -> void:
 func _process(delta: float) -> void:
 	var weight := 1.0 - exp(-6.5 * delta)
 	var speaking: bool = _player().is_playing_monologue()
-	camera.global_position = camera.global_position.lerp(_camera_target(), weight)
+	if not replay and not complete and not speaking and not _player().is_reading_note():
+		camera.follow(_camera_target(), delta)
+	else:
+		camera.frame_subject(_camera_target(), weight)
 	var target_size := 7.6 if replay else (9.7 if speaking else 11.4)
 	camera.size = lerpf(camera.size, target_size, weight)
 	walk_panel.visible = not replay and not complete and not speaking
@@ -112,7 +116,7 @@ func _process(delta: float) -> void:
 
 
 func _camera_target() -> Vector3:
-	var player_position: Vector3 = _player().global_position
+	var player_position: Vector3 = _player().get_global_transform_interpolated().origin
 	var target := Vector3(clampf(player_position.x * 0.44, -2.25, 2.35), 0.75,
 		clampf(player_position.z * 0.36, -1.55, 1.42))
 	if replay:
@@ -283,6 +287,7 @@ func _end_history() -> void:
 func _switch_era() -> void:
 	if replay or complete or _player().is_reading_note() or _player().is_playing_monologue():
 		return
+	get_node("/root/GameSfx").play(preload("res://assets/audio/sfx/切换时代.ogg"), -10.0)
 	in_past = not in_past
 	nearby.clear()
 	message.text = ""

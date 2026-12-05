@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/story_level.gd" id="1"]
+
+[node name="Story05" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+screenplay_path = "res://data/story/screenplays/9ffdedcd-59de-4b8e-8d33-70f4d5190246.json"
+departure_prompt = "替陈里长探路"
+after_puzzle = 15
+default_view = "res://scenes/fort/story_sets/patrol_store.tscn"
+scene_views = Dictionary[String, String](
+{
+	"ccde5ea7-e25c-533a-9523-cf3859577438": "res://scenes/fort/story_sets/patrol_store.tscn",
+	"d28102e5-cb45-5aa1-aa5f-87e500e8f330": "res://scenes/fort/story_sets/sea_watch.tscn"
+}
+)
+cue_shots = Dictionary[String, Dictionary](
+{
+	"bbc90187-b6c2-5630-aaf1-1e6abeff6c54": {
+		"prompt": "查看收回的军事图",
+		"reward": "军事图",
+		"framing": "WestStore"
+	},
+	"11f19af5-c77a-5caf-b891-bceedf7ad792": {
+		"left": "res://scenes/fort/story_sets/wall_walk_with_horn.tscn",
+		"right": "",
+		"hold": 1.1
+	},
+	"1d5818bc-f115-5dda-bde0-411b1ad24a97": {
+		"left": "res://assets/fort/story_art/gazetteer_placeholder.png",
+		"caption": "倭大举乘夜袭",
+		"prompt": "查看记载"
+	},
+	"556a8a76-52e3-5632-b7eb-a15810a2a2f2": {
+		"effect": "black",
+		"hold": 0.55
+	},
+	"dccf443f-82fd-54ce-87e0-52585c386c84": {
+		"left": "res://scenes/fort/story_sets/wall_walk_with_horn.tscn",
+		"right": "res://scenes/fort/story_sets/sea_watch.tscn",
+		"hold": 1.2
+	},
+	"97b90772-cfe6-5810-a923-1a4a785f68a1": {
+		"prompt": "观察海面火光",
+		"right_framing": "Signals"
+	},
+	"cca88fde-4582-5b2d-9d69-b3652004b347": {
+		"right": "res://scenes/fort/story_sets/patrol_store.tscn",
+		"hold": 0.95,
+		"right_framing": "Gong"
+	}
+}
+)

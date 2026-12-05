@@ -8,6 +8,8 @@
     line: { label: "对白句", help: "编写台词和分支", input: true, output: true },
     monologue: { label: "主角独白", help: "从场景交互触发主角自言自语" },
     note: { label: "可读纸条", help: "编写和绑定场景中的纸条" },
+    picture: { label: model.types.picture, help: "记录镜头、场景和人物动作", input: true, output: true },
+    "level-transition": { label: model.types["level-transition"], help: "标记接下来承接的关卡类型", input: true, output: true },
     end: { label: "结束", help: "收束这条路径", input: true }
   };
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -202,6 +204,20 @@
       schedule();
     }
 
+    function reveal(id) {
+      const card = cards.get(id);
+      if (!card) return;
+      const bounds = viewport.getBoundingClientRect();
+      const padding = 12;
+      const top = card.y * view.scale + view.y;
+      const limit = Math.max(padding, bounds.height - card.root.offsetHeight * view.scale - padding);
+      const offset = clamp(top, padding, limit) - top;
+      if (offset) {
+        view.y += offset;
+        schedule();
+      }
+    }
+
     function position(card, x, y) {
       card.x = x;
       card.y = y;
@@ -296,7 +312,8 @@
         : node.title || defaultLabel;
       card.subtitle.textContent = node.type === "line" ? node.key || defaultLabel
         : node.type === "event" ? node.event || "" : node.type === "npc" ? options.actorLabel?.(node) || ""
-          : node.type === "monologue" ? "当前主角" : "";
+          : node.type === "monologue" ? "当前主角"
+            : (node.type === "picture" || node.type === "level-transition") && node.title ? defaultLabel : "";
       card.subtitle.hidden = !card.subtitle.textContent;
       card.root.setAttribute("aria-label", card.heading.textContent + (card.subtitle.hidden ? "" : " · " + card.subtitle.textContent));
       card.root.classList.toggle("bp-selected", selected === node.id);
@@ -304,7 +321,14 @@
       if (card.input) card.input.classList.toggle("bp-linked", linkedPorts.inputs.has(node.id));
       if (gesture?.kind !== "node" || gesture.id !== node.id) position(card, node.x, node.y);
       if (model.isSpoken(node)) updateTextareas(card, node);
-      if (node.type === "note") card.paragraphs.textContent = node.body.trim() || "尚未填写正文";
+      if (node.type === "note" || node.type === "picture") {
+        card.paragraphs.textContent = node.body.trim() || "尚未填写正文";
+      } else if (node.type === "level-transition") {
+        const [start, end] = node.levelRange ?? [];
+        const range = start === undefined ? "" : start === end ? "第" + start + "关" : "第" + start + "–" + end + "关";
+        const levelType = model.levelTypes[node.levelType] || "未指定关卡类型";
+        card.paragraphs.textContent = [range, levelType].filter(Boolean).join(" · ");
+      }
       const ports = model.outputs(node);
       const active = new Set(ports.map(port => port.id));
       for (const [id, cached] of card.outputs) {
@@ -627,7 +651,7 @@
     });
     new ResizeObserver(schedule).observe(viewport);
     show(null);
-    return { show, focus, fit };
+    return { show, focus, fit, reveal };
   }
 
   window.StoryCanvas = { connect };

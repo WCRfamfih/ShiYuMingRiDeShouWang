@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/stage/past_night.tscn" id="night_gate"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/toad_brick.tscn" id="brick"]
+[ext_resource type="PackedScene" path="res://scenes/fort/story_actor.tscn" id="actor"]
+[ext_resource type="PackedScene" path="res://assets/character/story/runtime/shen.tscn" id="shen"]
+[ext_resource type="PackedScene" path="res://assets/character/story/runtime/zhou.tscn" id="zhou"]
+
+[node name="PastGateFoot" instance=ExtResource("night_gate")]
+
+[node name="ToadBrick" parent="." instance=ExtResource("brick")]
+position = Vector3(-3.20, 0.018, 1.63)
+
+[node name="Shen" parent="." instance=ExtResource("actor")]
+position = Vector3(-3.92, 0.02, 2.20)
+rotation = Vector3(0, 1.9, 0)
+skeleton_scene = ExtResource("shen")
+speaker_name = "沈砚"
+
+[node name="Zhou" parent="." instance=ExtResource("actor")]
+position = Vector3(-1.90, 0.02, 1.88)
+rotation = Vector3(0, -1.25, 0)
+skeleton_scene = ExtResource("zhou")
+speaker_name = "周成"
+
+[node name="Framing" type="Node3D" parent="."]
+
+[node name="Brick" type="Marker3D" parent="Framing"]
+position = Vector3(-2.97, 0.94, 1.94)
+metadata/view_size = 4.9

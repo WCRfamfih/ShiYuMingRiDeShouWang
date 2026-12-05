@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/route/hung_gong.tscn" id="route_messenger_gong"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/route/gong_bay.tscn" id="route_gong_bay"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/route/granary_doors.tscn" id="route_granary_doors"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/junctions/lane_0.tscn" id="lane"]
+
+[node name="临岸票号" type="Node3D"]
+
+[node name="街巷" parent="." instance=ExtResource("lane")]
+position = Vector3(0, 0, 0)
+
+[node name="夹壁藏图的西仓" parent="." instance=ExtResource("route_granary_doors")]
+position = Vector3(2.26, 0.003, -2.44)
+rotation_degrees = Vector3(0, -8, 0)
+scale = Vector3(1.14, 1.14, 1.14)
+
+[node name="西仓外传锣架" parent="." instance=ExtResource("route_gong_bay")]
+position = Vector3(4.36, 0.004, -1.86)
+rotation_degrees = Vector3(0, -16, 0)
+
+[node name="街口传令锣" parent="." instance=ExtResource("route_messenger_gong")]
+position = Vector3(4.36, 0.37, -1.86)
+rotation_degrees = Vector3(0, -16, 0)

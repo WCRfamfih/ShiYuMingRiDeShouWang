@@ -1,196 +1,23 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/materials/normals/leaf_ridges_normal.png" id="normal_leaf_ridges"]
-[ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="normal_timber_fibre"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/camphor.tscn" id="sapling"]
+[ext_resource type="Script" path="res://assets/fort/brush/courtyard_pot.gd" id="pot"]
+[ext_resource type="Shader" path="res://assets/fort/brush/pot_glaze.gdshader" id="glaze"]
+[ext_resource type="Texture2D" path="res://assets/materials/drybrush.png" id="brush"]
 
-[sub_resource type="Gradient" id="Gradient_nvyq4"]
-colors = PackedColorArray(0.43529412, 0.30980393, 0.2509804, 1, 0.6509804, 0.45882353, 0.3647059, 1)
+[sub_resource type="ShaderMaterial" id="FiredSlip"]
+shader = ExtResource("glaze")
+shader_parameter/drybrush = ExtResource("brush")
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_pqjgj"]
-seed = 254587024
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_uvria"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_pqjgj")
-color_ramp = SubResource("Gradient_nvyq4")
-seamless = true
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_j53ab"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_pqjgj")
-seamless = true
-as_normal_map = true
-bump_strength = 0.28
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jyqly"]
-resource_name = "brick"
-albedo_texture = SubResource("NoiseTexture2D_uvria")
-roughness = 0.9
-normal_enabled = true
-normal_scale = 0.65
-normal_texture = SubResource("NoiseTexture2D_j53ab")
-uv1_scale = Vector3(2, 2, 2)
-uv1_triplanar = true
-uv1_world_triplanar = true
-
-[sub_resource type="BoxMesh" id="BoxMesh_vhto0"]
-size = Vector3(0.48, 0.38, 0.48)
-
-[sub_resource type="Gradient" id="Gradient_5w0dh"]
-colors = PackedColorArray(0.33333334, 0.20784314, 0.17254902, 1, 0.5254902, 0.34901962, 0.28627452, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_cxtvk"]
-seed = 2090874750
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ddsyg"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_cxtvk")
-color_ramp = SubResource("Gradient_5w0dh")
-seamless = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rikxx"]
-resource_name = "wood"
-albedo_texture = SubResource("NoiseTexture2D_ddsyg")
-roughness = 0.8
-uv1_scale = Vector3(1.3, 1.3, 1.3)
-uv1_triplanar = true
-uv1_world_triplanar = true
-normal_enabled = true
-normal_scale = 0.56
-normal_texture = ExtResource("normal_timber_fibre")
-
-[sub_resource type="BoxMesh" id="BoxMesh_poral"]
-size = Vector3(0.52, 0.09, 0.52)
-
-[sub_resource type="BoxMesh" id="BoxMesh_g7dxt"]
-size = Vector3(0.057, 0.54947966, 0.057)
-
-[sub_resource type="Gradient" id="Gradient_ho1fo"]
-colors = PackedColorArray(0.20392157, 0.30588236, 0.22352941, 1, 0.3764706, 0.47058824, 0.34509805, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_s7tcv"]
-seed = 2090515527
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_iliw6"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_s7tcv")
-color_ramp = SubResource("Gradient_ho1fo")
-seamless = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ikha2"]
-resource_name = "moss"
-albedo_texture = SubResource("NoiseTexture2D_iliw6")
-roughness = 0.94
-uv1_scale = Vector3(3, 3, 3)
-uv1_triplanar = true
-uv1_world_triplanar = true
-normal_enabled = true
-normal_scale = 0.48
-normal_texture = ExtResource("normal_leaf_ridges")
-
-[sub_resource type="SphereMesh" id="SphereMesh_nob6e"]
-radial_segments = 10
-rings = 6
-
-[sub_resource type="Gradient" id="Gradient_bn3mo"]
-colors = PackedColorArray(0.22745098, 0.35686275, 0.27450982, 1, 0.39607844, 0.5019608, 0.40784314, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_kb0kf"]
-seed = 2090468093
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bm2vb"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_kb0kf")
-color_ramp = SubResource("Gradient_bn3mo")
-seamless = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_54wjq"]
-resource_name = "leaf"
-albedo_texture = SubResource("NoiseTexture2D_bm2vb")
-roughness = 0.89
-uv1_scale = Vector3(3, 3, 3)
-uv1_triplanar = true
-uv1_world_triplanar = true
-normal_enabled = true
-normal_scale = 0.48
-normal_texture = ExtResource("normal_leaf_ridges")
-
-[sub_resource type="SphereMesh" id="SphereMesh_26hwj"]
-radial_segments = 10
-rings = 6
-
-[sub_resource type="SphereMesh" id="SphereMesh_ivjxx"]
-radial_segments = 10
-rings = 6
-
-[sub_resource type="SphereMesh" id="SphereMesh_ue2n0"]
-radial_segments = 10
-rings = 6
-
-[sub_resource type="SphereMesh" id="SphereMesh_gtarq"]
-radial_segments = 10
-rings = 6
-
-[sub_resource type="SphereMesh" id="SphereMesh_y8efc"]
-radial_segments = 10
-rings = 6
+[sub_resource type="PrimitiveMesh" id="Planter"]
+script = ExtResource("pot")
+material = SubResource("FiredSlip")
 
 [node name="墙边花盆" type="Node3D" unique_id=1148195831]
 
 [node name="陶盆" type="MeshInstance3D" parent="." unique_id=1278461471]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
-material_override = SubResource("StandardMaterial3D_jyqly")
-mesh = SubResource("BoxMesh_vhto0")
+mesh = SubResource("Planter")
 
-[node name="盆口" type="MeshInstance3D" parent="." unique_id=817903400]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
-material_override = SubResource("StandardMaterial3D_rikxx")
-mesh = SubResource("BoxMesh_poral")
-
-[node name="枝干" type="MeshInstance3D" parent="." unique_id=1358548481]
-transform = Transform3D(0.99585134, 0.09099518, 0, -0.09099518, 0.99585134, 0, 0, 0, 1, 0.025, 0.6736, 0)
-material_override = SubResource("StandardMaterial3D_rikxx")
-mesh = SubResource("BoxMesh_g7dxt")
-
-[node name="冠叶" type="MeshInstance3D" parent="." unique_id=432369182]
-transform = Transform3D(0.4332, 0, 0, 0, 0.316236, 0, 0, 0, 0.4332, 0.147288, 0.86740005, 0)
-material_override = SubResource("StandardMaterial3D_ikha2")
-mesh = SubResource("SphereMesh_nob6e")
-
-[node name="冠叶2" type="MeshInstance3D" parent="." unique_id=669946217]
-transform = Transform3D(0.5415, 0, 0, 0, 0.395295, 0, 0, 0, 0.5415, -0.13563713, 0.9244, 0.12449522)
-material_override = SubResource("StandardMaterial3D_54wjq")
-mesh = SubResource("SphereMesh_26hwj")
-
-[node name="冠叶3" type="MeshInstance3D" parent="." unique_id=15173534]
-transform = Transform3D(0.4332, 0, 0, 0, 0.316236, 0, 0, 0, 0.4332, 0.012594079, 0.9814, -0.14674857)
-material_override = SubResource("StandardMaterial3D_ikha2")
-mesh = SubResource("SphereMesh_ivjxx")
-
-[node name="冠叶4" type="MeshInstance3D" parent="." unique_id=932046527]
-transform = Transform3D(0.5415, 0, 0, 0, 0.395295, 0, 0, 0, 0.5415, 0.11244142, 1.0384, 0.14578553)
-material_override = SubResource("StandardMaterial3D_54wjq")
-mesh = SubResource("SphereMesh_ue2n0")
-
-[node name="冠叶5" type="MeshInstance3D" parent="." unique_id=620561278]
-transform = Transform3D(0.4332, 0, 0, 0, 0.316236, 0, 0, 0, 0.4332, -0.14513426, 1.0954, -0.025095908)
-material_override = SubResource("StandardMaterial3D_ikha2")
-mesh = SubResource("SphereMesh_gtarq")
-
-[node name="冠叶6" type="MeshInstance3D" parent="." unique_id=1401423826]
-transform = Transform3D(0.5415, 0, 0, 0, 0.395295, 0, 0, 0, 0.5415, 0.15486607, 1.1524, -0.09956401)
-material_override = SubResource("StandardMaterial3D_54wjq")
-mesh = SubResource("SphereMesh_y8efc")
+[node name="枝干" parent="." instance=ExtResource("sapling")]
+position = Vector3(0, 0.315, 0)
+scale = Vector3(0.48, 0.343, 0.46)

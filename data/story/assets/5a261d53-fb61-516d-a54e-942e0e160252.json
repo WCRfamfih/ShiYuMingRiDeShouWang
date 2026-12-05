@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "5a261d53-fb61-516d-a54e-942e0e160252",
+  "kind": "prop",
+  "name": "更鼓",
+  "preview": "",
+  "resource": "assets/fort/stage/props/watch_drum.tscn",
+  "description": "巡防更鼓，复用现有战鼓道具。"
+}

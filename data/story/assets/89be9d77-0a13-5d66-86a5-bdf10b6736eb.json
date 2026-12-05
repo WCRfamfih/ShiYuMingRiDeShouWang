@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "89be9d77-0a13-5d66-86a5-bdf10b6736eb",
+  "kind": "prop",
+  "name": "地方志特写",
+  "preview": "",
+  "resource": "assets/fort/story_art/gazetteer_placeholder.png",
+  "description": "手绘 CG。书页底图，可叠加各幕引用的史料文字。"
+}

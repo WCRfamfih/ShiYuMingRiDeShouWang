@@ -25,3 +25,5 @@ void fragment() {
 	ALBEDO = mix(dark_wood.rgb,worn_wood.rgb,clamp(grain*1.5+streak*.20,0.0,1.0));
 	ROUGHNESS = .69 + .22*grain;
 }
+
+#include "res://assets/materials/cel_light.gdshaderinc"

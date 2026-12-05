@@ -14,12 +14,10 @@ const ScreenplayNode := preload("res://scripts/dialogue/screenplay_node.gd")
 
 
 func read_content() -> Dictionary:
-	var reference := blueprint_note_ref.strip_edges()
-	if reference.is_empty():
+	var result := ScreenplayNode.read(blueprint_note_ref, "note")
+	if result.get("unbound", false):
 		var body := note_body if not note_body.is_empty() else "这张纸条还没有绑定正文。"
 		return {"title": note_title, "body": body}
-
-	var result := ScreenplayNode.read(reference, "note")
 	if result.has("error"):
 		return _unavailable(result.error)
 	var node: Dictionary = result.node

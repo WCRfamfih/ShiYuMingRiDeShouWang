@@ -1,0 +1,737 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/fort/meadow/plots/sea_watch.scn" id="meadow_plot"]
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/route/south_postern.tscn" id="route_south_postern"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/places/eras/watch_stores.tscn" id="era_watch_stores"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/places/covered_skiff.tscn" id="place_covered_skiff"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/quay_lamps.tscn" id="place_quay_lamps"]
+
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/water_shoreline.gd" id="water_shores"]
+
+[ext_resource type="Shader" path="res://scenes/fort/story_sets/signal_flame.gdshader" id="fire_shader"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/bq_Rock_Granite_Normal.jpg" id="strata"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/bq_Rock_Granite_Diffuse.jpg" id="lithology"]
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/sea_headland.glb" id="headland"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/bank_ground.tres" id="soil"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/wet_riprap.tscn" id="rock"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/masonry_facing.tres" id="mason_mat"]
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/masonry_facing.gd" id="mason_script"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.tres" id="paver_mat"]
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.gd" id="paver_script"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/camphor.tscn" id="tree"]
+[ext_resource type="PackedScene" path="res://scenes/fort/story_actor.tscn" id="Actor"]
+[ext_resource type="PackedScene" path="res://assets/character/story/runtime/soldier.tscn" id="soldier"]
+[ext_resource type="PackedScene" path="res://assets/character/story/runtime/npc.tscn" id="chen"]
+[ext_resource type="PackedScene" path="res://assets/character/story/runtime/zhou.tscn" id="zhou"]
+[ext_resource type="PackedScene" path="res://assets/character/story/runtime/shen.tscn" id="shen"]
+
+[ext_resource type="Material" path="res://assets/fort/stage/surfaces/painted_current.tres" id="R0"]
+
+[ext_resource type="Material" path="res://assets/fort/stage/surfaces/granite.tres" id="R1"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/parapet.tscn" id="R2"]
+
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/guard_banner.tscn" id="R3"]
+
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/torch.tscn" id="R4"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/paint_values.tres" id="paint_values"]
+[ext_resource type="PackedScene" path="res://assets/materials/world_contours.tscn" id="contours"]
+
+[ext_resource type="Shader" path="res://scenes/fort/story_sets/painted_headland.gdshader" id="cliff_paint"]
+[ext_resource type="Texture2D" path="res://assets/materials/drybrush.png" id="brush"]
+
+[ext_resource type="Script" path="res://scenes/fort/story_sets/signal_hearth.gd" id="hearth"]
+[ext_resource type="Shader" path="res://scenes/fort/story_sets/signal_hearth.gdshader" id="hearth_paint"]
+
+[ext_resource type="Script" path="res://scenes/fort/story_sets/signal_tongues.gd" id="tongues"]
+
+[sub_resource type="StandardMaterial3D" id="M0"]
+albedo_color = Color(0.24, 0.18, 0.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="M1"]
+albedo_color = Color(0.15, 0.18, 0.19, 1)
+
+[sub_resource type="StandardMaterial3D" id="M2"]
+albedo_color = Color(0.6, 0.58, 0.49, 1)
+
+[sub_resource type="StandardMaterial3D" id="M3"]
+albedo_color = Color(0.16, 0.3, 0.37, 1)
+
+[sub_resource type="StandardMaterial3D" id="M4"]
+albedo_color = Color(1, 0.62, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.62, 0.25, 1)
+emission_energy_multiplier = 4
+
+[sub_resource type="StandardMaterial3D" id="M5"]
+albedo_color = Color(0.24, 0.32, 0.33, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.018, 0.033, 0.095, 1)
+sky_horizon_color = Color(0.14, 0.21, 0.28, 1)
+ground_horizon_color = Color(0.12, 0.18, 0.22, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+adjustment_enabled = true
+adjustment_saturation = 1.10
+adjustment_color_correction = ExtResource("paint_values")
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.53, 0.63, 0.78, 1)
+ambient_light_energy = 0.55
+reflected_light_source = 2
+glow_enabled = true
+glow_intensity = 0.72
+glow_hdr_threshold = 0.98
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 0.58
+ssao_intensity = 1.38
+fog_enabled = true
+fog_mode = 1
+fog_depth_begin = 23.0
+fog_depth_end = 77.0
+fog_density = 0.006
+fog_light_color = Color(0.23, 0.34, 0.41, 1)
+fog_sky_affect = 0.12
+
+[sub_resource type="BoxMesh" id="Mesh0"]
+subdivide_width = 240
+subdivide_depth = 216
+size = Vector3(420, 0.3, 210)
+material = ExtResource("R0")
+
+[sub_resource type="BoxMesh" id="Mesh1"]
+size = Vector3(16, 0.8, 3.8)
+material = ExtResource("R1")
+
+[sub_resource type="BoxMesh" id="Mesh2"]
+size = Vector3(1.25, 1.6, 1.25)
+material = SubResource("M1")
+
+[sub_resource type="BoxMesh" id="Mesh3"]
+size = Vector3(0.34, 0.29, 0.34)
+material = SubResource("M4")
+
+[sub_resource type="PrimitiveMesh" id="PlatformPavingMesh"]
+script = ExtResource("paver_script")
+material = ExtResource("paver_mat")
+footprint = Vector2(16, 3.8)
+pattern_seed = 56
+
+[sub_resource type="PrimitiveMesh" id="PlatformFacingMesh"]
+script = ExtResource("mason_script")
+material = ExtResource("mason_mat")
+size = Vector3(16, 5.4, 3.8)
+below_paving = true
+
+[sub_resource type="BoxMesh" id="InnerBankMesh"]
+size = Vector3(46, 1, 28)
+material = ExtResource("soil")
+
+[sub_resource type="ShaderMaterial" id="CoastalStone"]
+shader = ExtResource("cliff_paint")
+shader_parameter/rock = ExtResource("lithology")
+shader_parameter/strata = ExtResource("strata")
+shader_parameter/drybrush = ExtResource("brush")
+
+[sub_resource type="ShaderMaterial" id="ScorchedStone"]
+shader = ExtResource("hearth_paint")
+shader_parameter/drybrush = ExtResource("brush")
+
+[sub_resource type="PrimitiveMesh" id="SignalHearth"]
+script = ExtResource("hearth")
+material = SubResource("ScorchedStone")
+
+[sub_resource type="ShaderMaterial" id="BeaconFire"]
+shader = ExtResource("fire_shader")
+
+[sub_resource type="PrimitiveMesh" id="Flame"]
+script = ExtResource("tongues")
+material = SubResource("BeaconFire")
+
+[node name="SeaWatch" type="Node3D"]
+
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.82, -0.58, -0.1)
+light_color = Color(0.63, 0.77, 0.94, 1)
+light_energy = 0.72
+shadow_enabled = true
+shadow_bias = 0.075
+shadow_normal_bias = 0.52
+directional_shadow_mode = 0
+directional_shadow_max_distance = 44.0
+
+[node name="Sea" type="MeshInstance3D" parent="."]
+script = ExtResource("water_shores")
+moored_boats = Array[NodePath]([NodePath("../山脚避风舟")])
+shore_groups = Array[NodePath]([NodePath("..")])
+position = Vector3(0, -5, -84)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Mesh0")
+instance_shader_parameters/mesh_span = Vector2(420, 210)
+instance_shader_parameters/perimeter_wash = 0.0
+instance_shader_parameters/seabed_wash = 1.0
+cast_shadow = 0
+
+[node name="Rampart" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.45, 0.6)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Mesh1")
+
+[node name="Parapet0" parent="." instance=ExtResource("R2")]
+position = Vector3(-8, -2.7, -1.27)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+
+[node name="Parapet1" parent="." instance=ExtResource("R2")]
+position = Vector3(-4, -2.7, -1.27)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+
+[node name="Parapet2" parent="." instance=ExtResource("R2")]
+position = Vector3(0, -2.7, -1.27)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+
+[node name="Parapet3" parent="." instance=ExtResource("R2")]
+position = Vector3(4, -2.7, -1.27)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+
+[node name="Parapet4" parent="." instance=ExtResource("R2")]
+position = Vector3(8, -2.7, -1.27)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+
+[node name="Banner" parent="." instance=ExtResource("R3")]
+position = Vector3(-3, 0, -0.85)
+scale = Vector3(0.74, 0.74, 0.74)
+rotation = Vector3(0, 0, 0)
+
+[node name="BeaconTorch" parent="." instance=ExtResource("R4")]
+position = Vector3(3.5, 0.12, -0.68)
+scale = Vector3(0.75, 0.75, 0.75)
+rotation = Vector3(0, 0, 0)
+
+[node name="TorchGlow" type="OmniLight3D" parent="."]
+position = Vector3(3.5, 1.35, -0.68)
+light_color = Color(1, 0.45, 0.16, 1)
+light_energy = 2.1
+omni_range = 5
+
+[node name="Watchman" parent="." instance=ExtResource("Actor")]
+position = Vector3(-1.18, 0, 0.18)
+rotation = Vector3(0, 2.98, 0)
+skeleton_scene = ExtResource("shen")
+speaker_name = "沈砚"
+
+[node name="Zhou" parent="." instance=ExtResource("Actor")]
+position = Vector3(-2.7, 0, 0.34)
+rotation = Vector3(0, 0.7, 0)
+skeleton_scene = ExtResource("zhou")
+speaker_name = "周成"
+enter_on_speech = true
+
+[node name="Chen" parent="." instance=ExtResource("Actor")]
+position = Vector3(0.62, 0, 0.24)
+rotation = Vector3(0, 0.65, 0)
+skeleton_scene = ExtResource("chen")
+speaker_name = "陈里长"
+enter_on_speech = true
+
+[node name="Soldier" parent="." instance=ExtResource("Actor")]
+position = Vector3(1.8, 0, 0.85)
+rotation = Vector3(0, 0.55, 0)
+skeleton_scene = ExtResource("soldier")
+speaker_name = "士兵"
+enter_on_speech = true
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(15, 14.55, 13.45)
+rotation = Vector3(-0.6154797, 0.7853982, 0)
+projection = 1
+size = 10.4
+far = 240.0
+current = true
+
+[node name="Framing" type="Node3D" parent="."]
+
+[node name="Wide" type="Marker3D" parent="Framing"]
+position = Vector3(0, -0.45, -1.55)
+metadata/view_size = 8.2
+
+[node name="Signals" type="Marker3D" parent="Framing"]
+position = Vector3(-6.6, -1.4, -52.0)
+metadata/view_size = 21.0
+
+[node name="敌台石面" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.014, 0.6)
+mesh = SubResource("PlatformPavingMesh")
+
+[node name="敌台包石" type="MeshInstance3D" parent="."]
+position = Vector3(0, -2.71, 0.6)
+mesh = SubResource("PlatformFacingMesh")
+
+[node name="敌台内岸" type="MeshInstance3D" parent="."]
+position = Vector3(0, -4.58, 16.4)
+mesh = SubResource("InnerBankMesh")
+instance_shader_parameters/trail_frame = Vector4(-1.0617, -11.8393, 0.983844, -0.179030)
+instance_shader_parameters/trail_shape = Vector4(0.49, 1.4000, 0.172, 0.65)
+
+[node name="岸边樟0" parent="." instance=ExtResource("tree")]
+position = Vector3(-8, -4.1, 3.5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(0.84, 0.84, 0.84)
+
+[node name="岸边樟1" parent="." instance=ExtResource("tree")]
+position = Vector3(-4, -4.1, 4.3)
+rotation_degrees = Vector3(0, 75, 0)
+scale = Vector3(0.84, 0.84, 0.84)
+
+[node name="岸边樟2" parent="." instance=ExtResource("tree")]
+position = Vector3(2, -4.1, 4.15)
+rotation_degrees = Vector3(0, 150, 0)
+scale = Vector3(0.84, 0.84, 0.84)
+
+[node name="岸边樟3" parent="." instance=ExtResource("tree")]
+position = Vector3(7, -4.1, 3.6)
+rotation_degrees = Vector3(0, 225, 0)
+scale = Vector3(0.84, 0.84, 0.84)
+
+
+[node name="海岸山脊" parent="." instance=ExtResource("headland")]
+
+[node name="Headland" parent="海岸山脊" index="0"]
+material_override = SubResource("CoastalStone")
+
+[node name="WatchPost0" type="MeshInstance3D" parent="."]
+position = Vector3(-24.0, -2.105, -49.859)
+mesh = SubResource("SignalHearth")
+
+[node name="DistantSignal0" type="MeshInstance3D" parent="."]
+position = Vector3(-24.0, -1.205, -49.859)
+mesh = SubResource("Flame")
+cast_shadow = 0
+
+[node name="火照山石0" type="OmniLight3D" parent="."]
+position = Vector3(-24.0, -0.445, -49.859)
+light_color = Color(1, 0.48, 0.17, 1)
+light_energy = 2.0
+omni_range = 5.2
+omni_attenuation = 1.6
+
+[node name="潮间礁0_0" parent="." instance=ExtResource("rock")]
+position = Vector3(-22.6, -5.15, -45.94)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.56, 1.07, 0.96)
+
+[node name="潮间礁0_1" parent="." instance=ExtResource("rock")]
+position = Vector3(-20.75, -5.15, -46.33)
+rotation_degrees = Vector3(0, 27, 0)
+scale = Vector3(1.56, 1.07, 0.96)
+
+[node name="WatchPost1" type="MeshInstance3D" parent="."]
+position = Vector3(-14.0, -0.552, -55.415)
+mesh = SubResource("SignalHearth")
+
+[node name="DistantSignal1" type="MeshInstance3D" parent="."]
+position = Vector3(-14.0, 0.348, -55.415)
+mesh = SubResource("Flame")
+cast_shadow = 0
+
+[node name="火照山石1" type="OmniLight3D" parent="."]
+position = Vector3(-14.0, 1.108, -55.415)
+light_color = Color(1, 0.48, 0.17, 1)
+light_energy = 2.0
+omni_range = 5.2
+omni_attenuation = 1.6
+
+[node name="潮间礁1_0" parent="." instance=ExtResource("rock")]
+position = Vector3(-12.6, -5.15, -51.74)
+rotation_degrees = Vector3(0, 63, 0)
+scale = Vector3(1.56, 1.07, 0.96)
+
+[node name="潮间礁1_1" parent="." instance=ExtResource("rock")]
+position = Vector3(-10.75, -5.15, -52.38)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.56, 1.07, 0.96)
+
+[node name="WatchPost2" type="MeshInstance3D" parent="."]
+position = Vector3(-5.3, -2.399, -57.994)
+mesh = SubResource("SignalHearth")
+
+[node name="DistantSignal2" type="MeshInstance3D" parent="."]
+position = Vector3(-5.3, -1.499, -57.994)
+mesh = SubResource("Flame")
+cast_shadow = 0
+
+[node name="火照山石2" type="OmniLight3D" parent="."]
+position = Vector3(-5.3, -0.739, -57.994)
+light_color = Color(1, 0.48, 0.17, 1)
+light_energy = 2.0
+omni_range = 5.2
+omni_attenuation = 1.6
+
+[node name="潮间礁2_0" parent="." instance=ExtResource("rock")]
+position = Vector3(-3.9, -5.15, -53.2)
+rotation_degrees = Vector3(0, 126, 0)
+scale = Vector3(1.56, 1.07, 0.96)
+
+[node name="潮间礁2_1" parent="." instance=ExtResource("rock")]
+position = Vector3(-2.05, -5.15, -51.15)
+rotation_degrees = Vector3(0, 153, 0)
+scale = Vector3(1.56, 1.07, 0.96)
+
+[node name="WatchPost3" type="MeshInstance3D" parent="."]
+position = Vector3(1.4, -1.279, -51.4)
+mesh = SubResource("SignalHearth")
+
+[node name="DistantSignal3" type="MeshInstance3D" parent="."]
+position = Vector3(1.4, -0.379, -51.4)
+mesh = SubResource("Flame")
+cast_shadow = 0
+
+[node name="火照山石3" type="OmniLight3D" parent="."]
+position = Vector3(1.4, 0.381, -51.4)
+light_color = Color(1, 0.48, 0.17, 1)
+light_energy = 2.0
+omni_range = 5.2
+omni_attenuation = 1.6
+
+[node name="潮间礁3_0" parent="." instance=ExtResource("rock")]
+position = Vector3(2.8, -5.13, -49.15)
+rotation_degrees = Vector3(0, 189, 0)
+scale = Vector3(1.56, 1.07, 0.96)
+
+[node name="潮间礁3_1" parent="." instance=ExtResource("rock")]
+position = Vector3(4.65, -5.15, -47.89)
+rotation_degrees = Vector3(0, 216, 0)
+scale = Vector3(1.56, 1.07, 0.96)
+
+[node name="WatchPost4" type="MeshInstance3D" parent="."]
+position = Vector3(11.0, -1.082, -49.244)
+mesh = SubResource("SignalHearth")
+
+[node name="DistantSignal4" type="MeshInstance3D" parent="."]
+position = Vector3(11.0, -0.182, -49.244)
+mesh = SubResource("Flame")
+cast_shadow = 0
+
+[node name="火照山石4" type="OmniLight3D" parent="."]
+position = Vector3(11.0, 0.578, -49.244)
+light_color = Color(1, 0.48, 0.17, 1)
+light_energy = 2.0
+omni_range = 5.2
+omni_attenuation = 1.6
+
+[node name="潮间礁4_0" parent="." instance=ExtResource("rock")]
+position = Vector3(12.4, -5.14, -47.5)
+rotation_degrees = Vector3(0, 252, 0)
+scale = Vector3(1.56, 1.07, 0.96)
+
+[node name="潮间礁4_1" parent="." instance=ExtResource("rock")]
+position = Vector3(14.25, -5.15, -48.26)
+rotation_degrees = Vector3(0, 279, 0)
+scale = Vector3(1.56, 1.07, 0.96)
+
+[node name="WatchPost5" type="MeshInstance3D" parent="."]
+position = Vector3(22.0, -1.911, -55.437)
+mesh = SubResource("SignalHearth")
+
+[node name="DistantSignal5" type="MeshInstance3D" parent="."]
+position = Vector3(22.0, -1.011, -55.437)
+mesh = SubResource("Flame")
+cast_shadow = 0
+
+[node name="火照山石5" type="OmniLight3D" parent="."]
+position = Vector3(22.0, -0.251, -55.437)
+light_color = Color(1, 0.48, 0.17, 1)
+light_energy = 2.0
+omni_range = 5.2
+omni_attenuation = 1.6
+
+[node name="潮间礁5_0" parent="." instance=ExtResource("rock")]
+position = Vector3(23.4, -5.15, -52.66)
+rotation_degrees = Vector3(0, 315, 0)
+scale = Vector3(1.56, 1.07, 0.96)
+
+[node name="潮间礁5_1" parent="." instance=ExtResource("rock")]
+position = Vector3(25.25, -5.15, -54.27)
+rotation_degrees = Vector3(0, 342, 0)
+scale = Vector3(1.56, 1.07, 0.96)
+
+[node name="山林0" parent="." instance=ExtResource("tree")]
+position = Vector3(-14.625, 0.674, -62.25)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(0.86, 0.94, 0.86)
+
+[node name="山林1" parent="." instance=ExtResource("tree")]
+position = Vector3(-44.573, -0.061, -58.908)
+rotation_degrees = Vector3(0, 179, 0)
+scale = Vector3(0.76, 0.75, 0.76)
+
+[node name="山林2" parent="." instance=ExtResource("tree")]
+position = Vector3(25.394, 0.056, -63.865)
+rotation_degrees = Vector3(0, 21, 0)
+scale = Vector3(0.7, 0.68, 0.7)
+
+[node name="山林3" parent="." instance=ExtResource("tree")]
+position = Vector3(-38.88, -0.641, -60.439)
+rotation_degrees = Vector3(0, 323, 0)
+scale = Vector3(1.1, 1.07, 1.1)
+
+[node name="山林4" parent="." instance=ExtResource("tree")]
+position = Vector3(24.453, 0.669, -65.11)
+rotation_degrees = Vector3(0, 152, 0)
+scale = Vector3(1.0, 1.0, 1.0)
+
+[node name="山林5" parent="." instance=ExtResource("tree")]
+position = Vector3(6.586, 0.468, -55.013)
+rotation_degrees = Vector3(0, 223, 0)
+scale = Vector3(1.16, 1.22, 1.16)
+
+[node name="山林6" parent="." instance=ExtResource("tree")]
+position = Vector3(5.641, -0.016, -58.042)
+rotation_degrees = Vector3(0, 293, 0)
+scale = Vector3(0.83, 0.86, 0.83)
+
+[node name="山林7" parent="." instance=ExtResource("tree")]
+position = Vector3(-40.602, -0.07, -61.643)
+rotation_degrees = Vector3(0, 132, 0)
+scale = Vector3(0.71, 0.66, 0.71)
+
+[node name="山林8" parent="." instance=ExtResource("tree")]
+position = Vector3(33.286, 0.873, -58.617)
+rotation_degrees = Vector3(0, 19, 0)
+scale = Vector3(1.14, 1.17, 1.14)
+
+[node name="山林9" parent="." instance=ExtResource("tree")]
+position = Vector3(-35.842, -1.609, -57.59)
+rotation_degrees = Vector3(0, 17, 0)
+scale = Vector3(0.64, 0.66, 0.64)
+
+[node name="山林10" parent="." instance=ExtResource("tree")]
+position = Vector3(9.129, 0.928, -56.097)
+rotation_degrees = Vector3(0, 81, 0)
+scale = Vector3(0.97, 0.92, 0.97)
+
+[node name="山林11" parent="." instance=ExtResource("tree")]
+position = Vector3(-46.117, -1.674, -59.714)
+rotation_degrees = Vector3(0, 314, 0)
+scale = Vector3(0.83, 0.79, 0.83)
+
+[node name="山林12" parent="." instance=ExtResource("tree")]
+position = Vector3(17.633, -2.425, -61.117)
+rotation_degrees = Vector3(0, 313, 0)
+scale = Vector3(0.84, 0.77, 0.84)
+
+[node name="山林13" parent="." instance=ExtResource("tree")]
+position = Vector3(34.295, 0.602, -56.062)
+rotation_degrees = Vector3(0, 315, 0)
+scale = Vector3(0.95, 0.99, 0.95)
+
+[node name="山林14" parent="." instance=ExtResource("tree")]
+position = Vector3(29.198, 0.516, -66.22)
+rotation_degrees = Vector3(0, 254, 0)
+scale = Vector3(0.62, 0.67, 0.62)
+
+[node name="山林15" parent="." instance=ExtResource("tree")]
+position = Vector3(40.221, -2.208, -59.23)
+rotation_degrees = Vector3(0, 253, 0)
+scale = Vector3(1.1, 1.17, 1.1)
+
+[node name="山林16" parent="." instance=ExtResource("tree")]
+position = Vector3(-37.165, -0.32, -61.247)
+rotation_degrees = Vector3(0, 201, 0)
+scale = Vector3(0.94, 0.99, 0.94)
+
+[node name="山林17" parent="." instance=ExtResource("tree")]
+position = Vector3(32.249, 0.445, -58.349)
+rotation_degrees = Vector3(0, 357, 0)
+scale = Vector3(1.14, 1.1, 1.14)
+
+[node name="山林18" parent="." instance=ExtResource("tree")]
+position = Vector3(-38.539, 0.941, -66.451)
+rotation_degrees = Vector3(0, 229, 0)
+scale = Vector3(1.08, 1.0, 1.08)
+
+[node name="山林19" parent="." instance=ExtResource("tree")]
+position = Vector3(-40.139, 0.174, -64.049)
+rotation_degrees = Vector3(0, 238, 0)
+scale = Vector3(1.14, 1.1, 1.14)
+
+[node name="山林20" parent="." instance=ExtResource("tree")]
+position = Vector3(30.952, 0.026, -61.45)
+rotation_degrees = Vector3(0, 275, 0)
+scale = Vector3(0.99, 1.01, 0.99)
+
+[node name="山林21" parent="." instance=ExtResource("tree")]
+position = Vector3(40.128, -3.349, -53.034)
+rotation_degrees = Vector3(0, 302, 0)
+scale = Vector3(1.12, 1.21, 1.12)
+
+[node name="山林22" parent="." instance=ExtResource("tree")]
+position = Vector3(-21.995, -1.6, -53.489)
+rotation_degrees = Vector3(0, 333, 0)
+scale = Vector3(0.59, 0.57, 0.59)
+
+[node name="山林23" parent="." instance=ExtResource("tree")]
+position = Vector3(-28.692, -1.039, -60.084)
+rotation_degrees = Vector3(0, 72, 0)
+scale = Vector3(0.73, 0.75, 0.73)
+
+[node name="山林24" parent="." instance=ExtResource("tree")]
+position = Vector3(38.669, -1.4, -60.326)
+rotation_degrees = Vector3(0, 96, 0)
+scale = Vector3(0.75, 0.79, 0.75)
+
+[node name="山林25" parent="." instance=ExtResource("tree")]
+position = Vector3(35.96, -0.37, -55.129)
+rotation_degrees = Vector3(0, 48, 0)
+scale = Vector3(0.98, 1.0, 0.98)
+
+[node name="山林26" parent="." instance=ExtResource("tree")]
+position = Vector3(-3.838, -2.315, -59.953)
+rotation_degrees = Vector3(0, 272, 0)
+scale = Vector3(1.03, 0.97, 1.03)
+
+[node name="山林27" parent="." instance=ExtResource("tree")]
+position = Vector3(21.029, -1.716, -60.495)
+rotation_degrees = Vector3(0, 316, 0)
+scale = Vector3(0.84, 0.92, 0.84)
+
+[node name="山林28" parent="." instance=ExtResource("tree")]
+position = Vector3(28.874, -0.517, -63.522)
+rotation_degrees = Vector3(0, 256, 0)
+scale = Vector3(0.84, 0.89, 0.84)
+
+[node name="山林29" parent="." instance=ExtResource("tree")]
+position = Vector3(21.743, -0.749, -63.531)
+rotation_degrees = Vector3(0, 324, 0)
+scale = Vector3(1.0, 1.03, 1.0)
+
+[node name="山林30" parent="." instance=ExtResource("tree")]
+position = Vector3(-26.528, -0.149, -60.067)
+rotation_degrees = Vector3(0, 177, 0)
+scale = Vector3(1.14, 1.19, 1.14)
+
+[node name="山林31" parent="." instance=ExtResource("tree")]
+position = Vector3(-27.323, -0.483, -58.789)
+rotation_degrees = Vector3(0, 121, 0)
+scale = Vector3(0.58, 0.58, 0.58)
+
+[node name="山林32" parent="." instance=ExtResource("tree")]
+position = Vector3(10.267, -0.189, -52.285)
+rotation_degrees = Vector3(0, 322, 0)
+scale = Vector3(0.83, 0.8, 0.83)
+
+[node name="山林33" parent="." instance=ExtResource("tree")]
+position = Vector3(-7.565, -2.283, -60.032)
+rotation_degrees = Vector3(0, 9, 0)
+scale = Vector3(0.94, 1.0, 0.94)
+
+[node name="山林34" parent="." instance=ExtResource("tree")]
+position = Vector3(-33.214, -2.467, -56.246)
+rotation_degrees = Vector3(0, 173, 0)
+scale = Vector3(0.78, 0.76, 0.78)
+
+[node name="山林35" parent="." instance=ExtResource("tree")]
+position = Vector3(-15.595, 0.764, -62.13)
+rotation_degrees = Vector3(0, 10, 0)
+scale = Vector3(0.72, 0.78, 0.72)
+
+[node name="山林36" parent="." instance=ExtResource("tree")]
+position = Vector3(19.996, -1.512, -64.079)
+rotation_degrees = Vector3(0, 21, 0)
+scale = Vector3(0.67, 0.73, 0.67)
+
+[node name="山林37" parent="." instance=ExtResource("tree")]
+position = Vector3(17.867, -2.444, -64.161)
+rotation_degrees = Vector3(0, 219, 0)
+scale = Vector3(0.94, 0.92, 0.94)
+
+[node name="山林38" parent="." instance=ExtResource("tree")]
+position = Vector3(33.518, 0.584, -55.695)
+rotation_degrees = Vector3(0, 277, 0)
+scale = Vector3(0.67, 0.64, 0.67)
+
+[node name="山林39" parent="." instance=ExtResource("tree")]
+position = Vector3(36.771, -0.609, -58.167)
+rotation_degrees = Vector3(0, 123, 0)
+scale = Vector3(0.76, 0.78, 0.76)
+
+[node name="山林40" parent="." instance=ExtResource("tree")]
+position = Vector3(6.582, 0.571, -59.725)
+rotation_degrees = Vector3(0, 39, 0)
+scale = Vector3(0.98, 0.99, 0.98)
+
+[node name="山林41" parent="." instance=ExtResource("tree")]
+position = Vector3(-17.008, 1.394, -57.554)
+rotation_degrees = Vector3(0, 212, 0)
+scale = Vector3(1.17, 1.1, 1.17)
+
+[node name="山林42" parent="." instance=ExtResource("tree")]
+position = Vector3(40.628, -2.494, -55.836)
+rotation_degrees = Vector3(0, 276, 0)
+scale = Vector3(0.82, 0.76, 0.82)
+
+[node name="山林43" parent="." instance=ExtResource("tree")]
+position = Vector3(9.844, 0.25, -51.956)
+rotation_degrees = Vector3(0, 83, 0)
+scale = Vector3(0.67, 0.72, 0.67)
+
+[node name="山林44" parent="." instance=ExtResource("tree")]
+position = Vector3(-11.57, -0.598, -61.439)
+rotation_degrees = Vector3(0, 44, 0)
+scale = Vector3(1.02, 1.09, 1.02)
+
+[node name="山林45" parent="." instance=ExtResource("tree")]
+position = Vector3(16.354, -2.288, -62.613)
+rotation_degrees = Vector3(0, 271, 0)
+scale = Vector3(0.78, 0.85, 0.78)
+
+[node name="山林46" parent="." instance=ExtResource("tree")]
+position = Vector3(-15.668, 0.986, -60.072)
+rotation_degrees = Vector3(0, 214, 0)
+scale = Vector3(0.75, 0.69, 0.75)
+
+[node name="WorldContours" parent="Environment" instance=ExtResource("contours")]
+
+[node name="山脚避风舟" parent="." instance=ExtResource("place_covered_skiff")]
+position = Vector3(-10, -4.850000, -46)
+rotation_degrees = Vector3(0, -28, 0)
+scale = Vector3(1.12, 1.12, 1.12)
+
+[node name="雨夜更灯" parent="." instance=ExtResource("place_quay_lamps")]
+illumination = 0.88
+position = Vector3(-4.15, 0, -0.24)
+rotation_degrees = Vector3(0, 17, 0)
+scale = Vector3(0.83, 0.83, 0.83)
+
+[node name="值更补给" parent="." instance=ExtResource("era_watch_stores")]
+position = Vector3(-4.13, 0, 0.5)
+rotation_degrees = Vector3(0, 12, 0)
+scale = Vector3(0.74, 0.74, 0.74)
+
+[node name="临海马道通往南巷" parent="." instance=ExtResource("route_south_postern")]
+position = Vector3(4.56, 0.003, 1.24)
+rotation_degrees = Vector3(0, -85, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="SouthTurn" type="Marker3D" parent="Framing"]
+position = Vector3(2.0, 0.51, 0.32)
+metadata/view_size = 8.25
+
+[node name="地被与野石" parent="." instance=ExtResource("meadow_plot")]

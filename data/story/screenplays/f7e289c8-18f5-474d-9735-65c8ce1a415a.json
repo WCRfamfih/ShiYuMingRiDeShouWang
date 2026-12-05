@@ -1,0 +1,660 @@
+{
+  "version": 1,
+  "id": "f7e289c8-18f5-474d-9735-65c8ce1a415a",
+  "title": "剧情06 · 锣声与南面敌情",
+  "notes": "第27关之后。传信完成，发现东面的信号是幌子。",
+  "scenes": [
+    {
+      "id": "95db0f3f-5ca3-550c-bf79-0813b4335270",
+      "title": "第三幕 · 锣声与南面敌情",
+      "direction": "",
+      "location": "66710222-c5e6-5aff-91b8-c719d984c7f9",
+      "music": "2fefbf83-6916-5cb5-aff2-ddeafe1ac7dd",
+      "cast": [
+        "3f1bcda7-e3dd-5538-8dfd-733f44b5ee17",
+        "cff6dace-69d2-5607-a4d7-70b1950cae23",
+        "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b",
+        "7b5244fb-a7c6-560f-94b6-f958a7d06cf1"
+      ],
+      "blueprint": {
+        "nodes": [
+          {
+            "id": "b00c9724-65f2-510e-8f1d-1c2bf5bb6fc3",
+            "type": "event",
+            "title": "锣声传入堡内",
+            "event": "story_docx_254",
+            "x": 32,
+            "y": 38
+          },
+          {
+            "id": "38b5d8a2-f80b-5370-9025-c58b5c351e96",
+            "type": "line",
+            "key": "story-254",
+            "speaker": {
+              "name": "陈里长",
+              "asset": "3f1bcda7-e3dd-5538-8dfd-733f44b5ee17"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "成嘞！"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 344,
+            "y": 38,
+            "style": {
+              "cps": 43
+            }
+          },
+          {
+            "id": "9deaa586-f25f-5096-9083-8cebabcaed9d",
+            "type": "line",
+            "key": "story-254-2",
+            "speaker": {
+              "name": "陈里长",
+              "asset": "3f1bcda7-e3dd-5538-8dfd-733f44b5ee17"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "锣声一路传到堡里"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "各家各户都醒着了。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 656,
+            "y": 38,
+            "style": {
+              "cps": 36
+            }
+          },
+          {
+            "id": "441e0efb-0c98-5176-91c5-0f5a9662d031",
+            "type": "line",
+            "key": "story-254-3",
+            "speaker": {
+              "name": "陈里长",
+              "asset": "3f1bcda7-e3dd-5538-8dfd-733f44b5ee17"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "咱们村民有人出人"
+                  },
+                  {
+                    "text": "、",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "有力出力"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "还怕他们这些倭贼！"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 968,
+            "y": 38,
+            "style": {
+              "cps": 38
+            }
+          },
+          {
+            "id": "a74cef27-3726-5689-ae47-39712a867d3a",
+            "type": "line",
+            "key": "story-256",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "等等。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1280,
+            "y": 38,
+            "style": {
+              "cps": 22
+            }
+          },
+          {
+            "id": "7d3c6a5d-4ec9-5cb0-8c3e-d55e6b3349fd",
+            "type": "line",
+            "key": "story-256-2",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "我总感觉有什么地方不对。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1592,
+            "y": 38,
+            "style": {
+              "cps": 23
+            }
+          },
+          {
+            "id": "6fdf60e6-faa5-5b18-b864-0c8c4123e2f4",
+            "type": "line",
+            "key": "story-256-3",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "东面并不好登陆。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1904,
+            "y": 38,
+            "style": {
+              "cps": 26
+            }
+          },
+          {
+            "id": "639154c9-ad7e-5f72-9021-c1276a87a9b5",
+            "type": "line",
+            "key": "story-256-4",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "他们要偷袭"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "为什么专挑一处不好走的地方？"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 2216,
+            "y": 38,
+            "style": {
+              "cps": 27
+            }
+          },
+          {
+            "id": "86bedb3e-0d9d-572f-82ba-52f484946da0",
+            "type": "line",
+            "key": "story-256-5",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "除非"
+                  },
+                  {
+                    "text": "…",
+                    "style": {
+                      "cps": 5
+                    }
+                  },
+                  {
+                    "text": "他们根本不打算"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "或者不只打算从东面上岸。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 2528,
+            "y": 38,
+            "style": {
+              "cps": 23
+            }
+          },
+          {
+            "id": "92b67f58-bcb1-568c-9819-a57842bbe748",
+            "type": "line",
+            "key": "story-259",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "声东击西",
+                    "style": {
+                      "cps": 21,
+                      "theme": "clue"
+                    }
+                  },
+                  {
+                    "text": "？"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 2840,
+            "y": 38,
+            "style": {
+              "cps": 21
+            }
+          },
+          {
+            "id": "37c0fe30-667f-5857-8764-3c00b0962ed6",
+            "type": "line",
+            "key": "story-260",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "有可能。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1904,
+            "y": 513,
+            "style": {
+              "cps": 26
+            }
+          },
+          {
+            "id": "76a43f9f-b5d8-5edf-93fb-5de9a7f97294",
+            "type": "line",
+            "key": "story-260-2",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "东面的信号是幌子"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "他们想把我们的兵全引过去。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1592,
+            "y": 513,
+            "style": {
+              "cps": 32
+            }
+          },
+          {
+            "id": "57c2e51a-efa6-565a-a7f6-e7af3961a193",
+            "type": "line",
+            "key": "story-260-3",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "南面还有仓廪",
+                    "style": {
+                      "cps": 21,
+                      "theme": "clue"
+                    }
+                  },
+                  {
+                    "text": "——",
+                    "style": {
+                      "cps": 5
+                    }
+                  },
+                  {
+                    "text": "那里堆着全堡的粮。"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 1280,
+            "y": 513,
+            "style": {
+              "cps": 27
+            }
+          },
+          {
+            "id": "6177638a-fcbc-5c26-8089-6200cba81648",
+            "type": "line",
+            "key": "story-262",
+            "speaker": {
+              "name": "士兵",
+              "asset": "7b5244fb-a7c6-560f-94b6-f958a7d06cf1"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "不好！",
+                    "style": {
+                      "cps": 34,
+                      "theme": "danger",
+                      "shake_px": 1.1,
+                      "shake_hz": 8
+                    }
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 968,
+            "y": 513,
+            "style": {
+              "cps": 48
+            }
+          },
+          {
+            "id": "2edb5c80-47df-564a-90b6-ede86f353f0f",
+            "type": "line",
+            "key": "story-262-2",
+            "speaker": {
+              "name": "士兵",
+              "asset": "7b5244fb-a7c6-560f-94b6-f958a7d06cf1"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "南面观测到大范围敌情！"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 656,
+            "y": 513,
+            "style": {
+              "cps": 43
+            }
+          },
+          {
+            "id": "0fb68366-aee3-5395-b735-d166e386f0ef",
+            "type": "line",
+            "key": "story-263",
+            "speaker": {
+              "name": "林知微",
+              "asset": "75fdc2d9-d7ca-5838-9bce-f2c703a24a6b"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "南面才是主攻",
+                    "style": {
+                      "cps": 34,
+                      "theme": "danger",
+                      "shake_px": 1.1,
+                      "shake_hz": 8
+                    }
+                  },
+                  {
+                    "text": "！"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 344,
+            "y": 513,
+            "style": {
+              "cps": 40
+            }
+          },
+          {
+            "id": "1d6507a8-4b79-51af-935b-caab2341e8a5",
+            "type": "line",
+            "key": "story-264",
+            "speaker": {
+              "name": "沈砚",
+              "asset": "cff6dace-69d2-5607-a4d7-70b1950cae23"
+            },
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "兵分两路"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "东面防守"
+                  },
+                  {
+                    "text": "，",
+                    "style": {
+                      "cps": 14
+                    }
+                  },
+                  {
+                    "text": "主力向南",
+                    "style": {
+                      "cps": 34,
+                      "theme": "emphasis",
+                      "shake_px": 1.1,
+                      "shake_hz": 8
+                    }
+                  },
+                  {
+                    "text": "！"
+                  }
+                ]
+              }
+            ],
+            "choices": [],
+            "x": 32,
+            "y": 513,
+            "style": {
+              "cps": 39
+            }
+          },
+          {
+            "id": "8fe9897a-06ea-5cce-8270-dcc7d08abfab",
+            "type": "level-transition",
+            "title": "将主要布防由东转向南",
+            "levelType": "mixed",
+            "levelRange": [
+              28,
+              36
+            ],
+            "body": "{进行9个解密关卡，预期结果：将主要布防由东转向南（表现成男女主配合解密前进即可）}",
+            "x": 32,
+            "y": 988
+          },
+          {
+            "id": "1ce7661e-e398-5ee5-b04d-140f4df9434e",
+            "type": "end",
+            "title": "本场结束",
+            "x": 344,
+            "y": 988
+          }
+        ],
+        "edges": [
+          {
+            "from": "b00c9724-65f2-510e-8f1d-1c2bf5bb6fc3",
+            "port": "next",
+            "to": "38b5d8a2-f80b-5370-9025-c58b5c351e96"
+          },
+          {
+            "from": "441e0efb-0c98-5176-91c5-0f5a9662d031",
+            "port": "next",
+            "to": "a74cef27-3726-5689-ae47-39712a867d3a"
+          },
+          {
+            "from": "86bedb3e-0d9d-572f-82ba-52f484946da0",
+            "port": "next",
+            "to": "92b67f58-bcb1-568c-9819-a57842bbe748"
+          },
+          {
+            "from": "92b67f58-bcb1-568c-9819-a57842bbe748",
+            "port": "next",
+            "to": "37c0fe30-667f-5857-8764-3c00b0962ed6"
+          },
+          {
+            "from": "57c2e51a-efa6-565a-a7f6-e7af3961a193",
+            "port": "next",
+            "to": "6177638a-fcbc-5c26-8089-6200cba81648"
+          },
+          {
+            "from": "2edb5c80-47df-564a-90b6-ede86f353f0f",
+            "port": "next",
+            "to": "0fb68366-aee3-5395-b735-d166e386f0ef"
+          },
+          {
+            "from": "0fb68366-aee3-5395-b735-d166e386f0ef",
+            "port": "next",
+            "to": "1d6507a8-4b79-51af-935b-caab2341e8a5"
+          },
+          {
+            "from": "1d6507a8-4b79-51af-935b-caab2341e8a5",
+            "port": "next",
+            "to": "8fe9897a-06ea-5cce-8270-dcc7d08abfab"
+          },
+          {
+            "from": "8fe9897a-06ea-5cce-8270-dcc7d08abfab",
+            "port": "next",
+            "to": "1ce7661e-e398-5ee5-b04d-140f4df9434e"
+          },
+          {
+            "from": "38b5d8a2-f80b-5370-9025-c58b5c351e96",
+            "port": "next",
+            "to": "9deaa586-f25f-5096-9083-8cebabcaed9d"
+          },
+          {
+            "from": "9deaa586-f25f-5096-9083-8cebabcaed9d",
+            "port": "next",
+            "to": "441e0efb-0c98-5176-91c5-0f5a9662d031"
+          },
+          {
+            "from": "a74cef27-3726-5689-ae47-39712a867d3a",
+            "port": "next",
+            "to": "7d3c6a5d-4ec9-5cb0-8c3e-d55e6b3349fd"
+          },
+          {
+            "from": "7d3c6a5d-4ec9-5cb0-8c3e-d55e6b3349fd",
+            "port": "next",
+            "to": "6fdf60e6-faa5-5b18-b864-0c8c4123e2f4"
+          },
+          {
+            "from": "6fdf60e6-faa5-5b18-b864-0c8c4123e2f4",
+            "port": "next",
+            "to": "639154c9-ad7e-5f72-9021-c1276a87a9b5"
+          },
+          {
+            "from": "639154c9-ad7e-5f72-9021-c1276a87a9b5",
+            "port": "next",
+            "to": "86bedb3e-0d9d-572f-82ba-52f484946da0"
+          },
+          {
+            "from": "37c0fe30-667f-5857-8764-3c00b0962ed6",
+            "port": "next",
+            "to": "76a43f9f-b5d8-5edf-93fb-5de9a7f97294"
+          },
+          {
+            "from": "76a43f9f-b5d8-5edf-93fb-5de9a7f97294",
+            "port": "next",
+            "to": "57c2e51a-efa6-565a-a7f6-e7af3961a193"
+          },
+          {
+            "from": "6177638a-fcbc-5c26-8089-6200cba81648",
+            "port": "next",
+            "to": "2edb5c80-47df-564a-90b6-ede86f353f0f"
+          }
+        ]
+      },
+      "props": [
+        "bf14ea13-b7ed-5fc3-bfe1-1ef4698447e6",
+        "13de7643-b7da-50da-90e9-12194d606fc2",
+        "3a7ee22a-4ba2-5450-9e9e-f3956d777ccc"
+      ]
+    }
+  ],
+  "level": "剧情关6"
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "3f99ba65-b38c-5ca4-8202-e9d8a344adc9",
+  "kind": "prop",
+  "name": "蛤蟆砖",
+  "preview": "",
+  "resource": "assets/fort/stage/props/toad_brick.tscn",
+  "description": "沈砚命名的砖，现代仍能在墙根发现。"
+}

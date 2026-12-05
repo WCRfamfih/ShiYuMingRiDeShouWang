@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/junctions/lane_0.tscn" id="lane"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/street_workshop.tscn" id="shop"]
+
+[ext_resource type="PackedScene" path="res://assets/fort/brush/crates.tscn" id="baskets"]
+
+[node name="旧账房门庭" type="Node3D"]
+
+[node name="街巷" parent="." instance=ExtResource("lane")]
+position = Vector3(0, 0, 0)
+
+[node name="旧账房门庭" parent="." instance=ExtResource("shop")]
+position = Vector3(3.2, 0.018, -2.68)
+scale = Vector3(0.82, 0.82, 0.82)
+
+[node name="巷边陈设" parent="." instance=ExtResource("baskets")]
+position = Vector3(2.28, 0.018, -1.2)
+rotation_degrees = Vector3(0, 14, 0)
+scale = Vector3(0.88, 0.88, 0.88)

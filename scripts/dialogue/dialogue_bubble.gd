@@ -2,19 +2,24 @@ extends Control
 
 signal choice_selected(target: Variant)
 
+const ActionHints := preload("res://scripts/fort/action_hints.gd")
+const FortHUD := preload("res://scripts/fort/hud_theme.gd")
 const ShakeEffect := preload("res://scripts/dialogue/dialogue_shake.gd")
 const TEXT_SIZE := 23
 const NAME_SIZE := 15
 const EDGE := 16.0
 const INSET := 24.0
 const HEADER := 43.0
-const FOOTER := 27.0
+const FOOTER := 12.0
 const CHOICE_BOTTOM := 26.0
 
 var body := Panel.new()
 var name_label := Label.new()
 var text_label := RichTextLabel.new()
-var hint := Label.new()
+var show_action_hints := true
+var _actions: ActionHints
+var _advance_hint: Button
+var _choice_hint: Button
 var choice_panel := Panel.new()
 var choice_scroll := ScrollContainer.new()
 var choice_list := VBoxContainer.new()
@@ -25,13 +30,14 @@ var bubble_size := Vector2.ZERO
 
 
 func _ready() -> void:
+	theme = FortHUD.shared()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.add_theme_stylebox_override("panel", _surface())
 	add_child(body)
 
 	name_label.add_theme_font_size_override("font_size", NAME_SIZE)
-	name_label.add_theme_color_override("font_color", Color("#F3CA94"))
+	name_label.add_theme_color_override("font_color", FortHUD.ACCENT)
 	name_label.clip_text = true
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.add_child(name_label)
@@ -47,11 +53,14 @@ func _ready() -> void:
 	text_label.mouse_filter = Control.MOUSE_FILTER_PASS
 	body.add_child(text_label)
 
-	hint.add_theme_font_size_override("font_size", 12)
-	hint.add_theme_color_override("font_color", Color("#9EAAB8"))
-	hint.clip_text = true
-	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	body.add_child(hint)
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	if show_action_hints:
+		_actions = ActionHints.new()
+		add_child(_actions)
+		_advance_hint = _actions.add_action("E", "A", "展开", Callable(), ["dialogue_interact"])
+		_choice_hint = _actions.add_action("Enter", "A", "选定回应")
+		_choice_hint.hide()
+		_actions.add_action("Esc", "B", "结束对话")
 
 	choice_panel.add_theme_stylebox_override("panel", _surface())
 	choice_panel.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -100,7 +109,10 @@ func load_line(speaker: String, palette: Dictionary, runs: Array[Dictionary], op
 	text_label.scroll_to_line(0)
 	choice_scroll.scroll_vertical = 0
 	set_revealed(0)
-	hint.text = "E / Enter  展开     Esc  退出"
+	if _advance_hint:
+		_advance_hint.text = "展开"
+		_advance_hint.show()
+		_choice_hint.hide()
 	show()
 
 
@@ -136,8 +148,6 @@ func relayout(viewport_size: Vector2) -> void:
 	body.size = Vector2(width, HEADER + content_height + FOOTER)
 	name_label.position = Vector2(INSET, 12.0)
 	name_label.size.x = width - INSET * 2.0
-	hint.position = Vector2(INSET, body.size.y - 23.0)
-	hint.size.x = width - INSET * 2.0
 	choice_panel.size = Vector2(choice_width, option_height)
 	choice_panel.position = Vector2((viewport_size.x - choice_width) * 0.5, viewport_size.y - option_height - CHOICE_BOTTOM)
 	choice_scroll.position = Vector2(8.0, 8.0)
@@ -163,10 +173,11 @@ func set_revealed(character_count: int) -> void:
 func finish_reveal() -> void:
 	text_label.visible_characters = -1
 	text_label.scroll_following_visible_characters = false
-	if choice_buttons.is_empty():
-		hint.text = "E / Enter  继续     Esc  退出"
-	else:
-		hint.text = "选择下方回应     Esc  退出"
+	if _advance_hint:
+		_advance_hint.text = "继续"
+		_advance_hint.visible = choice_buttons.is_empty()
+		_choice_hint.visible = not choice_buttons.is_empty()
+	if not choice_buttons.is_empty():
 		choice_panel.show()
 		choice_buttons[0].grab_focus()
 
@@ -177,12 +188,9 @@ func _choose(target: Variant) -> void:
 
 
 func _surface() -> StyleBoxFlat:
-	var paint := StyleBoxFlat.new()
-	paint.bg_color = Color("#15202C")
-	paint.border_color = Color("#647585")
-	paint.set_border_width_all(1)
-	paint.set_corner_radius_all(13)
-	paint.shadow_color = Color(0.027, 0.04, 0.055, 0.43)
+	var paint := FortHUD.panel(FortHUD.PANEL, FortHUD.EDGE, 0, 0)
+	paint.set_corner_radius_all(11)
+	paint.shadow_color = Color(FortHUD.SHADOW, 0.43)
 	paint.shadow_size = 8
 	paint.shadow_offset = Vector2(0, 4)
 	return paint

@@ -18,7 +18,12 @@ void fragment() {
 	float roll = cos(uv.x/0.19*6.283);
 	vec3 clay = mix(vec3(.023,.031,.036), vec3(.093,.111,.104), fired*0.31 + mineral*.61 + .1);
 	float lip = smoothstep(.02, .16, fract(abs(uv.y)/.26));
-	ALBEDO = clay * (.75 + roll*.13 + patina*.32) * (.83 + .17*lip);
+	// A broken glaze stroke follows the crown of each fired tile.
+	float glaze = smoothstep(0.47, 0.77, roll + patina * 0.54) * lip;
+	ALBEDO = clay * (0.71 + patina * 0.24) * (0.74 + 0.26 * lip)
+		+ vec3(0.038, 0.056, 0.061) * glaze;
 	ROUGHNESS = clamp(.76 + fired*.13 - patina*.24, .52, .94);
 	NORMAL = projected_normal(VERTEX, NORMAL, uv, texture(normal_map, uv*1.2).rg, 0.22);
 }
+
+#include "res://assets/materials/cel_light.gdshaderinc"

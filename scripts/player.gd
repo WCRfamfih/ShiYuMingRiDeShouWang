@@ -3,12 +3,17 @@ extends CharacterBody3D
 const ReadableNote := preload("res://scripts/readable_note.gd")
 const NoteReader := preload("res://scenes/ui/note_reader.tscn")
 const BlueprintMonologue := preload("res://scripts/dialogue/blueprint_monologue.gd")
+const CutoutRig := preload("res://scripts/stage/cutout_rig.gd")
+const RigbyCharacter := preload("res://scripts/stage/rigby_character.gd")
+const FootContact := preload("res://scenes/fort/character_contact_shadow.tscn")
+const FOOTSTEP_INTERVAL := 0.4
 
 @export var ground_speed: float = 4.2
 @export var billboard_tint := Color.WHITE
 @export var accepts_movement := true
 @export var screen_relative_movement := false
 @export var local_note_interaction := true
+@export var cutout_scene: PackedScene
 
 @onready var rig: RigbySkeleton2D = $CharacterCanvas/Scout
 @onready var billboard: Sprite3D = $Billboard
@@ -19,10 +24,27 @@ var movement_locked := false
 var _note_prompt: Node3D
 var _note_reader: CanvasLayer
 var _monologue: BlueprintMonologue
+var _cutout: Node2D
 
 
 func _ready() -> void:
 	billboard.modulate = billboard_tint
+	if cutout_scene:
+		var puppet := cutout_scene.instantiate()
+		if puppet is CutoutRig or puppet is RigbyCharacter:
+			_cutout = puppet
+			$CharacterCanvas.add_child(_cutout)
+			_cutout.position = rig.position
+			if _cutout is RigbyCharacter:
+				_cutout.configure_billboard(billboard)
+				add_child(FootContact.instantiate())
+			rig.hide()
+			rig.process_mode = Node.PROCESS_MODE_DISABLED
+		else:
+			puppet.free()
+
+
+var _walking_seconds := 0.0
 
 
 func _physics_process(delta: float) -> void:
@@ -35,15 +57,29 @@ func _physics_process(delta: float) -> void:
 	velocity += get_gravity() * delta
 	move_and_slide()
 
-	if absf(direction.y) >= absf(direction.x) and not is_zero_approx(direction.y):
-		facing = "up" if direction.y < 0.0 else "down"
-		billboard.flip_h = false
-	elif not is_zero_approx(direction.x):
+	# For facing, prioritize horizontal input above the action deadzone even on steep diagonals.
+	var horizontal := Input.get_axis("move_left", "move_right") if not direction.is_zero_approx() else 0.0
+	if not is_zero_approx(horizontal):
 		facing = "side"
-		billboard.flip_h = direction.x < 0.0
+		var faces_left: bool = _cutout is RigbyCharacter and _cutout.faces_left
+		billboard.flip_h = (horizontal < 0.0) != faces_left
+	elif not is_zero_approx(direction.y):
+		facing = "up" if direction.y < 0.0 else "down"
+		if not _cutout is RigbyCharacter:
+			billboard.flip_h = false
 
 	var moving := Vector2(get_real_velocity().x, get_real_velocity().z).length() > 0.1
+	if moving and not direction.is_zero_approx() and is_on_floor():
+		_walking_seconds += delta
+		if _walking_seconds >= FOOTSTEP_INTERVAL:
+			_walking_seconds -= FOOTSTEP_INTERVAL
+			get_node("/root/GameSfx").footstep()
+	else:
+		_walking_seconds = 0.0
 	_play_movement_animation(moving)
+	if _cutout is CutoutRig:
+		_cutout.pose(delta, float(moving))
+		$CharacterCanvas.render_target_update_mode = SubViewport.UPDATE_ONCE
 	if local_note_interaction and accepts_movement:
 		_set_note_prompt(null if movement_locked else ReadableNote.nearest(self))
 
@@ -53,7 +89,7 @@ func _notification(what: int) -> void:
 		_set_note_prompt(null)
 
 
-func _unhandled_key_input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if not local_note_interaction or not is_physics_processing() or not is_instance_valid(_note_prompt):
 		return
 	if event.is_action_pressed("dialogue_interact") and not event.is_echo() and open_readable_note(_note_prompt):
@@ -128,8 +164,18 @@ func _ground_direction(direction: Vector2) -> Vector2:
 	return right * direction.x + Vector2(-right.y, right.x) * direction.y
 
 
+func pose_staged_step(moving: bool, lean: float = 0.0, face_left := true) -> void:
+	facing = "side"
+	if _cutout is RigbyCharacter:
+		billboard.flip_h = face_left != _cutout.faces_left
+		_cutout.set_lean(lean)
+	_play_movement_animation(moving)
+
+
 func restore_timeline_pose(at: Vector3, direction: String, flipped: bool) -> void:
 	global_position = at
+	if _cutout is RigbyCharacter:
+		_cutout.set_lean(0.0)
 	velocity = Vector3.ZERO
 	facing = direction
 	billboard.flip_h = flipped
@@ -141,5 +187,9 @@ func _play_movement_animation(moving: bool) -> void:
 	var next_animation := "walk_" + facing if moving else "idle_" + facing
 	if next_animation == "idle_down":
 		next_animation = "idle"
-	if animation != next_animation and rig.play(next_animation, true, 0.12):
+	if animation == next_animation:
+		return
+	if _cutout is RigbyCharacter:
+		_cutout.pose(0.0, float(moving))
+	if _cutout or rig.play(next_animation, true, 0.12):
 		animation = next_animation

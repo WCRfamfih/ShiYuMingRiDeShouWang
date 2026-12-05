@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "cff6dace-69d2-5607-a4d7-70b1950cae23",
+  "kind": "character",
+  "name": "沈砚",
+  "description": "沈砚的手绘 2D 骨骼角色。",
+  "resource": "assets/character/story/runtime/shen.tscn",
+  "preview": "assets/character/story/runtime/shen_preview.png"
+}

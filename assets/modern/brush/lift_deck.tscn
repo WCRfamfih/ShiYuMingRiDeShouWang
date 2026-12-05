@@ -1,25 +1,14 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/baked/equipment_grain.res" id="baked_equipment_grain"]
+
 [ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_4qase"]
 
 [ext_resource type="Texture2D" path="res://assets/materials/normals/cast_finish_normal.png" id="normal_cast_finish"]
 
-[sub_resource type="Gradient" id="Gradient_l5hry"]
-colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_odonp"]
-frequency = 0.16
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lw3yy"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_odonp")
-color_ramp = SubResource("Gradient_l5hry")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2rkqc"]
 albedo_color = Color(0.27450982, 0.34509805, 0.3529412, 1)
-albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+albedo_texture = ExtResource("baked_equipment_grain")
 metallic = 0.58
 roughness = 0.63
 uv1_scale = Vector3(1.6, 1.6, 1.6)
@@ -60,7 +49,7 @@ size = Vector3(4.3, 0.24, 0.13)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_616kr"]
 albedo_color = Color(0.8117647, 0.6156863, 0.2627451, 1)
-albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+albedo_texture = ExtResource("baked_equipment_grain")
 metallic = 0.22
 roughness = 0.72
 uv1_scale = Vector3(1.6, 1.6, 1.6)

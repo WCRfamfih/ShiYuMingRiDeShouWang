@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/toad_brick.tscn" id="route_toad_brick"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/route/south_postern.tscn" id="route_south_postern"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/route/stair_cheek.tscn" id="route_stair_cheek"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/junctions/lane_0.tscn" id="lane"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/junctions/court.tscn" id="court"]
+
+[node name="交册内院" type="Node3D"]
+
+[node name="街巷" parent="." instance=ExtResource("lane")]
+position = Vector3(0, 0, 0)
+
+[node name="院坪" parent="." instance=ExtResource("court")]
+position = Vector3(8.6, 0, 0)
+
+[node name="南道回廊阶沿" parent="." instance=ExtResource("route_stair_cheek")]
+position = Vector3(1.31, 0.005, -0.94)
+scale = Vector3(0.83, 0.83, 0.83)
+
+[node name="接回城砖的南巷" parent="." instance=ExtResource("route_south_postern")]
+position = Vector3(4.67, 0.004, -2.01)
+rotation_degrees = Vector3(0, -19, 0)
+scale = Vector3(1.07, 1.07, 1.07)
+
+[node name="返抵马道蛤蟆砖" parent="." instance=ExtResource("route_toad_brick")]
+position = Vector3(0.63, 0.006, -0.42)
+scale = Vector3(1.1, 1.1, 1.1)

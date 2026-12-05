@@ -5,24 +5,9 @@
 [ext_resource type="Material" path="res://assets/fort/materials/paving.tres" id="paving"]
 [ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="bevel"]
 
-[sub_resource type="StandardMaterial3D" id="SurveyLine"]
-albedo_color = Color(0.57, 0.68, 0.48, 1)
-roughness = 0.86
-
-[sub_resource type="PrimitiveMesh" id="Box_320_460_280"]
-script = ExtResource("bevel")
-size = Vector3(0.32, 0.46, 0.28)
-bevel = 0.029
-
-[sub_resource type="PrimitiveMesh" id="Box_61_28_470"]
-script = ExtResource("bevel")
-size = Vector3(0.061, 0.028, 0.47)
-bevel = 0.00504
-
-[sub_resource type="PrimitiveMesh" id="Box_1450_28_69"]
-script = ExtResource("bevel")
-size = Vector3(1.45, 0.028, 0.069)
-bevel = 0.00504
+[sub_resource type="BoxMesh" id="DressedStone"]
+size = Vector3(0.49, 0.20, 0.27)
+material = ExtResource("cut_stone")
 
 [sub_resource type="PrimitiveMesh" id="Box_2160_320_1230"]
 script = ExtResource("bevel")
@@ -58,41 +43,31 @@ script = ExtResource("bevel")
 size = Vector3(2.14, 0.105, 0.238)
 bevel = 0.0189
 
-[node name="传世落脚台" type="Node3D" node_paths=PackedStringArray("build_point", "masonry", "outline")]
+[node name="传世落脚台" type="Node3D" node_paths=PackedStringArray("build_point", "masonry", "building_stones")]
 script = ExtResource("landing")
 build_point = NodePath("BuildPoint")
 masonry = NodePath("Masonry")
-outline = NodePath("Outline")
+building_stones = NodePath("BuildingStones")
 
 [node name="BuildPoint" type="Marker3D" parent="."]
 position = Vector3(0, 0, -2.72)
 
-[node name="Outline" type="Node3D" parent="."]
+[node name="BuildingStones" type="Node3D" parent="."]
+position = Vector3(0, 0, -2.72)
+visible = false
 
-[node name="FoundationKey-0.69" type="MeshInstance3D" parent="Outline"]
-position = Vector3(-0.69, -0.14, -1.81)
-mesh = SubResource("Box_320_460_280")
-material_override = ExtResource("cut_stone")
+[node name="BackStone" type="MeshInstance3D" parent="BuildingStones"]
+position = Vector3(0.19, 0.1, -0.47)
+mesh = SubResource("DressedStone")
 
-[node name="Marker-0.69" type="MeshInstance3D" parent="Outline"]
-position = Vector3(-0.69, 0.013, -2.4)
-mesh = SubResource("Box_61_28_470")
-material_override = SubResource("SurveyLine")
+[node name="FrontStone" type="MeshInstance3D" parent="BuildingStones"]
+position = Vector3(0.16, 0.1, -0.18)
+mesh = SubResource("DressedStone")
 
-[node name="FoundationKey0.69" type="MeshInstance3D" parent="Outline"]
-position = Vector3(0.69, -0.14, -1.81)
-mesh = SubResource("Box_320_460_280")
-material_override = ExtResource("cut_stone")
-
-[node name="Marker0.69" type="MeshInstance3D" parent="Outline"]
-position = Vector3(0.69, 0.013, -2.4)
-mesh = SubResource("Box_61_28_470")
-material_override = SubResource("SurveyLine")
-
-[node name="CrossMarker" type="MeshInstance3D" parent="Outline"]
-position = Vector3(0, 0.013, -2.223)
-mesh = SubResource("Box_1450_28_69")
-material_override = SubResource("SurveyLine")
+[node name="TopStone" type="MeshInstance3D" parent="BuildingStones"]
+position = Vector3(0.17, 0.30, -0.33)
+rotation_degrees = Vector3(0, 84, 0)
+mesh = SubResource("DressedStone")
 
 [node name="Masonry" type="Node3D" parent="."]
 

@@ -1,5 +1,13 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/baked/ridge_color.res" id="baked_ridge_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/wood_color.res" id="baked_wood_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/metal_color.res" id="baked_metal_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/cyan_color.res" id="baked_cyan_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/paper_color.res" id="baked_paper_color"]
+[ext_resource type="Shader" path="res://assets/fort/map_ink_plate.gdshader" id="plate_shader"]
+[ext_resource type="Shader" path="res://assets/fort/map_ink_paper.gdshader" id="paper_shader"]
+
 [ext_resource type="Script" path="res://scripts/fort/inspection_map.gd" id="1_bngar"]
 
 [ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="normal_brushed_metal"]
@@ -7,24 +15,9 @@
 [ext_resource type="Texture2D" path="res://assets/materials/normals/paper_fibre_normal.png" id="normal_paper_fibre"]
 [ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="normal_timber_fibre"]
 
-[sub_resource type="Gradient" id="Gradient_wkyym"]
-colors = PackedColorArray(0.24313726, 0.6392157, 0.6039216, 1, 0.41568628, 0.83137256, 0.7529412, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_gueel"]
-seed = 2090166448
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2bfyf"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_gueel")
-color_ramp = SubResource("Gradient_wkyym")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uypfx"]
 resource_name = "cyan"
-albedo_texture = SubResource("NoiseTexture2D_2bfyf")
+albedo_texture = ExtResource("baked_cyan_color")
 roughness = 0.5
 emission_enabled = true
 emission = Color(0.41568628, 0.83137256, 0.7529412, 1)
@@ -38,24 +31,9 @@ outer_radius = 0.282
 rings = 20
 ring_segments = 8
 
-[sub_resource type="Gradient" id="Gradient_kfv7u"]
-colors = PackedColorArray(0.2627451, 0.34117648, 0.3529412, 1, 0.34901962, 0.44313726, 0.45882353, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_fxj8t"]
-seed = 267176888
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_b7acs"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_fxj8t")
-color_ramp = SubResource("Gradient_kfv7u")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rcl4t"]
 resource_name = "metal"
-albedo_texture = SubResource("NoiseTexture2D_b7acs")
+albedo_texture = ExtResource("baked_metal_color")
 metallic = 0.35
 roughness = 0.45
 uv1_scale = Vector3(1.7, 1.7, 1.7)
@@ -68,24 +46,9 @@ normal_texture = ExtResource("normal_brushed_metal")
 [sub_resource type="BoxMesh" id="BoxMesh_pdf8c"]
 size = Vector3(0.085, 1.19, 0.095)
 
-[sub_resource type="Gradient" id="Gradient_5w0dh"]
-colors = PackedColorArray(0.33333334, 0.20784314, 0.17254902, 1, 0.5254902, 0.34901962, 0.28627452, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_cxtvk"]
-seed = 2090874750
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ddsyg"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_cxtvk")
-color_ramp = SubResource("Gradient_5w0dh")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rikxx"]
 resource_name = "wood"
-albedo_texture = SubResource("NoiseTexture2D_ddsyg")
+albedo_texture = ExtResource("baked_wood_color")
 roughness = 0.8
 uv1_scale = Vector3(1.3, 1.3, 1.3)
 uv1_triplanar = true
@@ -100,24 +63,9 @@ size = Vector3(1.68, 0.96, 0.095)
 [sub_resource type="BoxShape3D" id="BoxShape3D_k1uyo"]
 size = Vector3(1.68, 0.96, 0.095)
 
-[sub_resource type="Gradient" id="Gradient_4s0um"]
-colors = PackedColorArray(0.34509805, 0.39607844, 0.3764706, 1, 0.43137255, 0.4862745, 0.45882353, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_oaolo"]
-seed = 273233008
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6xddf"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_oaolo")
-color_ramp = SubResource("Gradient_4s0um")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_17wdb"]
 resource_name = "ridge"
-albedo_texture = SubResource("NoiseTexture2D_6xddf")
+albedo_texture = ExtResource("baked_ridge_color")
 roughness = 0.84
 uv1_scale = Vector3(2.2, 2.2, 2.2)
 uv1_triplanar = true
@@ -132,24 +80,9 @@ size = Vector3(1.67, 0.31, 0.11)
 [sub_resource type="BoxMesh" id="BoxMesh_jjqmp"]
 size = Vector3(1.58, 0.24, 0.012)
 
-[sub_resource type="Gradient" id="Gradient_wbvhv"]
-colors = PackedColorArray(0.7882353, 0.6862745, 0.5019608, 1, 0.92941177, 0.8745098, 0.7254902, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_n8esy"]
-seed = 270586685
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bk2aq"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_n8esy")
-color_ramp = SubResource("Gradient_wbvhv")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l2yf3"]
 resource_name = "paper"
-albedo_texture = SubResource("NoiseTexture2D_bk2aq")
+albedo_texture = ExtResource("baked_paper_color")
 roughness = 0.9
 uv1_scale = Vector3(1.2, 1.2, 1.2)
 uv1_triplanar = true
@@ -161,37 +94,17 @@ normal_texture = ExtResource("normal_paper_fibre")
 [sub_resource type="BoxMesh" id="BoxMesh_0n715"]
 size = Vector3(1.47, 0.77, 0.013)
 
-[sub_resource type="BoxMesh" id="BoxMesh_uibha"]
-size = Vector3(0.024, 0.4301163, 0.024)
+[sub_resource type="ShaderMaterial" id="PlateFilter"]
+shader = ExtResource("plate_shader")
 
-[sub_resource type="BoxMesh" id="BoxMesh_a76cn"]
-size = Vector3(0.026, 0.6264982, 0.026)
+[sub_resource type="ShaderMaterial" id="InkPaper"]
+resource_local_to_scene = true
+shader = ExtResource("paper_shader")
+shader_parameter/paper = ExtResource("baked_paper_color")
+shader_parameter/fibre_normal = ExtResource("normal_paper_fibre")
 
-[sub_resource type="Gradient" id="Gradient_mm8jc"]
-colors = PackedColorArray(0.46666667, 0.36862746, 0.23921569, 1, 0.6039216, 0.47843137, 0.31764707, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_r0346"]
-seed = 274811044
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5jrhw"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_r0346")
-color_ramp = SubResource("Gradient_mm8jc")
-seamless = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0t534"]
-resource_name = "stain"
-albedo_texture = SubResource("NoiseTexture2D_5jrhw")
-roughness = 0.91
-uv1_scale = Vector3(3, 3, 3)
-uv1_triplanar = true
-uv1_world_triplanar = true
-
-[sub_resource type="BoxMesh" id="BoxMesh_to31q"]
-size = Vector3(1.445, 0.72, 0.015)
+[sub_resource type="QuadMesh" id="PaperFace"]
+size = Vector2(1.47, 0.77)
 
 [sub_resource type="BoxMesh" id="BoxMesh_cewte"]
 size = Vector3(0.85, 0.4, 0.013)
@@ -207,96 +120,46 @@ resource_name = "history"
 length = 270.0
 step = 0.05
 tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("水渍/湿纸:position")
+tracks/0/path = NodePath("水渍/图纸:instance_shader_parameters/history")
 tracks/0/interp = 1
-tracks/0/loop_wrap = true
+tracks/0/loop_wrap = false
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 45.9, 153.9, 270),
-"transitions": PackedFloat32Array(1, -1.5, 1, 1),
+"times": PackedFloat32Array(0, 270),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-0.45, 0.97, 0.063), Vector3(-0.45, 0.97, 0.063), Vector3(0, 1.21, 0.069), Vector3(0, 1.21, 0.069)]
+"values": [0.0, 1.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("水渍/湿纸:scale")
+tracks/1/path = NodePath("补记/补记纸:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 45.9, 156.6, 270),
-"transitions": PackedFloat32Array(1, -1.6, 1, 1),
-"update": 0,
-"values": [Vector3(0.006, 0.006, 1), Vector3(0.006, 0.006, 1), Vector3(1.01, 1.015, 1), Vector3(1.01, 1.015, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("原图/路线线条:scale")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 67.5, 148.5, 270),
-"transitions": PackedFloat32Array(1, 1.6, 1, 1),
-"update": 0,
-"values": [Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.035, 0.91, 0.04), Vector3(0.035, 0.91, 0.04)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("原图/路线线条2:scale")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 67.5, 148.5, 270),
-"transitions": PackedFloat32Array(1, 1.6, 1, 1),
-"update": 0,
-"values": [Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.035, 0.91, 0.04), Vector3(0.035, 0.91, 0.04)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("原图/标牌:modulate")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 71.55, 145.8, 270),
-"transitions": PackedFloat32Array(1, -1.6, 1, 1),
-"update": 0,
-"values": [Color(0.25882354, 0.21568628, 0.15686275, 1), Color(0.25882354, 0.21568628, 0.15686275, 1), Color(0.25882354, 0.21568628, 0.15686275, 0), Color(0.25882354, 0.21568628, 0.15686275, 0)]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("补记/补记纸:position")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
 "times": PackedFloat32Array(0, 145.8, 185.49, 270),
 "transitions": PackedFloat32Array(1, -1.5, 1, 1),
 "update": 0,
 "values": [Vector3(0.87, 1.6999999, 0.374), Vector3(0.87, 1.6999999, 0.374), Vector3(0.28, 1.3, 0.094), Vector3(0.28, 1.3, 0.094)]
 }
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("补记/补记纸:scale")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("补记/补记纸:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(0, 142.56, 180.36, 270),
 "transitions": PackedFloat32Array(1, -1.5, 1, 1),
 "update": 0,
 "values": [Vector3(0.005, 0.005, 1), Vector3(0.005, 0.005, 1), Vector3(1, 1, 1), Vector3(1, 1, 1)]
 }
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("补记/标牌:modulate")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("补记/标牌:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
 "times": PackedFloat32Array(0, 182.79, 209.25, 270),
 "transitions": PackedFloat32Array(1, -1.6, 1, 1),
 "update": 0,
@@ -310,11 +173,11 @@ _data = {
 
 [node name="旧检修图" type="Node3D" unique_id=917138004 node_paths=PackedStringArray("first_record", "final_record", "verification_marker", "poses", "history_animation", "interaction_marker")]
 script = ExtResource("1_bngar")
-first_record = NodePath("原图/标牌")
+first_record = NodePath("印版/路线题记")
 final_record = NodePath("补记/标牌")
 verification_marker = NodePath("查验点")
 title = "旧检修图"
-hint = "对照原图和补记，记下路线字母与门牌。"
+hint = "在字迹清楚时，拓下路线和门牌。"
 history_seconds = 270.0
 event_starts = PackedFloat32Array(0, 0.36, 0.73)
 event_names = PackedStringArray("雨前原图", "受潮之后", "雨后补记")
@@ -322,6 +185,7 @@ event_evidence = PackedStringArray("原记录写着沿石埠的方向", "纸上�
 poses = [NodePath("原图"), NodePath("水渍"), NodePath("补记")]
 history_animation = NodePath("历史动画")
 preview_offset = Vector3(0, 1.16, 0.2)
+inspection_size = 3.7
 interaction_offset = Vector3(0, 0, 1)
 interaction_marker = NodePath("观察点")
 
@@ -387,40 +251,78 @@ outline_size = 0
 [node name="原图" type="Node3D" parent="." unique_id=1731077176]
 process_mode = 4
 
-[node name="完整纸张" type="MeshInstance3D" parent="原图" unique_id=960259602]
+[node name="完整纸张" type="MeshInstance3D" parent="原图" groups=["interaction_highlight_ignore"] unique_id=960259602]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.235, 0.052)
 material_override = SubResource("StandardMaterial3D_l2yf3")
 mesh = SubResource("BoxMesh_0n715")
 
-[node name="路线线条" type="MeshInstance3D" parent="原图" unique_id=296455207]
-transform = Transform3D(0.010578529, 0.8674399, 0, -0.033363074, 0.27504176, 0, 0, 0, 0.04, -0.405, 1.065, 0.073)
-material_override = SubResource("StandardMaterial3D_rcl4t")
-mesh = SubResource("BoxMesh_uibha")
-
-[node name="路线线条2" type="MeshInstance3D" parent="原图" unique_id=1609348886]
-transform = Transform3D(-0.0050279466, 0.9005613, 0, -0.03463697, -0.1307266, 0, 0, 0, 0.04, 0.10999999, 1.085, 0.073)
-material_override = SubResource("StandardMaterial3D_rcl4t")
-mesh = SubResource("BoxMesh_a76cn")
-
-[node name="标牌" type="Label3D" parent="原图" unique_id=708120140]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0.072)
-pixel_size = 0.00225
-modulate = Color(0.25882354, 0.21568628, 0.15686275, 0)
-text = "沿石埠走 / 线路 B"
-font_size = 48
-outline_size = 0
-
 [node name="水渍" type="Node3D" parent="." unique_id=448478963]
 process_mode = 4
 
-[node name="湿纸" type="MeshInstance3D" parent="水渍" unique_id=410500429]
-transform = Transform3D(1.0097773, -0.02131343, 0, 0.021208437, 1.0147762, 0, 0, 0, 1, 0, 1.21, 0.069)
-material_override = SubResource("StandardMaterial3D_0t534")
-mesh = SubResource("BoxMesh_to31q")
+[node name="图纸" type="MeshInstance3D" parent="水渍" groups=["interaction_highlight_ignore"]]
+position = Vector3(0, 1.235, 0.062)
+cast_shadow = 0
+mesh = SubResource("PaperFace")
+material_override = SubResource("InkPaper")
+
+[node name="印版" type="SubViewport" parent="."]
+disable_3d = true
+oversampling = false
+size = Vector2i(768, 400)
+render_target_update_mode = 1
+
+[node name="底" type="ColorRect" parent="印版"]
+offset_right = 768.0
+offset_bottom = 400.0
+color = Color(0, 0, 0, 1)
+
+[node name="河岸" type="Line2D" parent="印版"]
+points = PackedVector2Array(27, 259, 133, 252, 213, 221, 337, 231, 444, 201, 525, 212, 606, 183, 722, 161)
+width = 4.0
+default_color = Color(0.47, 0.47, 0.47, 1)
+antialiased = true
+
+[node name="对岸" type="Line2D" parent="印版"]
+points = PackedVector2Array(27, 289, 140, 280, 220, 249, 342, 261, 451, 227, 529, 239, 615, 209, 722, 185)
+width = 4.0
+default_color = Color(0.47, 0.47, 0.47, 1)
+antialiased = true
+
+[node name="巡检路线" type="Line2D" parent="印版"]
+points = PackedVector2Array(75, 333, 175, 316, 249, 281, 379, 286, 436, 267, 483, 165, 580, 144, 674, 144)
+width = 10.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="起点" type="Line2D" parent="印版"]
+points = PackedVector2Array(69, 320, 87, 331, 74, 348, 58, 337, 69, 320)
+width = 6.0
+antialiased = true
+
+[node name="终点" type="Line2D" parent="印版"]
+points = PackedVector2Array(675, 130, 689, 144, 675, 158, 661, 144, 675, 130)
+width = 6.0
+antialiased = true
+
+[node name="路线题记" type="Label" parent="印版"]
+offset_left = 42.0
+offset_top = 12.0
+offset_right = 726.0
+offset_bottom = 134.0
+theme_override_font_sizes/font_size = 61
+horizontal_alignment = 1
+text = "沿石埠走 / 线路 B"
+
+[node name="扩散采样" type="ColorRect" parent="印版"]
+material = SubResource("PlateFilter")
+offset_right = 768.0
+offset_bottom = 400.0
 
 [node name="补记" type="Node3D" parent="." unique_id=954142746]
 
-[node name="补记纸" type="MeshInstance3D" parent="补记" unique_id=1317097934]
+[node name="补记纸" type="MeshInstance3D" parent="补记" groups=["interaction_highlight_ignore"] unique_id=1317097934]
 transform = Transform3D(0.99875027, -0.04997917, 0, 0.04997917, 0.99875027, 0, 0, 0, 1, 0.28, 1.3, 0.094)
 material_override = SubResource("StandardMaterial3D_l2yf3")
 mesh = SubResource("BoxMesh_cewte")

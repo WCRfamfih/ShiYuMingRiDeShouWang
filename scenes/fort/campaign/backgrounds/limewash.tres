@@ -4,8 +4,11 @@
 [ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/bq_Rock_Granite_Diffuse.jpg" id="granite"]
 [ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/bq_Rock_Granite_Normal.jpg" id="relief"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/drybrush.png" id="brush"]
+
 [resource]
 shader = ExtResource("shader")
+shader_parameter/drybrush = ExtResource("brush")
 shader_parameter/granite = ExtResource("granite")
 shader_parameter/relief = ExtResource("relief")
 shader_parameter/plaster = 1.0

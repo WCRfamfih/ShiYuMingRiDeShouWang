@@ -1,0 +1,198 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/fort/story_art/west_granary_scroll.webp" id="survey"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/paper_fibre_normal.png" id="paper_fibre"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/bq_Rock_Granite_Diffuse.jpg" id="mineral"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="brushed_metal"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/WoodPlanks_baseColor.jpeg" id="woodgrain"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="timber_fibre"]
+[sub_resource type="StandardMaterial3D" id="Mat_paper"]
+normal_enabled = true
+normal_scale = 0.18
+normal_texture = ExtResource("paper_fibre")
+uv1_triplanar = true
+uv1_scale = Vector3(2.4, 2.4, 2.4)
+texture_filter = 5
+albedo_color = Color(0.81, 0.7, 0.5, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="Mesh_UnrolledPaper"]
+material = SubResource("Mat_paper")
+size = Vector3(0.750000, 0.012000, 0.510000)
+
+[sub_resource type="CylinderMesh" id="Mesh_ScrollRoll0"]
+material = SubResource("Mat_paper")
+top_radius = 0.052
+bottom_radius = 0.052
+height = 0.54
+radial_segments = 24
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+normal_enabled = true
+normal_scale = 0.46
+normal_texture = ExtResource("timber_fibre")
+uv1_triplanar = true
+uv1_scale = Vector3(1.3, 1.3, 1.3)
+texture_filter = 5
+albedo_texture = ExtResource("woodgrain")
+albedo_color = Color(0.32, 0.18, 0.095, 1)
+roughness = 0.83
+
+[sub_resource type="CylinderMesh" id="Mesh_Roller0"]
+material = SubResource("Mat_wood")
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.61
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_ScrollRoll1"]
+material = SubResource("Mat_paper")
+top_radius = 0.052
+bottom_radius = 0.052
+height = 0.54
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_Roller1"]
+material = SubResource("Mat_wood")
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.61
+radial_segments = 24
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_ink"]
+albedo_color = Color(0.22, 0.2, 0.15, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="Mesh_Storehouse0"]
+material = SubResource("Mat_ink")
+size = Vector3(0.065000, 0.003000, 0.045000)
+
+[sub_resource type="BoxMesh" id="Mesh_Storehouse1"]
+material = SubResource("Mat_ink")
+size = Vector3(0.065000, 0.003000, 0.045000)
+
+[sub_resource type="BoxMesh" id="Mesh_Storehouse2"]
+material = SubResource("Mat_ink")
+size = Vector3(0.065000, 0.003000, 0.045000)
+
+[sub_resource type="BoxMesh" id="Mesh_Storehouse3"]
+material = SubResource("Mat_ink")
+size = Vector3(0.065000, 0.003000, 0.045000)
+
+[sub_resource type="BoxMesh" id="Mesh_Storehouse4"]
+material = SubResource("Mat_ink")
+size = Vector3(0.065000, 0.003000, 0.045000)
+
+[sub_resource type="StandardMaterial3D" id="Mat_patina"]
+normal_enabled = true
+normal_scale = 0.31
+normal_texture = ExtResource("brushed_metal")
+uv1_triplanar = true
+uv1_scale = Vector3(2.7, 2.7, 2.7)
+texture_filter = 5
+albedo_texture = ExtResource("mineral")
+albedo_color = Color(0.24, 0.38, 0.32, 1)
+roughness = 0.47
+metallic = 0.49
+
+[sub_resource type="CylinderMesh" id="Mesh_River0"]
+material = SubResource("Mat_patina")
+top_radius = 0.007
+bottom_radius = 0.007
+height = 0.1216552506059644
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_River1"]
+material = SubResource("Mat_patina")
+top_radius = 0.007
+bottom_radius = 0.007
+height = 0.10295630140987
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_River2"]
+material = SubResource("Mat_patina")
+top_radius = 0.007
+bottom_radius = 0.007
+height = 0.12041594578792296
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_River3"]
+material = SubResource("Mat_patina")
+top_radius = 0.007
+bottom_radius = 0.007
+height = 0.12806248474865697
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_River4"]
+material = SubResource("Mat_patina")
+top_radius = 0.007
+bottom_radius = 0.007
+height = 0.20880613017821098
+radial_segments = 24
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_red"]
+albedo_color = Color(0.56, 0.19, 0.12, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="Mesh_VermilionSeal"]
+material = SubResource("Mat_red")
+size = Vector3(0.052000, 0.004000, 0.055000)
+
+[sub_resource type="StandardMaterial3D" id="InkOnPaper"]
+albedo_texture = ExtResource("survey")
+texture_filter = 5
+roughness = 0.93
+normal_enabled = true
+normal_texture = ExtResource("paper_fibre")
+normal_scale = 0.14
+
+[sub_resource type="PlaneMesh" id="PrintedMap"]
+size = Vector2(0.77, 0.42)
+material = SubResource("InkOnPaper")
+
+[node name="WestGranaryMap" type="Node3D"]
+
+[node name="UnrolledPaper" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.058000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_UnrolledPaper")
+
+[node name="ScrollRoll0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.390000, 0.052000, 0.000000)
+rotation = Vector3(1.570800, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_ScrollRoll0")
+
+[node name="Roller0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.390000, 0.052000, 0.000000)
+rotation = Vector3(1.570800, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Roller0")
+
+[node name="ScrollRoll1" type="MeshInstance3D" parent="."]
+position = Vector3(0.390000, 0.052000, 0.000000)
+rotation = Vector3(1.570800, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_ScrollRoll1")
+
+[node name="Roller1" type="MeshInstance3D" parent="."]
+position = Vector3(0.390000, 0.052000, 0.000000)
+rotation = Vector3(1.570800, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Roller1")
+
+
+[node name="西仓图面" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("PrintedMap")
+metadata/art_status = "待人工绘制"

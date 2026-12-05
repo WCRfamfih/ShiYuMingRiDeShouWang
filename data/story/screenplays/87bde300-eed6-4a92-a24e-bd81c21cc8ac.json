@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "id": "87bde300-eed6-4a92-a24e-bd81c21cc8ac",
+  "title": "【解谜关】第12关 · 账房存放柜",
+  "notes": "《时间守望》第二幕\n第6–15关 · 截获失窃的军事图\n本关类型 · 双时间线",
+  "scenes": [
+    {
+      "id": "97086035-7fbc-50ff-a7f3-8b84c0638a7f",
+      "title": "第12关 · 账房存放柜",
+      "direction": "",
+      "location": "",
+      "music": "",
+      "cast": [],
+      "blueprint": {
+        "nodes": [
+          {
+            "id": "81eb0d04-cb2c-5543-b5ff-cc566e027bfd",
+            "type": "monologue",
+            "x": 40,
+            "y": 80,
+            "title": "检查临街柜",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "柜底都被"
+                  },
+                  {
+                    "text": "虫蛀空了",
+                    "style": {
+                      "theme": "clue"
+                    }
+                  },
+                  {
+                    "text": "。账册要是留在这儿，迟早跟这些碎木头一起掉下去。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "9bfa8803-f50a-5e66-85d0-d0eeb5b0308d",
+            "type": "monologue",
+            "x": 300,
+            "y": 80,
+            "title": "检查夹墙龛",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "这道砖是后来砌的，"
+                  },
+                  {
+                    "text": "龛口全封住了",
+                    "style": {
+                      "theme": "clue"
+                    }
+                  },
+                  {
+                    "text": "。就算账册还在里头，我也拿不出来。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "9465b02b-86be-581c-a043-48c760212e5b",
+            "type": "monologue",
+            "x": 560,
+            "y": 80,
+            "title": "检查石底柜",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "石脚把柜子垫起来了，后头的气孔也没堵。"
+                  },
+                  {
+                    "text": "抽屉还能拉开",
+                    "style": {
+                      "theme": "clue"
+                    }
+                  },
+                  {
+                    "text": "……账册放这儿，应该留得住。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "5adf40e4-6b66-579b-a5f6-805676b29138",
+            "type": "monologue",
+            "x": 820,
+            "y": 80,
+            "title": "账册落进临街柜废料",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "这片绿布是账册的封皮。剩下几页一碰就碎……得回去换个地方。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "56b449c3-5d8d-5245-a329-d5fdc506be06",
+            "type": "monologue",
+            "x": 40,
+            "y": 300,
+            "title": "账册被封在夹墙龛",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "账册应该还在砖后头。我得在这道墙砌起来之前，把它挪出来。"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "edges": []
+      }
+    }
+  ],
+  "level": "第12关"
+}

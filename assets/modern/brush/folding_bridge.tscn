@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/baked/equipment_grain.res" id="baked_equipment_grain"]
+
 [ext_resource type="Script" path="res://scripts/beveled_box_mesh.gd" id="1_tf1dl"]
 
 [ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="normal_brushed_metal"]
@@ -41,22 +43,9 @@ uv1_triplanar = true
 [sub_resource type="BoxMesh" id="BoxMesh_w3y2u"]
 size = Vector3(0.073, 0.025, 2.63)
 
-[sub_resource type="Gradient" id="Gradient_l5hry"]
-colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_odonp"]
-frequency = 0.16
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lw3yy"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_odonp")
-color_ramp = SubResource("Gradient_l5hry")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hwd8r"]
 albedo_color = Color(0.57254905, 0.30980393, 0.20784314, 1)
-albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+albedo_texture = ExtResource("baked_equipment_grain")
 metallic = 0.32
 roughness = 0.74
 uv1_scale = Vector3(1.6, 1.6, 1.6)

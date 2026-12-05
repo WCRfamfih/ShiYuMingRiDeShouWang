@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "3a7ee22a-4ba2-5450-9e9e-f3956d777ccc",
+  "kind": "prop",
+  "name": "传信锣",
+  "preview": "",
+  "resource": "assets/fort/stage/props/messenger_gong.tscn",
+  "description": "陈里长用于传信的锣。"
+}

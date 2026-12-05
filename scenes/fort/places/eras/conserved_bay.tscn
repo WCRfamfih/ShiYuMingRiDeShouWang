@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/eras/conserved_bay_0.res" id="1_k8ta3"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/eras/conserved_bay_1.res" id="2_25n73"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/eras/conserved_bay_2.res" id="3_jbs72"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/eras/conserved_bay_3.res" id="4_8o48j"]
+
+[node name="conserved_bay" type="Node3D" unique_id=1376550084]
+
+[node name="Old granite bed" type="MeshInstance3D" parent="." unique_id=523391957]
+mesh = ExtResource("1_k8ta3")
+
+[node name="Retained timber" type="MeshInstance3D" parent="." unique_id=1446234208]
+mesh = ExtResource("2_25n73")
+
+[node name="Lime render" type="MeshInstance3D" parent="." unique_id=59335436]
+mesh = ExtResource("3_jbs72")
+
+[node name="Creeping groundcover" type="MeshInstance3D" parent="." unique_id=1440246656]
+mesh = ExtResource("4_8o48j")

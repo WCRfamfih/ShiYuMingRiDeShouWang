@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.gd" id="paving"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.tres" id="stone"]
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/masonry_facing.gd" id="masonry"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/masonry_facing.tres" id="face"]
+[ext_resource type="Script" path="res://assets/fort/brush/capped_parapet.gd" id="cope"]
+[ext_resource type="Material" path="res://assets/fort/brush/parapet_paint.tres" id="plaster"]
+
+[sub_resource type="PrimitiveMesh" id="foundation"]
+script = ExtResource("masonry")
+material = ExtResource("face")
+size = Vector3(3.2, 6.2, 3.2)
+below_paving = true
+pattern_seed = 274
+
+[sub_resource type="PrimitiveMesh" id="flags"]
+script = ExtResource("paving")
+material = ExtResource("stone")
+footprint = Vector2(3.2, 3.2)
+pattern_seed = 718
+
+[sub_resource type="PrimitiveMesh" id="parapet"]
+script = ExtResource("cope")
+material = ExtResource("plaster")
+size = Vector3(3.02, 0.53, 0.18)
+
+[sub_resource type="BoxShape3D" id="deck"]
+size = Vector3(3.2, 6.2, 3.2)
+
+[sub_resource type="BoxShape3D" id="rail"]
+size = Vector3(3.02, 0.53, 0.18)
+
+[node name="转角石坪" type="StaticBody3D"]
+
+[node name="石砌台基" type="MeshInstance3D" parent="."]
+position = Vector3(0, -3.1, 0)
+mesh = SubResource("foundation")
+
+[node name="台基碰撞" type="CollisionShape3D" parent="."]
+position = Vector3(0, -3.1, 0)
+shape = SubResource("deck")
+
+[node name="石板" type="MeshInstance3D" parent="."]
+mesh = SubResource("flags")
+
+[node name="东侧栏" type="MeshInstance3D" parent="."]
+position = Vector3(1.51, 0.265, -0.09)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("parapet")
+
+[node name="东侧边界" type="CollisionShape3D" parent="."]
+position = Vector3(1.51, 0.265, -0.09)
+rotation_degrees = Vector3(0, 90, 0)
+shape = SubResource("rail")
+
+[node name="南侧栏" type="MeshInstance3D" parent="."]
+position = Vector3(-0.09, 0.265, 1.51)
+mesh = SubResource("parapet")
+
+[node name="南侧边界" type="CollisionShape3D" parent="."]
+position = Vector3(-0.09, 0.265, 1.51)
+shape = SubResource("rail")

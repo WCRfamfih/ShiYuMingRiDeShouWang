@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/route/letter_impression.tscn" id="route_letter_impression"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/watch_room.tscn" id="room"]
+
+[node name="告别值房" instance=ExtResource("room")]
+
+[node name="案头回信" parent="." instance=ExtResource("route_letter_impression")]
+position = Vector3(-0.76, 0.958, 0.035)
+rotation_degrees = Vector3(0, 7, 0)
+
+[node name="FarewellDesk" type="Marker3D" parent="Framing"]
+position = Vector3(-0.59, 0.94, 0.13)
+metadata/view_size = 3.05

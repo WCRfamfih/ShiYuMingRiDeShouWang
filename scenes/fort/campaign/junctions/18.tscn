@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/junctions/lane_down11.tscn" id="lane"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/camphor.tscn" id="tree"]
+
+[ext_resource type="PackedScene" path="res://assets/fort/brush/crates.tscn" id="baskets"]
+
+[node name="石汀渡头" type="Node3D"]
+
+[node name="街巷" parent="." instance=ExtResource("lane")]
+position = Vector3(0, 0, 0)
+
+[node name="石汀渡头" parent="." instance=ExtResource("tree")]
+position = Vector3(3.2, -0.532, -2.68)
+rotation_degrees = Vector3(0, -3, 0)
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="巷边陈设" parent="." instance=ExtResource("baskets")]
+position = Vector3(2.28, -0.532, -1.62)
+rotation_degrees = Vector3(0, 14, 0)
+scale = Vector3(0.88, 0.88, 0.88)

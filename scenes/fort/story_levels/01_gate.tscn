@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/story_level.gd" id="1"]
+
+[node name="Story01" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+screenplay_path = "res://data/story/screenplays/df05fd33-bfa1-4f97-bfcb-c0133e8f8758.json"
+departure_prompt = "去城墙马道"
+after_puzzle = 0
+default_view = "res://scenes/fort/stage/prologue.tscn"
+scene_views = Dictionary[String, String](
+{
+	"ca4bfbfe-e014-5ff7-ad7b-766b78b82aec": "res://scenes/fort/stage/prologue.tscn",
+	"0c658300-6f9a-50a6-b6cd-4ad295719357": "res://scenes/fort/stage/prologue.tscn"
+}
+)
+cue_shots = Dictionary[String, Dictionary](
+{
+	"9a315d7a-34e8-500f-9564-ee2be90601ba": {
+		"clip": "落日与入场",
+		"hold": 8.3,
+		"framing": "Gate"
+	},
+	"c4bca320-59ed-593a-acb5-8c80be4051c7": {
+		"left": "res://assets/fort/story_art/gazetteer_placeholder.png",
+		"caption": "明嘉靖中，倭寇犯境，有士沈砚，几陷危境，世传其得天所示，遂擒奸细，守城有功，城得以全。",
+		"prompt": "查看地方志"
+	},
+	"62d0b8d5-dda7-51cf-930a-c35f83da3c41": {
+		"left": "res://scenes/fort/stage/prologue.tscn",
+		"clip": "落日与入场",
+		"clip_end": true,
+		"hold": 1.4,
+		"framing": "Gate"
+	},
+	"746aafcc-29fb-5a4c-b04d-2269f5e0d483": {
+		"left": "res://scenes/fort/stage/prologue.tscn",
+		"clip": "灯笼与入夜",
+		"hold": 7.1,
+		"framing": "Lantern"
+	},
+	"35dd2ba3-099b-59a5-89f8-ded7beff4410": {
+		"clip": "应声回望",
+		"hold": 0.8
+	},
+	"dea3cfaa-3e8c-5594-8ab2-5b1e2d1161f7": {
+		"left": "res://scenes/fort/story_sets/past_gate_foot.tscn",
+		"hold": 1.25,
+		"framing": "Brick"
+	},
+	"dc7d5dc7-2db4-5616-8391-ec464373882a": {
+		"effect": "black",
+		"hold": 0.6
+	},
+	"dedee83a-4815-5505-932a-7e228ca7f940": {
+		"text_treatment": "vertical"
+	},
+	"91528f30-4fa8-5e7b-a64e-cadeeed84e6d": {
+		"text_treatment": "vertical"
+	},
+	"bcf96c73-3352-5606-8bd4-7502a148dc56": {
+		"framing": "Watch"
+	}
+}
+)

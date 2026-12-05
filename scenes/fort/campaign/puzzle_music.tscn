@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fort/puzzle_music.gd" id="controller"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/解谜音乐-未来.mp3" id="future"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/解谜音乐-过去.mp3" id="past"]
+
+[node name="PuzzleMusic" type="Node"]
+script = ExtResource("controller")
+
+[node name="Future" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("future")
+bus = &"PuzzleFuture"
+playback_type = 1
+
+[node name="Past" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("past")
+bus = &"PuzzlePast"
+playback_type = 1

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/stage/static_mesh_batch.gd" id="batch"]
 [ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/masonry.tres" id="cut_stone"]
 [ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/timber.tres" id="wood"]
 [ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/timber.tres" id="timber"]
@@ -15,6 +16,7 @@ material = ExtResource("wood")
 material = ExtResource("timber")
 
 [node name="临水小亭" type="Node3D"]
+script = ExtResource("batch")
 
 [node name="台基" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.19, 0)

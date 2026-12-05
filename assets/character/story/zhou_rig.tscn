@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/cutout_rig.gd" id="rig"]
+[ext_resource type="Texture2D" path="res://assets/character/story/zhou_parts_placeholder.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="Head"]
+atlas = ExtResource("sheet")
+region = Rect2(84, 39, 337, 400)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Torso"]
+atlas = ExtResource("sheet")
+region = Rect2(612, 30, 311, 459)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="NearArm"]
+atlas = ExtResource("sheet")
+region = Rect2(1179, 27, 144, 461)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="FarArm"]
+atlas = ExtResource("sheet")
+region = Rect2(212, 539, 146, 461)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="FarLeg"]
+atlas = ExtResource("sheet")
+region = Rect2(652, 539, 191, 463)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="NearLeg"]
+atlas = ExtResource("sheet")
+region = Rect2(1184, 539, 186, 462)
+filter_clip = true
+
+[node name="周成" type="Skeleton2D"]
+script = ExtResource("rig")
+
+[node name="Torso" type="Bone2D" parent="."]
+position = Vector2(0, -109)
+rest = Transform2D(1, 0, 0, 1, 0, -109)
+auto_calculate_length_and_angle = false
+length = 114
+bone_angle = -1.570796
+
+[node name="Sprite" type="Sprite2D" parent="Torso"]
+z_index = 1
+position = Vector2(-38.6209, -92)
+scale = Vector2(0.2484, 0.2484)
+texture = SubResource("Torso")
+centered = false
+
+[node name="FarLeg" type="Bone2D" parent="Torso"]
+position = Vector2(-17.7656, -8)
+rest = Transform2D(1, 0, 0, 1, -17.7656, -8)
+auto_calculate_length_and_angle = false
+length = 117
+bone_angle = 1.570796
+
+[node name="Sprite" type="Sprite2D" parent="Torso/FarLeg"]
+z_index = -1
+position = Vector2(-23.1675, 0)
+scale = Vector2(0.2527, 0.2527)
+texture = SubResource("FarLeg")
+centered = false
+
+[node name="NearLeg" type="Bone2D" parent="Torso"]
+position = Vector2(17.7656, -8)
+rest = Transform2D(1, 0, 0, 1, 17.7656, -8)
+auto_calculate_length_and_angle = false
+length = 117
+bone_angle = 1.570796
+
+[node name="Sprite" type="Sprite2D" parent="Torso/NearLeg"]
+z_index = 0
+position = Vector2(-22.6099, 0)
+scale = Vector2(0.2532, 0.2532)
+texture = SubResource("NearLeg")
+centered = false
+
+[node name="FarArm" type="Bone2D" parent="Torso"]
+position = Vector2(-34.7588, -68)
+rest = Transform2D(1, 0, 0, 1, -34.7588, -68)
+auto_calculate_length_and_angle = false
+length = 104
+bone_angle = 1.570796
+
+[node name="Sprite" type="Sprite2D" parent="Torso/FarArm"]
+z_index = -1
+position = Vector2(-15.8098, -8)
+scale = Vector2(0.2256, 0.2256)
+texture = SubResource("FarArm")
+centered = false
+
+[node name="NearArm" type="Bone2D" parent="Torso"]
+position = Vector2(33.214, -70)
+rest = Transform2D(1, 0, 0, 1, 33.214, -70)
+auto_calculate_length_and_angle = false
+length = 106
+bone_angle = 1.570796
+
+[node name="Sprite" type="Sprite2D" parent="Torso/NearArm"]
+z_index = 2
+position = Vector2(-15.8931, -8)
+scale = Vector2(0.2299, 0.2299)
+texture = SubResource("NearArm")
+centered = false
+
+[node name="Head" type="Bone2D" parent="Torso"]
+position = Vector2(2.8, -88)
+rest = Transform2D(1, 0, 0, 1, 2.8, -88)
+auto_calculate_length_and_angle = false
+length = 76
+bone_angle = -1.570796
+
+[node name="Sprite" type="Sprite2D" parent="Torso/Head"]
+z_index = 3
+position = Vector2(-32.015, -66)
+scale = Vector2(0.19, 0.19)
+texture = SubResource("Head")
+centered = false

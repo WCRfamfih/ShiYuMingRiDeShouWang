@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/rigby_character.gd" id="controller"]
+[ext_resource type="Texture2D" path="res://assets/character/story/runtime/shen.png" id="atlas_page"]
+[ext_resource type="Texture2D" path="res://assets/character/story/runtime/shen_material.png" id="material_atlas_page"]
+
+[node name="ShenYan" type="Node2D"]
+script = ExtResource("controller")
+art_scale = 0.408
+foot_offset = Vector2(1.6, 5.7)
+
+[node name="Rig" type="RigbySkeleton2D" parent="."]
+skeleton_file = "res://assets/character/story/runtime/shen.json"
+atlas_file = "res://assets/character/story/runtime/shen.atlas"
+animation = "呼吸待机"
+metadata/atlas_page = ExtResource("atlas_page")
+metadata/material_atlas_page = ExtResource("material_atlas_page")

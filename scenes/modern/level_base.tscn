@@ -1,10 +1,18 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/fort/follow_camera.gd" id="follow_cam"]
+
 [ext_resource type="Script" path="res://scripts/modern/modern_time_lab.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2"]
 [ext_resource type="Script" path="res://scripts/modern/modern_time_hud.gd" id="3"]
 
+[ext_resource type="Texture2D" path="res://assets/materials/paint_values.tres" id="paint_values"]
+[ext_resource type="PackedScene" path="res://assets/materials/world_contours.tscn" id="contours"]
+
 [sub_resource type="Environment" id="ModernEnvironment"]
+adjustment_enabled = true
+adjustment_saturation = 1.10
+adjustment_color_correction = ExtResource("paint_values")
 background_mode = 1
 background_color = Color(0.065, 0.105, 0.128, 1)
 ambient_light_source = 2
@@ -24,6 +32,7 @@ script = ExtResource("1")
 environment = SubResource("ModernEnvironment")
 
 [node name="Camera" type="Camera3D" parent="."]
+script = ExtResource("follow_cam")
 position = Vector3(15, 14.4, 15.25)
 rotation = Vector3(-0.61548, 0.785398, 0)
 projection = 1
@@ -53,3 +62,5 @@ local_note_interaction = false
 [node name="HUD" type="CanvasLayer" parent="."]
 layer = 5
 script = ExtResource("3")
+
+[node name="WorldContours" parent="Environment" instance=ExtResource("contours")]

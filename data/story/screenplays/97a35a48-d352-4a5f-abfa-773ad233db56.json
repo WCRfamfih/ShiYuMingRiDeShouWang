@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "id": "97a35a48-d352-4a5f-abfa-773ad233db56",
+  "title": "【解谜关】第24关 · 取物路线",
+  "notes": "《时间守望》第三幕\n第16–27关 · 建立全村传信链\n本关类型 · 双时间线",
+  "scenes": [
+    {
+      "id": "039aaef2-2cc6-57fc-85a5-5fe151dc5aa2",
+      "title": "第24关 · 取物路线",
+      "direction": "",
+      "location": "",
+      "music": "",
+      "cast": [],
+      "blueprint": {
+        "nodes": [
+          {
+            "id": "54421941-2e3b-590f-97d3-3acac55f6986",
+            "type": "monologue",
+            "x": 40,
+            "y": 80,
+            "title": "检查临街柜",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "柜底都被"
+                  },
+                  {
+                    "text": "虫蛀空了",
+                    "style": {
+                      "theme": "clue"
+                    }
+                  },
+                  {
+                    "text": "。账册要是留在这儿，迟早跟这些碎木头一起掉下去。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "3c609faa-640b-56d2-b3ba-ad044259a326",
+            "type": "monologue",
+            "x": 300,
+            "y": 80,
+            "title": "检查夹墙龛",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "这道砖是后来砌的，"
+                  },
+                  {
+                    "text": "龛口全封住了",
+                    "style": {
+                      "theme": "clue"
+                    }
+                  },
+                  {
+                    "text": "。就算账册还在里头，我也拿不出来。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "faac8c0e-a878-582c-8cfc-4440ba1f4e9d",
+            "type": "monologue",
+            "x": 560,
+            "y": 80,
+            "title": "检查石底柜",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "石脚把柜子垫起来了，后头的气孔也没堵。"
+                  },
+                  {
+                    "text": "抽屉还能拉开",
+                    "style": {
+                      "theme": "clue"
+                    }
+                  },
+                  {
+                    "text": "……账册放这儿，应该留得住。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "c7d0fadc-a36d-56a7-af11-b0e8e7a5c728",
+            "type": "monologue",
+            "x": 820,
+            "y": 80,
+            "title": "账册落进临街柜废料",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "这片绿布是账册的封皮。剩下几页一碰就碎……得回去换个地方。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "87816d7c-d925-50d3-bcfb-38ac6c459cdf",
+            "type": "monologue",
+            "x": 40,
+            "y": 300,
+            "title": "账册被封在夹墙龛",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "账册应该还在砖后头。我得在这道墙砌起来之前，把它挪出来。"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "edges": []
+      }
+    }
+  ],
+  "level": "第24关"
+}

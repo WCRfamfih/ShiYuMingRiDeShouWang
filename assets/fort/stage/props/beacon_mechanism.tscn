@@ -1,0 +1,268 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/normals/brushed_metal_normal.png" id="brushed_metal"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/bq_Rock_Granite_Diffuse.jpg" id="mineral"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/cast_finish_normal.png" id="cast_finish"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/weathered_planks_normal.png" id="weathered_planks"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/WoodPlanks_baseColor.jpeg" id="woodgrain"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="timber_fibre"]
+[sub_resource type="StandardMaterial3D" id="Mat_stone"]
+normal_enabled = true
+normal_scale = 0.45
+normal_texture = ExtResource("cast_finish")
+uv1_triplanar = true
+uv1_scale = Vector3(1.3, 1.3, 1.3)
+texture_filter = 5
+albedo_texture = ExtResource("mineral")
+albedo_color = Color(0.79, 0.78, 0.69, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="Mesh_StoneFoot"]
+material = SubResource("Mat_stone")
+size = Vector3(0.940000, 0.140000, 0.550000)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+normal_enabled = true
+normal_scale = 0.46
+normal_texture = ExtResource("timber_fibre")
+uv1_triplanar = true
+uv1_scale = Vector3(1.3, 1.3, 1.3)
+texture_filter = 5
+albedo_texture = ExtResource("woodgrain")
+albedo_color = Color(0.66, 0.46, 0.31, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="Mesh_TimberCheek0"]
+material = SubResource("Mat_wood")
+size = Vector3(0.100000, 0.550000, 0.230000)
+
+[sub_resource type="StandardMaterial3D" id="Mat_metal"]
+normal_enabled = true
+normal_scale = 0.24
+normal_texture = ExtResource("brushed_metal")
+uv1_triplanar = true
+uv1_scale = Vector3(2.0, 2.0, 2.0)
+texture_filter = 5
+albedo_color = Color(0.35, 0.24, 0.15, 1)
+roughness = 0.47
+metallic = 0.49
+
+[sub_resource type="BoxMesh" id="Mesh_IronShoe0"]
+material = SubResource("Mat_metal")
+size = Vector3(0.120000, 0.085000, 0.250000)
+
+[sub_resource type="BoxMesh" id="Mesh_TimberCheek1"]
+material = SubResource("Mat_wood")
+size = Vector3(0.100000, 0.550000, 0.230000)
+
+[sub_resource type="BoxMesh" id="Mesh_IronShoe1"]
+material = SubResource("Mat_metal")
+size = Vector3(0.120000, 0.085000, 0.250000)
+
+[sub_resource type="StandardMaterial3D" id="Mat_dark"]
+normal_enabled = true
+normal_scale = 0.43
+normal_texture = ExtResource("weathered_planks")
+uv1_triplanar = true
+uv1_scale = Vector3(1.4, 1.4, 1.4)
+texture_filter = 5
+albedo_texture = ExtResource("woodgrain")
+albedo_color = Color(0.51, 0.44, 0.37, 1)
+roughness = 0.83
+
+[sub_resource type="CylinderMesh" id="Mesh_Axle"]
+material = SubResource("Mat_dark")
+top_radius = 0.057
+bottom_radius = 0.057
+height = 0.91
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_RopeSpool"]
+material = SubResource("Mat_wood")
+top_radius = 0.13
+bottom_radius = 0.13
+height = 0.46
+radial_segments = 24
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_brass"]
+normal_enabled = true
+normal_scale = 0.2
+normal_texture = ExtResource("brushed_metal")
+uv1_triplanar = true
+uv1_scale = Vector3(2.8, 2.8, 2.8)
+texture_filter = 5
+albedo_color = Color(0.63, 0.43, 0.21, 1)
+roughness = 0.47
+metallic = 0.49
+
+[sub_resource type="CylinderMesh" id="Mesh_Winding0"]
+material = SubResource("Mat_brass")
+top_radius = 0.137
+bottom_radius = 0.137
+height = 0.031
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_Winding1"]
+material = SubResource("Mat_brass")
+top_radius = 0.137
+bottom_radius = 0.137
+height = 0.031
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_Winding2"]
+material = SubResource("Mat_brass")
+top_radius = 0.137
+bottom_radius = 0.137
+height = 0.031
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_Winding3"]
+material = SubResource("Mat_brass")
+top_radius = 0.137
+bottom_radius = 0.137
+height = 0.031
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_Winding4"]
+material = SubResource("Mat_brass")
+top_radius = 0.137
+bottom_radius = 0.137
+height = 0.031
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_Winding5"]
+material = SubResource("Mat_brass")
+top_radius = 0.137
+bottom_radius = 0.137
+height = 0.031
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_Winding6"]
+material = SubResource("Mat_brass")
+top_radius = 0.137
+bottom_radius = 0.137
+height = 0.031
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_Lever"]
+material = SubResource("Mat_metal")
+top_radius = 0.034
+bottom_radius = 0.034
+height = 0.26172504656604806
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_Handle"]
+material = SubResource("Mat_wood")
+top_radius = 0.041
+bottom_radius = 0.041
+height = 0.16
+radial_segments = 24
+rings = 1
+
+[node name="BeaconMechanism" type="Node3D"]
+
+[node name="StoneFoot" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.070000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_StoneFoot")
+
+[node name="TimberCheek0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.320000, 0.400000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_TimberCheek0")
+
+[node name="IronShoe0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.320000, 0.180000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_IronShoe0")
+
+[node name="TimberCheek1" type="MeshInstance3D" parent="."]
+position = Vector3(0.320000, 0.400000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_TimberCheek1")
+
+[node name="IronShoe1" type="MeshInstance3D" parent="."]
+position = Vector3(0.320000, 0.180000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_IronShoe1")
+
+[node name="Axle" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.570000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 1.570800)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Axle")
+
+[node name="RopeSpool" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.570000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 1.570800)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_RopeSpool")
+
+[node name="Winding0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.150000, 0.570000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 1.570800)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Winding0")
+
+[node name="Winding1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.103000, 0.570000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 1.570800)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Winding1")
+
+[node name="Winding2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.056000, 0.570000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 1.570800)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Winding2")
+
+[node name="Winding3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.009000, 0.570000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 1.570800)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Winding3")
+
+[node name="Winding4" type="MeshInstance3D" parent="."]
+position = Vector3(0.038000, 0.570000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 1.570800)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Winding4")
+
+[node name="Winding5" type="MeshInstance3D" parent="."]
+position = Vector3(0.085000, 0.570000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 1.570800)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Winding5")
+
+[node name="Winding6" type="MeshInstance3D" parent="."]
+position = Vector3(0.132000, 0.570000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 1.570800)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Winding6")
+
+[node name="Lever" type="MeshInstance3D" parent="."]
+position = Vector3(0.420000, 0.665000, 0.090000)
+rotation = Vector3(0.758378, 0.000000, -0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Lever")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+position = Vector3(0.480000, 0.760000, 0.180000)
+rotation = Vector3(0.000000, 0.000000, 1.570800)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Handle")

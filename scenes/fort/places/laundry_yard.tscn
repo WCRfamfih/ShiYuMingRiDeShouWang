@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/laundry_yard_0.res" id="1_rwdr5"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/laundry_yard_1.res" id="2_ewhcb"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/laundry_yard_2.res" id="3_h5hxg"]
+
+[node name="laundry_yard" type="Node3D" unique_id=452575648]
+metadata/regional_source = "温州博物馆《永昌堡》 https://www.wzmuseum.cn/Art/Art_96/Art_96_4206.aspx"
+metadata/art_interpretation = "取材于堡内河浃的浣洗用途。布色、竹架与摆位为生活场景推演。"
+
+[node name="Bamboo wash lines" type="MeshInstance3D" parent="." unique_id=569055855]
+mesh = ExtResource("1_rwdr5")
+
+[node name="Resist dyed lengths" type="MeshInstance3D" parent="." unique_id=385379787]
+mesh = ExtResource("2_ewhcb")
+
+[node name="Wash tubs and reed basket" type="MeshInstance3D" parent="." unique_id=515418847]
+mesh = ExtResource("3_h5hxg")

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "e7fed4c7-788f-5b6f-92a3-615ea6b9cafd",
+  "kind": "location",
+  "name": "值房",
+  "description": "明代值房的案头场景，号角挂点位于木案上。",
+  "resource": "scenes/fort/stage/watch_room.tscn",
+  "preview": ""
+}

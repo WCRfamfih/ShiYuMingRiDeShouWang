@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/junctions/lane_19.tscn" id="lane"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/waterside_pavilion.tscn" id="pavilion"]
+
+[ext_resource type="PackedScene" path="res://assets/fort/brush/crates.tscn" id="baskets"]
+
+[node name="低岸缆埠" type="Node3D"]
+
+[node name="街巷" parent="." instance=ExtResource("lane")]
+position = Vector3(0, 0, 0)
+
+[node name="低岸缆埠" parent="." instance=ExtResource("pavilion")]
+position = Vector3(3.2, 0.968, -2.68)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="巷边陈设" parent="." instance=ExtResource("baskets")]
+position = Vector3(4.16, 0.968, -1.2)
+rotation_degrees = Vector3(0, -12, 0)
+scale = Vector3(0.88, 0.88, 0.88)

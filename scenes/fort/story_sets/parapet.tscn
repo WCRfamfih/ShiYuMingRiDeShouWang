@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.tres" id="paver_mat"]
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.gd" id="paver_script"]
+[ext_resource type="Material" path="res://assets/fort/stage/surfaces/granite.tres" id="granite"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/granite_wall.tscn" id="wall"]
+
+[sub_resource type="PrimitiveMesh" id="CopingMesh"]
+script = ExtResource("paver_script")
+material = ExtResource("paver_mat")
+footprint = Vector2(4, 1.63)
+pattern_seed = 71
+
+[node name="堡墙" instance=ExtResource("wall")]
+
+[node name="墙顶条石" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.675, 0)
+mesh = SubResource("CopingMesh")
+
+[node name="城垛" parent="."]
+material_override = ExtResource("granite")
+
+[node name="垛帽" parent="."]
+material_override = ExtResource("granite")
+
+[node name="城垛2" parent="."]
+material_override = ExtResource("granite")
+
+[node name="垛帽2" parent="."]
+material_override = ExtResource("granite")
+
+[node name="城垛3" parent="."]
+material_override = ExtResource("granite")
+
+[node name="垛帽3" parent="."]
+material_override = ExtResource("granite")

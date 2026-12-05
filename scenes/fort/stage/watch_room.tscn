@@ -1,0 +1,390 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/normals/paper_fibre_normal.png" id="paper_fibre"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/bq_Rock_Granite_Diffuse.jpg" id="mineral"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/cast_finish_normal.png" id="cast_finish"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/weathered_planks_normal.png" id="weathered_planks"]
+[ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/WoodPlanks_baseColor.jpeg" id="woodgrain"]
+[ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="timber_fibre"]
+[sub_resource type="StandardMaterial3D" id="Mat_stone"]
+normal_enabled = true
+normal_scale = 0.45
+normal_texture = ExtResource("cast_finish")
+uv1_triplanar = true
+uv1_scale = Vector3(1.3, 1.3, 1.3)
+texture_filter = 5
+albedo_texture = ExtResource("mineral")
+albedo_color = Color(0.79, 0.78, 0.69, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="Mesh_Floor"]
+material = SubResource("Mat_stone")
+size = Vector3(4.000000, 0.120000, 3.000000)
+
+[sub_resource type="StandardMaterial3D" id="Mat_chip"]
+normal_enabled = true
+normal_scale = 0.35
+normal_texture = ExtResource("cast_finish")
+uv1_triplanar = true
+uv1_scale = Vector3(1.1, 1.1, 1.1)
+texture_filter = 5
+albedo_texture = ExtResource("mineral")
+albedo_color = Color(0.83, 0.80, 0.71, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="Mesh_RearWall"]
+material = SubResource("Mat_chip")
+size = Vector3(4.000000, 2.650000, 0.160000)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+normal_enabled = true
+normal_scale = 0.46
+normal_texture = ExtResource("timber_fibre")
+uv1_triplanar = true
+uv1_scale = Vector3(1.3, 1.3, 1.3)
+texture_filter = 5
+albedo_texture = ExtResource("woodgrain")
+albedo_color = Color(0.66, 0.46, 0.31, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="Mesh_RearPost0"]
+material = SubResource("Mat_wood")
+size = Vector3(0.150000, 2.670000, 0.200000)
+
+[sub_resource type="BoxMesh" id="Mesh_RearPost1"]
+material = SubResource("Mat_wood")
+size = Vector3(0.150000, 2.670000, 0.200000)
+
+[sub_resource type="BoxMesh" id="Mesh_RearPost2"]
+material = SubResource("Mat_wood")
+size = Vector3(0.150000, 2.670000, 0.200000)
+
+[sub_resource type="StandardMaterial3D" id="Mat_dark"]
+normal_enabled = true
+normal_scale = 0.43
+normal_texture = ExtResource("weathered_planks")
+uv1_triplanar = true
+uv1_scale = Vector3(1.4, 1.4, 1.4)
+texture_filter = 5
+albedo_texture = ExtResource("woodgrain")
+albedo_color = Color(0.51, 0.44, 0.37, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="Mesh_Lintel"]
+material = SubResource("Mat_dark")
+size = Vector3(4.000000, 0.180000, 0.230000)
+
+[sub_resource type="BoxMesh" id="Mesh_ShutterRecess0"]
+material = SubResource("Mat_dark")
+size = Vector3(1.500000, 1.340000, 0.050000)
+
+[sub_resource type="BoxMesh" id="Mesh_Slat0_0"]
+material = SubResource("Mat_wood")
+size = Vector3(1.420000, 0.120000, 0.070000)
+
+[sub_resource type="BoxMesh" id="Mesh_Slat0_1"]
+material = SubResource("Mat_wood")
+size = Vector3(1.420000, 0.120000, 0.070000)
+
+[sub_resource type="BoxMesh" id="Mesh_Slat0_2"]
+material = SubResource("Mat_wood")
+size = Vector3(1.420000, 0.120000, 0.070000)
+
+[sub_resource type="BoxMesh" id="Mesh_Slat0_3"]
+material = SubResource("Mat_wood")
+size = Vector3(1.420000, 0.120000, 0.070000)
+
+[sub_resource type="BoxMesh" id="Mesh_Slat0_4"]
+material = SubResource("Mat_wood")
+size = Vector3(1.420000, 0.120000, 0.070000)
+
+[sub_resource type="BoxMesh" id="Mesh_Slat0_5"]
+material = SubResource("Mat_wood")
+size = Vector3(1.420000, 0.120000, 0.070000)
+
+[sub_resource type="BoxMesh" id="Mesh_Slat0_6"]
+material = SubResource("Mat_wood")
+size = Vector3(1.420000, 0.120000, 0.070000)
+
+[sub_resource type="BoxMesh" id="Mesh_ShutterStile0"]
+material = SubResource("Mat_dark")
+size = Vector3(0.055000, 1.350000, 0.090000)
+
+[sub_resource type="BoxMesh" id="Mesh_ShutterRecess1"]
+material = SubResource("Mat_dark")
+size = Vector3(1.500000, 1.340000, 0.050000)
+
+[sub_resource type="BoxMesh" id="Mesh_Slat1_0"]
+material = SubResource("Mat_wood")
+size = Vector3(1.420000, 0.120000, 0.070000)
+
+[sub_resource type="BoxMesh" id="Mesh_Slat1_1"]
+material = SubResource("Mat_wood")
+size = Vector3(1.420000, 0.120000, 0.070000)
+
+[sub_resource type="BoxMesh" id="Mesh_Slat1_2"]
+material = SubResource("Mat_wood")
+size = Vector3(1.420000, 0.120000, 0.070000)
+
+[sub_resource type="BoxMesh" id="Mesh_Slat1_3"]
+material = SubResource("Mat_wood")
+size = Vector3(1.420000, 0.120000, 0.070000)
+
+[sub_resource type="BoxMesh" id="Mesh_Slat1_4"]
+material = SubResource("Mat_wood")
+size = Vector3(1.420000, 0.120000, 0.070000)
+
+[sub_resource type="BoxMesh" id="Mesh_Slat1_5"]
+material = SubResource("Mat_wood")
+size = Vector3(1.420000, 0.120000, 0.070000)
+
+[sub_resource type="BoxMesh" id="Mesh_Slat1_6"]
+material = SubResource("Mat_wood")
+size = Vector3(1.420000, 0.120000, 0.070000)
+
+[sub_resource type="BoxMesh" id="Mesh_ShutterStile1"]
+material = SubResource("Mat_dark")
+size = Vector3(0.055000, 1.350000, 0.090000)
+
+[sub_resource type="BoxMesh" id="Mesh_DeskTop"]
+material = SubResource("Mat_wood")
+size = Vector3(1.860000, 0.100000, 0.820000)
+
+[sub_resource type="BoxMesh" id="Mesh_DeskApron"]
+material = SubResource("Mat_dark")
+size = Vector3(1.680000, 0.140000, 0.650000)
+
+[sub_resource type="BoxMesh" id="Mesh_TableLeg00"]
+material = SubResource("Mat_wood")
+size = Vector3(0.095000, 0.750000, 0.095000)
+
+[sub_resource type="BoxMesh" id="Mesh_TableLeg01"]
+material = SubResource("Mat_wood")
+size = Vector3(0.095000, 0.750000, 0.095000)
+
+[sub_resource type="BoxMesh" id="Mesh_TableLeg10"]
+material = SubResource("Mat_wood")
+size = Vector3(0.095000, 0.750000, 0.095000)
+
+[sub_resource type="BoxMesh" id="Mesh_TableLeg11"]
+material = SubResource("Mat_wood")
+size = Vector3(0.095000, 0.750000, 0.095000)
+
+[sub_resource type="StandardMaterial3D" id="Mat_paper"]
+normal_enabled = true
+normal_scale = 0.18
+normal_texture = ExtResource("paper_fibre")
+uv1_triplanar = true
+uv1_scale = Vector3(2.4, 2.4, 2.4)
+texture_filter = 5
+albedo_color = Color(0.81, 0.7, 0.5, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="Mesh_FoldedRegister"]
+material = SubResource("Mat_paper")
+size = Vector3(0.340000, 0.043000, 0.240000)
+
+[sub_resource type="StandardMaterial3D" id="Mat_red"]
+albedo_color = Color(0.56, 0.19, 0.12, 1)
+roughness = 0.83
+
+[sub_resource type="BoxMesh" id="Mesh_RedSeal"]
+material = SubResource("Mat_red")
+size = Vector3(0.060000, 0.038000, 0.057000)
+
+[node name="WatchRoom" type="Node3D"]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, -0.060000, 0.000000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Floor")
+
+[node name="RearWall" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 1.325000, -1.400000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_RearWall")
+
+[node name="RearPost0" type="MeshInstance3D" parent="."]
+position = Vector3(-1.870000, 1.335000, -1.270000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_RearPost0")
+
+[node name="RearPost1" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 1.335000, -1.270000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_RearPost1")
+
+[node name="RearPost2" type="MeshInstance3D" parent="."]
+position = Vector3(1.870000, 1.335000, -1.270000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_RearPost2")
+
+[node name="Lintel" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 2.490000, -1.250000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Lintel")
+
+[node name="ShutterRecess0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.910000, 1.560000, -1.280000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_ShutterRecess0")
+
+[node name="Slat0_0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.910000, 1.040000, -1.210000)
+rotation = Vector3(-0.180000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Slat0_0")
+
+[node name="Slat0_1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.910000, 1.210000, -1.210000)
+rotation = Vector3(-0.180000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Slat0_1")
+
+[node name="Slat0_2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.910000, 1.380000, -1.210000)
+rotation = Vector3(-0.180000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Slat0_2")
+
+[node name="Slat0_3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.910000, 1.550000, -1.210000)
+rotation = Vector3(-0.180000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Slat0_3")
+
+[node name="Slat0_4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.910000, 1.720000, -1.210000)
+rotation = Vector3(-0.180000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Slat0_4")
+
+[node name="Slat0_5" type="MeshInstance3D" parent="."]
+position = Vector3(-0.910000, 1.890000, -1.210000)
+rotation = Vector3(-0.180000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Slat0_5")
+
+[node name="Slat0_6" type="MeshInstance3D" parent="."]
+position = Vector3(-0.910000, 2.060000, -1.210000)
+rotation = Vector3(-0.180000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Slat0_6")
+
+[node name="ShutterStile0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.910000, 1.550000, -1.150000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_ShutterStile0")
+
+[node name="ShutterRecess1" type="MeshInstance3D" parent="."]
+position = Vector3(0.910000, 1.560000, -1.280000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_ShutterRecess1")
+
+[node name="Slat1_0" type="MeshInstance3D" parent="."]
+position = Vector3(0.910000, 1.040000, -1.210000)
+rotation = Vector3(-0.180000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Slat1_0")
+
+[node name="Slat1_1" type="MeshInstance3D" parent="."]
+position = Vector3(0.910000, 1.210000, -1.210000)
+rotation = Vector3(-0.180000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Slat1_1")
+
+[node name="Slat1_2" type="MeshInstance3D" parent="."]
+position = Vector3(0.910000, 1.380000, -1.210000)
+rotation = Vector3(-0.180000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Slat1_2")
+
+[node name="Slat1_3" type="MeshInstance3D" parent="."]
+position = Vector3(0.910000, 1.550000, -1.210000)
+rotation = Vector3(-0.180000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Slat1_3")
+
+[node name="Slat1_4" type="MeshInstance3D" parent="."]
+position = Vector3(0.910000, 1.720000, -1.210000)
+rotation = Vector3(-0.180000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Slat1_4")
+
+[node name="Slat1_5" type="MeshInstance3D" parent="."]
+position = Vector3(0.910000, 1.890000, -1.210000)
+rotation = Vector3(-0.180000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Slat1_5")
+
+[node name="Slat1_6" type="MeshInstance3D" parent="."]
+position = Vector3(0.910000, 2.060000, -1.210000)
+rotation = Vector3(-0.180000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_Slat1_6")
+
+[node name="ShutterStile1" type="MeshInstance3D" parent="."]
+position = Vector3(0.910000, 1.550000, -1.150000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_ShutterStile1")
+
+[node name="DeskTop" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.860000, -0.080000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_DeskTop")
+
+[node name="DeskApron" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.750000, -0.080000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_DeskApron")
+
+[node name="TableLeg00" type="MeshInstance3D" parent="."]
+position = Vector3(-0.780000, 0.375000, -0.380000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_TableLeg00")
+
+[node name="TableLeg01" type="MeshInstance3D" parent="."]
+position = Vector3(-0.780000, 0.375000, 0.230000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_TableLeg01")
+
+[node name="TableLeg10" type="MeshInstance3D" parent="."]
+position = Vector3(0.780000, 0.375000, -0.380000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_TableLeg10")
+
+[node name="TableLeg11" type="MeshInstance3D" parent="."]
+position = Vector3(0.780000, 0.375000, 0.230000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_TableLeg11")
+
+[node name="FoldedRegister" type="MeshInstance3D" parent="."]
+position = Vector3(-0.660000, 0.932000, -0.090000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_FoldedRegister")
+
+[node name="RedSeal" type="MeshInstance3D" parent="."]
+position = Vector3(-0.640000, 0.969000, -0.110000)
+rotation = Vector3(0.000000, 0.000000, 0.000000)
+scale = Vector3(1.000000, 1.000000, 1.000000)
+mesh = SubResource("Mesh_RedSeal")
+
+[node name="HornAttachment" type="Marker3D" parent="."]
+position = Vector3(0.14, 0.91, -0.08)

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/story_sets/route/granary_doors_0.res" id="1_mhf4n"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/story_sets/route/granary_doors_1.res" id="2_d3s34"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/story_sets/route/granary_doors_2.res" id="3_y41ad"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/story_sets/route/granary_doors_3.res" id="4_ou8cw"]
+
+[node name="granary_doors" type="Node3D" unique_id=2038922084]
+
+[node name="Old granite bed" type="MeshInstance3D" parent="." unique_id=2094057634]
+mesh = ExtResource("1_mhf4n")
+
+[node name="Timber doorway and side panels" type="MeshInstance3D" parent="." unique_id=823865954]
+mesh = ExtResource("2_d3s34")
+
+[node name="Lime render" type="MeshInstance3D" parent="." unique_id=1244115000]
+mesh = ExtResource("3_y41ad")
+
+[node name="Weather hood" type="MeshInstance3D" parent="." unique_id=713520218]
+mesh = ExtResource("4_ou8cw")

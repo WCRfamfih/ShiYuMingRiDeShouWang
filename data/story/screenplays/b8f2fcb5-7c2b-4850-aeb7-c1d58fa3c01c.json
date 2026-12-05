@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "b8f2fcb5-7c2b-4850-aeb7-c1d58fa3c01c",
+  "title": "【解谜关】第02关 · 断开的便道",
+  "notes": "《时间守望》第二幕\n第1–5关 · 找到破坏痕迹，修复巡防设施\n本关类型 · 单时间线·未来",
+  "scenes": [
+    {
+      "id": "028c9c3e-9a57-572d-80d6-6c56c65d3aa5",
+      "title": "第02关 · 断开的便道",
+      "direction": "",
+      "location": "",
+      "music": "",
+      "cast": [],
+      "blueprint": {
+        "nodes": [
+          {
+            "id": "f0b04000-d4d1-5e96-9dcd-582d43506b56",
+            "type": "monologue",
+            "x": 40,
+            "y": 80,
+            "title": "石巷尽头",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "难怪刚才在巷口没看见路。两头的木茬都还在，这儿原来是连着的。"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "edges": []
+      }
+    }
+  ],
+  "level": "第2关"
+}

@@ -1,25 +1,13 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/baked/ridge_color.res" id="baked_ridge_color"]
+
 [ext_resource type="Texture2D" path="res://assets/materials/normals/fired_clay_normal.png" id="normal_fired_clay"]
 
-[sub_resource type="Gradient" id="Gradient_4s0um"]
-colors = PackedColorArray(0.34509805, 0.39607844, 0.3764706, 1, 0.43137255, 0.4862745, 0.45882353, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_oaolo"]
-seed = 273233008
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6xddf"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_oaolo")
-color_ramp = SubResource("Gradient_4s0um")
-seamless = true
-
 [resource]
+diffuse_mode = 3
 resource_name = "ridge"
-albedo_texture = SubResource("NoiseTexture2D_6xddf")
+albedo_texture = ExtResource("baked_ridge_color")
 roughness = 0.84
 uv1_scale = Vector3(2.2, 2.2, 2.2)
 uv1_triplanar = true

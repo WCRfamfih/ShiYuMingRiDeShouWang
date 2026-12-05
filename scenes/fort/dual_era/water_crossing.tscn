@@ -1,5 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/fort/mechanisms/boarding_apron.tscn" id="apron"]
+[ext_resource type="Script" path="res://scripts/fort/basin_water.gd" id="basin_water"]
+[ext_resource type="PackedScene" path="res://scenes/fort/mechanisms/ferry_banks.tscn" id="banks"]
+
 [ext_resource type="Script" path="res://scripts/fort/era_water_crossing.gd" id="crossing"]
 [ext_resource type="Material" path="res://assets/fort/materials/wood.tres" id="wood"]
 [ext_resource type="Material" path="res://assets/fort/materials/metal.tres" id="metal"]
@@ -26,15 +30,18 @@ script = ExtResource("bevel")
 size = Vector3(0.48, 0.26, 0.07)
 bevel = 0.0126
 
-[sub_resource type="BoxMesh" id="ChannelWater"]
-size = Vector3(6.3, 1, 7.68)
+[sub_resource type="PlaneMesh" id="ChannelWater"]
+size = Vector2(6.3, 7.68)
+center_offset = Vector3(0, 0.5, 0)
+subdivide_width = 20
+subdivide_depth = 24
 
 [sub_resource type="BoxShape3D" id="ColliderWestFloat"]
-size = Vector3(2.19, 0.2, 1.58)
+size = Vector3(0.876, 0.2, 1.58)
 
-[sub_resource type="PrimitiveMesh" id="Box_2190_200_1510"]
+[sub_resource type="PrimitiveMesh" id="WestFrame"]
 script = ExtResource("bevel")
-size = Vector3(2.19, 0.2, 1.51)
+size = Vector3(0.876, 0.2, 1.51)
 bevel = 0.029
 
 [sub_resource type="PrimitiveMesh" id="Box_210_79_1580"]
@@ -42,17 +49,17 @@ script = ExtResource("bevel")
 size = Vector3(0.21024, 0.079, 1.58)
 bevel = 0.01422
 
-[sub_resource type="PrimitiveMesh" id="Box_2015_230_320"]
+[sub_resource type="PrimitiveMesh" id="Pontoon"]
 script = ExtResource("bevel")
-size = Vector3(2.0148, 0.23, 0.32)
+size = Vector3(0.862, 0.23, 0.32)
 bevel = 0.029
 
 [sub_resource type="BoxShape3D" id="ColliderEastFloat"]
-size = Vector3(2.19, 0.2, 1.37)
+size = Vector3(0.876, 0.2, 1.37)
 
-[sub_resource type="PrimitiveMesh" id="Box_2190_200_1300"]
+[sub_resource type="PrimitiveMesh" id="EastFrame"]
 script = ExtResource("bevel")
-size = Vector3(2.19, 0.2, 1.3)
+size = Vector3(0.876, 0.2, 1.3)
 bevel = 0.029
 
 [sub_resource type="PrimitiveMesh" id="Box_210_79_1370"]
@@ -73,7 +80,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0.0, 1.2, 3.8, 5.0),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, -1.21375, 0), Vector3(0, -1.21375, 0), Vector3(0, -0.66375, 0), Vector3(0, -0.66375, 0)]
+"values": [Vector3(0, -1.71375, 0), Vector3(0, -1.71375, 0), Vector3(0, -1.16375, 0), Vector3(0, -1.16375, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -109,18 +116,63 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0.0, 1.2, 3.8, 5.0),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(1, 1.8925, 1), Vector3(1, 1.8925, 1), Vector3(1, 2.9925, 1), Vector3(1, 2.9925, 1)]
+"values": [Vector3(1, 2.8925, 1), Vector3(1, 2.8925, 1), Vector3(1, 3.9925, 1), Vector3(1, 3.9925, 1)]
+}
+
+tracks/4/type = "value"
+tracks/4/path = NodePath("UpperLandingApron/Leaf:rotation:z")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3.44, 3.8, 5),
+"transitions": PackedFloat32Array(1, -1.6, 1, 1),
+"update": 0,
+"values": [1.46, 1.46, 0.0, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("EastQuayApron/Leaf:rotation:z")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 3.44, 3.8, 5),
+"transitions": PackedFloat32Array(1, -1.6, 1, 1),
+"update": 0,
+"values": [1.46, 1.46, 0.0, 0.0]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("WestFloat/WestQuayApron/Leaf:rotation:z")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.56, 5),
+"transitions": PackedFloat32Array(1, -1.6, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.46, 1.46]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("WestFloat/LowerLandingApron/Leaf:rotation:z")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.56, 5),
+"transitions": PackedFloat32Array(1, -1.6, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.46, 1.46]
 }
 
 [sub_resource type="AnimationLibrary" id="HistoryLibrary"]
 _data = { &"water_history": SubResource("WaterHistory") }
 
-[node name="分时通行浮板" type="Node3D" node_paths=PackedStringArray("focus", "shore", "relay", "history")]
+[node name="分时通行浮板" type="Node3D" node_paths=PackedStringArray("focus", "shore", "relay", "history", "shore_highlights", "center_apron")]
 script = ExtResource("crossing")
 focus = NodePath("Focus")
+center_apron = NodePath("UpperLandingApron")
+shore_highlights = [NodePath("GaugePost"), NodePath("GaugeBoard")]
 shore = NodePath("Shore")
 relay = NodePath("Relay")
 history = NodePath("History")
+
+[node name="蓄水石岸" parent="." instance=ExtResource("banks")]
 
 [node name="Focus" type="Marker3D" parent="."]
 position = Vector3(0, 0.35, 0)
@@ -152,15 +204,19 @@ rotation_degrees = Vector3(-12, 0, 0)
 mesh = SubResource("Box_480_260_70")
 material_override = ExtResource("metal")
 
-[node name="Water" type="MeshInstance3D" parent="."]
-position = Vector3(0, -1.21375, 0)
+[node name="Water" type="MeshInstance3D" parent="." groups=["interaction_highlight_ignore"] node_paths=PackedStringArray("banks")]
+script = ExtResource("basin_water")
+banks = NodePath("../蓄水石岸")
+low_level = -0.2675
+sill_level = -0.055
+position = Vector3(0, -1.71375, 0)
 mesh = SubResource("ChannelWater")
 material_override = ExtResource("river")
 instance_shader_parameters/perimeter_wash = 0.0
 instance_shader_parameters/mesh_span = Vector2(6.3, 7.68)
-instance_shader_parameters/float_a = Vector4(-2.09, 0.86, 1.095, 0.79)
-instance_shader_parameters/float_b = Vector4(2.09, -1.57, 1.095, 0.685)
-scale = Vector3(1, 1.8925, 1)
+instance_shader_parameters/float_a = Vector4(-2.09, 0.86, 0.438, 0.79)
+instance_shader_parameters/float_b = Vector4(2.09, -1.57, 0.438, 0.685)
+scale = Vector3(1, 2.8925, 1)
 cast_shadow = 0
 
 [node name="WestFloat" type="AnimatableBody3D" parent="."]
@@ -173,23 +229,8 @@ shape = SubResource("ColliderWestFloat")
 
 [node name="Frame" type="MeshInstance3D" parent="WestFloat"]
 position = Vector3(0, -0.104, 0)
-mesh = SubResource("Box_2190_200_1510")
+mesh = SubResource("WestFrame")
 material_override = ExtResource("metal")
-
-[node name="Deck0" type="MeshInstance3D" parent="WestFloat"]
-position = Vector3(-0.9855, -0.022, 0)
-mesh = SubResource("Box_210_79_1580")
-material_override = ExtResource("wood")
-
-[node name="Deck1" type="MeshInstance3D" parent="WestFloat"]
-position = Vector3(-0.7665, -0.022, 0)
-mesh = SubResource("Box_210_79_1580")
-material_override = ExtResource("wood")
-
-[node name="Deck2" type="MeshInstance3D" parent="WestFloat"]
-position = Vector3(-0.5475, -0.022, 0)
-mesh = SubResource("Box_210_79_1580")
-material_override = ExtResource("wood")
 
 [node name="Deck3" type="MeshInstance3D" parent="WestFloat"]
 position = Vector3(-0.3285, -0.022, 0)
@@ -211,29 +252,14 @@ position = Vector3(0.3285, -0.022, 0)
 mesh = SubResource("Box_210_79_1580")
 material_override = ExtResource("wood")
 
-[node name="Deck7" type="MeshInstance3D" parent="WestFloat"]
-position = Vector3(0.5475, -0.022, 0)
-mesh = SubResource("Box_210_79_1580")
-material_override = ExtResource("wood")
-
-[node name="Deck8" type="MeshInstance3D" parent="WestFloat"]
-position = Vector3(0.7665, -0.022, 0)
-mesh = SubResource("Box_210_79_1580")
-material_override = ExtResource("wood")
-
-[node name="Deck9" type="MeshInstance3D" parent="WestFloat"]
-position = Vector3(0.9855, -0.022, 0)
-mesh = SubResource("Box_210_79_1580")
-material_override = ExtResource("wood")
-
 [node name="Floater-1" type="MeshInstance3D" parent="WestFloat"]
 position = Vector3(0, -0.235, -0.4582)
-mesh = SubResource("Box_2015_230_320")
+mesh = SubResource("Pontoon")
 material_override = SubResource("BuoyLeather")
 
 [node name="Floater1" type="MeshInstance3D" parent="WestFloat"]
 position = Vector3(0, -0.235, 0.4582)
-mesh = SubResource("Box_2015_230_320")
+mesh = SubResource("Pontoon")
 material_override = SubResource("BuoyLeather")
 
 [node name="EastFloat" type="AnimatableBody3D" parent="."]
@@ -246,23 +272,8 @@ shape = SubResource("ColliderEastFloat")
 
 [node name="Frame" type="MeshInstance3D" parent="EastFloat"]
 position = Vector3(0, -0.104, 0)
-mesh = SubResource("Box_2190_200_1300")
+mesh = SubResource("EastFrame")
 material_override = ExtResource("metal")
-
-[node name="Deck0" type="MeshInstance3D" parent="EastFloat"]
-position = Vector3(-0.9855, -0.022, 0)
-mesh = SubResource("Box_210_79_1370")
-material_override = ExtResource("wood")
-
-[node name="Deck1" type="MeshInstance3D" parent="EastFloat"]
-position = Vector3(-0.7665, -0.022, 0)
-mesh = SubResource("Box_210_79_1370")
-material_override = ExtResource("wood")
-
-[node name="Deck2" type="MeshInstance3D" parent="EastFloat"]
-position = Vector3(-0.5475, -0.022, 0)
-mesh = SubResource("Box_210_79_1370")
-material_override = ExtResource("wood")
 
 [node name="Deck3" type="MeshInstance3D" parent="EastFloat"]
 position = Vector3(-0.3285, -0.022, 0)
@@ -284,30 +295,29 @@ position = Vector3(0.3285, -0.022, 0)
 mesh = SubResource("Box_210_79_1370")
 material_override = ExtResource("wood")
 
-[node name="Deck7" type="MeshInstance3D" parent="EastFloat"]
-position = Vector3(0.5475, -0.022, 0)
-mesh = SubResource("Box_210_79_1370")
-material_override = ExtResource("wood")
-
-[node name="Deck8" type="MeshInstance3D" parent="EastFloat"]
-position = Vector3(0.7665, -0.022, 0)
-mesh = SubResource("Box_210_79_1370")
-material_override = ExtResource("wood")
-
-[node name="Deck9" type="MeshInstance3D" parent="EastFloat"]
-position = Vector3(0.9855, -0.022, 0)
-mesh = SubResource("Box_210_79_1370")
-material_override = ExtResource("wood")
-
 [node name="Floater-1" type="MeshInstance3D" parent="EastFloat"]
 position = Vector3(0, -0.235, -0.3973)
-mesh = SubResource("Box_2015_230_320")
+mesh = SubResource("Pontoon")
 material_override = SubResource("BuoyLeather")
 
 [node name="Floater1" type="MeshInstance3D" parent="EastFloat"]
 position = Vector3(0, -0.235, 0.3973)
-mesh = SubResource("Box_2015_230_320")
+mesh = SubResource("Pontoon")
 material_override = SubResource("BuoyLeather")
+
+[node name="UpperLandingApron" parent="." instance=ExtResource("apron")]
+position = Vector3(1.022, 1.1, -1.68)
+
+[node name="EastQuayApron" parent="." instance=ExtResource("apron")]
+position = Vector3(3.198, 1.1, -1.57)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="WestQuayApron" parent="WestFloat" instance=ExtResource("apron")]
+position = Vector3(-0.415, 0, 0)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="LowerLandingApron" parent="WestFloat" instance=ExtResource("apron")]
+position = Vector3(0.415, 0, 0.12)
 
 [node name="History" type="AnimationPlayer" parent="."]
 libraries = { &"": SubResource("HistoryLibrary") }

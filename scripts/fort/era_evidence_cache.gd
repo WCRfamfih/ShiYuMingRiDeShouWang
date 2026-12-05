@@ -15,6 +15,7 @@ extends "res://scripts/fort/dual_era_module.gd"
 @export var safe_slot := 2
 @export var pickup: Marker3D
 @export var slots: Array[Marker3D]
+@export var cabinet_highlights: Array[Node3D]
 ## Optional modern survey points. Use the same order as the cabinet slots.
 @export var modern_inspection_points: Array[Marker3D]
 @export var slot_labels: Array[Label3D]
@@ -22,9 +23,9 @@ extends "res://scripts/fort/dual_era_module.gd"
 @export var stored: Array[Node3D]
 @export var recovered: Node3D
 @export var lost_pages: Node3D
-@export var past_fittings: Node3D
-@export var future_fittings: Node3D
+@export var future_fittings: Array[Node3D]
 
+var modern_inspection_highlights: Array[Node3D] = []
 var inspected: Dictionary = {}
 var carrying := false
 var selected := -1
@@ -37,8 +38,8 @@ func _ready() -> void:
 
 
 func set_past(past: bool) -> void:
-	past_fittings.visible = past
-	future_fittings.visible = not past
+	for fittings in future_fittings:
+		fittings.visible = not past
 	original.visible = past and not carrying and selected < 0 and not retrieved
 	for index in stored.size():
 		stored[index].visible = past and selected == index and not retrieved
@@ -52,7 +53,7 @@ func interactions(past: bool) -> Array[Dictionary]:
 	if retrieved:
 		return actions
 	if past and not carrying and selected < 0:
-		actions.append(action_at(pickup, "拿起" + object_name, _take))
+		actions.append(action_at(pickup, "拿起" + object_name, _take, [original]))
 	for index in slots.size():
 		var label := ""
 		var action: Callable
@@ -71,13 +72,21 @@ func interactions(past: bool) -> Array[Dictionary]:
 				label = "检查" + slot_names[index]
 				action = _inspect.bind(index)
 		if not label.is_empty():
-			actions.append(action_at(slots[index], label, action))
+			var target: Node3D = cabinet_highlights[index] if index < cabinet_highlights.size() else null
+			if past and selected == index:
+				target = stored[index]
+			elif not past and index == safe_slot and selected == safe_slot:
+				target = recovered
+			actions.append(action_at(slots[index], label, action, [target]))
 			if not past and index < modern_inspection_points.size() and modern_inspection_points[index] and index != selected:
-				actions.append(action_at(modern_inspection_points[index], "查看" + slot_names[index] + "的巡查记录", _inspect.bind(index)))
+				var point_target := modern_inspection_highlights[index] if index < modern_inspection_highlights.size() else target
+				actions.append(action_at(modern_inspection_points[index], "查看" + slot_names[index] + "的巡查记录",
+					_inspect.bind(index), [point_target]))
 	return actions
 
 
 func _take() -> void:
+	get_node("/root/GameSfx").play(preload("res://assets/audio/sfx/拿起书.ogg"), -10.0)
 	carrying = true
 	selected = -1
 	set_past(true)
@@ -85,6 +94,7 @@ func _take() -> void:
 
 
 func _store(index: int) -> void:
+	get_node("/root/GameSfx").play(preload("res://assets/audio/sfx/放下书.ogg"), -10.0)
 	carrying = false
 	selected = index
 	set_past(true)
@@ -103,6 +113,7 @@ func _inspect(index: int) -> void:
 
 
 func _retrieve() -> void:
+	get_node("/root/GameSfx").play(preload("res://assets/audio/sfx/拿起书.ogg"), -10.0)
 	retrieved = true
 	set_past(false)
 	changed.emit("拿到了完好的" + object_name + "。带着它去验收点。")

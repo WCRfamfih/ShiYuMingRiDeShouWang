@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/wall_walk.tscn" id="walk"]
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/signal_horn_future.tscn" id="horn"]
+
+[node name="持角马道" instance=ExtResource("walk")]
+
+[node name="ModernHorn" parent="."]
+visible = false
+
+[node name="随身号角" parent="Traveler" instance=ExtResource("horn")]
+position = Vector3(-0.02, 0.46, 0.36)
+rotation_degrees = Vector3(0, -23, 32)
+scale = Vector3(0.55, 0.55, 0.55)

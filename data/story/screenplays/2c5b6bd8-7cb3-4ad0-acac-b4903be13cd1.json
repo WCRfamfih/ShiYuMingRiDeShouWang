@@ -1,0 +1,539 @@
+{
+  "version": 1,
+  "id": "2c5b6bd8-7cb3-4ad0-acac-b4903be13cd1",
+  "title": "Godot 触发点",
+  "notes": "",
+  "scenes": [],
+  "targets": {
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/ac0cb71d-f989-5920-b9b2-07ab4a43efd0": {
+      "type": "monologue",
+      "group": "第1关",
+      "label": "【自身】时间回溯 · 开场独白"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/23840c1b-aab1-5d14-b618-37b321a40e6c": {
+      "type": "note",
+      "group": "第3关",
+      "label": "【未来】临时便道 · 便道勘验便笺"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/802525d9-38d1-568b-924a-e2fa8183d87a": {
+      "type": "monologue",
+      "group": "第4关",
+      "label": "【双时间】木斜梯 · 记下井侧榫口"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/6c7b6a5d-664f-5e4e-b235-024f09366367": {
+      "type": "monologue",
+      "group": "第4关",
+      "label": "【双时间】木斜梯 · 记下墙侧榫口"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/f471bc00-416a-53cf-aa1f-a1883dc861e2": {
+      "type": "monologue",
+      "group": "第5关",
+      "label": "【双时间】木斜梯 · 记下井侧榫口"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/3b16afb4-ee3c-579b-9000-621c187eaa25": {
+      "type": "monologue",
+      "group": "第5关",
+      "label": "【双时间】木斜梯 · 记下墙侧榫口"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/fa20d707-dfce-59f0-b0dc-11dbbf2ee974": {
+      "type": "note",
+      "group": "第5关",
+      "label": "【未来】临时便道 · 二层巡查便笺"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/6e3cd984-34d1-5a79-ab3d-6b3667ccd65a": {
+      "type": "note",
+      "group": "第7关",
+      "label": "【未来】半塌雨棚 · 背巷修缮便笺"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/70fab41d-9872-5830-903f-a8da20ecfca9": {
+      "type": "note",
+      "group": "第8关",
+      "label": "【过去】旧侧门 · 旧侧门修缮便笺"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/0385370e-31f8-5630-ad82-f4c0290a73be": {
+      "type": "note",
+      "group": "第9关",
+      "label": "【过去】旧侧门 · 旧侧门修缮便笺"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/376dee22-f62b-5906-9fff-94e25ea78dcd": {
+      "type": "monologue",
+      "group": "第9关",
+      "label": "【双时间】木斜梯 · 记下井侧榫口"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/fee29e7d-1415-5661-bf4a-1eab7364dfde": {
+      "type": "monologue",
+      "group": "第9关",
+      "label": "【双时间】木斜梯 · 记下墙侧榫口"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/ee941c67-f416-5ded-837b-95321e1af6a7": {
+      "type": "note",
+      "group": "第9关",
+      "label": "【双时间】木斜梯 · 夹院巡查便笺"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/aabb500e-d779-5e14-a007-7026b4f87815": {
+      "type": "note",
+      "group": "第11关",
+      "label": "【未来】过沟木板 · 沟道巡查便笺"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/81eb0d04-cb2c-5543-b5ff-cc566e027bfd": {
+      "type": "monologue",
+      "group": "第12关",
+      "label": "【双时间】存放柜 · 检查临街柜"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/9bfa8803-f50a-5e66-85d0-d0eeb5b0308d": {
+      "type": "monologue",
+      "group": "第12关",
+      "label": "【双时间】存放柜 · 检查夹墙龛"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/9465b02b-86be-581c-a043-48c760212e5b": {
+      "type": "monologue",
+      "group": "第12关",
+      "label": "【双时间】存放柜 · 检查石底柜"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/5adf40e4-6b66-579b-a5f6-805676b29138": {
+      "type": "monologue",
+      "group": "第12关",
+      "label": "【双时间】存放柜 · 账册落进临街柜废料"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/56b449c3-5d8d-5245-a329-d5fdc506be06": {
+      "type": "monologue",
+      "group": "第12关",
+      "label": "【双时间】存放柜 · 账册被封在夹墙龛"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/7aa7e3ae-4514-53dc-9cca-8ce3e1808344": {
+      "type": "note",
+      "group": "第15关",
+      "label": "【过去】旧侧门 · 旧侧门修缮便笺"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/88908a7a-d519-5e6e-8663-d2bd58add3f8": {
+      "type": "monologue",
+      "group": "第15关",
+      "label": "【双时间】存放柜 · 检查临街柜"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/43f7eac1-3f2a-5b3a-887f-58dc2b5047fd": {
+      "type": "monologue",
+      "group": "第15关",
+      "label": "【双时间】存放柜 · 检查夹墙龛"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/c00b7dd8-326f-5e9e-9a8f-bf51beb8e27e": {
+      "type": "monologue",
+      "group": "第15关",
+      "label": "【双时间】存放柜 · 检查石底柜"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/f4d9981b-517b-5319-a1f7-00f395a0507e": {
+      "type": "monologue",
+      "group": "第15关",
+      "label": "【双时间】存放柜 · 账册落进临街柜废料"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/b702a561-c89a-553c-a0bf-37b1779832d5": {
+      "type": "monologue",
+      "group": "第15关",
+      "label": "【双时间】存放柜 · 账册被封在夹墙龛"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/ea754a60-0277-5be8-8ae4-db4a7ab69a6a": {
+      "type": "note",
+      "group": "第15关",
+      "label": "【双时间】存放柜 · 取册交接便笺"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/16b5952e-b0ba-5cf6-8a7b-76d23b257f27": {
+      "type": "note",
+      "group": "第17关",
+      "label": "【未来】水位与浮台 · 水尺记录"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/16ce7c79-9afd-5893-8eb9-e7457c562588": {
+      "type": "monologue",
+      "group": "第22关",
+      "label": "【双时间】木斜梯 · 记下井侧榫口"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/cb062d34-d0a5-5f63-ba3a-0e5adbedb6c8": {
+      "type": "monologue",
+      "group": "第22关",
+      "label": "【双时间】木斜梯 · 记下墙侧榫口"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/54421941-2e3b-590f-97d3-3acac55f6986": {
+      "type": "monologue",
+      "group": "第24关",
+      "label": "【双时间】存放柜 · 检查临街柜"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/3c609faa-640b-56d2-b3ba-ad044259a326": {
+      "type": "monologue",
+      "group": "第24关",
+      "label": "【双时间】存放柜 · 检查夹墙龛"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/faac8c0e-a878-582c-8cfc-4440ba1f4e9d": {
+      "type": "monologue",
+      "group": "第24关",
+      "label": "【双时间】存放柜 · 检查石底柜"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/c7d0fadc-a36d-56a7-af11-b0e8e7a5c728": {
+      "type": "monologue",
+      "group": "第24关",
+      "label": "【双时间】存放柜 · 账册落进临街柜废料"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/87816d7c-d925-50d3-bcfb-38ac6c459cdf": {
+      "type": "monologue",
+      "group": "第24关",
+      "label": "【双时间】存放柜 · 账册被封在夹墙龛"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/1fd01211-c8e1-58aa-aa64-e3498d1b97e5": {
+      "type": "note",
+      "group": "第26关",
+      "label": "【过去】旧侧门 · 旧侧门修缮便笺"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/ad757645-11f1-56f4-8816-c2930781c964": {
+      "type": "monologue",
+      "group": "第28关",
+      "label": "【双时间】存放柜 · 检查临街柜"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/7047c3db-8b24-50a7-a406-702735cda38e": {
+      "type": "monologue",
+      "group": "第28关",
+      "label": "【双时间】存放柜 · 检查夹墙龛"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/2ac5d829-080d-5e45-bed6-88be87d68ceb": {
+      "type": "monologue",
+      "group": "第28关",
+      "label": "【双时间】存放柜 · 检查石底柜"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/202d847f-63bf-589e-8d93-4375d78e6185": {
+      "type": "monologue",
+      "group": "第28关",
+      "label": "【双时间】存放柜 · 账册落进临街柜废料"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/16122ca3-dc58-5a63-b8a3-36806ad3f3dd": {
+      "type": "monologue",
+      "group": "第28关",
+      "label": "【双时间】存放柜 · 账册被封在夹墙龛"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/53dd0749-4826-5041-92ee-be8a3f0d0b67": {
+      "type": "monologue",
+      "group": "第28关",
+      "label": "【双时间】木斜梯 · 记下井侧榫口"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/50485776-b635-59f4-b83d-7d57a7adcc61": {
+      "type": "monologue",
+      "group": "第28关",
+      "label": "【双时间】木斜梯 · 记下墙侧榫口"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/450e2975-c6ad-51a7-839e-7be12c1da3c2": {
+      "type": "note",
+      "group": "第30关",
+      "label": "【过去】旧侧门 · 旧侧门修缮便笺"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/a2da8a89-d41f-53d7-8624-ce819552f98f": {
+      "type": "monologue",
+      "group": "第30关",
+      "label": "【双时间】存放柜 · 检查临街柜"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/2baa6399-fe9f-56e7-a546-9a484595923e": {
+      "type": "monologue",
+      "group": "第30关",
+      "label": "【双时间】存放柜 · 检查夹墙龛"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/f3f364d7-35ae-53ac-8585-c80b4d363cc4": {
+      "type": "monologue",
+      "group": "第30关",
+      "label": "【双时间】存放柜 · 检查石底柜"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/06b66454-8aa3-50da-82ca-2b90fe487d0f": {
+      "type": "monologue",
+      "group": "第30关",
+      "label": "【双时间】存放柜 · 账册落进临街柜废料"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/206dbc4a-a9fd-5014-a174-6a88384762e8": {
+      "type": "monologue",
+      "group": "第30关",
+      "label": "【双时间】存放柜 · 账册被封在夹墙龛"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/2f8e38a8-5fd1-58c8-b088-8b0b7c671440": {
+      "type": "monologue",
+      "group": "第32关",
+      "label": "【双时间】木斜梯 · 记下井侧榫口"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/fd19592e-cdad-5dac-8be2-4979eae93655": {
+      "type": "monologue",
+      "group": "第32关",
+      "label": "【双时间】木斜梯 · 记下墙侧榫口"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/dda5ba31-45d0-5a62-b880-7f74a0915388": {
+      "type": "note",
+      "group": "第34关",
+      "label": "【过去】旧侧门 · 旧侧门修缮便笺"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/f044c458-5393-5e95-97df-e7cc592fdc41": {
+      "type": "monologue",
+      "group": "第34关",
+      "label": "【双时间】存放柜 · 检查临街柜"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/76a7d711-dcf2-53e2-bb9d-7058587d6f04": {
+      "type": "monologue",
+      "group": "第34关",
+      "label": "【双时间】存放柜 · 检查夹墙龛"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/991b974e-328a-5ea6-882c-738f3bf93ba7": {
+      "type": "monologue",
+      "group": "第34关",
+      "label": "【双时间】存放柜 · 检查石底柜"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/4b13e125-a933-5287-a08c-1e901a7c356e": {
+      "type": "monologue",
+      "group": "第34关",
+      "label": "【双时间】存放柜 · 账册落进临街柜废料"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/720af283-e08f-5ce1-acbb-dbe2db3a59ea": {
+      "type": "monologue",
+      "group": "第34关",
+      "label": "【双时间】存放柜 · 账册被封在夹墙龛"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/b2ec0507-5936-548e-9e5c-c0a269d47816": {
+      "type": "note",
+      "group": "第35关",
+      "label": "【过去】旧侧门 · 旧侧门修缮便笺"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/f6946f2c-1414-5c64-9aea-e30646135237": {
+      "type": "monologue",
+      "group": "第35关",
+      "label": "【双时间】存放柜 · 检查临街柜"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/d70cfcd8-2041-5e41-9923-c684d55e608c": {
+      "type": "monologue",
+      "group": "第35关",
+      "label": "【双时间】存放柜 · 检查夹墙龛"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/d40bf16a-694e-5ca1-84dd-c880b51de3bd": {
+      "type": "monologue",
+      "group": "第35关",
+      "label": "【双时间】存放柜 · 检查石底柜"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/bc8f7f87-724a-50d3-9ecd-c383c65d4463": {
+      "type": "monologue",
+      "group": "第35关",
+      "label": "【双时间】存放柜 · 账册落进临街柜废料"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/b64fe7f1-ccaa-54a4-adc3-31f082679316": {
+      "type": "monologue",
+      "group": "第35关",
+      "label": "【双时间】存放柜 · 账册被封在夹墙龛"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/d2cc5aa1-c13a-5fcb-85e6-8fe269d5054d": {
+      "type": "monologue",
+      "group": "第36关",
+      "label": "【双时间】木斜梯 · 记下井侧榫口"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/55c4cddf-0c7b-5194-b56f-dc7ca5491f8d": {
+      "type": "monologue",
+      "group": "第36关",
+      "label": "【双时间】木斜梯 · 记下墙侧榫口"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/98c06349-129c-5965-88ff-51988fb1c162": {
+      "type": "monologue",
+      "group": "第36关",
+      "label": "【双时间】存放柜 · 检查临街柜"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/7d55b3a1-b020-5c9e-a8a2-fd40e396fe9e": {
+      "type": "monologue",
+      "group": "第36关",
+      "label": "【双时间】存放柜 · 检查夹墙龛"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/332145ec-65e5-5d95-ba99-c4b577559f1a": {
+      "type": "monologue",
+      "group": "第36关",
+      "label": "【双时间】存放柜 · 检查石底柜"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/80506d64-07cf-5255-b363-e3c7f0bd5fac": {
+      "type": "monologue",
+      "group": "第36关",
+      "label": "【双时间】存放柜 · 账册落进临街柜废料"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/b1cdb0e6-524e-5981-9450-679e77e730b3": {
+      "type": "monologue",
+      "group": "第36关",
+      "label": "【双时间】存放柜 · 账册被封在夹墙龛"
+    },
+    "7204db8d-3a35-4179-9048-698edc6aa26f/07f019e5-a6ab-4e42-a222-6e954dc53e0d": {
+      "type": "monologue",
+      "group": "账房封存（试玩）",
+      "label": "【双时间】存放柜 · 检查临街柜"
+    },
+    "7204db8d-3a35-4179-9048-698edc6aa26f/9342250a-de7e-421e-ab91-c57874e34ca2": {
+      "type": "monologue",
+      "group": "账房封存（试玩）",
+      "label": "【双时间】存放柜 · 检查夹墙龛"
+    },
+    "7204db8d-3a35-4179-9048-698edc6aa26f/ebb9e2dc-ddc2-49e1-9fd8-2d532770b117": {
+      "type": "monologue",
+      "group": "账房封存（试玩）",
+      "label": "【双时间】存放柜 · 检查石底柜"
+    },
+    "7204db8d-3a35-4179-9048-698edc6aa26f/18e9eb71-a0d9-4492-8093-48fcbf52145c": {
+      "type": "monologue",
+      "group": "账房封存（试玩）",
+      "label": "【双时间】存放柜 · 账册落进临街柜废料"
+    },
+    "7204db8d-3a35-4179-9048-698edc6aa26f/a55f13f1-f87b-43f0-b6d1-13d2bffc9672": {
+      "type": "monologue",
+      "group": "账房封存（试玩）",
+      "label": "【双时间】存放柜 · 账册被封在夹墙龛"
+    },
+    "e38bfe22-5915-4b12-9fa5-9564a9701542/f37f0fac-a507-4418-9679-2ab17ea77044": {
+      "type": "monologue",
+      "group": "后院旧梯（试玩）",
+      "label": "【双时间】木斜梯 · 记下井侧榫口"
+    },
+    "e38bfe22-5915-4b12-9fa5-9564a9701542/77e9c23b-bd9d-4d5c-9158-c8aa7dd1907a": {
+      "type": "monologue",
+      "group": "后院旧梯（试玩）",
+      "label": "【双时间】木斜梯 · 记下墙侧榫口"
+    },
+    "e38bfe22-5915-4b12-9fa5-9564a9701542/b9c26681-4a01-4157-a2a6-911fd071bc4a": {
+      "type": "note",
+      "group": "后院旧梯（试玩）",
+      "label": "【过去】旧侧门 · 旧宅修缮便笺"
+    },
+    "1a2fcc2f-d1d1-4258-9a1c-71d549ef2a1b/245ac187-4ba7-4701-9282-d7c0649672ff": {
+      "type": "note",
+      "group": "白盒",
+      "label": "可读纸条 · 巡检便笺"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/b781fd4d-db29-4cea-b773-724e1eb244f3": {
+      "type": "monologue",
+      "group": "第1关",
+      "label": "滑落后 · 独白"
+    },
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/b4b6d165-e7d2-4df7-acbd-5371cdb46015": {
+      "type": "monologue",
+      "group": "第1关",
+      "label": "回到上层 · 独白"
+    },
+    "b8f2fcb5-7c2b-4850-aeb7-c1d58fa3c01c/f0b04000-d4d1-5e96-9dcd-582d43506b56": {
+      "type": "monologue",
+      "group": "第2关",
+      "label": "石巷尽头 · 独白"
+    },
+    "06f7fbd0-105c-43a4-96ad-20dab87295e1/45346732-4ceb-563f-819f-16d7cfb9077f": {
+      "type": "monologue",
+      "group": "第6关",
+      "label": "去西仓 · 独白"
+    },
+    "5a23f4aa-381d-4dc3-9fc2-fb455a772e81/6d1f9682-a031-525b-a24e-c94dbc574f9a": {
+      "type": "monologue",
+      "group": "第16关",
+      "label": "沿岸传信 · 独白"
+    },
+    "7126de2b-7246-4988-a04d-1b097bceafe5/d6abb640-8407-5783-9c11-d04065e9a0d8": {
+      "type": "monologue",
+      "group": "第28关",
+      "label": "去南仓 · 独白"
+    },
+    "7d656c8b-9146-4350-95eb-289e87b43844/04b35b07-5e85-5cc5-8092-1ddb1263ac66": {
+      "type": "monologue",
+      "group": "第5关",
+      "label": "鼓棚就在巷口 · 离场独白"
+    },
+    "6b365678-8cbf-4c1b-8aef-984e8ff8208b/c6d756ec-4315-5fca-b0f3-a7e8955761c0": {
+      "type": "monologue",
+      "group": "第15关",
+      "label": "西仓夹壁 · 离场独白"
+    },
+    "0768f8ab-8a86-46b3-b6b7-9274e63e2e64/4a2e8e45-fee3-5cf1-96b4-a883c933b4ab": {
+      "type": "monologue",
+      "group": "第27关",
+      "label": "锣声传回来了 · 离场独白"
+    },
+    "f1d95887-fe7b-4a1c-b491-166f35b0f50f/dd43e8c9-1ea7-53e0-8bc4-dbe4789824e7": {
+      "type": "monologue",
+      "group": "第36关",
+      "label": "交册以后 · 离场独白"
+    },
+    "c7d83f8d-5044-4fa2-9fcf-0e7a49d4a241/63348323-1013-528c-84e1-de315ff8b469": {
+      "type": "monologue",
+      "group": "第9关",
+      "label": "隔门应声 · 入场独白"
+    },
+    "61d56acd-c6ea-4e0e-86fa-e45a1c09f57d/c93694b3-7f87-5322-a3a1-26e41171d3b0": {
+      "type": "monologue",
+      "group": "第13关",
+      "label": "账房外的路线图 · 入场独白"
+    },
+    "8bec2c87-ab19-40f2-b91c-109318ee93e3/e83f2f59-132f-567f-a0aa-ed36a6819daf": {
+      "type": "monologue",
+      "group": "第23关",
+      "label": "岸上的核对点 · 入场独白"
+    },
+    "da1f55e4-c9ac-48c6-afba-a9e3b2f6cd88/8d1ff86b-bb3a-5172-a884-7c3f9f941037": {
+      "type": "monologue",
+      "group": "第33关",
+      "label": "从河岸回到上层 · 入场独白"
+    }
+  },
+  "assignments": {
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/23840c1b-aab1-5d14-b618-37b321a40e6c": "dacf3836-8d50-4259-b2ee-20b4afe4b4e8/23840c1b-aab1-5d14-b618-37b321a40e6c",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/802525d9-38d1-568b-924a-e2fa8183d87a": "41e4d5b0-57f8-4a37-814f-b321f44c47bc/802525d9-38d1-568b-924a-e2fa8183d87a",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/6c7b6a5d-664f-5e4e-b235-024f09366367": "41e4d5b0-57f8-4a37-814f-b321f44c47bc/6c7b6a5d-664f-5e4e-b235-024f09366367",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/f471bc00-416a-53cf-aa1f-a1883dc861e2": "7d656c8b-9146-4350-95eb-289e87b43844/f471bc00-416a-53cf-aa1f-a1883dc861e2",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/3b16afb4-ee3c-579b-9000-621c187eaa25": "7d656c8b-9146-4350-95eb-289e87b43844/3b16afb4-ee3c-579b-9000-621c187eaa25",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/fa20d707-dfce-59f0-b0dc-11dbbf2ee974": "7d656c8b-9146-4350-95eb-289e87b43844/fa20d707-dfce-59f0-b0dc-11dbbf2ee974",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/6e3cd984-34d1-5a79-ab3d-6b3667ccd65a": "44bcc555-a31e-449b-b6f1-7cd440e51f13/6e3cd984-34d1-5a79-ab3d-6b3667ccd65a",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/70fab41d-9872-5830-903f-a8da20ecfca9": "de157df5-3eb0-4ad8-9d9d-0ecda529d191/70fab41d-9872-5830-903f-a8da20ecfca9",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/0385370e-31f8-5630-ad82-f4c0290a73be": "c7d83f8d-5044-4fa2-9fcf-0e7a49d4a241/0385370e-31f8-5630-ad82-f4c0290a73be",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/376dee22-f62b-5906-9fff-94e25ea78dcd": "c7d83f8d-5044-4fa2-9fcf-0e7a49d4a241/376dee22-f62b-5906-9fff-94e25ea78dcd",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/fee29e7d-1415-5661-bf4a-1eab7364dfde": "c7d83f8d-5044-4fa2-9fcf-0e7a49d4a241/fee29e7d-1415-5661-bf4a-1eab7364dfde",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/ee941c67-f416-5ded-837b-95321e1af6a7": "c7d83f8d-5044-4fa2-9fcf-0e7a49d4a241/ee941c67-f416-5ded-837b-95321e1af6a7",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/aabb500e-d779-5e14-a007-7026b4f87815": "d0b8618a-c797-4efd-b17c-ac89bdf712b1/aabb500e-d779-5e14-a007-7026b4f87815",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/81eb0d04-cb2c-5543-b5ff-cc566e027bfd": "87bde300-eed6-4a92-a24e-bd81c21cc8ac/81eb0d04-cb2c-5543-b5ff-cc566e027bfd",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/9bfa8803-f50a-5e66-85d0-d0eeb5b0308d": "87bde300-eed6-4a92-a24e-bd81c21cc8ac/9bfa8803-f50a-5e66-85d0-d0eeb5b0308d",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/9465b02b-86be-581c-a043-48c760212e5b": "87bde300-eed6-4a92-a24e-bd81c21cc8ac/9465b02b-86be-581c-a043-48c760212e5b",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/5adf40e4-6b66-579b-a5f6-805676b29138": "87bde300-eed6-4a92-a24e-bd81c21cc8ac/5adf40e4-6b66-579b-a5f6-805676b29138",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/56b449c3-5d8d-5245-a329-d5fdc506be06": "87bde300-eed6-4a92-a24e-bd81c21cc8ac/56b449c3-5d8d-5245-a329-d5fdc506be06",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/7aa7e3ae-4514-53dc-9cca-8ce3e1808344": "6b365678-8cbf-4c1b-8aef-984e8ff8208b/7aa7e3ae-4514-53dc-9cca-8ce3e1808344",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/88908a7a-d519-5e6e-8663-d2bd58add3f8": "6b365678-8cbf-4c1b-8aef-984e8ff8208b/88908a7a-d519-5e6e-8663-d2bd58add3f8",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/43f7eac1-3f2a-5b3a-887f-58dc2b5047fd": "6b365678-8cbf-4c1b-8aef-984e8ff8208b/43f7eac1-3f2a-5b3a-887f-58dc2b5047fd",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/c00b7dd8-326f-5e9e-9a8f-bf51beb8e27e": "6b365678-8cbf-4c1b-8aef-984e8ff8208b/c00b7dd8-326f-5e9e-9a8f-bf51beb8e27e",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/f4d9981b-517b-5319-a1f7-00f395a0507e": "6b365678-8cbf-4c1b-8aef-984e8ff8208b/f4d9981b-517b-5319-a1f7-00f395a0507e",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/b702a561-c89a-553c-a0bf-37b1779832d5": "6b365678-8cbf-4c1b-8aef-984e8ff8208b/b702a561-c89a-553c-a0bf-37b1779832d5",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/ea754a60-0277-5be8-8ae4-db4a7ab69a6a": "6b365678-8cbf-4c1b-8aef-984e8ff8208b/ea754a60-0277-5be8-8ae4-db4a7ab69a6a",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/16b5952e-b0ba-5cf6-8a7b-76d23b257f27": "89126273-5f76-4ecc-ad56-926ba2eca241/16b5952e-b0ba-5cf6-8a7b-76d23b257f27",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/16ce7c79-9afd-5893-8eb9-e7457c562588": "3343ec61-472e-4a12-8d37-123af682138d/16ce7c79-9afd-5893-8eb9-e7457c562588",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/cb062d34-d0a5-5f63-ba3a-0e5adbedb6c8": "3343ec61-472e-4a12-8d37-123af682138d/cb062d34-d0a5-5f63-ba3a-0e5adbedb6c8",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/54421941-2e3b-590f-97d3-3acac55f6986": "97a35a48-d352-4a5f-abfa-773ad233db56/54421941-2e3b-590f-97d3-3acac55f6986",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/3c609faa-640b-56d2-b3ba-ad044259a326": "97a35a48-d352-4a5f-abfa-773ad233db56/3c609faa-640b-56d2-b3ba-ad044259a326",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/faac8c0e-a878-582c-8cfc-4440ba1f4e9d": "97a35a48-d352-4a5f-abfa-773ad233db56/faac8c0e-a878-582c-8cfc-4440ba1f4e9d",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/c7d0fadc-a36d-56a7-af11-b0e8e7a5c728": "97a35a48-d352-4a5f-abfa-773ad233db56/c7d0fadc-a36d-56a7-af11-b0e8e7a5c728",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/87816d7c-d925-50d3-bcfb-38ac6c459cdf": "97a35a48-d352-4a5f-abfa-773ad233db56/87816d7c-d925-50d3-bcfb-38ac6c459cdf",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/1fd01211-c8e1-58aa-aa64-e3498d1b97e5": "98232e88-1347-4b48-ad7a-8f220e0f9d79/1fd01211-c8e1-58aa-aa64-e3498d1b97e5",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/ad757645-11f1-56f4-8816-c2930781c964": "7126de2b-7246-4988-a04d-1b097bceafe5/ad757645-11f1-56f4-8816-c2930781c964",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/7047c3db-8b24-50a7-a406-702735cda38e": "7126de2b-7246-4988-a04d-1b097bceafe5/7047c3db-8b24-50a7-a406-702735cda38e",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/2ac5d829-080d-5e45-bed6-88be87d68ceb": "7126de2b-7246-4988-a04d-1b097bceafe5/2ac5d829-080d-5e45-bed6-88be87d68ceb",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/202d847f-63bf-589e-8d93-4375d78e6185": "7126de2b-7246-4988-a04d-1b097bceafe5/202d847f-63bf-589e-8d93-4375d78e6185",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/16122ca3-dc58-5a63-b8a3-36806ad3f3dd": "7126de2b-7246-4988-a04d-1b097bceafe5/16122ca3-dc58-5a63-b8a3-36806ad3f3dd",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/53dd0749-4826-5041-92ee-be8a3f0d0b67": "7126de2b-7246-4988-a04d-1b097bceafe5/53dd0749-4826-5041-92ee-be8a3f0d0b67",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/50485776-b635-59f4-b83d-7d57a7adcc61": "7126de2b-7246-4988-a04d-1b097bceafe5/50485776-b635-59f4-b83d-7d57a7adcc61",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/450e2975-c6ad-51a7-839e-7be12c1da3c2": "71a508dd-be8d-4942-a322-29b46fe084f3/450e2975-c6ad-51a7-839e-7be12c1da3c2",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/a2da8a89-d41f-53d7-8624-ce819552f98f": "71a508dd-be8d-4942-a322-29b46fe084f3/a2da8a89-d41f-53d7-8624-ce819552f98f",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/2baa6399-fe9f-56e7-a546-9a484595923e": "71a508dd-be8d-4942-a322-29b46fe084f3/2baa6399-fe9f-56e7-a546-9a484595923e",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/f3f364d7-35ae-53ac-8585-c80b4d363cc4": "71a508dd-be8d-4942-a322-29b46fe084f3/f3f364d7-35ae-53ac-8585-c80b4d363cc4",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/06b66454-8aa3-50da-82ca-2b90fe487d0f": "71a508dd-be8d-4942-a322-29b46fe084f3/06b66454-8aa3-50da-82ca-2b90fe487d0f",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/206dbc4a-a9fd-5014-a174-6a88384762e8": "71a508dd-be8d-4942-a322-29b46fe084f3/206dbc4a-a9fd-5014-a174-6a88384762e8",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/2f8e38a8-5fd1-58c8-b088-8b0b7c671440": "1ecfc8f8-6cdc-4e1d-8acf-9912974703cb/2f8e38a8-5fd1-58c8-b088-8b0b7c671440",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/fd19592e-cdad-5dac-8be2-4979eae93655": "1ecfc8f8-6cdc-4e1d-8acf-9912974703cb/fd19592e-cdad-5dac-8be2-4979eae93655",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/dda5ba31-45d0-5a62-b880-7f74a0915388": "946cb8e7-6cb3-482e-91d7-2a9a0883af81/dda5ba31-45d0-5a62-b880-7f74a0915388",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/f044c458-5393-5e95-97df-e7cc592fdc41": "946cb8e7-6cb3-482e-91d7-2a9a0883af81/f044c458-5393-5e95-97df-e7cc592fdc41",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/76a7d711-dcf2-53e2-bb9d-7058587d6f04": "946cb8e7-6cb3-482e-91d7-2a9a0883af81/76a7d711-dcf2-53e2-bb9d-7058587d6f04",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/991b974e-328a-5ea6-882c-738f3bf93ba7": "946cb8e7-6cb3-482e-91d7-2a9a0883af81/991b974e-328a-5ea6-882c-738f3bf93ba7",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/4b13e125-a933-5287-a08c-1e901a7c356e": "946cb8e7-6cb3-482e-91d7-2a9a0883af81/4b13e125-a933-5287-a08c-1e901a7c356e",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/720af283-e08f-5ce1-acbb-dbe2db3a59ea": "946cb8e7-6cb3-482e-91d7-2a9a0883af81/720af283-e08f-5ce1-acbb-dbe2db3a59ea",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/b2ec0507-5936-548e-9e5c-c0a269d47816": "e029ced8-deab-4712-a930-4fee83bf233a/b2ec0507-5936-548e-9e5c-c0a269d47816",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/f6946f2c-1414-5c64-9aea-e30646135237": "e029ced8-deab-4712-a930-4fee83bf233a/f6946f2c-1414-5c64-9aea-e30646135237",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/d70cfcd8-2041-5e41-9923-c684d55e608c": "e029ced8-deab-4712-a930-4fee83bf233a/d70cfcd8-2041-5e41-9923-c684d55e608c",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/d40bf16a-694e-5ca1-84dd-c880b51de3bd": "e029ced8-deab-4712-a930-4fee83bf233a/d40bf16a-694e-5ca1-84dd-c880b51de3bd",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/bc8f7f87-724a-50d3-9ecd-c383c65d4463": "e029ced8-deab-4712-a930-4fee83bf233a/bc8f7f87-724a-50d3-9ecd-c383c65d4463",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/b64fe7f1-ccaa-54a4-adc3-31f082679316": "e029ced8-deab-4712-a930-4fee83bf233a/b64fe7f1-ccaa-54a4-adc3-31f082679316",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/d2cc5aa1-c13a-5fcb-85e6-8fe269d5054d": "f1d95887-fe7b-4a1c-b491-166f35b0f50f/d2cc5aa1-c13a-5fcb-85e6-8fe269d5054d",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/55c4cddf-0c7b-5194-b56f-dc7ca5491f8d": "f1d95887-fe7b-4a1c-b491-166f35b0f50f/55c4cddf-0c7b-5194-b56f-dc7ca5491f8d",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/98c06349-129c-5965-88ff-51988fb1c162": "f1d95887-fe7b-4a1c-b491-166f35b0f50f/98c06349-129c-5965-88ff-51988fb1c162",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/7d55b3a1-b020-5c9e-a8a2-fd40e396fe9e": "f1d95887-fe7b-4a1c-b491-166f35b0f50f/7d55b3a1-b020-5c9e-a8a2-fd40e396fe9e",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/332145ec-65e5-5d95-ba99-c4b577559f1a": "f1d95887-fe7b-4a1c-b491-166f35b0f50f/332145ec-65e5-5d95-ba99-c4b577559f1a",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/80506d64-07cf-5255-b363-e3c7f0bd5fac": "f1d95887-fe7b-4a1c-b491-166f35b0f50f/80506d64-07cf-5255-b363-e3c7f0bd5fac",
+    "7796dd63-d25f-4ef5-9438-f4618bd267e7/b1cdb0e6-524e-5981-9450-679e77e730b3": "f1d95887-fe7b-4a1c-b491-166f35b0f50f/b1cdb0e6-524e-5981-9450-679e77e730b3"
+  }
+}

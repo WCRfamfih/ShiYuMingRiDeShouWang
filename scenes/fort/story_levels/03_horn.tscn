@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/story_level.gd" id="1"]
+
+[node name="Story03" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+screenplay_path = "res://data/story/screenplays/9ca6228f-8507-4a00-8403-6553d472e422.json"
+departure_prompt = "沿马道去找更鼓"
+after_puzzle = 0
+default_view = "res://scenes/fort/story_sets/wall_walk.tscn"
+scene_views = Dictionary[String, String](
+{
+	"e93795ae-5342-56be-9e04-d7655d6966ac": "res://scenes/fort/story_sets/wall_walk.tscn",
+	"318206c6-0aa5-5d6c-966b-6cf8fbc5bcdf": "res://scenes/fort/story_sets/watch_room.tscn",
+	"3f7ece4e-7102-5e88-8e00-b711717d530c": "res://scenes/fort/story_sets/watch_room.tscn"
+}
+)
+cue_shots = Dictionary[String, Dictionary](
+{
+	"3fe9a5a3-3306-5a0a-932f-2a39994e3428": {
+		"hold": 1.1,
+		"step": 0.45,
+		"zoom": 0.93
+	},
+	"213e288b-c0be-5bc0-af6a-b372b14739d6": {
+		"prompt": "查看砖上的字",
+		"framing": "Brick"
+	},
+	"ca17968c-310c-5cf2-9fe1-89132bec5857": {
+		"hold": 1,
+		"framing": "Horn"
+	},
+	"22b40b85-ce44-5349-bd52-3cb51a741cf5": {
+		"hold": 1.35,
+		"framing": "Horn",
+		"zoom": 0.93
+	},
+	"f9c4c485-e667-5177-a044-50ba9ba25ab3": {
+		"prompt": "拾起传声号角",
+		"reward": "传声号角"
+	},
+	"bb6a46bd-c53c-520b-9212-709b7e6548ba": {
+		"left": "res://scenes/fort/story_sets/wall_walk_with_horn.tscn",
+		"hold": 1.3,
+		"framing": "Horn"
+	},
+	"614cc7b3-a58a-5abd-9a3c-e4df37a1d536": {
+		"left": "res://scenes/fort/story_sets/wall_walk_with_horn.tscn",
+		"right": "res://scenes/fort/story_sets/watch_room.tscn",
+		"hold": 1.5,
+		"framing": "Horn",
+		"right_framing": "Horn"
+	},
+	"cbd879a6-064c-5270-a202-1f02bcabd1ca": {
+		"left": "res://scenes/fort/story_sets/wall_walk_with_horn.tscn",
+		"right": "res://scenes/fort/story_sets/watch_room.tscn",
+		"hold": 1.5,
+		"framing": "Horn",
+		"right_framing": "Horn"
+	},
+	"81de2bb7-a1a6-5389-ae8e-f2abda91fc67": {
+		"left": "res://assets/fort/story_art/gazetteer_placeholder.png",
+		"right": "",
+		"hold": 0.8
+	},
+	"096cda51-ea3c-5d62-b4ac-04ca4988d7e8": {
+		"left": "res://scenes/fort/story_sets/wall_walk_with_horn.tscn",
+		"right": "res://scenes/fort/story_sets/watch_room.tscn"
+	}
+}
+)

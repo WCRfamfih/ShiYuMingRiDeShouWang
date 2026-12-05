@@ -66,3 +66,19 @@ func _add_face(surface: SurfaceTool, points: PackedVector3Array, normal: Vector3
 			surface.set_uv(Vector2(corner.dot(uv_right), corner.dot(uv_down)))
 			surface.set_normal(normal)
 			surface.add_vertex(corner)
+
+
+## Append a fitted component with a per-piece pigment/matter mask.
+static func append_part(surface: SurfaceTool, part: PrimitiveMesh, offset: Vector3, tint: Color) -> void:
+	var data := part.surface_get_arrays(0)
+	var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
+	var indices: PackedInt32Array
+	if data[Mesh.ARRAY_INDEX] != null:
+		indices = data[Mesh.ARRAY_INDEX]
+	var count := points.size() if indices.is_empty() else indices.size()
+	for i in count:
+		var k := i if indices.is_empty() else indices[i]
+		surface.set_normal(normals[k])
+		surface.set_color(tint)
+		surface.add_vertex(points[k] + offset)

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "da918312-076e-5868-957a-3a371d25f13f",
+  "kind": "prop",
+  "name": "烽燧机括",
+  "preview": "",
+  "resource": "assets/fort/stage/props/beacon_mechanism.tscn",
+  "description": "用于演出和检查镜头的巡防道具。"
+}

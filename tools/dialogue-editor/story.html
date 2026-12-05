@@ -30,6 +30,7 @@
       <label for="scriptPicker">剧本</label>
       <select id="scriptPicker"></select>
       <button id="scriptNew" type="button">＋ 新建剧本</button>
+      <button id="scriptLibraryOpen" type="button">管理剧本</button>
     </div>
     <div class="story-actions">
       <span id="storyFileStatus" role="status"></span>
@@ -50,7 +51,22 @@
       <input id="sceneSearch" type="search" placeholder="搜索场次" aria-label="搜索场次">
       <ol id="sceneList" class="story-scenes"></ol>
     </aside>
-    <section id="blueprintCanvas" aria-label="剧情蓝图"></section>
+    <div class="story-blueprint">
+      <section id="blueprintCanvas" aria-label="剧情蓝图"></section>
+      <section id="effectPreview" class="story-effect-preview" aria-labelledby="effectPreviewHeading" hidden>
+        <header>
+          <h2 id="effectPreviewHeading">效果预览</h2>
+          <button id="effectReplay" class="mini" type="button">重播</button>
+        </header>
+        <div class="story-effect-stage">
+          <div id="effectPreviewSpeech" class="story-stage-speech" hidden>
+            <strong id="effectPreviewSpeaker"></strong>
+            <div id="effectPreviewText" tabindex="0" aria-label="台词预览"></div>
+          </div>
+          <p id="effectPreviewEmpty" class="muted" hidden>当前台词为空</p>
+        </div>
+      </section>
+    </div>
     <aside class="story-properties" aria-labelledby="propertyHeading">
       <h2 id="propertyHeading">属性</h2>
       <nav class="property-tabs" aria-label="属性类别">
@@ -60,6 +76,11 @@
       </nav>
       <section id="scriptPropertiesPanel" class="property-panel" aria-label="剧本属性">
         <label>剧本标题<input id="scriptTitle" maxlength="120"></label>
+        <div id="scriptLevelField">
+          <label for="scriptLevel">所属关卡</label>
+          <select id="scriptLevel" aria-describedby="scriptLevelStatus" required></select>
+          <p id="scriptLevelStatus" class="library-error" role="status" hidden></p>
+        </div>
         <label>全剧梗概<textarea id="scriptNotes" rows="6" maxlength="12000"></textarea></label>
         <div id="legacyProperties" class="property-panel" hidden></div>
       </section>
@@ -80,7 +101,41 @@
     <form id="newScriptForm">
       <div class="work-heading"><h2 id="newScriptHeading">新建剧本</h2><button id="newScriptClose" type="button" class="quiet">取消</button></div>
       <label>剧本名称<input name="title" maxlength="120" required autofocus></label>
+      <label for="newScriptLevel">所属关卡</label>
+      <select id="newScriptLevel" name="level" required></select>
       <div class="settings-footer"><span id="newScriptError" class="library-error" role="alert"></span><button type="submit" class="primary">创建剧本</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="scriptLibraryDialog" class="story-asset-dialog" aria-labelledby="scriptLibraryHeading">
+    <header class="work-heading">
+      <h2 id="scriptLibraryHeading">剧本管理</h2>
+      <div class="inline-actions">
+        <button id="scriptLibraryTrash" type="button" aria-pressed="false">回收站</button>
+        <button id="scriptLibraryClose" class="quiet" type="button">关闭</button>
+      </div>
+    </header>
+    <input id="scriptLibrarySearch" type="search" placeholder="搜索剧本标题" aria-label="搜索剧本标题">
+    <p id="scriptLibraryStatus" class="muted" role="status"></p>
+    <div id="scriptLibraryList" class="story-project-dialogues"></div>
+  </dialog>
+
+  <dialog id="scriptManageDialog" aria-labelledby="scriptManageTitle">
+    <form id="scriptManageForm">
+      <header class="work-heading">
+        <h2 id="scriptManageTitle"></h2>
+        <button id="scriptManageClose" type="button" class="quiet">取消</button>
+      </header>
+      <label id="scriptManageName">剧本标题<input id="scriptManageInput" maxlength="120"></label>
+      <div id="scriptCopyLevelField" hidden>
+        <label for="scriptCopyLevel">所属关卡</label>
+        <select id="scriptCopyLevel" disabled></select>
+      </div>
+      <p id="scriptManageConfirm" hidden></p>
+      <div class="settings-footer">
+        <span id="scriptManageStatus" class="library-error" role="alert"></span>
+        <button id="scriptManageSubmit" class="primary" type="submit">保存</button>
+      </div>
     </form>
   </dialog>
 

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "3f1bcda7-e3dd-5538-8dfd-733f44b5ee17",
+  "kind": "character",
+  "name": "陈里长",
+  "preview": "assets/character/story/runtime/npc_preview.png",
+  "resource": "assets/character/story/runtime/npc.tscn",
+  "description": "过去的陈里长，负责组织村民敲锣传信，使用便服差分。"
+}

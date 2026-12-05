@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/eras/dispatch_desk_0.res" id="1_141yw"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/eras/dispatch_desk_1.res" id="2_x8fxn"]
+
+[node name="dispatch_desk" type="Node3D" unique_id=229725353]
+
+[node name="Writing stand" type="MeshInstance3D" parent="." unique_id=649596378]
+mesh = ExtResource("1_141yw")
+
+[node name="Sealed dispatches" type="MeshInstance3D" parent="." unique_id=1343429923]
+mesh = ExtResource("2_x8fxn")

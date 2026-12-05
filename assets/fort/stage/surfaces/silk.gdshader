@@ -22,3 +22,5 @@ void fragment() {
 	NORMAL_MAP_DEPTH = 0.31;
 	ROUGHNESS = 0.85;
 }
+
+#include "res://assets/materials/cel_light.gdshaderinc"

@@ -1,35 +1,17 @@
 [gd_scene format=3]
 
-[sub_resource type="Gradient" id="Gradient_nik5q"]
-colors = PackedColorArray(0.27058825, 0.30588236, 0.28627452, 1, 0.4117647, 0.44313726, 0.41568628, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_hpxhd"]
-seed = 263966953
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_eiue4"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_hpxhd")
-color_ramp = SubResource("Gradient_nik5q")
-seamless = true
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_yrcm4"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_hpxhd")
-seamless = true
-as_normal_map = true
-bump_strength = 0.28
+[ext_resource type="Texture2D" path="res://assets/materials/baked/joint_color.res" id="baked_joint_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/joint_normal.res" id="baked_joint_normal"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/paving_color.res" id="baked_paving_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/paving_normal.res" id="baked_paving_normal"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8v4ke"]
 resource_name = "joint"
-albedo_texture = SubResource("NoiseTexture2D_eiue4")
+albedo_texture = ExtResource("baked_joint_color")
 roughness = 0.94
 normal_enabled = true
 normal_scale = 0.65
-normal_texture = SubResource("NoiseTexture2D_yrcm4")
+normal_texture = ExtResource("baked_joint_normal")
 uv1_scale = Vector3(2, 2, 2)
 uv1_triplanar = true
 uv1_world_triplanar = true
@@ -40,37 +22,14 @@ size = Vector3(2, 0.28, 2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_yfwon"]
 size = Vector3(2, 0.34, 2)
 
-[sub_resource type="Gradient" id="Gradient_dntsk"]
-colors = PackedColorArray(0.5294118, 0.5176471, 0.46666667, 1, 0.74509805, 0.7137255, 0.6313726, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_hwg0j"]
-seed = 339645962
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0kivs"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_hwg0j")
-color_ramp = SubResource("Gradient_dntsk")
-seamless = true
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ycsrd"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_hwg0j")
-seamless = true
-as_normal_map = true
-bump_strength = 0.28
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c6nwv"]
 resource_name = "paving"
 albedo_color = Color(0.86, 0.88, 0.86, 1)
-albedo_texture = SubResource("NoiseTexture2D_0kivs")
+albedo_texture = ExtResource("baked_paving_color")
 roughness = 0.86
 normal_enabled = true
 normal_scale = 0.65
-normal_texture = SubResource("NoiseTexture2D_ycsrd")
+normal_texture = ExtResource("baked_paving_normal")
 uv1_scale = Vector3(1.9, 1.9, 1.9)
 uv1_triplanar = true
 uv1_world_triplanar = true

@@ -1,5 +1,20 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/baked/joint_color.res" id="baked_joint_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/joint_normal.res" id="baked_joint_normal"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/stone_color.res" id="baked_stone_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/stone_normal.res" id="baked_stone_normal"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/cut_stone_color.res" id="baked_cut_stone_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/cut_stone_normal.res" id="baked_cut_stone_normal"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/wood_color.res" id="baked_wood_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/metal_color.res" id="baked_metal_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/moss_color.res" id="baked_moss_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/leaf_color.res" id="baked_leaf_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/paving_color.res" id="baked_paving_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/paving_normal.res" id="baked_paving_normal"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/cyan_color.res" id="baked_cyan_color"]
+[ext_resource type="Texture2D" path="res://assets/materials/baked/soil_color.res" id="baked_soil_color"]
+
 [ext_resource type="Script" path="res://scripts/modern/modern_module.gd" id="1_cmkvb"]
 [ext_resource type="PackedScene" path="res://scenes/fort/mechanisms/canal_water.tscn" id="2_77aj8"]
 [ext_resource type="Script" path="res://scripts/fort/timeline_object.gd" id="3_tdcj3"]
@@ -16,24 +31,9 @@
 [ext_resource type="Texture2D" path="res://assets/fort/stage/surfaces/ground_0035_normal_opengl_2k.jpg" id="normal_soil"]
 [ext_resource type="Texture2D" path="res://assets/materials/normals/timber_fibre_normal.png" id="normal_timber_fibre"]
 
-[sub_resource type="Gradient" id="Gradient_wkyym"]
-colors = PackedColorArray(0.24313726, 0.6392157, 0.6039216, 1, 0.41568628, 0.83137256, 0.7529412, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_gueel"]
-seed = 2090166448
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2bfyf"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_gueel")
-color_ramp = SubResource("Gradient_wkyym")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uypfx"]
 resource_name = "cyan"
-albedo_texture = SubResource("NoiseTexture2D_2bfyf")
+albedo_texture = ExtResource("baked_cyan_color")
 roughness = 0.5
 emission_enabled = true
 emission = Color(0.41568628, 0.83137256, 0.7529412, 1)
@@ -47,37 +47,14 @@ outer_radius = 0.282
 rings = 20
 ring_segments = 8
 
-[sub_resource type="Gradient" id="Gradient_u8i3x"]
-colors = PackedColorArray(0.49411765, 0.5176471, 0.48235294, 1, 0.64705884, 0.6509804, 0.59607846, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_337sv"]
-seed = 274826446
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hpt6q"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_337sv")
-color_ramp = SubResource("Gradient_u8i3x")
-seamless = true
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cf3jn"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_337sv")
-seamless = true
-as_normal_map = true
-bump_strength = 0.28
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c0ey6"]
 resource_name = "stone"
 albedo_color = Color(0.86, 0.88, 0.86, 1)
-albedo_texture = SubResource("NoiseTexture2D_hpt6q")
+albedo_texture = ExtResource("baked_stone_color")
 roughness = 0.9
 normal_enabled = true
 normal_scale = 0.65
-normal_texture = SubResource("NoiseTexture2D_cf3jn")
+normal_texture = ExtResource("baked_stone_normal")
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
 uv1_world_triplanar = true
@@ -88,36 +65,13 @@ size = Vector3(5.58, 2.62, 3.51)
 [sub_resource type="BoxShape3D" id="BoxShape3D_bfgwp"]
 size = Vector3(5.58, 2.62, 3.51)
 
-[sub_resource type="Gradient" id="Gradient_nik5q"]
-colors = PackedColorArray(0.27058825, 0.30588236, 0.28627452, 1, 0.4117647, 0.44313726, 0.41568628, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_hpxhd"]
-seed = 263966953
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_eiue4"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_hpxhd")
-color_ramp = SubResource("Gradient_nik5q")
-seamless = true
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_yrcm4"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_hpxhd")
-seamless = true
-as_normal_map = true
-bump_strength = 0.28
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8v4ke"]
 resource_name = "joint"
-albedo_texture = SubResource("NoiseTexture2D_eiue4")
+albedo_texture = ExtResource("baked_joint_color")
 roughness = 0.94
 normal_enabled = true
 normal_scale = 0.65
-normal_texture = SubResource("NoiseTexture2D_yrcm4")
+normal_texture = ExtResource("baked_joint_normal")
 uv1_scale = Vector3(2, 2, 2)
 uv1_triplanar = true
 uv1_world_triplanar = true
@@ -128,37 +82,14 @@ size = Vector3(5.58, 0.28, 3.51)
 [sub_resource type="BoxShape3D" id="BoxShape3D_1rgvu"]
 size = Vector3(5.58, 0.34, 3.51)
 
-[sub_resource type="Gradient" id="Gradient_dntsk"]
-colors = PackedColorArray(0.5294118, 0.5176471, 0.46666667, 1, 0.74509805, 0.7137255, 0.6313726, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_hwg0j"]
-seed = 339645962
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0kivs"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_hwg0j")
-color_ramp = SubResource("Gradient_dntsk")
-seamless = true
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ycsrd"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_hwg0j")
-seamless = true
-as_normal_map = true
-bump_strength = 0.28
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c6nwv"]
 resource_name = "paving"
 albedo_color = Color(0.86, 0.88, 0.86, 1)
-albedo_texture = SubResource("NoiseTexture2D_0kivs")
+albedo_texture = ExtResource("baked_paving_color")
 roughness = 0.86
 normal_enabled = true
 normal_scale = 0.65
-normal_texture = SubResource("NoiseTexture2D_ycsrd")
+normal_texture = ExtResource("baked_paving_normal")
 uv1_scale = Vector3(1.9, 1.9, 1.9)
 uv1_triplanar = true
 uv1_world_triplanar = true
@@ -166,37 +97,14 @@ uv1_world_triplanar = true
 [sub_resource type="BoxMesh" id="BoxMesh_vsyhs"]
 size = Vector3(1.093, 0.096, 0.679)
 
-[sub_resource type="Gradient" id="Gradient_nuurw"]
-colors = PackedColorArray(0.6156863, 0.60784316, 0.54509807, 1, 0.74509805, 0.7294118, 0.63529414, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_sr615"]
-seed = -1078810439
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0lenk"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_sr615")
-color_ramp = SubResource("Gradient_nuurw")
-seamless = true
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_u37jo"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_sr615")
-seamless = true
-as_normal_map = true
-bump_strength = 0.28
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yh0t0"]
 resource_name = "cut_stone"
 albedo_color = Color(0.86, 0.88, 0.86, 1)
-albedo_texture = SubResource("NoiseTexture2D_0lenk")
+albedo_texture = ExtResource("baked_cut_stone_color")
 roughness = 0.88
 normal_enabled = true
 normal_scale = 0.65
-normal_texture = SubResource("NoiseTexture2D_u37jo")
+normal_texture = ExtResource("baked_cut_stone_normal")
 uv1_scale = Vector3(2.5, 2.5, 2.5)
 uv1_triplanar = true
 uv1_world_triplanar = true
@@ -261,24 +169,9 @@ size = Vector3(2.42, 0.34, 2.14)
 [sub_resource type="BoxMesh" id="BoxMesh_2j5dg"]
 size = Vector3(1.187, 0.096, 0.6903333)
 
-[sub_resource type="Gradient" id="Gradient_kfv7u"]
-colors = PackedColorArray(0.2627451, 0.34117648, 0.3529412, 1, 0.34901962, 0.44313726, 0.45882353, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_fxj8t"]
-seed = 267176888
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_b7acs"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_fxj8t")
-color_ramp = SubResource("Gradient_kfv7u")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rcl4t"]
 resource_name = "metal"
-albedo_texture = SubResource("NoiseTexture2D_b7acs")
+albedo_texture = ExtResource("baked_metal_color")
 metallic = 0.35
 roughness = 0.45
 uv1_scale = Vector3(1.7, 1.7, 1.7)
@@ -357,24 +250,9 @@ outer_radius = 0.282
 rings = 20
 ring_segments = 8
 
-[sub_resource type="Gradient" id="Gradient_gth2x"]
-colors = PackedColorArray(0.28627452, 0.30588236, 0.25490198, 1, 0.4117647, 0.45490196, 0.39215687, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_a1xkx"]
-seed = 2090730812
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hct0o"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_a1xkx")
-color_ramp = SubResource("Gradient_gth2x")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4i86i"]
 resource_name = "soil"
-albedo_texture = SubResource("NoiseTexture2D_hct0o")
+albedo_texture = ExtResource("baked_soil_color")
 roughness = 0.98
 uv1_scale = Vector3(1.4, 1.4, 1.4)
 uv1_triplanar = true
@@ -438,24 +316,9 @@ size = Vector3(0.249, 0.368, 0.065)
 [sub_resource type="BoxMesh" id="BoxMesh_2tpv5"]
 size = Vector3(0.35566667, 0.368, 0.065)
 
-[sub_resource type="Gradient" id="Gradient_5w0dh"]
-colors = PackedColorArray(0.33333334, 0.20784314, 0.17254902, 1, 0.5254902, 0.34901962, 0.28627452, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_cxtvk"]
-seed = 2090874750
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ddsyg"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_cxtvk")
-color_ramp = SubResource("Gradient_5w0dh")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rikxx"]
 resource_name = "wood"
-albedo_texture = SubResource("NoiseTexture2D_ddsyg")
+albedo_texture = ExtResource("baked_wood_color")
 roughness = 0.8
 uv1_scale = Vector3(1.3, 1.3, 1.3)
 uv1_triplanar = true
@@ -467,24 +330,9 @@ normal_texture = ExtResource("normal_timber_fibre")
 [sub_resource type="BoxMesh" id="BoxMesh_ltr5o"]
 size = Vector3(0.138, 1.3257432, 0.138)
 
-[sub_resource type="Gradient" id="Gradient_ho1fo"]
-colors = PackedColorArray(0.20392157, 0.30588236, 0.22352941, 1, 0.3764706, 0.47058824, 0.34509805, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_s7tcv"]
-seed = 2090515527
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_iliw6"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_s7tcv")
-color_ramp = SubResource("Gradient_ho1fo")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ikha2"]
 resource_name = "moss"
-albedo_texture = SubResource("NoiseTexture2D_iliw6")
+albedo_texture = ExtResource("baked_moss_color")
 roughness = 0.94
 uv1_scale = Vector3(3, 3, 3)
 uv1_triplanar = true
@@ -497,24 +345,9 @@ normal_texture = ExtResource("normal_leaf_ridges")
 radial_segments = 10
 rings = 6
 
-[sub_resource type="Gradient" id="Gradient_bn3mo"]
-colors = PackedColorArray(0.22745098, 0.35686275, 0.27450982, 1, 0.39607844, 0.5019608, 0.40784314, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_kb0kf"]
-seed = 2090468093
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bm2vb"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_kb0kf")
-color_ramp = SubResource("Gradient_bn3mo")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_54wjq"]
 resource_name = "leaf"
-albedo_texture = SubResource("NoiseTexture2D_bm2vb")
+albedo_texture = ExtResource("baked_leaf_color")
 roughness = 0.89
 uv1_scale = Vector3(3, 3, 3)
 uv1_triplanar = true

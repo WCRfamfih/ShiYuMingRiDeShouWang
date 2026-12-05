@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/contour.gdshader" id="ink"]
+
+[sub_resource type="ShaderMaterial" id="Line"]
+render_priority = -120
+shader = ExtResource("ink")
+
+[sub_resource type="QuadMesh" id="Screen"]
+material = SubResource("Line")
+size = Vector2(2, 2)
+
+[node name="WorldContours" type="MeshInstance3D"]
+cast_shadow = 0
+gi_mode = 0
+custom_aabb = AABB(-2048, -2048, -2048, 4096, 4096, 4096)
+mesh = SubResource("Screen")

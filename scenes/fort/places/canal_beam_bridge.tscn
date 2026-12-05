@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/canal_beam_bridge_0.res" id="1_l2r0o"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/canal_beam_bridge_1.res" id="2_mpc1a"]
+
+[node name="canal_beam_bridge" type="Node3D" unique_id=1180894400]
+metadata/regional_source = "温州博物馆《永昌堡》 https://www.wzmuseum.cn/Art/Art_96/Art_96_4206.aspx"
+metadata/art_interpretation = "取材于永昌堡河浃上的石梁桥。跨度和栏杆按镜头设计。"
+
+[node name="Stream abutments" type="MeshInstance3D" parent="." unique_id=1272121334]
+mesh = ExtResource("1_l2r0o")
+
+[node name="Long stone beams" type="MeshInstance3D" parent="." unique_id=1161304933]
+mesh = ExtResource("2_mpc1a")

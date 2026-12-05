@@ -1,25 +1,13 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/baked/rope_color.res" id="baked_rope_color"]
+
 [ext_resource type="Texture2D" path="res://assets/materials/normals/laid_cord_normal.png" id="normal_laid_cord"]
 
-[sub_resource type="Gradient" id="Gradient_aewro"]
-colors = PackedColorArray(0.5411765, 0.4627451, 0.28235295, 1, 0.7490196, 0.64705884, 0.44313726, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_nxrhy"]
-seed = 2090695099
-frequency = 0.09
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_k3idx"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_nxrhy")
-color_ramp = SubResource("Gradient_aewro")
-seamless = true
-
 [resource]
+diffuse_mode = 3
 resource_name = "rope"
-albedo_texture = SubResource("NoiseTexture2D_k3idx")
+albedo_texture = ExtResource("baked_rope_color")
 roughness = 0.94
 uv1_scale = Vector3(3.5, 3.5, 3.5)
 uv1_triplanar = true

@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/materials/baked/equipment_grain.res" id="baked_equipment_grain"]
+
 [ext_resource type="Script" path="res://scripts/modern/modules/robot.gd" id="1_vd0y0"]
 [ext_resource type="Script" path="res://scripts/modern/modern_control_point.gd" id="2_i2ev2"]
 [ext_resource type="Shader" path="res://assets/modern/exhibit/architectural_surface.gdshader" id="3_dj6op"]
@@ -18,22 +20,9 @@ emission_enabled = true
 emission = Color(0.29803923, 0.80784315, 0.74509805, 1)
 emission_energy_multiplier = 0.45
 
-[sub_resource type="Gradient" id="Gradient_l5hry"]
-colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_odonp"]
-frequency = 0.16
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lw3yy"]
-width = 128
-height = 128
-noise = SubResource("FastNoiseLite_odonp")
-color_ramp = SubResource("Gradient_l5hry")
-seamless = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ne3vy"]
 albedo_color = Color(0.8117647, 0.6156863, 0.2627451, 1)
-albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+albedo_texture = ExtResource("baked_equipment_grain")
 metallic = 0.22
 roughness = 0.72
 uv1_scale = Vector3(1.6, 1.6, 1.6)
@@ -183,7 +172,7 @@ size = Vector3(0.32, 1.56, 1.1799998)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2qvn1"]
 albedo_color = Color(0.19607843, 0.4627451, 0.45490196, 1)
-albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+albedo_texture = ExtResource("baked_equipment_grain")
 metallic = 0.34
 roughness = 0.63
 uv1_scale = Vector3(1.6, 1.6, 1.6)
@@ -287,7 +276,7 @@ size = Vector3(9.78, 0.083, 0.3)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0njlb"]
 albedo_color = Color(0.101960786, 0.14117648, 0.15294118, 1)
-albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+albedo_texture = ExtResource("baked_equipment_grain")
 roughness = 0.93
 uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true
@@ -459,7 +448,7 @@ size = Vector3(0.63, 0.095, 0.035)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_to5jv"]
 albedo_color = Color(0.5647059, 0.24705882, 0.1882353, 1)
-albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+albedo_texture = ExtResource("baked_equipment_grain")
 metallic = 0.28
 roughness = 0.73
 uv1_scale = Vector3(1.6, 1.6, 1.6)
@@ -583,7 +572,7 @@ bevel = 0.032
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5hisu"]
 albedo_color = Color(0.91764706, 0.8745098, 0.7647059, 1)
-albedo_texture = SubResource("NoiseTexture2D_lw3yy")
+albedo_texture = ExtResource("baked_equipment_grain")
 metallic = 0.13
 roughness = 0.68
 uv1_scale = Vector3(1.6, 1.6, 1.6)

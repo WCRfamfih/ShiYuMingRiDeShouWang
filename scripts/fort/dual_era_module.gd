@@ -25,5 +25,5 @@ func player_returned_to_start(_past: bool) -> void:
 	pass
 
 
-func action_at(marker: Marker3D, label: String, action: Callable) -> Dictionary:
-	return {"marker": marker, "label": label, "action": action}
+func action_at(marker: Marker3D, label: String, action: Callable, targets: Array[Node3D] = []) -> Dictionary:
+	return {"marker": marker, "label": label, "action": action, "targets": targets}

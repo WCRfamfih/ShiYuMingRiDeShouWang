@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "61d56acd-c6ea-4e0e-86fa-e45a1c09f57d",
+  "title": "【解谜关】第13关 · 旧检修图",
+  "notes": "《时间守望》第二幕\n第6–15关 · 截获失窃的军事图\n本关类型 · 单时间线·未来",
+  "scenes": [
+    {
+      "id": "14ee6b2b-7bde-54df-8b60-2017f89f52f4",
+      "title": "第13关 · 旧检修图",
+      "direction": "",
+      "location": "",
+      "music": "",
+      "cast": [],
+      "blueprint": {
+        "nodes": [
+          {
+            "id": "c93694b3-7f87-5322-a3a1-26e41171d3b0",
+            "type": "monologue",
+            "x": 0,
+            "y": 0,
+            "title": "账房外的路线图",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "账册上的门牌倒还在，可巷子早改了样。墙上有张旧图，看看那时候是怎么走的。"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "edges": []
+      }
+    }
+  ],
+  "level": "第13关"
+}

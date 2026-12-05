@@ -1,0 +1,41 @@
+npc.png
+size: 2048, 2048
+filter: Linear, Linear
+armor
+bounds: 970, 1376, 300, 317
+body_base
+bounds: 1736, 1376, 198, 295
+cap_white
+bounds: 2, 1702, 349, 223
+cloth_common
+bounds: 1501, 1376, 233, 297
+face_a
+bounds: 690, 1004, 294, 325
+face_a_眼部_半闭
+bounds: 986, 1004, 294, 325
+face_a_眼部_闭眼
+bounds: 1282, 1004, 294, 325
+face_b
+bounds: 1578, 1004, 289, 324
+face_b_眼部_半闭
+bounds: 2, 1376, 289, 324
+face_b_眼部_闭眼
+bounds: 293, 1376, 289, 324
+face_line
+bounds: 387, 1004, 301, 328
+hair_bob
+bounds: 2, 1004, 383, 370
+hair_brown
+bounds: 584, 1376, 384, 321
+helmet
+bounds: 1455, 2, 355, 411
+helmet_detail
+bounds: 353, 1702, 50, 22
+none
+bounds: 405, 1702, 1, 1
+reference_bg
+bounds: 2, 2, 1000, 1000
+reference_character
+bounds: 1004, 2, 449, 697
+robe_teal
+bounds: 1272, 1376, 227, 299

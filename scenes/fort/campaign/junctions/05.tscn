@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/route/granary_doors.tscn" id="route_granary_doors"]
+
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/watch_drum.tscn" id="route_watch_drum"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/route/drum_shelter.tscn" id="route_drum_shelter"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/junctions/lane_down21.tscn" id="lane"]
+
+[node name="棚下货栈" type="Node3D"]
+
+[node name="街巷" parent="." instance=ExtResource("lane")]
+position = Vector3(0, 0, 0)
+
+[node name="巡更院鼓棚" parent="." instance=ExtResource("route_drum_shelter")]
+position = Vector3(2.7, -1.047, -1.92)
+scale = Vector3(0.92, 0.92, 0.92)
+
+[node name="棚下更鼓" parent="." instance=ExtResource("route_watch_drum")]
+position = Vector3(2.7, -1.044, -1.66)
+scale = Vector3(0.73, 0.73, 0.73)
+
+[node name="西仓侧门" parent="." instance=ExtResource("route_granary_doors")]
+position = Vector3(4.3, -1.044, -3.41)
+rotation_degrees = Vector3(0, -18, 0)
+scale = Vector3(0.8, 0.8, 0.8)

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/eras/wall_trace_0.res" id="1_a805o"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/eras/wall_trace_1.res" id="2_1t7dw"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/eras/wall_trace_2.res" id="3_h7lku"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/eras/wall_trace_3.res" id="4_jibhg"]
+
+[node name="wall_trace" type="Node3D" unique_id=2061128115]
+
+[node name="Old granite bed" type="MeshInstance3D" parent="." unique_id=205400708]
+mesh = ExtResource("1_a805o")
+
+[node name="Lime render" type="MeshInstance3D" parent="." unique_id=973941990]
+mesh = ExtResource("2_1t7dw")
+
+[node name="Cordon" type="MeshInstance3D" parent="." unique_id=2053129215]
+mesh = ExtResource("3_h7lku")
+
+[node name="Creeping groundcover" type="MeshInstance3D" parent="." unique_id=2021893786]
+mesh = ExtResource("4_jibhg")

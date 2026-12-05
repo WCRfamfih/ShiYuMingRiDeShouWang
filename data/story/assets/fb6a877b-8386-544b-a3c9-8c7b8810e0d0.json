@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "fb6a877b-8386-544b-a3c9-8c7b8810e0d0",
+  "kind": "character",
+  "name": "周成",
+  "description": "过去的周成，使用手绘 NPC 通模组合而成，短棕发、靛蓝短打和长裤。",
+  "resource": "assets/character/story/runtime/zhou.tscn",
+  "preview": "assets/character/story/runtime/zhou_preview.png"
+}

@@ -10,7 +10,14 @@
 .story-notice.issue { color: var(--danger); }
 .story-work { display: grid; grid-template-columns: minmax(174px, 214px) minmax(0, 1fr) minmax(240px, 286px); grid-template-rows: minmax(440px, 1fr); gap: 10px; min-height: 460px; height: calc(100dvh - 128px); padding: 0 12px 12px; }
 .story-sequence, .story-properties { min-width: 0; overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 12px; }
+.story-blueprint { display: grid; min-width: 0; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+.story-blueprint:has(#effectPreview:not([hidden])) { grid-template-rows: minmax(0, 1fr) clamp(145px, 31%, 250px); gap: 8px; }
 #blueprintCanvas { min-width: 0; min-height: 0; }
+.story-effect-preview { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; }
+.story-effect-preview > header { display: flex; align-items: center; justify-content: space-between; padding: 7px 11px; border-bottom: 1px solid var(--border); }
+.story-effect-stage { display: grid; place-items: center; min-height: 0; padding: 10px; background: #101921; }
+.story-effect-stage .story-stage-speech { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; max-height: 100%; }
+#effectPreviewText { min-height: 0; overflow: auto; padding-block: 8px; overflow-wrap: anywhere; }
 #blueprintCanvas .bp-viewport { min-height: 0; }
 .story-section-title { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
 .story-section-title { margin-bottom: 9px; }
@@ -70,6 +77,8 @@
 .story-actor-row small { color: var(--amber); }
 .story-empty { display: grid; justify-items: start; gap: 12px; max-width: 650px; margin: 60px auto; padding: 27px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
 .story-asset-dialog { width: min(860px, calc(100% - 28px)); }
+#scriptLibrarySearch { width: 100%; margin-bottom: 10px; }
+.screenplay-row .screenplay-open { display: grid; flex: 1; justify-items: start; gap: 3px; min-width: 0; font-size: 14px; text-align: left; overflow-wrap: anywhere; white-space: normal; }
 .story-assets-work { display: grid; grid-template-columns: minmax(185px, 1fr) minmax(0, 1.8fr); align-items: start; gap: 18px; }
 .story-asset-browser { border-right: 1px solid var(--border); padding-right: 12px; }
 .story-asset-browser button { white-space: nowrap; }

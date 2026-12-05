@@ -851,12 +851,14 @@ tracks/31/keys = {
 [sub_resource type="AnimationLibrary" id="HistoryLibrary"]
 _data = { &"left_failure": SubResource("left"), &"right_failure": SubResource("right") }
 
-[node name="历史木楼梯" type="Node3D" node_paths=PackedStringArray("sockets", "observation", "focus", "braces", "walk_surface", "history_animation")]
+[node name="历史木楼梯" type="Node3D" node_paths=PackedStringArray("sockets", "observation", "focus", "braces", "walk_surface", "history_animation", "left_highlight", "right_highlight")]
 script = ExtResource("stair")
 sockets = [NodePath("LeftSocket"), NodePath("RightSocket")]
 observation = NodePath("Observation")
 focus = NodePath("Focus")
 braces = [NodePath("LeftBrace"), NodePath("RightBrace")]
+left_highlight = [NodePath("Parts/LeftStringer"), NodePath("Parts/LeftRail"), NodePath("LeftStone"), NodePath("LeftIronShoe"), NodePath("LeftBrace")]
+right_highlight = [NodePath("Parts/RightStringer"), NodePath("Parts/RightRail"), NodePath("RightStone"), NodePath("RightIronShoe"), NodePath("RightBrace")]
 walk_surface = NodePath("Ramp/Collision")
 history_animation = NodePath("History")
 

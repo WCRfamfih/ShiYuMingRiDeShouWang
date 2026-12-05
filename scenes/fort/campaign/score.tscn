@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fort/story_music.gd" id="score"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/主界面音乐.mp3" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/puzzle_music.tscn" id="puzzles"]
+
+[node name="CampaignScore" type="Node"]
+process_mode = 3
+script = ExtResource("score")
+
+[node name="Theme" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("theme")
+bus = &"Music"
+
+[node name="Story" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+
+[node name="PuzzleMusic" parent="." instance=ExtResource("puzzles")]

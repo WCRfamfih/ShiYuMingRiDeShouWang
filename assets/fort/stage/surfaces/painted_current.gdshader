@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode depth_draw_always;
 #include "res://assets/fort/stage/surfaces/shore_wave.gdshaderinc"
+#include "res://assets/fort/stage/surfaces/skiff_wave.gdshaderinc"
 
 // Red and blue store independent, tileable flow fields. Green stores distance
 // to the warped cell edges that form the open lace inside broken foam.
@@ -12,18 +13,33 @@ uniform vec4 channel : source_color = vec4(0.105, 0.30, 0.39, 1.0);
 uniform vec4 shoal : source_color = vec4(0.20, 0.61, 0.64, 1.0);
 uniform vec4 reflected_sky : source_color = vec4(0.39, 0.73, 0.76, 1.0);
 uniform vec4 wash : source_color = vec4(0.89, 0.96, 0.89, 1.0);
+uniform vec4 pigment_tint : source_color = vec4(1.0);
+// Horizon direction (XZ) and glint strength (Y), authored for low sunlight.
+uniform vec3 sun_glitter = vec3(0.0);
 uniform float flow_speed : hint_range(0.0, 2.0) = 0.80;
 
 // Metric coordinates relative to the water mesh. A negative last component
 // selects a rounded boulder instead of a rectangular quay.
 uniform int shore_count = 0;
 uniform vec4 shores[64];
+// Each box bounds up to eight static shore influences, including their wash.
+uniform int shore_group_count = 0;
+uniform vec4 shore_bounds[8];
 instance uniform vec2 mesh_span = vec2(1.0);
+// For continuous seabed meshes, the opaque depth buffer resolves the actual
+// shallows between rocks. Explicit contours still steer flow around structures.
+instance uniform float seabed_wash : hint_range(0.0, 1.0) = 0.0;
 instance uniform float perimeter_wash : hint_range(0.0, 1.0) = 1.0;
 instance uniform vec3 discharge = vec3(0.0); // impact centre (local XZ), lip half-width
 instance uniform vec4 float_a = vec4(0.0);
 instance uniform vec4 float_b = vec4(0.0);
 
+// On each independent water mesh, at most two moored hulls occupy its surface.
+uniform int boat_count = 0;
+uniform vec4 boat_frames[2]; // world XZ center, direction of the keel
+uniform vec2 boat_levels[2]; // world Y at rest, uniform hull scale
+varying flat vec3 boat_swell[2];
+varying float surface_world_y;
 varying vec2 local_metres;
 varying vec2 world_xz;
 varying flat vec2 half_span;
@@ -34,17 +50,18 @@ varying float box_height;
 // fades at screen edges; the blue pigment stays continuous outside the frame.
 vec4 reflected_scene(vec3 start, vec3 direction, mat4 projection, mat4 inverse_projection) {
 	vec2 uv = vec2(0.0);
+	vec4 clip_start = projection * vec4(start, 1.0);
+	vec4 clip_direction = projection * vec4(direction, 0.0);
 	float travel = .18;
 	float step_length = .20;
 	float previous = 0.0;
 	for (int i=0; i<22; i++) {
-		vec3 sample_point = start + direction*travel;
-		vec4 projected = projection * vec4(sample_point,1.0);
+		vec4 projected = clip_start + clip_direction * travel;
 		uv = projected.xy/projected.w*.5 + .5;
 		if (min(uv.x,uv.y)<.002 || max(uv.x,uv.y)>.998) { break; }
 		float depth = textureLod(scene_depth,uv,0.0).r;
-		vec4 hit = inverse_projection*vec4(uv*2.0-1.0,depth,1.0);
-		float gap = hit.z/hit.w - sample_point.z;
+		vec2 hit_zw = inverse_projection[2].zw * depth + inverse_projection[3].zw;
+		float gap = hit_zw.x / hit_zw.y - (start.z + direction.z * travel);
 		if (gap >= 0.0 && previous < .1 && gap < step_length*1.8+.13) {
 			float edge = min(min(uv.x,uv.y),min(1.0-uv.x,1.0-uv.y));
 			return vec4(textureLod(scene_color,uv,1.1).rgb, smoothstep(.008,.065,edge));
@@ -84,11 +101,35 @@ void vertex() {
 	world_xz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 	float amplitude = min(0.049, half_span.y*.013);
 	VERTEX.y += shore_wave(world_xz,amplitude,TIME) / max(length(MODEL_MATRIX[1].xyz),.001);
+	surface_world_y = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
+	for (int i = 0; i < boat_count; i++) {
+		boat_swell[i] = skiff_swell(boat_frames[i].xy, boat_frames[i].zw, boat_levels[i].y, amplitude, TIME);
+	}
 	box_height = VERTEX.y * length(MODEL_MATRIX[1].xyz);
 	top_face = max(0.0, NORMAL.y);
 }
 
+// Match the clinker planking, rising stems and keel of both skiff models.
+bool inside_boat(vec2 point, float water_y, vec4 frame, vec2 level, vec3 swell) {
+	vec2 delta = point - frame.xy;
+	if (dot(delta, delta) > 7.5 * level.y * level.y) { return false; }
+	vec3 relative = vec3(dot(delta, frame.zw), water_y - level.x - swell.z,
+		dot(delta, vec2(-frame.w, frame.z)));
+	vec3 hull = transpose(skiff_attitude(swell)) * relative / level.y;
+	float length_fraction = abs(hull.x) / 2.56;
+	if (length_fraction >= 1.0) { return false; }
+	float y = hull.y - 0.40 * length_fraction * length_fraction * length_fraction;
+	if (y <= -0.20 || y >= 0.40) { return false; }
+	float beam = 0.055 + 0.61 * pow(1.0 - pow(length_fraction, 2.1), 0.75);
+	float width = y < -0.15 ? 0.255 * (y + 0.20) / 0.05 :
+		(y < 0.01 ? mix(0.255, 0.40, (y + 0.15) / 0.16) : 0.40 + 0.60 * (y - 0.01) / 0.39);
+	return abs(hull.z) < beam * width;
+}
+
 void fragment() {
+	for (int i = 0; i < boat_count; i++) {
+		if (inside_boat(world_xz, surface_world_y, boat_frames[i], boat_levels[i], boat_swell[i])) { discard; }
+	}
 	float t = TIME * flow_speed;
 	vec2 p = world_xz;
 	vec2 advected = p - vec2(t * 0.72, t * 0.12);
@@ -98,9 +139,20 @@ void fragment() {
 	vec2 edge_dist = half_span - abs(local_metres);
 	float shore = mix(1000.0, min(edge_dist.x, edge_dist.y), perimeter_wash);
 	vec4 nearest = vec4(0.);
-	for (int i=0; i<shore_count; i++) {
-		float d = contour_distance(local_metres,shores[i]);
-		if (d < shore) { shore = d; nearest = shores[i]; }
+	// Beyond 1.55 m the shore no longer changes paint, foam or opacity.
+	// Keep the exact nearest contour in the open-sea seabed treatment as its
+	// direction also drives the wash over submerged headlands.
+	for (int first = 0; first < shore_count; first += 8) {
+		if (shore_group_count > 0 && seabed_wash == 0.0) {
+			vec4 bounds = shore_bounds[first / 8];
+			if (any(lessThan(local_metres, bounds.xy)) || any(greaterThan(local_metres, bounds.zw))) {
+				continue;
+			}
+		}
+		for (int i = first; i < min(first + 8, shore_count); i++) {
+			float d = contour_distance(local_metres, shores[i]);
+			if (d < shore) { shore = d; nearest = shores[i]; }
+		}
 	}
 	if (float_a.z > 0.) {
 		float d = contour_distance(local_metres,float_a);
@@ -121,6 +173,15 @@ void fragment() {
 	}
 	shore = max(shore, 0.0);
 
+	float bottom_depth = textureLod(scene_depth,SCREEN_UV,0.0).r;
+	vec4 bottom = INV_PROJECTION_MATRIX * vec4(SCREEN_UV*2.-1.,bottom_depth,1.);
+	float water_path = max(0.,VERTEX.z-bottom.z/bottom.w);
+	// In the coastal set only, waves also break where the submerged hillside rises
+	// into the displaced surface. Skip the empty far plane.
+	if (seabed_wash > 0.0 && bottom_depth > 0.00001) {
+		float water_column = water_path * abs((INV_VIEW_MATRIX * vec4(VIEW, 0.0)).y);
+		shore = min(shore, water_column * 2.8 / seabed_wash);
+	}
 	float shallows = 1.0 - smoothstep(0.06, 1.55, shore);
 	vec2 paint_uv = p*vec2(.146,.157) - vec2(t*.048,t*.009) + .083*bend;
 	vec2 brush_flow = vec2(.23,.046) + .35*bend;
@@ -132,7 +193,13 @@ void fragment() {
 	vec3 brush = flowing_paint(paint_uv,brush_flow,t*.22 + .29*sweep.y);
 	float pigment_value = dot(brush,vec3(.21,.62,.17));
 	float open_light = smoothstep(.021,.29,pigment_value);
-	vec3 water = brush * mix(vec3(.86,1.04,1.08),vec3(1.02,1.06,.98),open_light);
+	vec3 water = pigment_tint.rgb * brush * mix(vec3(.86,1.04,1.08),vec3(1.02,1.06,.98),open_light);
+	// Three moving washes retain some of the painted source within each band.
+	float body = smoothstep(0.048, 0.077, pigment_value);
+	float reflected_band = smoothstep(0.155, 0.205, pigment_value);
+	vec3 washes = mix(channel.rgb * 0.68, shoal.rgb * 0.60, body);
+	washes = mix(washes, reflected_sky.rgb * 0.88, reflected_band);
+	water = mix(water, pigment_tint.rgb * washes, 0.48);
 	water = mix(water,shoal.rgb*.45,shallows*(.15+.18*sweep.x)*(1.-open_light));
 
 	float wave = sin(current.y*4.5 + sweep.x*6.2 + current.x*.67);
@@ -168,8 +235,26 @@ void fragment() {
 		water = mix(water,shoal.rgb*.62,drift_tail*(.24+.38*air));
 		foam = max(foam, fleeces*(.43*drift_tail+.55*air) + .27*air*air);
 	}
+	// Break the wash into a translucent base, a calligraphic crest and
+	// ivory flecks. Keep the original moving pigment and the bank contact.
 	foam = clamp(foam,0.,1.);
+	float crest = smoothstep(0.32, 0.43, foam);
+	float fleck = smoothstep(0.58, 0.70, foam);
+	foam = foam * 0.38 + crest * 0.38 + fleck * 0.24;
 	water = mix(water,mix(reflected_sky.rgb*.84,wash.rgb*.72,foam),foam);
+	if (sun_glitter.y > 0.0) {
+		vec2 horizon = normalize(sun_glitter.xz);
+		vec2 reflected_xz = (mat3(INV_VIEW_MATRIX) * ray).xz;
+		float alignment = dot(horizon, normalize(reflected_xz));
+		float path = smoothstep(.974, .999, alignment);
+		vec2 crosswind = vec2(-horizon.y, horizon.x);
+		vec2 facets = vec2(dot(p,crosswind)*.31, dot(p,horizon)*1.34);
+		float slope = texture(patterns,facets + bend*.38 + vec2(-.028,.047)*t).r;
+		float strokes = smoothstep(.46,.58,slope) * (1.0-smoothstep(.61,.72,slope))
+			* smoothstep(.47,.72,shear+.14*wave);
+		water += sun_glitter.y * path * (.047 + .95*strokes) * vec3(1.0,.52,.19)
+			* (1.0 - reflected.a*.65) * (1.0 - foam);
+	}
 	vec3 side = mix(channel.rgb*.60, shoal.rgb*.72, smoothstep(-1.1,.8,box_height));
 	ALBEDO = mix(side, water, top_face);
 	NORMAL_MAP = vec3(.5+.037*(sweep.x-.5), .5+.04*wave, 1.0);
@@ -177,9 +262,6 @@ void fragment() {
 	SPECULAR = .17;
 	// Under a shallow edge the actual submerged silt or stone remains visible.
 	// Use scene depth so this follows the mesh silhouette, including its small notches.
-	float bottom_depth = textureLod(scene_depth,SCREEN_UV,0.0).r;
-	vec4 bottom = INV_PROJECTION_MATRIX * vec4(SCREEN_UV*2.-1.,bottom_depth,1.);
-	float water_path = max(0.,VERTEX.z-bottom.z/bottom.w);
 	float near_bank = 1.-smoothstep(.12,.50,shore);
 	float translucent_edge = near_bank*(1.-smoothstep(.018,.21+.065*shear,water_path));
 	ALPHA = 1.-top_face*translucent_edge*(.74-.39*foam);

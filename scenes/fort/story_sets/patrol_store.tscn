@@ -1,0 +1,337 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/granite_wall.tscn" id="route_granite_wall"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/route/gong_bay.tscn" id="route_gong_bay"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/route/granary_doors.tscn" id="route_granary_doors"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/route/drum_shelter.tscn" id="route_drum_shelter"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/places/eras/watch_stores.tscn" id="era_watch_stores"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/places/folio_shop.tscn" id="place_folio_shop"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/survey_board.tscn" id="place_survey_board"]
+[ext_resource type="PackedScene" path="res://scenes/fort/places/writing_set.tscn" id="place_writing_set"]
+
+[ext_resource type="PackedScene" path="res://assets/fort/brush/crates.tscn" id="crates"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/sedges.tscn" id="reeds"]
+[ext_resource type="PackedScene" path="res://scenes/fort/campaign/backgrounds/camphor.tscn" id="tree"]
+[ext_resource type="Material" path="res://scenes/fort/story_sets/oiled_wood.tres" id="wood"]
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.tres" id="paver_mat"]
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.gd" id="paver_script"]
+[ext_resource type="PackedScene" path="res://scenes/fort/story_actor.tscn" id="Actor"]
+[ext_resource type="PackedScene" path="res://assets/character/story/runtime/npc.tscn" id="chen"]
+[ext_resource type="Material" path="res://assets/fort/stage/surfaces/granite.tres" id="R0"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/parapet.tscn" id="R1"]
+
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/past_house.tscn" id="R2"]
+
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/watch_drum.tscn" id="R3"]
+
+[ext_resource type="PackedScene" path="res://scenes/fort/story_sets/route/hung_gong.tscn" id="R4"]
+
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/beacon_mechanism.tscn" id="R5"]
+
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/west_granary_map.tscn" id="R6"]
+
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/fort_thrower_setpiece.tscn" id="R7"]
+
+[ext_resource type="PackedScene" path="res://assets/fort/stage/props/red_lantern.tscn" id="R8"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/paint_values.tres" id="paint_values"]
+[ext_resource type="PackedScene" path="res://assets/materials/world_contours.tscn" id="contours"]
+
+[sub_resource type="StandardMaterial3D" id="M0"]
+albedo_color = Color(0.24, 0.18, 0.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="M1"]
+albedo_color = Color(0.15, 0.18, 0.19, 1)
+
+[sub_resource type="StandardMaterial3D" id="M2"]
+albedo_color = Color(0.6, 0.58, 0.49, 1)
+
+[sub_resource type="StandardMaterial3D" id="M3"]
+albedo_color = Color(0.16, 0.3, 0.37, 1)
+
+[sub_resource type="StandardMaterial3D" id="M4"]
+albedo_color = Color(1, 0.62, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.62, 0.25, 1)
+emission_energy_multiplier = 4
+
+[sub_resource type="StandardMaterial3D" id="M5"]
+albedo_color = Color(0.24, 0.32, 0.33, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.018, 0.033, 0.095, 1)
+sky_horizon_color = Color(0.14, 0.21, 0.28, 1)
+ground_horizon_color = Color(0.12, 0.18, 0.22, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+adjustment_enabled = true
+adjustment_saturation = 1.10
+adjustment_color_correction = ExtResource("paint_values")
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.53, 0.68, 0.81, 1)
+ambient_light_energy = 0.55
+reflected_light_source = 2
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 0.58
+ssao_intensity = 1.38
+fog_enabled = true
+fog_mode = 1
+fog_depth_begin = 26.0
+fog_depth_end = 93.0
+fog_density = 0.006
+fog_light_color = Color(0.17, 0.24, 0.33, 1)
+fog_sky_affect = 0.12
+
+[sub_resource type="BoxMesh" id="Mesh0"]
+size = Vector3(22, 0.3, 16)
+material = ExtResource("R0")
+
+[sub_resource type="BoxMesh" id="Mesh1"]
+size = Vector3(3.32, 0.13, 1.05)
+material = ExtResource("wood")
+
+[sub_resource type="BoxMesh" id="Mesh2"]
+size = Vector3(0.13, 0.78, 0.13)
+material = ExtResource("wood")
+
+[sub_resource type="PrimitiveMesh" id="YardPavingMesh"]
+script = ExtResource("paver_script")
+material = ExtResource("paver_mat")
+footprint = Vector2(22, 16)
+pattern_seed = 56
+
+[node name="PatrolStore" type="Node3D"]
+
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.82, -0.58, -0.1)
+light_color = Color(0.63, 0.77, 0.94, 1)
+light_energy = 0.72
+shadow_enabled = true
+shadow_bias = 0.075
+shadow_normal_bias = 0.52
+directional_shadow_mode = 0
+directional_shadow_max_distance = 44.0
+
+[node name="Yard" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.173, 0)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Mesh0")
+
+[node name="CourtSide0" parent="." instance=ExtResource("R1")]
+position = Vector3(-5.92, -1.55, -1.5)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="CourtSide1" parent="." instance=ExtResource("R1")]
+position = Vector3(-5.92, -1.55, 2.5)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="BackWall0" parent="." instance=ExtResource("R1")]
+position = Vector3(-4, -1.5, -3.45)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+
+[node name="BackWall1" parent="." instance=ExtResource("R1")]
+position = Vector3(-1.56, -1.5, -3.45)
+scale = Vector3(0.22, 1, 1)
+rotation = Vector3(0, 0, 0)
+
+[node name="BackWall2" parent="." instance=ExtResource("R1")]
+position = Vector3(4, -1.5, -3.45)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+
+[node name="RearHouse0" parent="." instance=ExtResource("R2")]
+position = Vector3(-4.2, -0.2, -6)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+
+[node name="RearHouse1" parent="." instance=ExtResource("R2")]
+position = Vector3(0, -0.2, -6)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+
+[node name="RearHouse2" parent="." instance=ExtResource("R2")]
+position = Vector3(4.2, -0.2, -6)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+
+[node name="WatchDrum" parent="." instance=ExtResource("R3")]
+position = Vector3(-2.9, 0, -1.29)
+scale = Vector3(0.75, 0.75, 0.75)
+rotation = Vector3(0, 0, 0)
+
+[node name="Gong" parent="." instance=ExtResource("R4")]
+position = Vector3(2.48, 0.364, -0.19)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+
+[node name="Worktop" type="MeshInstance3D" parent="."]
+position = Vector3(0.15, 0.82, -0.73)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Mesh1")
+
+[node name="LegLB" type="MeshInstance3D" parent="."]
+position = Vector3(-1.28, 0.39, -1.1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Mesh2")
+
+[node name="LegLF" type="MeshInstance3D" parent="."]
+position = Vector3(-1.28, 0.39, -0.36)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Mesh2")
+
+[node name="LegRB" type="MeshInstance3D" parent="."]
+position = Vector3(1.56, 0.39, -1.1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Mesh2")
+
+[node name="LegRF" type="MeshInstance3D" parent="."]
+position = Vector3(1.56, 0.39, -0.36)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Mesh2")
+
+[node name="Beacon" parent="." instance=ExtResource("R5")]
+position = Vector3(-0.7, 0.888, -0.72)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+
+[node name="Map" parent="." instance=ExtResource("R6")]
+position = Vector3(0.96, 0.888, -0.65)
+scale = Vector3(1.22, 1, 1.22)
+rotation = Vector3(0, 0, 0)
+
+[node name="Thrower" parent="." instance=ExtResource("R7")]
+position = Vector3(3.77, 0, -1.87)
+scale = Vector3(0.8, 0.8, 0.8)
+rotation = Vector3(0, 0, 0)
+
+[node name="Lantern" parent="." instance=ExtResource("R8")]
+position = Vector3(-1.8, 2.18, -2.99)
+scale = Vector3(0.6, 0.6, 0.6)
+rotation = Vector3(0, 0, 0)
+
+[node name="LanternGlow" type="OmniLight3D" parent="."]
+position = Vector3(-1.8, 1.9, -2.1)
+light_color = Color(1, 0.65, 0.36, 1)
+light_energy = 2.45
+omni_range = 7
+
+[node name="Fill" type="OmniLight3D" parent="."]
+position = Vector3(2, 2, 1.8)
+light_color = Color(1, 0.77, 0.5, 1)
+light_energy = 0.95
+omni_range = 5
+
+[node name="Chen" parent="." instance=ExtResource("Actor")]
+position = Vector3(1.5, 0, 0.51)
+rotation = Vector3(0, 0.65, 0)
+skeleton_scene = ExtResource("chen")
+speaker_name = "陈里长"
+enter_on_speech = true
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(15, 15.25, 13.9)
+rotation = Vector3(-0.6154797, 0.7853982, 0)
+projection = 1
+size = 8.5
+far = 240.0
+current = true
+
+[node name="Framing" type="Node3D" parent="."]
+
+[node name="Wide" type="Marker3D" parent="Framing"]
+position = Vector3(0, 0.25, -1.1)
+metadata/view_size = 8.5
+
+[node name="Clues" type="Marker3D" parent="Framing"]
+position = Vector3(-1.7, 0.72, -1)
+metadata/view_size = 4.7
+
+[node name="Map" type="Marker3D" parent="Framing"]
+position = Vector3(0.94, 0.98, -0.65)
+metadata/view_size = 2.10
+
+[node name="Gong" type="Marker3D" parent="Framing"]
+position = Vector3(2.48, 0.85, 0.12)
+metadata/view_size = 3.3
+
+[node name="Thrower" type="Marker3D" parent="Framing"]
+position = Vector3(3.77, 0.61, -1.87)
+metadata/view_size = 3.6
+
+[node name="库院铺石" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.013, 0)
+mesh = SubResource("YardPavingMesh")
+
+[node name="库院老樟" parent="." instance=ExtResource("tree")]
+position = Vector3(-5.4, 0, -2.1)
+rotation_degrees = Vector3(0, 141, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="后街樟树" parent="." instance=ExtResource("tree")]
+position = Vector3(4.3, 0, -4.9)
+rotation_degrees = Vector3(0, 73, 0)
+scale = Vector3(1.13, 1.2, 1.13)
+
+[node name="库房木箱" parent="." instance=ExtResource("crates")]
+position = Vector3(-4.3, 0, 1.1)
+rotation_degrees = Vector3(0, -7, 0)
+scale = Vector3(0.82, 0.82, 0.82)
+
+[node name="WorldContours" parent="Environment" instance=ExtResource("contours")]
+
+[node name="巡更舆图" parent="." instance=ExtResource("place_survey_board")]
+position = Vector3(-4.0, 0, -1.04)
+rotation_degrees = Vector3(0, 75, 0)
+scale = Vector3(0.94, 0.94, 0.94)
+
+[node name="收存簿架" parent="." instance=ExtResource("place_folio_shop")]
+position = Vector3(2.38, 0, -2.48)
+scale = Vector3(0.64, 0.64, 0.64)
+
+[node name="桌前笔洗" parent="." instance=ExtResource("place_writing_set")]
+position = Vector3(0.54, 0.89, -0.28)
+rotation_degrees = Vector3(0, -15, 0)
+scale = Vector3(1.06, 1.06, 1.06)
+
+[node name="待领物资" parent="." instance=ExtResource("era_watch_stores")]
+position = Vector3(-2.27, 0, -2.25)
+rotation_degrees = Vector3(0, 2, 0)
+scale = Vector3(0.79, 0.79, 0.79)
+
+[node name="覆瓦更鼓棚" parent="." instance=ExtResource("route_drum_shelter")]
+position = Vector3(-2.98, 0, -1.6)
+scale = Vector3(0.88, 0.88, 0.88)
+
+[node name="西仓夹壁双扇" parent="." instance=ExtResource("route_granary_doors")]
+position = Vector3(0.2, 0, -2.88)
+scale = Vector3(0.86, 0.86, 0.86)
+
+[node name="传锣架后梁" parent="." instance=ExtResource("route_gong_bay")]
+position = Vector3(2.48, 0, -0.19)
+
+[node name="西仓右墙垛" parent="." instance=ExtResource("route_granite_wall")]
+position = Vector3(1.52, -1.5, -3.45)
+scale = Vector3(0.26, 1, 1)
+
+[node name="WestStore" type="Marker3D" parent="Framing"]
+position = Vector3(0.48, 0.88, -1.22)
+metadata/view_size = 4.85

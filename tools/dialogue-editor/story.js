@@ -9,10 +9,18 @@
   const mediaUrl = path => "/api/story/media?" + new URLSearchParams({ path });
   const snapshot = value => JSON.stringify(value);
   const byName = (items, key) => [...items].sort((a, b) => order.compare(a[key], b[key]));
+  const levelOrder = new Map(model.levels.map((level, index) => [level, index]));
+  const screenplayOrder = items => [...items].sort((a, b) =>
+    (levelOrder.get(a.level) ?? Infinity) - (levelOrder.get(b.level) ?? Infinity) || order.compare(a.title, b.title));
   const freshId = () => crypto.randomUUID();
   const dialogueUrl = path => "/api/dialogues/file?" + new URLSearchParams({ path });
 
-  let catalogue = { screenplays: [], assets: [], issues: [] };
+  let catalogue = { screenplays: [], screenplayTrash: [], assets: [], issues: [] };
+  let directScreenplayManagement = true;
+  let bindingCatalogue;
+  let showScriptTrash = false;
+  let scriptLibraryBusy = false;
+  let managedScript;
   let dialogues = [];
   let chapters = [];
   let managedDialogue;
@@ -37,13 +45,15 @@
   let assetBusy = false;
   let gitState = { available: false };
   let gitBusy = false;
+  let online = false;
+  let refreshing = false;
 
   async function request(url, option) {
     let response;
     try {
       response = await fetch(url, { ...option, cache: "no-store" });
     } catch {
-      throw new Error("请从本地编辑器服务打开剧本编排。");
+      throw new Error("暂时连不上剧本工作区，请稍后重试。");
     }
     if (!response.headers.get("content-type")?.includes("application/json")) {
       throw new Error("本地服务需要更新，请重启对白编辑器。");
@@ -91,31 +101,181 @@
   const currentNode = () => currentGraph()?.nodes.find(node => node.id === selectedNode);
   const findAsset = id => catalogue.assets.find(asset => asset.id === id);
   const assetsByKind = kind => byName(catalogue.assets.filter(asset => asset.kind === kind), "name");
-  const assetStatus = asset => !asset.resource ? "拟定" : asset.available ? "已入库" : "资源缺失";
+  const artPending = asset => asset.description.startsWith("待人工绘制");
+  const assetStatus = asset => !asset.resource ? "拟定" : !asset.available ? "资源缺失" : artPending(asset) ? "待人工绘制" : "已入库";
 
   function updateHeader() {
     const changed = dirty();
-    $("storyFileStatus").textContent = !doc ? "" : saving ? "正在保存…" : changed ? saveError ? "保存未完成" : "等待自动保存…" : "已保存到项目";
+    $("storyFileStatus").textContent = !doc ? "" : !legacy && !doc.level ? "待指定所属关卡" : saving ? "正在保存…" : changed ? saveError ? "保存未完成" : "等待自动保存…" : online ? "已同步到服务器" : "已保存到项目";
     $("storyFileStatus").classList.toggle("dirty", changed);
     $("scriptSave").hidden = !saveError;
     $("scriptSave").disabled = busy || Boolean(saving) || !changed;
     $("rehearsalOpen").disabled = busy || !doc?.scenes.length;
     $("sceneRehearse").disabled = busy || !currentScene();
     $("scriptPicker").disabled = busy || (!legacy && !catalogue.screenplays.length);
-    $("scriptNew").disabled = $("emptyNew").disabled = $("dialogueLibraryOpen").disabled = busy;
+    $("scriptNew").disabled = $("emptyNew").disabled = $("dialogueLibraryOpen").disabled = $("scriptLibraryOpen").disabled = busy;
     $("storyWork").inert = busy;
   }
 
+  function screenplaySummary({ document, revision }) {
+    return { id: document.id, title: document.title, level: document.level, sceneCount: document.scenes.length, revision,
+      ...(document.trashedAt ? { trashedAt: document.trashedAt } : {}) };
+  }
+
+  async function screenplayLists(data) {
+    directScreenplayManagement = Array.isArray(data.screenplayTrash);
+    const stories = items => items.filter(item => item.id !== model.bindingCatalogueId);
+    const active = stories(data.screenplays);
+    if (directScreenplayManagement) {
+      return { screenplays: active, screenplayTrash: stories(data.screenplayTrash) };
+    }
+
+    const summaries = await Promise.all(active.map(async script => {
+      try {
+        return screenplaySummary(await request(urlFor("screenplays", script.id)));
+      } catch (error) {
+        if (error.status === 404) return null;
+        throw error;
+      }
+    }));
+    const screenplays = [];
+    const screenplayTrash = [];
+    for (const script of summaries) {
+      if (script) (script.trashedAt ? screenplayTrash : screenplays).push(script);
+    }
+    return { screenplays, screenplayTrash };
+  }
+
+  async function manageScreenplay(action, id, expected, title, level) {
+    const url = urlFor("screenplays", id);
+    if (directScreenplayManagement) {
+      return request(urlFor("screenplays/manage", id), json({ action, title, level }, "POST", expected));
+    }
+
+    const { document, revision } = await request(url);
+    if (revision !== expected || Boolean(document.trashedAt) !== (action === "restore")) {
+      throw new Error("剧本已变化，请重新打开剧本管理。");
+    }
+    if (action === "rename" || action === "copy") document.title = title.trim();
+    if (action === "trash") document.trashedAt = new Date().toISOString();
+    if (action === "restore") delete document.trashedAt;
+    const copy = action === "copy";
+    if (copy) {
+      document.id = freshId();
+      document.level = level;
+    }
+
+    const error = model.storyError(document, document.id, copy);
+    if (error) throw new Error(error);
+    const result = await request(urlFor("screenplays", document.id), json(document, "PUT", copy ? null : expected));
+    return screenplaySummary(result);
+  }
+
+  const bindingUrl = () => urlFor("screenplays", model.bindingCatalogueId);
+
+  async function readBindingCatalogue() {
+    const record = await request(bindingUrl());
+    const error = model.storyError(record.document, model.bindingCatalogueId);
+    if (error) throw new Error(error);
+    return record;
+  }
+
+  const scriptLevel = () => legacy ? "" : doc?.level ?? "";
+  const assignmentOf = (registry, id) => registry.assignments[id] ?? id;
+
+  function bindingOptions(node) {
+    const registry = bindingCatalogue?.document;
+    const reference = blueprint.nodeBinding(doc.id, node.id);
+    const targets = Object.entries(registry?.targets ?? {})
+      .filter(([, target]) => target.type === node.type && target.group === scriptLevel())
+      .map(([id, target]) => {
+        const assigned = assignmentOf(registry, id);
+        return { ...target, id, assigned, selected: assigned === reference };
+      });
+    return targets.sort((a, b) => order.compare(a.label, b.label));
+  }
+
+  async function setNodeBinding(node, option, enabled) {
+    const script = doc;
+    const level = scriptLevel();
+    const reference = blueprint.nodeBinding(script.id, node.id);
+    if (!level) throw new Error("请指定剧本所属关卡。");
+    if (!await flush()) throw new Error(saveError || "请先保存这份剧本。");
+    bindingCatalogue = await readBindingCatalogue();
+    const document = structuredClone(bindingCatalogue.document);
+    const expected = bindingCatalogue.revision;
+    const target = document.targets[option.id];
+    if (doc !== script || scriptLevel() !== level || target?.group !== level || target.type !== node.type) {
+      throw new Error("该触发点不属于当前剧本的关卡。");
+    }
+    const assigned = assignmentOf(document, option.id);
+    if (assigned !== option.assigned || (!enabled && assigned !== reference)) {
+      throw new Error("此触发点的绑定已被修改，请重新选择。");
+    }
+    if (enabled && reference === option.id) delete document.assignments[option.id];
+    else document.assignments[option.id] = enabled ? reference : "";
+    try {
+      bindingCatalogue = await request(bindingUrl(), json(document, "PUT", expected));
+    } catch (error) {
+      bindingCatalogue = await readBindingCatalogue().catch(() => null);
+      throw error;
+    }
+  }
+
   async function loadCatalogue() {
-    const [data, files] = await Promise.all([request("/api/story"), request("/api/dialogues")]);
-    catalogue = data;
+    const [data, files, registry] = await Promise.all([request("/api/story"), request("/api/dialogues"),
+      readBindingCatalogue().catch(() => null)]);
+    bindingCatalogue = registry;
+    catalogue = { ...data, ...await screenplayLists(data) };
     dialogues = byName(files.dialogues, "title");
     chapters = [...files.chapters].sort(order.compare);
     if (data.issues.length) notice(data.issues.slice(0, 3).join("\n"), true);
   }
 
+  function canRefresh() {
+    return !document.hidden && !document.querySelector("dialog[open]") && !busy && !saving && !dragFrom &&
+      !legacy && !dirty() && !document.activeElement?.matches("input, textarea, select, [contenteditable=true]");
+  }
+
+  async function refreshOnlineScript() {
+    if (refreshing || !canRefresh()) return;
+    refreshing = true;
+    const opened = doc;
+    try {
+      const update = await request("/api/story");
+      if (doc !== opened || !canRefresh()) return;
+      const previousAssets = snapshot(catalogue.assets);
+      const lists = await screenplayLists(update);
+      if (doc !== opened || !canRefresh()) return;
+      const latest = lists.screenplays.find(item => item.id === opened?.id);
+      catalogue = { ...update, ...lists };
+      renderScriptPicker();
+      if (!latest) {
+        if (opened) await openScript("");
+        return;
+      }
+      if (latest.revision !== revision) {
+        const result = await request(urlFor("screenplays", latest.id));
+        if (doc !== opened || !canRefresh()) return;
+        doc = result.document;
+        revision = result.revision;
+        saved = snapshot(doc);
+        if (!currentScene()) selected = doc.scenes[0]?.id ?? "";
+        if (!currentNode()) selectedNode = "";
+        await upgradeLegacyScenes();
+        renderScript();
+      } else if (snapshot(update.assets) !== previousAssets) {
+        renderScene();
+      }
+    } catch {
+      // Retain the current view during transient network failures.
+    } finally {
+      refreshing = false;
+    }
+  }
+
   function renderScriptPicker() {
-    const scripts = byName(catalogue.screenplays, "title");
+    const scripts = screenplayOrder(catalogue.screenplays);
     $("scriptPicker").replaceChildren(new Option("选择剧本", ""),
       ...scripts.map(script => new Option(script.title + " · " + script.sceneCount + " 场", script.id)));
     if (legacy) $("scriptPicker").append(new Option("项目对白 · " + doc.title, "legacy"));
@@ -136,7 +296,7 @@
     saved = doc ? snapshot(doc) : "";
     saveError = selectedNode = "";
     selected = doc?.scenes.some(scene => scene.id === previous) ? previous : doc?.scenes[0]?.id ?? "";
-    propertyTab = selected ? "scene" : "script";
+    propertyTab = selected && doc.level ? "scene" : "script";
     const location = new URL(window.location.href);
     location.searchParams.delete("dialogue");
     if (doc) location.searchParams.set("script", doc.id);
@@ -209,6 +369,9 @@
       $("sceneRemove").hidden = Boolean(legacy);
       $("legacyProperties").hidden = !legacy;
       $("legacyProperties").textContent = legacy?.path ?? "";
+      $("scriptLevelField").hidden = Boolean(legacy);
+      $("scriptLevel").value = scriptLevel();
+      showScriptLevelStatus(scriptLevel() ? "" : "请指定所属关卡后保存。");
       renderSequence();
       renderScene();
     }
@@ -308,6 +471,17 @@
     updateHeader();
   }
 
+  function showScriptLevelStatus(message) {
+    $("scriptLevelStatus").hidden = !message;
+    $("scriptLevelStatus").textContent = message;
+  }
+
+  function openScriptSettings() {
+    propertyTab = "script";
+    renderProperties();
+    $("scriptLevel").focus();
+  }
+
   function renderProperties() {
     for (const mode of ["script", "scene", "node"]) {
       const control = $(mode + "Properties");
@@ -315,7 +489,7 @@
       control.setAttribute("aria-pressed", String(mode === propertyTab));
       $(mode + "PropertiesPanel").hidden = mode !== propertyTab;
     }
-    if (propertyTab === "node") properties.show(currentNode());
+    properties.show(propertyTab === "node" ? currentNode() : null);
   }
 
   function speakerLabel(node) {
@@ -343,7 +517,7 @@
   function assetOptions(control, kind, blank, value = "", omitted = []) {
     control.replaceChildren(new Option(blank, ""));
     const options = assetsByKind(kind).filter(item => !omitted.includes(item.id));
-    for (const status of ["已入库", "拟定", "资源缺失"]) {
+    for (const status of ["已入库", "待人工绘制", "拟定", "资源缺失"]) {
       const items = options.filter(asset => assetStatus(asset) === status);
       if (!items.length) continue;
       const group = document.createElement("optgroup");
@@ -366,22 +540,27 @@
       const caption = el("label", "", kind === "character" ? "出场人物" : label);
       caption.htmlFor = select.id;
       const draft = button("拟定", () => openAssets(kind, { scene: scene.id, kind }), "mini", "拟定" + label);
-      if (kind === "character") {
-        for (const id of scene.cast) {
-          const actor = findAsset(id);
+      if (kind === "character" || kind === "prop") {
+        const key = kind === "character" ? "cast" : "props";
+        const refs = scene[key] ?? [];
+        for (const id of refs) {
+          const asset = findAsset(id);
           const item = el("div", "story-actor-row");
-          const name = el("span", "", actor?.name ?? "条目缺失");
-          if (actor) name.append(el("small", "", " · " + assetStatus(actor)));
+          const name = el("span", "", asset?.name ?? "条目缺失");
+          if (asset) {
+            name.append(el("small", "", " · " + assetStatus(asset)));
+            if (kind === "prop" && asset.resource) name.title = asset.resource;
+          }
           item.append(name, button("移出", () => {
-            scene.cast = scene.cast.filter(ref => ref !== id);
+            scene[key] = refs.filter(ref => ref !== id);
             changedScene(scene);
-          }, "quiet mini", "移出 " + (actor?.name ?? "人物")));
+          }, "quiet mini", "移出 " + (asset?.name ?? label)));
           box.append(item);
         }
-        assetOptions(select, kind, "添加出场人物", "", scene.cast);
+        assetOptions(select, kind, kind === "character" ? "添加出场人物" : "添加道具", "", refs);
         select.addEventListener("change", () => {
           if (!select.value) return;
-          scene.cast.push(select.value);
+          scene[key] = [...refs, select.value];
           changedScene(scene);
         });
       } else {
@@ -413,7 +592,7 @@
 
   function queueSave() {
     clearTimeout(saveTimer);
-    if (dirty() && !saving) saveTimer = setTimeout(save, 450);
+    if (dirty() && !saving && (legacy || scriptLevel())) saveTimer = setTimeout(save, 450);
     updateHeader();
   }
 
@@ -424,12 +603,12 @@
       const result = await request(dialogueUrl(legacy.path), json(projection.document, "PUT", revision));
       revision = result.revision;
     } else {
-      const error = model.storyError(copy, copy.id);
+      const error = model.storyError(copy, copy.id, true);
       if (error) throw new Error(error);
       const result = await request(urlFor("screenplays", copy.id), json(copy, "PUT", revision));
       revision = result.revision;
       const item = catalogue.screenplays.find(script => script.id === copy.id);
-      if (item) Object.assign(item, { title: copy.title, sceneCount: copy.scenes.length });
+      if (item) Object.assign(item, screenplaySummary(result));
     }
     saved = snapshot(copy);
     renderScriptPicker();
@@ -469,6 +648,150 @@
 
   async function maySwitch() {
     return await flush() || confirm("当前改动尚未写入项目。放弃本页改动并切换？");
+  }
+
+  function renderScriptLibrary() {
+    const rows = $("scriptLibraryList");
+    const query = $("scriptLibrarySearch").value.trim().toLocaleLowerCase();
+    const scripts = showScriptTrash ? catalogue.screenplayTrash : catalogue.screenplays;
+    const matches = screenplayOrder(scripts ?? []).filter(script =>
+      [script.title, script.level].some(value => value?.toLocaleLowerCase().includes(query)));
+    $("scriptLibraryHeading").textContent = showScriptTrash ? "剧本回收站" : "剧本管理";
+    $("scriptLibraryTrash").textContent = showScriptTrash ? "返回剧本" : "回收站";
+    $("scriptLibraryTrash").setAttribute("aria-pressed", String(showScriptTrash));
+    rows.replaceChildren();
+    for (const script of matches) {
+      const row = el("article", "project-dialogue-row screenplay-row");
+      const heading = showScriptTrash ? el("div", "") :
+        button("", () => useManagedScript(script.id), "quiet screenplay-open", "打开「" + script.title + "」");
+      const detail = [script.level, script.sceneCount + " 场"].filter(Boolean).join(" · ") + (!legacy && doc?.id === script.id ? " · 当前剧本" : "");
+      heading.append(el("strong", "", script.title), el("small", "muted", detail));
+      const actions = el("div", "inline-actions");
+      if (showScriptTrash) {
+        actions.append(button("恢复", () => updateManagedScript("restore", script)));
+      } else {
+        actions.append(button("重命名", () => showScriptManagement("rename", script), "mini quiet"),
+          button("复制", () => showScriptManagement("copy", script), "mini quiet"),
+          button("移入回收站", () => showScriptManagement("trash", script), "mini quiet danger"));
+      }
+      row.append(heading, actions);
+      rows.append(row);
+    }
+    if (!matches.length) rows.append(el("p", "muted", query ? "没有匹配的剧本。" :
+      showScriptTrash ? "回收站为空。" : "还没有剧本。"));
+  }
+
+  function setScriptLibraryBusy(value) {
+    scriptLibraryBusy = value;
+    $("scriptLibraryList").inert = value;
+    for (const id of ["scriptLibraryClose", "scriptLibraryTrash", "scriptManageClose", "scriptManageSubmit"]) {
+      $(id).disabled = value;
+    }
+  }
+
+  async function openScriptLibrary() {
+    showScriptTrash = false;
+    $("scriptLibrarySearch").value = "";
+    $("scriptLibraryStatus").textContent = "";
+    renderScriptLibrary();
+    $("scriptLibraryDialog").showModal();
+    $("scriptLibrarySearch").focus();
+    setScriptLibraryBusy(true);
+    try {
+      Object.assign(catalogue, await screenplayLists(await request("/api/story")));
+      renderScriptPicker();
+      renderScriptLibrary();
+    } catch (error) {
+      $("scriptLibraryStatus").textContent = error.message;
+    } finally {
+      setScriptLibraryBusy(false);
+    }
+  }
+
+  async function useManagedScript(id) {
+    if (scriptLibraryBusy) return;
+    setScriptLibraryBusy(true);
+    try {
+      if (legacy || doc?.id !== id) {
+        if (!await maySwitch()) return;
+        busy = true;
+        updateHeader();
+        await openScript(id);
+      }
+      $("scriptLibraryDialog").close();
+    } catch (error) {
+      $("scriptLibraryStatus").textContent = error.message;
+    } finally {
+      busy = false;
+      updateHeader();
+      setScriptLibraryBusy(false);
+    }
+  }
+
+  function showScriptManagement(action, script) {
+    managedScript = { action, script };
+    const labels = { rename: "重命名剧本", copy: "复制剧本", trash: "移入剧本回收站" };
+    $("scriptManageTitle").textContent = labels[action];
+    $("scriptManageStatus").textContent = "";
+    const confirmTrash = action === "trash";
+    const input = $("scriptManageInput");
+    $("scriptManageName").hidden = input.disabled = confirmTrash;
+    input.required = !confirmTrash;
+    const selectingLevel = action === "copy";
+    $("scriptCopyLevelField").hidden = $("scriptCopyLevel").disabled = !selectingLevel;
+    $("scriptCopyLevel").required = selectingLevel;
+    $("scriptCopyLevel").value = script.level ?? "";
+    const suffix = " · 副本";
+    input.value = action === "copy" ?
+      script.title.slice(0, 120 - suffix.length).replace(/[\uD800-\uDBFF]$/, "") + suffix : script.title;
+    $("scriptManageConfirm").hidden = !confirmTrash;
+    $("scriptManageConfirm").textContent = confirmTrash ? "将「" + script.title + "」移入回收站？可随时恢复。" : "";
+    $("scriptManageSubmit").textContent = confirmTrash ? "移入回收站" : action === "copy" ? "创建副本" : "保存";
+    $("scriptManageDialog").showModal();
+    if (!confirmTrash) {
+      input.focus();
+      input.select();
+    }
+  }
+
+  async function updateManagedScript(action, script, title, level) {
+    if (scriptLibraryBusy) return;
+    setScriptLibraryBusy(true);
+    const dialog = $("scriptManageDialog");
+    const status = dialog.open ? $("scriptManageStatus") : $("scriptLibraryStatus");
+    status.textContent = "";
+    try {
+      if (!await flush()) throw new Error(saveError || "请先保存当前剧本。");
+      const editing = !legacy && doc?.id === script.id;
+      const expected = editing ? revision : script.revision;
+      const result = await manageScreenplay(action, script.id, expected, title, level);
+      catalogue.screenplays = catalogue.screenplays.filter(item => item.id !== result.id);
+      catalogue.screenplayTrash = (catalogue.screenplayTrash ?? []).filter(item => item.id !== result.id);
+      (result.trashedAt ? catalogue.screenplayTrash : catalogue.screenplays).push(result);
+      if (editing && action === "rename") {
+        doc.title = result.title;
+        revision = result.revision;
+        saved = snapshot(doc);
+        $("scriptTitle").value = result.title;
+      }
+      if (editing && action === "trash") {
+        try {
+          await openScript(screenplayOrder(catalogue.screenplays)[0]?.id);
+        } catch (error) {
+          await openScript();
+          notice(error.message, true);
+        }
+      }
+      renderScriptPicker();
+      renderScriptLibrary();
+      if (dialog.open) dialog.close();
+      const done = { rename: "已重命名", copy: "已创建副本", trash: "已移入回收站", restore: "已恢复" };
+      $("scriptLibraryStatus").textContent = done[action] + "「" + result.title + "」。";
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      setScriptLibraryBusy(false);
+    }
   }
 
   function renderDialogueLibrary() {
@@ -693,6 +1016,11 @@
     if (busy) return;
     const title = event.currentTarget.elements.title.value.trim();
     const next = model.screenplay(freshId(), title);
+    next.level = event.currentTarget.elements.level.value;
+    if (!model.hasLevel(next.level)) {
+      $("newScriptError").textContent = "请指定剧本所属关卡。";
+      return;
+    }
     const first = model.scene(freshId());
     first.title = "第一场";
     next.scenes.push(first);
@@ -702,7 +1030,7 @@
     submit.disabled = $("newScriptClose").disabled = true;
     try {
       const result = await request(urlFor("screenplays", next.id), json(next, "PUT", null));
-      catalogue.screenplays.push({ id: next.id, title: next.title, sceneCount: next.scenes.length });
+      catalogue.screenplays.push(screenplaySummary(result));
       doc = result.document;
       revision = result.revision;
       saved = snapshot(doc);
@@ -784,7 +1112,7 @@
     const fields = assetForm.elements;
     const linked = Boolean(fields.resource.value);
     $("assetPreviewLabel").hidden = !linked || assetDraft.kind === "music";
-    $("assetState").textContent = linked ? "已关联项目资源" : "拟定 · 名称和描述";
+    $("assetState").textContent = linked ? artPending(assetDraft) ? "待人工绘制" : "已关联项目资源" : "拟定 · 名称和描述";
     $("assetResourceStatus").textContent = linked && !assetFiles.includes(fields.resource.value)
       ? "资源文件缺失，接入新文件后可继续使用原有引用。"
       : linked && assetDraft.kind !== "music" && !fields.preview.value && !model.imagePath(fields.resource.value)
@@ -843,6 +1171,8 @@
           if (!target.cast.includes(value.id)) target.cast.push(value.id);
           const node = target.blueprint?.nodes.find(candidate => candidate.id === assetTarget.node);
           if (node) assignActor(node, assetTarget.field, item);
+        } else if (value.kind === "prop") {
+          target.props = [...new Set([...(target.props ?? []), value.id])];
         } else target[value.kind] = value.id;
         assetTarget = null;
         assetDialog.close();
@@ -858,7 +1188,7 @@
   async function deleteAsset() {
     if (assetBusy || !assetRevision || !confirm("删除这个资产登记条目？")) return;
     const id = assetDraft.id;
-    if (doc?.scenes.some(scene => scene.location === id || scene.music === id || scene.cast.includes(id) ||
+    if (doc?.scenes.some(scene => scene.location === id || scene.music === id || scene.cast.includes(id) || scene.props?.includes(id) ||
         scene.blueprint?.nodes.some(node => node.actor === id || node.speaker?.asset === id))) {
       $("assetError").textContent = "当前剧本正在使用这项资产。";
       return;
@@ -955,6 +1285,7 @@
 
   function changeNode(redraw = true) {
     if (redraw) renderCanvas();
+    properties.refreshPreview();
     queueSave();
   }
 
@@ -974,16 +1305,25 @@
   }
 
   const play = window.StoryPreview.connect(request, mediaUrl);
+  const showEffect = window.StoryPreview.connectEffects();
   const properties = window.StoryProperties.connect($("nodePropertiesPanel"), {
     actors: () => assetsByKind("character"),
     legacy: () => legacy?.original,
     graph: currentGraph,
     label: nodeLabel,
-    nodeBinding: id => blueprint.nodeBinding(doc.id, id),
+    bindingOptions,
+    scriptLevel,
+    openScriptSettings,
+    setBinding: setNodeBinding,
     change: changeNode,
     focus: id => canvas.focus(id),
     remove: removeNode,
     play: id => stage(true, id),
+    preview: node => {
+      const opening = node && $("effectPreview").hidden;
+      showEffect(currentGraph(), node, node?.type === "line" ? speakerLabel(node) : "主角 · 独白");
+      if (opening) canvas.reveal(node.id);
+    },
     setActor: (node, field, id) => {
       const asset = findAsset(id);
       if (asset?.kind !== "character" && (id || field === "speaker")) return;
@@ -1020,7 +1360,7 @@
         next?.focus();
         next?.setSelectionRange(next.value.length, next.value.length);
       }
-      queueSave();
+      changeNode(false);
     },
     connect: (from, port, to) => {
       if (blueprint.connect(currentGraph(), from, port, to)) {
@@ -1048,6 +1388,27 @@
     delete: removeNode
   });
 
+  for (const id of ["scriptLevel", "newScriptLevel", "scriptCopyLevel"]) {
+    const placeholder = new Option("请选择关卡", "", true, true);
+    placeholder.disabled = true;
+    $(id).append(placeholder, ...model.levels.map(level => new Option(level, level)));
+  }
+  $("scriptLevel").onchange = event => {
+    const select = event.currentTarget;
+    const level = select.value;
+    const registry = bindingCatalogue?.document;
+    const references = new Set(doc.scenes.flatMap(scene => (scene.blueprint?.nodes ?? [])
+      .filter(blueprint.isBound).map(node => blueprint.nodeBinding(doc.id, node.id))));
+    if (registry && Object.keys(registry.targets).some(id =>
+        registry.targets[id].group !== level && references.has(assignmentOf(registry, id)))) {
+      select.value = scriptLevel();
+      showScriptLevelStatus("请先解除原关卡的节点绑定，再更换所属关卡。");
+      return;
+    }
+    doc.level = level;
+    showScriptLevelStatus("");
+    queueSave();
+  };
   $("scriptNew").onclick = $("emptyNew").onclick = startScript;
   $("newScriptClose").onclick = () => $("newScriptDialog").close();
   $("newScriptForm").onsubmit = createScript;
@@ -1114,6 +1475,25 @@
       renderProperties();
     };
   }
+  $("scriptLibraryOpen").onclick = openScriptLibrary;
+  $("scriptLibraryClose").onclick = () => $("scriptLibraryDialog").close();
+  $("scriptLibrarySearch").oninput = renderScriptLibrary;
+  $("scriptLibraryTrash").onclick = () => {
+    showScriptTrash = !showScriptTrash;
+    $("scriptLibrarySearch").value = "";
+    $("scriptLibraryStatus").textContent = "";
+    renderScriptLibrary();
+  };
+  $("scriptManageClose").onclick = () => $("scriptManageDialog").close();
+  for (const id of ["scriptLibraryDialog", "scriptManageDialog"]) {
+    $(id).oncancel = event => { if (scriptLibraryBusy) event.preventDefault(); };
+  }
+  $("scriptManageForm").onsubmit = event => {
+    event.preventDefault();
+    const { action, script } = managedScript;
+    updateManagedScript(action, script, $("scriptManageInput").value, $("scriptCopyLevel").value);
+  };
+
   $("dialogueLibraryOpen").onclick = openDialogueLibrary;
   $("dialogueLibraryClose").onclick = () => $("dialogueLibraryDialog").close();
   $("dialogueLibrarySearch").oninput = renderDialogueLibrary;
@@ -1183,11 +1563,15 @@
     busy = true;
     updateHeader();
     try {
+      const mode = await request("/api/editor-mode").catch(() => ({ online: false }));
+      online = mode.online;
+      $("gitOpen").hidden = online;
+      if (online) setInterval(refreshOnlineScript, 6000);
       await loadCatalogue();
       const params = new URLSearchParams(location.search);
       const original = params.get("dialogue");
       const requested = params.get("script");
-      const selected = catalogue.screenplays.find(item => item.id === requested)?.id ?? byName(catalogue.screenplays, "title")[0]?.id;
+      const selected = catalogue.screenplays.find(item => item.id === requested)?.id ?? screenplayOrder(catalogue.screenplays)[0]?.id;
       if (original) await openLegacy(original);
       else await openScript(selected);
     } catch (error) {

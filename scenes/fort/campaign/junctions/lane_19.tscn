@@ -1,0 +1,195 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.gd" id="flagstone_paving"]
+
+[ext_resource type="Script" path="res://scenes/fort/campaign/backgrounds/masonry_facing.gd" id="masonry_facing"]
+
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/flagstone_paving.tres" id="flagstone_paving_mat"]
+
+[ext_resource type="Material" path="res://scenes/fort/campaign/backgrounds/masonry_facing.tres" id="masonry_facing_mat"]
+
+[sub_resource type="PrimitiveMesh" id="Stone1"]
+script = ExtResource("flagstone_paving")
+footprint = Vector2(2.6, 2.2)
+pattern_seed = 20
+material = ExtResource("flagstone_paving_mat")
+
+[sub_resource type="PrimitiveMesh" id="Stone2"]
+script = ExtResource("masonry_facing")
+size = Vector3(2.572, 4.655, 2.172)
+pattern_seed = 27
+material = ExtResource("masonry_facing_mat")
+
+[sub_resource type="PrimitiveMesh" id="Stone3"]
+script = ExtResource("flagstone_paving")
+footprint = Vector2(4.65, 3.2)
+pattern_seed = 34
+material = ExtResource("flagstone_paving_mat")
+
+[sub_resource type="PrimitiveMesh" id="Stone4"]
+script = ExtResource("masonry_facing")
+size = Vector3(4.622, 4.655, 3.172)
+pattern_seed = 41
+material = ExtResource("masonry_facing_mat")
+
+[sub_resource type="PrimitiveMesh" id="Stone5"]
+script = ExtResource("masonry_facing")
+size = Vector3(1.884, 3.7842, 2.172)
+pattern_seed = 48
+material = ExtResource("masonry_facing_mat")
+
+[sub_resource type="PrimitiveMesh" id="Stone6"]
+script = ExtResource("flagstone_paving")
+footprint = Vector2(0.3167, 2.2)
+pattern_seed = 55
+material = ExtResource("flagstone_paving_mat")
+
+[sub_resource type="PrimitiveMesh" id="Stone7"]
+script = ExtResource("masonry_facing")
+size = Vector3(1.5713, 0.1583, 2.17)
+pattern_seed = 62
+material = ExtResource("masonry_facing_mat")
+
+[sub_resource type="PrimitiveMesh" id="Stone8"]
+script = ExtResource("masonry_facing")
+size = Vector3(1.2547, 0.1583, 2.17)
+pattern_seed = 69
+material = ExtResource("masonry_facing_mat")
+
+[sub_resource type="PrimitiveMesh" id="Stone9"]
+script = ExtResource("masonry_facing")
+size = Vector3(0.938, 0.1583, 2.17)
+pattern_seed = 76
+material = ExtResource("masonry_facing_mat")
+
+[sub_resource type="PrimitiveMesh" id="Stone10"]
+script = ExtResource("masonry_facing")
+size = Vector3(0.6213, 0.1583, 2.17)
+pattern_seed = 83
+material = ExtResource("masonry_facing_mat")
+
+[sub_resource type="PrimitiveMesh" id="Stone11"]
+script = ExtResource("masonry_facing")
+size = Vector3(0.3047, 0.1583, 2.17)
+pattern_seed = 90
+material = ExtResource("masonry_facing_mat")
+
+[sub_resource type="PrimitiveMesh" id="Stone12"]
+script = ExtResource("masonry_facing")
+size = Vector3(1.884, 4.7342, 2.172)
+pattern_seed = 97
+material = ExtResource("masonry_facing_mat")
+
+[node name="lane_19" type="Node3D"]
+
+[node name="巷心铺石" type="MeshInstance3D" parent="."]
+position = Vector3(3.2, 0.95, 0)
+mesh = SubResource("Stone1")
+
+[node name="巷心砌体" type="MeshInstance3D" parent="."]
+position = Vector3(3.2, -1.4725, 0)
+mesh = SubResource("Stone2")
+
+[node name="街旁台基铺石" type="MeshInstance3D" parent="."]
+position = Vector3(3.2, 0.95, -2.7)
+mesh = SubResource("Stone3")
+
+[node name="街旁台基砌体" type="MeshInstance3D" parent="."]
+position = Vector3(3.2, -1.4725, -2.7)
+mesh = SubResource("Stone4")
+
+[node name="梯脚1" type="MeshInstance3D" parent="."]
+position = Vector3(0.95, -1.9079, 0)
+mesh = SubResource("Stone5")
+
+[node name="踏面1_1" type="MeshInstance3D" parent="."]
+position = Vector3(0.1583, 0.0792, 0)
+mesh = SubResource("Stone6")
+
+[node name="踏面1_2" type="MeshInstance3D" parent="."]
+position = Vector3(0.475, 0.2375, 0)
+mesh = SubResource("Stone6")
+
+[node name="踏步条石1_2" type="MeshInstance3D" parent="."]
+position = Vector3(1.1083, 0.0633, 0)
+mesh = SubResource("Stone7")
+
+[node name="踏面1_3" type="MeshInstance3D" parent="."]
+position = Vector3(0.7917, 0.3958, 0)
+mesh = SubResource("Stone6")
+
+[node name="踏步条石1_3" type="MeshInstance3D" parent="."]
+position = Vector3(1.2667, 0.2217, 0)
+mesh = SubResource("Stone8")
+
+[node name="踏面1_4" type="MeshInstance3D" parent="."]
+position = Vector3(1.1083, 0.5542, 0)
+mesh = SubResource("Stone6")
+
+[node name="踏步条石1_4" type="MeshInstance3D" parent="."]
+position = Vector3(1.425, 0.38, 0)
+mesh = SubResource("Stone9")
+
+[node name="踏面1_5" type="MeshInstance3D" parent="."]
+position = Vector3(1.425, 0.7125, 0)
+mesh = SubResource("Stone6")
+
+[node name="踏步条石1_5" type="MeshInstance3D" parent="."]
+position = Vector3(1.5833, 0.5383, 0)
+mesh = SubResource("Stone10")
+
+[node name="踏面1_6" type="MeshInstance3D" parent="."]
+position = Vector3(1.7417, 0.8708, 0)
+mesh = SubResource("Stone6")
+
+[node name="踏步条石1_6" type="MeshInstance3D" parent="."]
+position = Vector3(1.7417, 0.6967, 0)
+mesh = SubResource("Stone11")
+
+[node name="梯脚2" type="MeshInstance3D" parent="."]
+position = Vector3(5.45, -1.4329, 0)
+mesh = SubResource("Stone12")
+
+[node name="踏面2_1" type="MeshInstance3D" parent="."]
+position = Vector3(4.6583, 1.0292, 0)
+mesh = SubResource("Stone6")
+
+[node name="踏面2_2" type="MeshInstance3D" parent="."]
+position = Vector3(4.975, 1.1875, 0)
+mesh = SubResource("Stone6")
+
+[node name="踏步条石2_2" type="MeshInstance3D" parent="."]
+position = Vector3(5.6083, 1.0133, 0)
+mesh = SubResource("Stone7")
+
+[node name="踏面2_3" type="MeshInstance3D" parent="."]
+position = Vector3(5.2917, 1.3458, 0)
+mesh = SubResource("Stone6")
+
+[node name="踏步条石2_3" type="MeshInstance3D" parent="."]
+position = Vector3(5.7667, 1.1717, 0)
+mesh = SubResource("Stone8")
+
+[node name="踏面2_4" type="MeshInstance3D" parent="."]
+position = Vector3(5.6083, 1.5042, 0)
+mesh = SubResource("Stone6")
+
+[node name="踏步条石2_4" type="MeshInstance3D" parent="."]
+position = Vector3(5.925, 1.33, 0)
+mesh = SubResource("Stone9")
+
+[node name="踏面2_5" type="MeshInstance3D" parent="."]
+position = Vector3(5.925, 1.6625, 0)
+mesh = SubResource("Stone6")
+
+[node name="踏步条石2_5" type="MeshInstance3D" parent="."]
+position = Vector3(6.0833, 1.4883, 0)
+mesh = SubResource("Stone10")
+
+[node name="踏面2_6" type="MeshInstance3D" parent="."]
+position = Vector3(6.2417, 1.8208, 0)
+mesh = SubResource("Stone6")
+
+[node name="踏步条石2_6" type="MeshInstance3D" parent="."]
+position = Vector3(6.2417, 1.6467, 0)
+mesh = SubResource("Stone11")

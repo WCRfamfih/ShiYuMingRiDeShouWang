@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level_transition.gd" id="transition"]
+[ext_resource type="PackedScene" path="res://assets/character/story/runtime/lin.tscn" id="lin"]
+
+[sub_resource type="Shader" id="WhiteInk"]
+code = "shader_type canvas_item;
+render_mode unshaded;
+void fragment() {
+    COLOR = vec4(vec3(1.0), COLOR.a);
+}"
+
+[sub_resource type="ShaderMaterial" id="Silhouette"]
+shader = SubResource("WhiteInk")
+
+[node name="LevelTransition" type="CanvasLayer"]
+process_mode = 3
+layer = 120
+visible = false
+script = ExtResource("transition")
+
+[node name="Curtain" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Walker" type="TextureRect" parent="Curtain"]
+material = SubResource("Silhouette")
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -138.0
+offset_right = 112.0
+offset_bottom = -18.0
+mouse_filter = 2
+expand_mode = 1
+flip_h = true
+
+[node name="PortraitCanvas" type="SubViewport" parent="."]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(384, 480)
+oversampling = false
+render_target_update_mode = 0
+
+[node name="Heroine" parent="PortraitCanvas" instance=ExtResource("lin")]
+position = Vector2(192, 448)

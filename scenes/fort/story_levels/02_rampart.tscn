@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/story_level.gd" id="1"]
+
+[node name="Story02" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+screenplay_path = "res://data/story/screenplays/1c9b3074-e67c-480a-8edf-2b1a1b4dfdbf.json"
+departure_prompt = "沿墙根继续走"
+after_puzzle = 0
+default_view = "res://scenes/fort/story_sets/gate_side_walk.tscn"
+cue_shots = Dictionary[String, Dictionary](
+{
+	"639005c5-8bee-56c6-84ea-a12b1564d512": {
+		"effect": "flash",
+		"hold": 1.1,
+		"step": 1.25
+	},
+	"feada39e-b379-56e5-a957-71a3cdb261cd": {
+		"prompt": "沿堡墙马道走去",
+		"step": -1.25,
+		"zoom": 0.93
+	},
+	"f91cf81a-66ed-504d-96bf-c18005c09a42": {
+		"effect": "flash",
+		"hold": 1.0,
+		"step": -1.25,
+		"zoom": 1.08
+	}
+}
+)
+retry_event = "f91cf81a-66ed-504d-96bf-c18005c09a42"

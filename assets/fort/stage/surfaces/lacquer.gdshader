@@ -11,3 +11,5 @@ void fragment() {
  ALBEDO = mix(vec3(0.14, 0.027, 0.016), vec3(0.29, 0.055, 0.027), clamp(grain * 2.2, 0.0, 1.0));
  ROUGHNESS = 0.60 + 0.14 * grain;
 }
+
+#include "res://assets/materials/cel_light.gdshaderinc"

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[sub_resource type="WorldBoundaryShape3D" id="boundary"]
+
+[node name="AirWall" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="InwardPlane" type="CollisionShape3D" parent="."]
+shape = SubResource("boundary")

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/eras/watch_standard_0.res" id="1_sawns"]
+[ext_resource type="ArrayMesh" path="res://scenes/fort/places/eras/watch_standard_1.res" id="2_bvrbv"]
+
+[node name="watch_standard" type="Node3D" unique_id=635228209]
+
+[node name="Crossbar and socket" type="MeshInstance3D" parent="." unique_id=375486901]
+mesh = ExtResource("1_sawns")
+
+[node name="Duty pennant" type="MeshInstance3D" parent="." unique_id=1606683592]
+instance_shader_parameters/duty_cloth = true
+mesh = ExtResource("2_bvrbv")

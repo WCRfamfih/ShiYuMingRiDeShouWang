@@ -351,16 +351,17 @@ mesh = SubResource("Box_12_220_8")
 material_override = ExtResource("cut_stone")
 
 [node name="RevisionBadge" type="MeshInstance3D" parent="Present"]
-position = Vector3(0.02, 1.53, -0.172)
+position = Vector3(-1.089, 2.18, 0)
+rotation_degrees = Vector3(0, -90, 0)
 mesh = SubResource("Bevel_820_260_33")
 material_override = ExtResource("metal")
 
 [node name="RevisionText" type="Label3D" parent="Present"]
-position = Vector3(0.02, 1.53, -0.191)
-rotation_degrees = Vector3(0, 180, 0)
+position = Vector3(-1.109, 2.18, 0)
+rotation_degrees = Vector3(0, -90, 0)
 text = "封存旧门"
 font_size = 34
-pixel_size = 0.0032
+pixel_size = 0.0047
 modulate = Color(0.96, 0.87, 0.68, 1)
 outline_size = 3
 outline_modulate = Color(0.11, 0.085, 0.064, 1)

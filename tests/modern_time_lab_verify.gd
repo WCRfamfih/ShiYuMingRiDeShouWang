@@ -83,12 +83,12 @@ func _lift() -> void:
 	_check(lab.mode == LAB.Mode.OBJECT, "Lower console opens the lift timeline")
 	if lab.mode != LAB.Mode.OBJECT:
 		return
-	lab.hud.timeline_slider.value = 0.4
+	lab.hud.seek_time(0.4)
 	_check(lab.interactions[0].value == 0.4, "Scrubbing updates the selected lift time")
 	lab.hud.timeline_cancel.pressed.emit()
 	_check(is_equal_approx(lab.interactions[0].value, 1.0), "Cancel restores object state from before opening the slider")
 	await _press(KEY_E)
-	lab.hud.timeline_slider.value = 0.0
+	lab.hud.seek_time(0.0)
 	lab.hud.timeline_confirm.pressed.emit()
 	var latest := lab.history.last_sample()
 	await _rewind(0)
@@ -120,7 +120,7 @@ func _robot() -> void:
 	if occupied >= 0:
 		await _rewind(occupied)
 		_check(lab.mode == LAB.Mode.REWIND, "Cannot resume inside the docked robot")
-		lab.hud.timeline_slider.value = 0.0
+		lab.hud.seek_time(0.0)
 		lab.hud.timeline_confirm.pressed.emit()
 		await _ticks(4)
 	else:
@@ -219,7 +219,7 @@ func _set_object(value: float) -> bool:
 	if lab.mode != LAB.Mode.OBJECT:
 		print("No object at ", player.global_position, " mode=", lab.mode)
 		return false
-	lab.hud.timeline_slider.value = value
+	lab.hud.seek_time(value)
 	await _ticks(2)
 	lab.hud.timeline_confirm.pressed.emit()
 	await _ticks(2)
@@ -231,7 +231,7 @@ func _rewind(sample: int) -> void:
 	_check(lab.mode == LAB.Mode.REWIND and sample <= lab.history.last_sample(), "Requested history sample is available")
 	if lab.mode != LAB.Mode.REWIND:
 		return
-	lab.hud.timeline_slider.value = sample
+	lab.hud.seek_time(sample)
 	lab.hud.timeline_confirm.pressed.emit()
 	await _ticks(4)
 
