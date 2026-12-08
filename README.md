@@ -10,12 +10,14 @@
 
 ### Dora SSR 评审版
 
-在 [Dora 评审版发布页](https://github.com/WCRfamfih/ShiYuMingRiDeShouWang/releases/tag/v1.0-dora) 选择所需的 ZIP。
+**Windows x64 互评推荐 Dora SSR 1.10.2-23 的 D3D12（DX12）版。** 在 RTX 4060 Laptop 上用同一份评审包复测，两种后端均可进入主菜单、推进序章对话，并在第 4 关移动、切换时代和打开暂停菜单。D3D12 的光影与水面更接近 Windows 独立版。OpenGL 可作兼容选项，画面对比度、阴影和水面反射会有可见差异。
 
-- `windows-x64.zip` 已包含 Dora SSR 1.10.2 D3D12 宿主。完整解压后双击目录中的 `Dora.exe`，在标题画面点击任意位置或按手柄 A 进入菜单。
-- `project.zip` 用于已有 Dora SSR 1.10.2 Windows x64 宿主的环境。解压后保留 `init.lua` 和 `game.pck` 在同一层，从 Dora 中打开这个项目目录。宿主需要带 Godot 运行库，支持 D3D12 或 WGL（OpenGL）。
+1. 从 [Dora SSR 官方发布页](https://github.com/IppClub/Dora-SSR/releases/tag/v1.10.2) 下载 Windows x64 ZIP。文件名带 `-opengl` 的是 OpenGL 兼容包，其余为 D3D12 版。启动后确认版本为 `1.10.2.23`（公告写作 `1.10.2-23`）。
+2. 在 [Dora 评审版发布页](https://github.com/WCRfamfih/ShiYuMingRiDeShouWang/releases/tag/v1.0-dora) 下载 `project.zip` 并完整解压，保留 `init.lua` 和 `game.pck` 在同一层。用上一步下载的 Dora 打开该项目，或从[原子派作品页](https://atompie.osgame.org/assets/1260)点击「Dora 打开」。
+3. 评审发布页也提供自带 D3D12 宿主的 `windows-x64.zip`，完整解压后可直接双击 `Dora.exe`。按公告指定版本互评时，请用前两步单独下载的 `1.10.2-23` 宿主。
 
-键鼠和 Xbox 手柄操作见下表。[Dora SSR 发布页](https://github.com/IppClub/Dora-SSR/releases) · [GodotNode 官方说明](https://dora-ssr.net/zh-Hans/docs/tutorial/Using%20Nodes/using-godot-node/)
+键鼠和 Xbox 手柄操作见下表。[GodotNode 官方说明](https://dora-ssr.net/zh-Hans/docs/tutorial/Using%20Nodes/using-godot-node/)
+
 
 从本仓库重新打包需要 Python 3.9 及以上、Godot 4.7.2 Standard 和同版本 Windows 导出模板。在仓库根目录执行以下命令，按本机安装位置替换编辑器路径。
 
